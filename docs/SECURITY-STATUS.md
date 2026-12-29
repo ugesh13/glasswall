@@ -15,7 +15,7 @@ Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 again
 | 7 | Input | Pass | Every body goes through a strict zod schema with length limits, 16 KB at most. SQL always uses parameters |
 | 8 | Script injection | Pass | No `dangerouslySetInnerHTML`. A complaint with HTML tags was filed and shown as plain text. Public pages use fixed texts and never print what people typed |
 | 9 | Other websites | Pass | Changes need a matching `Origin` and JSON. No CORS header is ever sent, so other sites cannot read answers |
-| 10 | Rate limits | Pass | Stored in the database, so they hold across all servers. Answer 429 with `Retry-After`. Tested for filing and public reads |
+| 10 | Rate limits | Pass | Stored in the database, so they hold across all servers. Answer 429 with `Retry-After`. Every route that changes something has one, and a test checks that no route is forgotten |
 | 11 | AI safety | Pass, with limits | Case text is sent as data. Every answer is checked twice (schema and consistency) and anything else counts as "unavailable", never as approval (`tests/unit/auditor-run.test.ts`). 0 of 20 instruction attempts were accepted. A daily cap is in place |
 | 12 | Headers | Pass | Read from the live site: CSP with a new nonce per request, HSTS, nosniff, DENY, Referrer-Policy, Permissions-Policy. Styles still allow `unsafe-inline`, because React writes style attributes |
 | 13 | Errors | Pass | Visitors get a code, a plain sentence and a request id |

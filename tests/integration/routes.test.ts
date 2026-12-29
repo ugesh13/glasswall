@@ -135,13 +135,36 @@ describe("what a request must look like", () => {
     expect(again.body.error).toMatchObject({ code: "POSSIBLE_DUPLICATE", existing: { id: (first.body as unknown as { id: string }).id } });
   });
 
-  it("limits how often one person may file", async () => {
+  it("limits how many complaints one person files, and refuses the 6th in an hour", async () => {
+    for (let i = 0; i < 5; i++) await file();
+    const blocked = await call("complaints", { body: complaint });
+    expect(blocked.status).toBe(429);
+    expect(blocked.body.error?.code).toBe("RATE_LIMITED");
+    expect(Number(blocked.headers.get("retry-after"))).toBeGreaterThan(3000);
+  });
+
+  it("does not count a warning about a duplicate, or a mistake in the form, as a filed complaint", async () => {
+    const id = await file();
+    const twin = await pg.ops("select title, description from complaints where id = $1", [id]);
+    const again = { ...complaint, ...twin[0] };
+    for (let i = 0; i < 6; i++) expect((await call("complaints", { body: again })).status).toBe(409);
+    expect((await call("complaints", { body: { ...complaint, title: "x" } })).status).toBe(422);
+    for (let i = 0; i < 4; i++) expect((await call("complaints", { body: { ...again, fileAnyway: true } })).status).toBe(201);
+    expect((await call("complaints", { body: { ...again, fileAnyway: true } })).status).toBe(429);
+  });
+
+  it("still stops a flood of requests that file nothing", async () => {
     as(asha);
     const codes = [];
-    for (let i = 0; i < 6; i++) codes.push((await call("complaints", { body: { ...complaint, title: "x" } })).status);
-    expect(codes).toEqual([422, 422, 422, 422, 422, 429]);
-    const blocked = await call("complaints", { body: complaint });
-    expect(Number(blocked.headers.get("retry-after"))).toBeGreaterThan(3000);
+    for (let i = 0; i < 31; i++) codes.push((await call("complaints", { body: { ...complaint, title: "x" } })).status);
+    expect(codes.filter((c) => c === 422)).toHaveLength(30);
+    expect(codes.at(-1)).toBe(429);
+  });
+
+  it("puts a limit on every route that changes something, except the timer with its own secret", () => {
+    const source = import.meta.glob("../../src/app/api/**/route.ts", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+    const open = Object.entries(source).filter(([, code]) => /export const (POST|PUT|PATCH|DELETE)/.test(code) && !code.includes("limit: LIMITS.")).map(([path]) => path);
+    expect(open).toEqual(["../../src/app/api/cron/sweep/route.ts"]);
   });
 
   it("limits public reads per network, not per person", async () => {

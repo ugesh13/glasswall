@@ -106,7 +106,9 @@ describe("admin", () => {
     const story = "select complaint_id, array_agg(event_type order by created_at, id) as events from complaint_events group by 1 order by 1";
     const told = await pg.ops(story);
     const [before] = await pg.ops("select count(*)::int as n, count(*) filter (where status = 'resolved_confirmed')::int as proven from seed.complaints");
+    await pg.ops("insert into rate_limits (bucket, hits) values ('file:asha:net', 5), ('file-try:asha:net', 9), ('audit:daily', 300) on conflict (bucket) do nothing");
     expect(await pg.db.asApp((tx) => resetDemo(tx, admin))).toEqual({ cases: before!.n });
+    expect(await pg.ops("select bucket from rate_limits where bucket ~ '^(file|audit)' order by 1")).toEqual([{ bucket: "audit:daily" }, { bucket: "file-try:asha:net" }]);
     const [after] = await pg.ops("select count(*)::int as n, count(*) filter (where status = 'resolved_confirmed')::int as proven from complaints");
     expect(after).toEqual(before);
     expect(await pg.ops(story)).toEqual(told);

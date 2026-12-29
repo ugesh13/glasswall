@@ -4,6 +4,7 @@ import {
 } from "three";
 import type { WallState } from "@/lib/services/public";
 import { paintCity } from "./city";
+import { createPace } from "./pace";
 import { COLS, type Pane } from "./static-wall";
 
 /** One pane is one real case. What you see through it is the point:
@@ -185,11 +186,15 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   scene.add(wall);
 
   const pointer = new Vector2(0, 0), eased = new Vector2(0, 0), ray = new Raycaster();
-  let hovered = -1, inside = false, visible = true, awake = 0, last = 0, running = false;
+  let hovered = -1, inside = false, visible = true, awake = 0, last = 0, opened = 0, running = false;
   const OPENING = 3;
+  const pace = createPace(Math.min(devicePixelRatio, 1.75));
 
-  /** The wall fills the right part of the screen, from `LEFT` to the edge, whatever the window's shape. */
-  const LEFT = -0.22, RIGHT = 1.03;
+  /** The wall fills the screen from the end of the text column to the right edge, whatever the window's shape.
+   *  The page's column is 1200 px wide with a margin of at least 24 px, and the text in it is 28rem (448 px) wide. */
+  const RIGHT = 1.03;
+  let left = -0.22;
+  const textEnd = (w: number) => (2 * (Math.max(24, (w - 1200) / 2) + 448 + 16)) / w - 1;
   const corners = [0, rows - 1, count - rows, count - 1].flatMap((i) => [-1, 1].map((side) => {
     wall.getMatrixAt(i, spot.matrix);
     return new Vector3(side * PANE_W * 0.5, 0, 0).applyMatrix4(spot.matrix).applyEuler(wall.rotation);
@@ -213,7 +218,7 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
     for (let i = 0; i < 12; i++) {
       aim();
       const [min, max] = span();
-      distance *= Math.min(1.6, Math.max(0.7, (max - min) / (RIGHT - LEFT)));
+      distance *= Math.min(1.6, Math.max(0.7, (max - min) / (RIGHT - left)));
     }
     aim();
     // Slide the picture sideways in the lens. Turning the camera instead would distort the near edge.
@@ -228,13 +233,14 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (w === 0 || h === 0) return;
-    const dpr = Math.min(devicePixelRatio, 1.75);
+    const dpr = Math.min(devicePixelRatio, pace.ratio);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     uniforms.uRes.value.set(w * dpr, h * dpr);
     const wide = w / h, art = 1.6;
     uniforms.uFit.value.set(wide > art ? 0.94 : (0.94 * wide) / art, wide > art ? (0.94 * art) / wide : 0.94);
     camera.aspect = wide;
+    left = textEnd(w);
     fit();
     wake();
   };
@@ -245,9 +251,15 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   };
 
   const frame = (ms: number) => {
-    const dt = Math.min(0.05, last ? (ms - last) / 1000 : 0.016);
+    const gap = last ? (ms - last) / 1000 : 0;
     last = ms;
-    uniforms.uTime.value += dt;
+    const advice = gap > 0 ? pace.tick(gap) : "keep";
+    if (advice === "give up") return o.onLost();
+    if (advice === "coarser") resize();
+    // The opening follows the clock on the wall, not the number of frames: a slow computer sees fewer steps, not a longer wait.
+    opened ||= ms;
+    uniforms.uTime.value = Math.min(OPENING, (ms - opened) / 1000);
+    const dt = Math.min(0.1, gap || 0.016);
     const k = 1 - Math.exp(-dt * 7);
     eased.lerp(pointer, k * 0.6);
     let moving = uniforms.uTime.value < OPENING || eased.distanceTo(pointer) > 0.002;
@@ -298,11 +310,14 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   const click = () => { if (hovered >= 0) o.onPick(panes[hovered]!); };
   const lost = (e: Event) => { e.preventDefault(); o.onLost(); };
 
+  // A hidden tab draws nothing, which must not count as one very slow frame.
+  const shown = () => { last = 0; };
   const sizes = new ResizeObserver(resize);
   const sight = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? true; if (visible) wake(); });
   sizes.observe(canvas);
   sight.observe(canvas);
   window.addEventListener("pointermove", move, { passive: true });
+  document.addEventListener("visibilitychange", shown);
   canvas.addEventListener("click", click);
   canvas.addEventListener("webglcontextlost", lost);
   resize();
@@ -318,6 +333,7 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
       sizes.disconnect();
       sight.disconnect();
       window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", shown);
       canvas.removeEventListener("click", click);
       canvas.removeEventListener("webglcontextlost", lost);
       wall.dispose();

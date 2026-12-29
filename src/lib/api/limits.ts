@@ -1,10 +1,13 @@
-import type { Db } from "../db/types";
+import type { Tx } from "../db/types";
 import { ApiError } from "./errors";
 
 export interface Limit { name: string; max: number; seconds: number; per: "ip" | "person" }
 
 export const LIMITS = {
+  /** Complaints that were really filed. A duplicate warning or a mistake in the form does not count. */
   file: { name: "file", max: 5, seconds: 3600, per: "person" },
+  /** Every request to file, whatever its answer. */
+  fileTry: { name: "file-try", max: 30, seconds: 3600, per: "person" },
   closure: { name: "closure", max: 20, seconds: 3600, per: "person" },
   verify: { name: "verify", max: 10, seconds: 3600, per: "person" },
   act: { name: "act", max: 60, seconds: 3600, per: "person" },
@@ -24,8 +27,9 @@ export async function limitKey(limit: Limit, ip: string, personId: string | null
   return limit.per === "ip" ? `${limit.name}:${network}` : `${limit.name}:${personId}:${network}`;
 }
 
-export async function takeToken(db: Db, key: string, limit: Limit): Promise<void> {
-  const [row] = await db.asApp((tx) => tx.query<{ wait: number }>("select take_token($1, $2, $3) as wait", [key, limit.max, limit.seconds]));
+/** Runs in the caller's transaction: if that one fails, the token is given back. */
+export async function takeToken(tx: Tx, key: string, limit: Limit): Promise<void> {
+  const [row] = await tx.query<{ wait: number }>("select take_token($1, $2, $3) as wait", [key, limit.max, limit.seconds]);
   const wait = row?.wait ?? 0;
-  if (wait > 0) throw new ApiError(429, "RATE_LIMITED", limit.name === "file" ? "Too many complaints, try later." : "Too many requests. Please wait a moment.", { retryAfter: wait });
+  if (wait > 0) throw new ApiError(429, "RATE_LIMITED", limit.name.startsWith("file") ? "Too many complaints, try later." : "Too many requests. Please wait a moment.", { retryAfter: wait });
 }

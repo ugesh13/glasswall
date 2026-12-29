@@ -22,6 +22,8 @@ export async function advanceClock(tx: Tx, user: SessionUser, change: { days: nu
 export async function resetDemo(tx: Tx, user: SessionUser): Promise<{ cases: number }> {
   assertAdmin(user);
   const [row] = await tx.query<{ n: number }>("select reload_demo_cases() as n");
+  // The complaints that used up these limits are gone. Every other limit stays, the daily audit budget above all.
+  await tx.query("delete from rate_limits where bucket like 'file:%'");
   return { cases: row?.n ?? 0 };
 }
 

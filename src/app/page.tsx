@@ -47,7 +47,7 @@ export default async function Home() {
             </div>
           </div>
           <div className="grid gap-2 min-[900px]:absolute min-[900px]:inset-x-6 min-[900px]:bottom-6">
-            <p className="text-sm text-muted">Each pane is a case, {panes.length} taken evenly from all {formatCount(total.filed)}, newest on the right.<span className="hidden min-[900px]:inline"> Point at a pane to see it, click to open it.</span></p>
+            <p className="max-w-md text-sm text-muted">Each pane is a case, {panes.length} taken evenly from all {formatCount(total.filed)}, newest on the right.<span className="hidden min-[900px]:inline"> Point at a pane to see it, click to open it.</span></p>
             <WallLegend />
           </div>
         </div>

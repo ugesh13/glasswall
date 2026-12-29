@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Session } from "../auth/claims";
 import { requireRole } from "../auth/guards";
 import { withDb } from "../db";
-import type { Db } from "../db/types";
+import type { Db, Tx } from "../db/types";
 import { env } from "../env";
 import { type Role, TransitionError } from "../state-machine";
 import { ApiError, notFound } from "./errors";
@@ -11,7 +11,7 @@ import { type Limit, limitKey, takeToken } from "./limits";
 
 type Params = Record<string, string>;
 interface Options<B, R extends readonly Role[] | "anyone"> { who: R; body?: z.ZodType<B>; limit?: Limit; status?: number; demoOnly?: boolean }
-interface Context<B, S> { db: Db; session: S; body: B; params: Params; query: URLSearchParams; request: Request }
+interface Context<B, S> { db: Db; session: S; body: B; params: Params; query: URLSearchParams; request: Request; take(tx: Tx, limit: Limit): Promise<void> }
 type RouteFn = (request: Request, route: { params: Promise<Params | null | undefined> }) => Promise<Response>;
 
 /** Every route goes through here, so none can forget a check. The order is fixed: origin, demo mode,
@@ -29,10 +29,11 @@ export function route<B = undefined, R extends readonly Role[] | "anyone" = "any
       if (options.demoOnly && !env().DEMO_MODE) throw notFound();
       const session = options.who === "anyone" ? null : await requireRole(...(options.who as readonly Role[]));
       const url = new URL(request.url);
+      const take = async (tx: Tx, limit: Limit) => takeToken(tx, await limitKey(limit, clientIp(request), session?.user.id ?? null, env().CRON_SECRET), limit);
       const result = await withDb(async (db) => {
-        if (options.limit) await takeToken(db, await limitKey(options.limit, clientIp(request), session?.user.id ?? null, env().CRON_SECRET), options.limit);
+        if (options.limit) await db.asApp((tx) => take(tx, options.limit!));
         const body = options.body ? await readBody(request, options.body) : (undefined as B);
-        return work({ db, session: session as never, body, params: decodeParams(await params), query: url.searchParams, request });
+        return work({ db, session: session as never, body, params: decodeParams(await params), query: url.searchParams, request, take });
       });
       return reply(options.status ?? 200, { ...(result as object), requestId });
     } catch (err) {
