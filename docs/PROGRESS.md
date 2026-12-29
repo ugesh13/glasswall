@@ -26,3 +26,13 @@
 - Fixed: lost first clicks, tables that a keyboard could not reach, pages widened by long words, one dependency advisory. Added: retention script, auditor tests, CI, secret scan.
 - Checked: every page at 1440 and 320 pixels with axe (WCAG 2.2 AA), security table in `docs/SECURITY-STATUS.md`.
 - Open: contact details on `/grievance`.
+
+## 29 Dec: M11, live site (`7eea6c7`, `ecb4959`)
+- Built: Cloudflare Worker with Hyperdrive and a timer, and a manual GitHub job that tests the live site.
+- Checked: all pages and the golden path three times on the live site.
+- Open: Anthropic key, contact details, video.
+
+## 29 Dec: M12, 3D film, new look and bug hunt (`146d0f0`, `f256d9d`, `3a067dc`)
+- Built: scroll film on the home page with objects from Blender, skyline of glass towers, glass panels, tilting cards, still version for reduced motion.
+- Fixed after reading all source files: login page crashed on an odd address, a hidden evidence note was sent to the audit, the skyline snapped flat, its links had a wrong name for screen readers, the login guide named a step that the form refuses.
+- Checked: 244 unit and database tests, all pages with axe at two sizes, the film with motion on phone and laptop, 60 frames per second on a laptop with Intel Graphics.

@@ -14,6 +14,8 @@ Nothing blocks the demo. These points need a person from the team.
 
 ## Problems that took more than one attempt
 
+- **The frosted glass looked like cardboard.** three.js does not build the smaller copies of a picture that is copied from the screen, so the blur had nothing to read. The film now builds them itself (`src/components/film/street-act.ts`).
+- **The film stopped for a moment at the first street picture.** The computer prepared the drawing programs only when they were needed. They are now prepared while the visitor still looks at the wall.
 - **Lost first click on the live site.** The page was visible at 2.4 s but reacted at 4.8 s. Cause: buttons were shown before the script had loaded. Fixed for all forms, with a test that fails without the fix.
 - **Impossible dates in remarks after a reset.** Texts named fixed days while the cases moved. Fixed in the generator and in the reset, see decision 10.
 - **Pages got as wide as the longest word.** Found with a complaint that contained a long web address. Fixed in the base styles, with a test.

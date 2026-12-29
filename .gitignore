@@ -14,3 +14,4 @@ next-env.d.ts
 /coverage/
 /.scratch/
 /.vitest/
+__pycache__/

@@ -19,6 +19,8 @@ Grievance portals count a case as resolved when the department marks it closed. 
 5. A **public page for every case** shows who held it, for how long and what they did, with no personal data. The **scoreboard** shows each department's gap between "closed" and "proven".
 6. A **metrics page** shows how often the audit and the escalation were right on held-out synthetic cases, next to a simple baseline.
 
+The **home page tells this as a 3D film that you scroll through**: a case is stamped "closed", the audit scans it, the citizen wipes the glass, breaks the closure and finally sees the lamp come on. The film ends in the real wall of cases. With reduced motion the same story is a normal page with pictures.
+
 ## Must-Show Demo of GW-3
 
 | What GW-3 asks for | Where to see it | Test that covers it |
@@ -96,10 +98,12 @@ Scripts on a developer computer: db:push, synth, seed, eval, purge:demo (role gl
 | `src/lib/services/` | One file per task: complaints, closures, verify, sweep, public |
 | `src/lib/auditor/` | Fixed checks, prompt, schema and the call to Claude |
 | `src/lib/api/handler.ts` | The one wrapper around every API route |
+| `src/components/film/`, `src/components/wall/` | The 3D film on the home page. `script.ts` is its timeline |
+| `blender/` | Python scripts that build every 3D object and its light |
 | `supabase/migrations/` | The database: tables, access rules, public views |
 | `tests/` | Unit, database and browser tests |
 
-**Technologies:** Next.js App Router API on vinext and Vite, React, TypeScript, Tailwind CSS, three.js, Supabase (Postgres, Auth, Row Level Security), Anthropic API, zod, Cloudflare Workers and Hyperdrive, Vitest, Playwright.
+**Technologies:** Next.js App Router API on vinext and Vite, React, TypeScript, Tailwind CSS, three.js, Lenis, Blender, Supabase (Postgres, Auth, Row Level Security), Anthropic API, zod, Cloudflare Workers and Hyperdrive, Vitest, Playwright.
 
 Why these, and what differs from the first plan: [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -123,7 +127,9 @@ What was checked, how, and what remains open: [docs/SECURITY-STATUS.md](docs/SEC
 
 ## Third-party licences
 
-React, Vite, vinext, Tailwind CSS, three.js, zod and the Supabase clients (MIT), Anthropic SDK, TypeScript and Playwright (Apache-2.0), postgres.js (Unlicense), axe-core (MPL-2.0, tests only), Inter and JetBrains Mono (SIL Open Font License 1.1). Full list: `pnpm licenses list`.
+React, Vite, vinext, Tailwind CSS, three.js, Lenis, zod and the Supabase clients (MIT), Anthropic SDK, TypeScript and Playwright (Apache-2.0), postgres.js (Unlicense), axe-core (MPL-2.0, tests only), Inter and JetBrains Mono (SIL Open Font License 1.1). Full list: `pnpm licenses list`.
+
+The 3D objects are our own, made with Blender (`blender/README.md`). The light under the pointer and the tilting cards were inspired by Vengeance UI, Skiper UI and 21st.dev. No code of theirs is in this project.
 
 ## Team
 

@@ -67,6 +67,14 @@ Rule: **never convey state by colour alone.** Every chip has an icon and a text 
 - The 3D version of the glass wall (react-three-fiber) is **P2**. It must lazy-load, cap at 60 fps on a mid laptop, stay under about 1.5 MB, and show a static SVG fallback when `prefers-reduced-motion` is set or WebGL fails. If it is not done by Wed 30 Dec, 6 PM, ship the 2D version. A broken 3D hero costs more than it earns.
 - Respect `prefers-reduced-motion`: no parallax, no auto-animations.
 
+**As built on 29 Dec (this replaces the hero and the "3 steps" of section 5):**
+
+- The home page is a scroll film with seven parts: the wall, the closure, the audit, the citizen looks, the rejection, the proof, the gap. `src/components/film/script.ts` holds the whole timeline as plain numbers.
+- The text is ordinary HTML above the canvas. Only one part can be read at a time, and the keyboard moves the film too.
+- Without motion, WebGL or enough computing power, the same parts stand below each other with still pictures.
+- Other pages: frosted glass panels over a blurred city, a light under the pointer, cards that tilt a little on the sign-in page, a skyline of glass towers on the scoreboard, and bars that draw themselves while they scroll into view. Working pages (citizen, officer, admin) stay calm.
+- Every movement uses only `transform` and `opacity`, and stops for people who prefer reduced motion.
+
 ## 7. Accessibility checklist (build in, do not bolt on)
 
 - Contrast AA everywhere; verify with axe.
