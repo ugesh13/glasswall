@@ -12,6 +12,7 @@ import { remarkKey, similarity } from "../text";
 import type { SubmitClosureInput } from "../validation/schemas";
 import { type CaseRow, lockCase, logEvent, ownerForLevel, type SessionUser } from "./case-row";
 import { lockForStaff } from "./complaints";
+import { escalateBreaches } from "./sweep";
 
 export const NEAR_DUPLICATE = 0.85;
 
@@ -131,6 +132,7 @@ async function finishAudit(
 /** The SLA stops and the 7-day window starts. "closed" only means the department says it is done. */
 async function sendToCitizen(tx: Tx, row: CaseRow, by: "system" | "staff", now: Ms): Promise<Status> {
   const status = advance(row.status, ["awaiting_citizen_verification"], by);
+  await escalateBreaches(tx, now, row.id);
   await tx.query("update complaints set status = $2::complaint_status, sla_stopped_at = $3::timestamptz, closed_at = $3::timestamptz where id = $1", [row.id, status, new Date(now)]);
   return status;
 }

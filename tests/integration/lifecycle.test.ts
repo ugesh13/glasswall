@@ -77,6 +77,37 @@ describe("custody", () => {
   });
 });
 
+describe("a missed deadline cannot be hidden by acting before the next sweep", () => {
+  const breaches = (id: string) => pg.ops("select level, reason from escalations where complaint_id = $1 order by level, reason::text desc", [id]);
+  const lateCase = async () => {
+    const { id } = await file();
+    await pg.db.asApp((tx) => assign(tx, off014, id, {}));
+    await travel(pg, 121); // the limit is 120 hours, and no sweep has run since
+    return id;
+  };
+
+  it("records the breach when a late closure goes to the citizen", async () => {
+    const id = await lateCase();
+    await toClosure(id);
+    expect(await breaches(id)).toEqual([{ level: 1, reason: "sla_breach" }]);
+    expect(await status(id)).toMatchObject({ status: "awaiting_citizen_verification", level: 1, owner_id: sup02.id });
+  });
+
+  it("records it when a late closure is forced through with an override", async () => {
+    const id = await lateCase();
+    await toClosure(id, off014, "suspect");
+    await pg.db.asApp((tx) => overrideAudit(tx, off014, id, "The visit note is in the paper file of this office."));
+    expect(await breaches(id)).toEqual([{ level: 1, reason: "sla_breach" }, { level: 1, reason: "audit_override" }]);
+  });
+
+  it("records it before a late question pauses the clock", async () => {
+    const id = await lateCase();
+    await pg.db.asApp((tx) => requestInfo(tx, off014, id, "Which pole number is it?"));
+    expect(await breaches(id)).toEqual([{ level: 1, reason: "sla_breach" }]);
+    expect(await status(id)).toMatchObject({ status: "pending_citizen_info", level: 1, owner_id: sup02.id });
+  });
+});
+
 describe("closing", () => {
   it("sends a genuine closure to the citizen, who proves it", async () => {
     const { id } = await file();

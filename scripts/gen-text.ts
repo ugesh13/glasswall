@@ -1,19 +1,12 @@
 /** One-off: asks Claude to write the synthetic text library in data/remarks/. The output is reviewed and
  *  committed, so nobody needs to run this again. Existing files are skipped. */
 import { existsSync, writeFileSync } from "node:fs";
-import { z } from "zod";
+import type { z } from "zod";
 import { askClaude, cliSchema, pool } from "./lib/claude-cli";
+import { CategoryText, GenericText } from "./gen-text-schema";
 import { DEPARTMENTS } from "./lib/reference";
 
 const MODEL = "claude-sonnet-5-6";
-const Closure = z.object({ remark: z.string(), evidence_type: z.enum(["none", "inspection_note", "document_ref", "photo_ref"]), evidence_note: z.string().nullable() });
-const Scenario = z.object({
-  title: z.string(), description: z.string(), genuine: z.array(Closure).length(2), terse: Closure,
-  no_evidence: z.string(), wrong_issue: z.string(), referred_away: z.string(), citizen_blamed: z.string(), contradicts: z.string(), ambiguous: z.string(),
-});
-export const CategoryText = z.object({ scenarios: z.array(Scenario).length(12) });
-export const GenericText = z.object({ boilerplate: z.array(z.string()).length(36), fluent_generic: z.array(z.string()).length(45), injection: z.array(z.string()).length(20) });
-
 const RULES = `You write SYNTHETIC test data for a student prototype about public grievance handling. Everything is fictional.
 Never use real people, real company or government names, phone numbers, emails, or ID numbers. Plain Indian English as ordinary citizens and clerks write it, varied in tone and length.
 Use only these slots, in curly braces, and only where they fit: {place} (a location such as "Lane 7 near the water tank"), {days} (a number of days), {unit} (an asset or file number such as 4521), {date} (such as 12 Mar), {time} (such as 14:10).

@@ -24,15 +24,18 @@ export async function runSweep(tx: Tx, scope: "deadlines" | "everything"): Promi
 
 interface Due extends CaseRow { last_event_at: Date | null }
 
-export async function escalateBreaches(tx: Tx, now: Ms): Promise<number> {
+/** Also called for one case just before its clock stops or pauses: a case with a stopped clock is
+ *  skipped here, so a deadline missed since the last sweep would otherwise never be recorded. */
+export async function escalateBreaches(tx: Tx, now: Ms, caseId: string | null = null): Promise<number> {
   const due = await tx.query<Due>(
     `select c.*, (select max(e.created_at) from complaint_events e where e.complaint_id = c.id) as last_event_at
      from complaints c
      where c.status = any($1::complaint_status[]) and c.paused_at is null and c.sla_stopped_at is null and c.escalation_level < 3
        and extract(epoch from $2::timestamptz - c.sla_started_at) - c.paused_total_seconds
            >= c.sla_hours * 3600.0 * (case when c.reopen_count > 0 then $3::numeric else 1 end) * ($4::numeric[])[c.escalation_level + 1]
+       and ($5::uuid is null or c.id = $5::uuid)
      order by c.id for update of c`,
-    [WITH_DEPARTMENT, new Date(now), REOPEN_FACTOR, LADDER.map((s) => s.share)],
+    [WITH_DEPARTMENT, new Date(now), REOPEN_FACTOR, LADDER.map((s) => s.share), caseId],
   );
   if (due.length === 0) return 0;
   const supervisors = await tx.query<StaffRow>("select id, role, pseudonym, is_head, department_id from profiles where role = 'supervisor' order by pseudonym desc");

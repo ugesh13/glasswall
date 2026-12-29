@@ -1,6 +1,6 @@
 /** docs/AUDITOR.md C1 and C4. Any wording change must bump PROMPT_VERSION, which also retires the cache.
  *  Frozen before the test split was scored. */
-export const PROMPT_VERSION = "v1";
+export const PROMPT_VERSION = "v2";
 
 export const SYSTEM_PROMPT = `You are the Closure Auditor for a public grievance system. A department has submitted a
 closure for a citizen's complaint. Decide whether the closure text, on its face,
@@ -21,8 +21,13 @@ Verdicts:
   an inspection note / document reference / photo reference that fits. A SHORT remark can be
   genuine if it is specific ("Replaced the streetlight bulb on pole 4521, Zone C, on
   12 Mar; tested working").
-- "suspect": plausible but unproven: generic wording, missing specifics, no evidence for a
-  claim that needs it, or an action that does not clearly fit the issue.
+  A short remark is specific when it states a COMPLETED action that fits the complaint and
+  gives at least one detail someone could check: a date, a place, or the number of a pole,
+  meter, file, receipt or coach. That is enough for "genuine" (score 70-80). Missing evidence
+  alone is then not a reason for "suspect". Officers often have room for one line only.
+- "suspect": plausible but unproven: a claim with no checkable detail ("The matter has been
+  rectified"), generic wording, work that is planned, partial or still being checked, or an
+  action that does not clearly fit the issue.
 - "invalid": clearly does not address the complaint: boilerplate with no action, wrong
   issue or wrong place, blames the citizen without documented attempts to contact, only
   refers the case elsewhere with no outcome, contradicts the complaint, or is empty or

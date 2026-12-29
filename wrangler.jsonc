@@ -16,7 +16,6 @@
     "NEXT_PUBLIC_SUPABASE_URL": "https://ycpyejsqsevbmltipdza.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_DsMPLoTJEeXD9C0JGBKz5g_oemaVcMx",
     "ANTHROPIC_MODEL": "claude-sonnet-5-6",
-    "AUDIT_PROMPT_VERSION": "v1",
     "AUDIT_DAILY_CAP": "300",
     "DEMO_MODE": "true",
     "DEMO_FALLBACK_AUDITS": "true"

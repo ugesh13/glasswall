@@ -6,6 +6,7 @@ import { similarity } from "../text";
 import type { z } from "zod";
 import { CONSENT_VERSION, type FileComplaintInput, type Assign, type Handoff } from "../validation/schemas";
 import { type CaseRow, lockCase, logEvent, logHandoff, type SessionUser, staffMember } from "./case-row";
+import { escalateBreaches } from "./sweep";
 
 export const DUPLICATE_SIMILARITY = 0.6;
 
@@ -109,6 +110,7 @@ export async function requestInfo(tx: Tx, user: SessionUser, caseId: string, que
   const path: Status[] = row.status === "in_progress" ? ["pending_citizen_info"] : ["in_progress", "pending_citizen_info"];
   const status = advance(row.status, path, "staff");
   const now = await clockNow(tx);
+  await escalateBreaches(tx, now, caseId);
   await tx.query("update complaints set status = $2::complaint_status, paused_at = $3::timestamptz where id = $1", [caseId, status, new Date(now)]);
   await logEvent(tx, { caseId, type: "info_requested", actor: user, at: now, payload: { question } });
   return { status };

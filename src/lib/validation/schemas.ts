@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { STATUSES } from "../state-machine";
 
 export const ZONES = ["Zone A", "Zone B", "Zone C", "Zone D", "Zone E", "Zone F"] as const;
 export const PRIORITIES = ["low", "normal", "urgent"] as const;
@@ -53,3 +54,5 @@ export const DeptCode = z.string().regex(/^[A-Z]{3}$/);
 /** Accepts GW/2026/ROA/000123 and the link-friendly GW-2026-ROA-000123. */
 export const RefNo = z.string().trim().toUpperCase().transform((r) => r.replace(/-/g, "/")).pipe(z.string().regex(/^GW\/\d{4}\/[A-Z]{3}\/\d{6}$/));
 export const DateRange = z.object({ from: z.iso.date().optional(), to: z.iso.date().optional() }).strict();
+export const FlagFilter = z.object({ status: z.enum(["open", "dismissed", "confirmed"]).optional() }).strict();
+export const PublicFilter = z.object({ dept: DeptCode.optional(), status: z.enum(STATUSES).optional(), cursor: z.string().max(10).optional() }).strict();
