@@ -2,7 +2,7 @@
 
 **What the auditor is:** an advisory check on whether a closure remark **plausibly proves the complaint was addressed**. It judges text and metadata only. It cannot know whether work physically happened. It never sets "resolved." The citizen decides.
 
-**Prompt version:** `v1`. Any wording change bumps `AUDIT_PROMPT_VERSION` and invalidates the cache. **Freeze the prompt before running the test split** (EVAL.md).
+**Prompt version:** `v2`, stored as `PROMPT_VERSION` in `src/lib/auditor/prompt.ts` (that file is the source of truth; the text above is v1). Version 2 was tuned on the dev split only: it says what makes a short remark specific, because v1 wrongly flagged 45 of 96 short but specific dev closures. Any wording change bumps the version and invalidates the cache. **Freeze the prompt before running the test split** (EVAL.md).
 
 ## C1. System prompt (paste into `src/lib/auditor/prompt.ts`)
 

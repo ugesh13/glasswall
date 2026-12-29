@@ -13,6 +13,7 @@
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "b3274d8fbce54b858fc8f342d3fc0581" }],
   // Plain settings only. Secrets are set with `wrangler secret put` (see docs/Setup.md).
   "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://glasswall.ugesh-official13.workers.dev",
     "NEXT_PUBLIC_SUPABASE_URL": "https://ycpyejsqsevbmltipdza.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_DsMPLoTJEeXD9C0JGBKz5g_oemaVcMx",
     "ANTHROPIC_MODEL": "claude-sonnet-5-6",

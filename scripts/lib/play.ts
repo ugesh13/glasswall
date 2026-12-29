@@ -17,7 +17,7 @@ export type Lookup = (job: AuditJob) => AuditResult | undefined;
 
 export interface EventRow { event_type: string; actor_id: string | null; actor_role: string; payload: Record<string, unknown>; at: number }
 export interface HandoffRow { from: string | null; to: string; kind: "assign" | "handoff" | "reopen" | "escalation"; reason: string; at: number }
-export interface AuditRow extends AuditResult { hash: string; at: number }
+export interface AuditRow extends AuditResult { hash: string; at: number; precheck: boolean }
 export interface ClosureRow { id: string; attempt: number; officer: Person; text: Closing; at: number; submitted: boolean; audit: AuditRow | null; override: { at: number; by: Person; justification: string } | null; response: { decision: "confirm" | "reject"; at: number; device: string } | null; device: string }
 export interface EscalationRow { level: number; reason: string; cycle: number; from: string | null; to: string | null; at: number; notice: string; acknowledgedAt: number | null }
 export interface Played {
@@ -103,7 +103,7 @@ async function run(plan: Plan, filedAt: number, reference: number, lookup: Looku
       missing.push(job); // go on with the likely answer, so that later closures are found in the same round
       audit = isFake(closing.quality) === false ? { verdict: "genuine", score: 80, reason_codes: ["SPECIFIC_ACTION"], rationale: "" } : { verdict: "suspect", score: 30, reason_codes: ["NO_EVIDENCE"], rationale: "" };
     }
-    row.audit = { ...audit, hash: job.hash, at: at + 5 * SECOND };
+    row.audit = { ...audit, hash: job.hash, at: at + 5 * SECOND, precheck: false };
     log("audit_completed", null, row.audit.at, { verdict: audit.verdict, score: audit.score, reasonCodes: audit.reason_codes, source: "cache" });
     if (audit.verdict !== "genuine") { s.status = "closure_returned"; log("closure_returned", null, row.audit.at); }
     return row;

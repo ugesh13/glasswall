@@ -56,10 +56,13 @@ function castPersonas(plans: Plan[], played: Played[]): void {
 /** The word-for-word duplicate check of the live site, applied in time order (docs/AUDITOR.md C5). It
  *  replaces the model's answer only where both say "return it", so histories stay valid. */
 function applyPrechecks(rows: Row[]): void {
-  const closures: ClosureRow[] = rows.flatMap((r) => r.played.closures).sort((a, b) => a.at - b.at);
-  closures.forEach((c, i) => {
-    const early = precheck(c.text.remark, closures.slice(Math.max(0, i - 100), i).map((x) => x.text.remark));
-    if (early && c.audit && c.audit.verdict !== "genuine") c.audit = { ...early, hash: c.audit.hash, at: c.audit.at };
+  const closures: { c: ClosureRow; played: Played }[] = rows.flatMap(({ played }) => played.closures.map((c) => ({ c, played }))).sort((a, b) => a.c.at - b.c.at);
+  closures.forEach(({ c, played }, i) => {
+    const early = precheck(c.text.remark, closures.slice(Math.max(0, i - 100), i).map((x) => x.c.text.remark));
+    if (!early || !c.audit || c.audit.verdict === "genuine") return;
+    c.audit = { ...early, hash: c.audit.hash, at: c.audit.at, precheck: true };
+    const event = played.events.find((e) => e.event_type === "audit_completed" && e.at === c.audit!.at);
+    if (event) event.payload = { verdict: early.verdict, score: early.score, reasonCodes: early.reason_codes, source: "precheck" };
   });
 }
 
