@@ -36,3 +36,6 @@
 - Built: scroll film on the home page with objects from Blender, skyline of glass towers, glass panels, tilting cards, still version for reduced motion.
 - Fixed after reading all source files: login page crashed on an odd address, a hidden evidence note was sent to the audit, the skyline snapped flat, its links had a wrong name for screen readers, the login guide named a step that the form refuses.
 - Checked: 244 unit and database tests, all pages with axe at two sizes, the film with motion on phone and laptop, 60 frames per second on a laptop with Intel Graphics.
+- Live site: every row of `docs/MUST_SHOW.md` was opened and seen working on 29 Dec, version `812acf0a`. Nothing on that list fails.
+- On a machine without a graphics card the film may switch to its still version. Two tests now check that this version is complete.
+- Open: Anthropic key (only prepared audits work without it), contact details on `/grievance`, video, review of 30 cases.
