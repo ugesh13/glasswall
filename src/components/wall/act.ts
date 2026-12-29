@@ -1,10 +1,11 @@
 import {
   BoxGeometry, CanvasTexture, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, LinearFilter, Mesh, Object3D, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShaderMaterial,
-  SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  SRGBColorSpace, type Texture, Vector2, Vector3, type WebGLRenderer,
 } from "three";
+import type { Act, Room } from "@/components/film/act";
+import { type Shot, smooth } from "@/components/film/script";
 import type { WallState } from "@/lib/services/public";
 import { paintCity } from "./city";
-import { createPace } from "./pace";
 import { COLS, type Pane } from "./static-wall";
 
 /** One pane is one real case. What you see through it is the point:
@@ -49,6 +50,7 @@ const FRAGMENT = /* glsl */ `
   uniform sampler2D uSharp, uSoft;
   uniform vec2 uRes, uFit, uDrift;
   uniform vec3 uProven, uUnproven, uBreach;
+  uniform float uFocus;   // 1 = only the unproven panes stay bright
   varying vec2 vUv;
   varying vec3 vLook;
   varying vec3 vNormal2;
@@ -111,7 +113,7 @@ const FRAGMENT = /* glsl */ `
     float sheen = smoothstep(0.16, 0.0, abs(vUv.x * 0.9 + vUv.y * 0.5 - 0.42 - vNormal2.x * 1.3 - uDrift.x * 9.0));
     col += sheen * 0.055 * (1.0 - frost * 0.6) * (1.0 - dark * 0.5);
     col = mix(col, tone * 0.6 + 0.05, vSide);
-    col *= 1.0 + vLift * 0.35;
+    col *= (1.0 + vLift * 0.35) * mix(1.0, mix(0.2, 1.3, frost), uFocus);
 
     gl_FragColor = vec4(col, vShown);
     #include <colorspace_fragment>
@@ -128,14 +130,18 @@ const BACK_FRAGMENT = /* glsl */ `
   }
 `;
 
-export interface WallScene { update(panes: readonly Pane[]): void; dispose(): void }
-interface Options { panes: readonly Pane[]; onReady(): void; onHover(pane: Pane | null, x: number, y: number): void; onPick(pane: Pane): void; onLost(): void }
+/** Where the page keeps its text: the column is 1200 px wide with a margin of at least 24 px, and the text in it is 28rem (448 px) wide. */
+export const textEnd = (w: number): number => (2 * (Math.max(24, (w - 1200) / 2) + 448 + 16)) / w - 1;
+/** The opening of the wall in seconds. */
+const OPENING = 3;
+/** How close the camera gets to a pane before it passes through. */
+const TOUCH = 0.5;
 
-/** Draws only while something moves: the opening, a pointer, or a change of data. */
-export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
+export interface WallAct extends Act { city: Texture; update(panes: readonly Pane[]): void; pick(at: Vector2): number; hover(index: number): void; pane(index: number): Pane }
+
+export function createWallAct(first: readonly Pane[]): WallAct {
   const scene = new Scene();
-  const camera = new PerspectiveCamera(34, 1, 0.1, 100);
+  const camera = new PerspectiveCamera(34, 1, 0.05, 100);
   const { sharp, soft } = paintCity();
   const texture = (image: HTMLCanvasElement) => {
     const t = new CanvasTexture(image);
@@ -146,7 +152,7 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   };
   const maps = [texture(sharp), texture(soft)] as const;
   const uniforms = {
-    uSharp: { value: maps[0] }, uSoft: { value: maps[1] }, uTime: { value: 0 }, uRes: { value: new Vector2(1, 1) }, uFit: { value: new Vector2(1, 1) }, uDrift: { value: new Vector2() },
+    uSharp: { value: maps[0] }, uSoft: { value: maps[1] }, uTime: { value: 0 }, uRes: { value: new Vector2(1, 1) }, uFit: { value: new Vector2(1, 1) }, uDrift: { value: new Vector2() }, uFocus: { value: 0 },
     uProven: { value: new Color("#2dd4bf") }, uUnproven: { value: new Color("#f59e0b") }, uBreach: { value: new Color("#ef4444") },
   };
 
@@ -155,7 +161,7 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   back.renderOrder = -1;
   scene.add(back);
 
-  let panes = [...o.panes];
+  let panes = [...first];
   const count = panes.length;
   const rows = Math.ceil(count / COLS);
   const geometry = new BoxGeometry(PANE_W, PANE_H, 0.05);
@@ -181,165 +187,117 @@ export function createWall(canvas: HTMLCanvasElement, o: Options): WallScene {
   geometry.setAttribute("aLift", lift);
   geometry.setAttribute("aSeed", seed);
   wall.rotation.y = -0.5;
+  wall.updateMatrixWorld();
   wall.computeBoundingSphere();
   wall.frustumCulled = false;
   scene.add(wall);
 
-  const pointer = new Vector2(0, 0), eased = new Vector2(0, 0), ray = new Raycaster();
-  let hovered = -1, inside = false, visible = true, awake = 0, last = 0, opened = 0, running = false;
-  const OPENING = 3;
-  const pace = createPace(Math.min(devicePixelRatio, 1.75));
+  /** The pane of this state that is nearest to a good place in the picture: the middle rows, right of the centre. */
+  const door = (state: WallState) => {
+    let best = 0, least = Infinity;
+    panes.forEach((pane, i) => {
+      const far = Math.hypot(Math.floor(i / rows) - 7.5, (i % rows) - (rows - 1) / 2) + (pane.state === state ? 0 : 1000);
+      if (far < least) { least = far; best = i; }
+    });
+    wall.getMatrixAt(best, spot.matrix);
+    spot.matrix.premultiply(wall.matrixWorld);
+    return { at: new Vector3().setFromMatrixPosition(spot.matrix), out: new Vector3(0, 0, 1).transformDirection(spot.matrix) };
+  };
+  let doors = { unproven: door("unproven"), proven: door("proven") };
 
-  /** The wall fills the screen from the end of the text column to the right edge, whatever the window's shape.
-   *  The page's column is 1200 px wide with a margin of at least 24 px, and the text in it is 28rem (448 px) wide. */
-  const RIGHT = 1.03;
-  let left = -0.22;
-  const textEnd = (w: number) => (2 * (Math.max(24, (w - 1200) / 2) + 448 + 16)) / w - 1;
-  const corners = [0, rows - 1, count - rows, count - 1].flatMap((i) => [-1, 1].map((side) => {
+  const ray = new Raycaster();
+  let hovered = -1, opened = 0, distance = 16;
+  const shift = new Vector2();
+  const corners = [0, rows - 1, count - rows, count - 1].flatMap((i) => [-1, 1].flatMap((side) => [-1, 1].map((end) => {
     wall.getMatrixAt(i, spot.matrix);
-    return new Vector3(side * PANE_W * 0.5, 0, 0).applyMatrix4(spot.matrix).applyEuler(wall.rotation);
-  }));
-  const at = new Vector3();
-  let distance = 16;
+    return new Vector3(side * PANE_W * 0.5, end * PANE_H * 0.5, 0).applyMatrix4(spot.matrix).applyMatrix4(wall.matrixWorld);
+  })));
+  const at = new Vector3(), from = new Vector3(), aimed = new Vector3(), away = new Vector3();
   const span = () => {
-    let min = Infinity, max = -Infinity;
-    for (const c of corners) { const x = at.copy(c).project(camera).x; min = Math.min(min, x); max = Math.max(max, x); }
-    return [min, max] as const;
+    let left = Infinity, right = -Infinity, low = Infinity, high = -Infinity;
+    for (const c of corners) { at.copy(c).project(camera); left = Math.min(left, at.x); right = Math.max(right, at.x); low = Math.min(low, at.y); high = Math.max(high, at.y); }
+    return { left, right, low, high };
   };
-  const aim = () => {
-    camera.position.set(-1.2 + eased.x * 0.6, eased.y * 0.4, distance);
-    camera.lookAt(0, 0, 0);
+  /** `dive` 0 shows the whole wall, 1 is as close as possible to one pane. Each step gets nearer by the same
+   *  share of the way, so the speed on the screen stays even. */
+  const aim = (drift: Vector2, dive = 0, through: Shot["door"] = "unproven") => {
+    from.set(-1.2 + drift.x * 0.6 * (1 - dive), drift.y * 0.4 * (1 - dive), distance);
+    aimed.set(0, 0, 0);
+    if (dive > 0) {
+      const { at: pane, out } = doors[through];
+      away.copy(from).sub(pane);
+      const far = away.length();
+      away.normalize().lerp(out, smooth(dive)).normalize();
+      from.copy(pane).addScaledVector(away, far * (TOUCH / far) ** dive);
+      aimed.lerp(pane, smooth(Math.min(1, dive * 1.35)));
+    }
+    camera.position.copy(from);
+    camera.lookAt(aimed);
     camera.updateMatrixWorld();
-  };
-  const fit = () => {
-    const [x, y] = [eased.x, eased.y];
-    eased.set(0, 0);
     camera.updateProjectionMatrix();
-    for (let i = 0; i < 12; i++) {
-      aim();
-      const [min, max] = span();
-      distance *= Math.min(1.6, Math.max(0.7, (max - min) / (RIGHT - left)));
-    }
-    aim();
-    // Slide the picture sideways in the lens. Turning the camera instead would distort the near edge.
-    camera.projectionMatrix.elements[8] -= RIGHT - span()[1];
+    // Slide the picture in the lens. Turning the camera instead would distort the near edge.
+    camera.projectionMatrix.elements[8]! -= shift.x * (1 - dive);
+    camera.projectionMatrix.elements[9]! -= shift.y * (1 - dive);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-    eased.set(x, y);
   };
-  const place = () => {
-    aim();
-    uniforms.uDrift.value.set(eased.x * 0.012, eased.y * 0.008);
-  };
-  const resize = () => {
-    const { clientWidth: w, clientHeight: h } = canvas;
-    if (w === 0 || h === 0) return;
-    const dpr = Math.min(devicePixelRatio, pace.ratio);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(w, h, false);
-    uniforms.uRes.value.set(w * dpr, h * dpr);
-    const wide = w / h, art = 1.6;
-    uniforms.uFit.value.set(wide > art ? 0.94 : (0.94 * wide) / art, wide > art ? (0.94 * art) / wide : 0.94);
-    camera.aspect = wide;
-    left = textEnd(w);
-    fit();
-    wake();
-  };
-  const pick = () => {
-    if (!inside) return -1;
-    ray.setFromCamera(pointer, camera);
-    return ray.intersectObject(wall)[0]?.instanceId ?? -1;
-  };
-
-  const frame = (ms: number) => {
-    const gap = last ? (ms - last) / 1000 : 0;
-    last = ms;
-    const advice = gap > 0 ? pace.tick(gap) : "keep";
-    if (advice === "give up") return o.onLost();
-    if (advice === "coarser") resize();
-    // The opening follows the clock on the wall, not the number of frames: a slow computer sees fewer steps, not a longer wait.
-    opened ||= ms;
-    uniforms.uTime.value = Math.min(OPENING, (ms - opened) / 1000);
-    const dt = Math.min(0.1, gap || 0.016);
-    const k = 1 - Math.exp(-dt * 7);
-    eased.lerp(pointer, k * 0.6);
-    let moving = uniforms.uTime.value < OPENING || eased.distanceTo(pointer) > 0.002;
-    for (let i = 0; i < count; i++) {
-      const goal = i === hovered ? 1 : 0, at = lift.getX(i);
-      if (Math.abs(goal - at) > 0.004) { lift.setX(i, at + (goal - at) * k); moving = true; } else if (at !== goal) lift.setX(i, goal);
-      const target = LOOK[panes[i]!.state];
-      for (let j = 0; j < 3; j++) {
-        const now = look.getComponent(i, j);
-        if (Math.abs(target[j]! - now) > 0.004) { look.setComponent(i, j, now + (target[j]! - now) * k * 0.35); moving = true; }
-      }
-    }
-    lift.needsUpdate = true;
-    look.needsUpdate = true;
-    place();
-    renderer.render(scene, camera);
-    if (moving) awake = ms;
-    if (!visible || ms - awake > 400) { renderer.setAnimationLoop(null); running = false; }
-  };
-  function wake() {
-    awake = performance.now();
-    if (running || !visible) return;
-    running = true;
-    last = 0;
-    renderer.setAnimationLoop(frame);
-  }
-
-  const move = (e: PointerEvent) => {
-    if (e.pointerType === "touch") return;
-    const r = canvas.getBoundingClientRect();
-    inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-    if (!inside) return leave();
-    pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2);
-    // Text and buttons lie over the wall; a pane is only hit where nothing covers it.
-    const next = e.target === canvas ? pick() : -1;
-    if (next !== hovered || next >= 0) o.onHover(next < 0 ? null : panes[next]!, e.clientX - r.left, e.clientY - r.top);
-    hovered = next;
-    canvas.style.cursor = next < 0 ? "" : "pointer";
-    wake();
-  };
-  const leave = () => {
-    inside = false;
-    if (hovered >= 0) o.onHover(null, 0, 0);
-    hovered = -1;
-    pointer.set(0, 0);
-    wake();
-  };
-  const click = () => { if (hovered >= 0) o.onPick(panes[hovered]!); };
-  const lost = (e: Event) => { e.preventDefault(); o.onLost(); };
-
-  // A hidden tab draws nothing, which must not count as one very slow frame.
-  const shown = () => { last = 0; };
-  const sizes = new ResizeObserver(resize);
-  const sight = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? true; if (visible) wake(); });
-  sizes.observe(canvas);
-  sight.observe(canvas);
-  window.addEventListener("pointermove", move, { passive: true });
-  document.addEventListener("visibilitychange", shown);
-  canvas.addEventListener("click", click);
-  canvas.addEventListener("webglcontextlost", lost);
-  resize();
-  place();
-  renderer.render(scene, camera);
-  o.onReady();
-  wake();
+  const still = new Vector2();
 
   return {
-    update(next) { if (next.length === count) { panes = [...next]; wake(); } },
+    scene, camera, city: maps[1],
+    /** On a wide screen the wall runs from the end of the text to the right edge, on a phone it fills the height above the text. */
+    resize(room: Room) {
+      uniforms.uRes.value.set(room.width * room.ratio, room.height * room.ratio);
+      const wide = room.width / room.height, art = 1.6;
+      uniforms.uFit.value.set(wide > art ? 0.94 : (0.94 * wide) / art, wide > art ? (0.94 * art) / wide : 0.94);
+      camera.aspect = wide;
+      shift.set(0, 0);
+      for (let i = 0; i < 12; i++) {
+        aim(still);
+        const s = span();
+        distance *= Math.min(1.6, Math.max(0.7, room.wide ? (s.right - s.left) / (1.03 - room.left) : (s.high - s.low) / ((room.top - room.bottom) * 1.12)));
+      }
+      aim(still);
+      const s = span();
+      if (room.wide) shift.set(1.03 - s.right, 0);
+      else shift.set(-(s.left + s.right) / 2, (room.top + room.bottom) / 2 - (s.high + s.low) / 2);
+    },
+    step({ shot, drift, now, k }) {
+      // The opening follows the clock on the wall, not the number of frames: a slow computer sees fewer steps, not a longer wait.
+      opened ||= now;
+      uniforms.uTime.value = Math.min(OPENING, (now - opened) / 1000);
+      uniforms.uFocus.value = shot.focus;
+      let moving = uniforms.uTime.value < OPENING;
+      for (let i = 0; i < count; i++) {
+        const goal = i === hovered ? 1 : 0, now = lift.getX(i);
+        if (Math.abs(goal - now) > 0.004) { lift.setX(i, now + (goal - now) * k); moving = true; } else if (now !== goal) lift.setX(i, goal);
+        const target = LOOK[panes[i]!.state];
+        for (let j = 0; j < 3; j++) {
+          const now = look.getComponent(i, j);
+          if (Math.abs(target[j]! - now) > 0.004) { look.setComponent(i, j, now + (target[j]! - now) * k * 0.35); moving = true; }
+        }
+      }
+      lift.needsUpdate = true;
+      look.needsUpdate = true;
+      aim(drift, shot.dive, shot.door);
+      uniforms.uDrift.value.set(drift.x * 0.012, drift.y * 0.008);
+      return moving;
+    },
+    render(renderer: WebGLRenderer) { renderer.render(scene, camera); },
+    pick(pointer) {
+      ray.setFromCamera(pointer, camera);
+      return ray.intersectObject(wall)[0]?.instanceId ?? -1;
+    },
+    hover(index) { hovered = index; },
+    pane: (index) => panes[index]!,
+    update(next) {
+      if (next.length !== count) return;
+      panes = [...next];
+      doors = { unproven: door("unproven"), proven: door("proven") };
+    },
     dispose() {
-      renderer.setAnimationLoop(null);
-      sizes.disconnect();
-      sight.disconnect();
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("visibilitychange", shown);
-      canvas.removeEventListener("click", click);
-      canvas.removeEventListener("webglcontextlost", lost);
       wall.dispose();
       for (const m of [wall, back]) { m.geometry.dispose(); m.material.dispose(); }
       for (const t of maps) t.dispose();
-      renderer.dispose();
     },
   };
 }

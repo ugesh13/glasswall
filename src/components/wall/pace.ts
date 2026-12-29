@@ -1,8 +1,8 @@
-/** Decides how fine the 3D wall is drawn. A slow computer gets a coarser picture instead of a slow one,
- *  and the still wall if even the coarsest picture is too much for it. */
+/** Decides how fine the 3D film is drawn. A slow computer gets a coarser picture instead of a slow one,
+ *  and the still pictures if even the coarsest picture is too much for it. */
 const FRAMES = 8;
 const SLOW = 0.045, HOPELESS = 0.25;
-const COARSER = [1, 0.7] as const;
+const COARSER = [1, 0.7, 0.5] as const;
 
 export function createPace(finest: number) {
   let ratio = finest, spent = 0, seen = 0;

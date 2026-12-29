@@ -1,23 +1,33 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { StatusChip } from "@/components/chips";
 import { CustodyBar } from "@/components/custody-bar";
+import { type Beat, Film } from "@/components/film/film";
 import { FlagWindow } from "@/components/flag-list";
+import { Icon } from "@/components/icon";
 import { ProofBar, ProofLegend } from "@/components/proof-bar";
-import { GlassWall } from "@/components/wall/glass-wall";
 import { WallLegend } from "@/components/wall/legend";
 import { StaticWall } from "@/components/wall/static-wall";
 import { now } from "@/lib/clock";
 import { formatCount, refSlug } from "@/lib/format";
-import { FLAG_NOTE } from "@/lib/labels";
+import { FLAG_NOTE, REASON } from "@/lib/labels";
 import { publicRead } from "@/lib/public-read";
 import { exampleCase, patterns, publicCase, scoreboard, wall } from "@/lib/services/public";
+import type { Status } from "@/lib/state-machine";
 
 export const dynamic = "force-dynamic";
 
-const STEPS = [
-  { title: "The department submits a closure", text: "The officer writes what was done and adds evidence. That is a claim, so the case is not resolved yet." },
-  { title: "An AI audit reads it", text: "Empty phrases, wrong places and answers to a different problem go back to the officer, with the reasons." },
-  { title: "The citizen decides", text: "Only a citizen can turn a case into “proven resolved”. If they say it is not fixed, it reopens one level higher." },
-];
+/** The story of the film. The chips are the real states of a case, and the reasons are the ones the audit gives. */
+const CASE = "Example: streetlight, pole 4521";
+function Part({ status, title, children }: { status: Status; title: string; children: ReactNode }) {
+  return (
+    <>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted"><StatusChip status={status} />{CASE}</p>
+      <h2 className="text-2xl max-[899px]:text-xl">{title}</h2>
+      <div className="grid gap-3 text-text/90 min-[900px]:text-lg min-[900px]:leading-normal">{children}</div>
+    </>
+  );
+}
 
 export default async function Home() {
   const { board, panes, flags, story } = await publicRead(async (tx) => {
@@ -30,53 +40,64 @@ export default async function Home() {
   const delays = flags.filter((f) => f.kind === "CHRONIC_DELAY" && f.scope !== "officer").slice(0, 2);
   const picked = [...delays, ...flags.filter((f) => f.kind === "HIGH_REJECTION").slice(0, 1)];
 
+  const wallNote = `Each pane is a case, ${panes.length} taken evenly from all ${formatCount(total.filed)}, newest on the right.`;
+  const beats: Beat[] = [
+    { name: "The wall", tone: "quiet", content: (
+      <>
+        <h1 className="headline text-[2.75rem] leading-[1.05] tracking-[-0.035em] min-[900px]:text-3xl">Closed is not resolved.</h1>
+        <p className="max-w-[27rem] text-text/90 min-[900px]:text-lg">Departments can close a complaint without fixing it. Glass Wall keeps every case in view until the citizen confirms the fix.</p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/login" className="btn btn-main">Try the demo</Link>
+          <Link href="/scoreboard" className="btn">See the scoreboard</Link>
+        </div>
+        <div className="grid gap-2 max-[899px]:hidden"><p className="text-sm text-muted">{wallNote}</p><WallLegend /></div>
+        <p className="film-cue text-sm text-muted">Scroll to look behind one closed case.</p>
+      </>
+    ) },
+    { name: "The closure", tone: "unproven", content: (
+      <Part status="closure_submitted" title="On paper, this streetlight is fixed">
+        <p>The officer closed the case with two words: “Work done.” In most portals the story ends here, and nobody outside can see what is behind the glass.</p>
+      </Part>
+    ) },
+    { name: "The audit", tone: "info", content: (
+      <Part status="closure_returned" title="First, an AI audit reads the remark">
+        <p>It checks the text against the complaint and sends this one back to the officer, with its reasons:</p>
+        <ul className="grid gap-1.5">{(["VAGUE_ACTION", "BOILERPLATE", "NO_EVIDENCE"] as const).map((r) => <li key={r} className="flex items-center gap-2.5"><Icon name="cross" size={16} className="shrink-0 text-[#f87171]" />{REASON[r]}</li>)}</ul>
+      </Part>
+    ) },
+    { name: "The citizen looks", tone: "unproven", content: (
+      <Part status="awaiting_citizen_verification" title="Then the person who lives there looks">
+        <p>A better remark can pass an audit, so the audit never has the last word. Asha lives under this lamp. She checks it herself, and it is still dark.</p>
+      </Part>
+    ) },
+    { name: "The rejection", tone: "breach", content: (
+      <Part status="rejected_reopened" title="“No, it is not fixed”">
+        <p>One answer breaks the closure. The case goes one level higher, and the department gets half the original time to do it properly.</p>
+      </Part>
+    ) },
+    { name: "The proof", tone: "proven", content: (
+      <Part status="resolved_confirmed" title="Now it is proven">
+        <p>The lamp is on, and Asha has confirmed it. No officer, supervisor or admin can turn a pane clear.</p>
+      </Part>
+    ) },
+    { name: "The gap", tone: "unproven", content: (
+      <>
+        <h2 id="gap" className="text-2xl max-[899px]:text-xl"><span className="num">{formatCount(gap)}</span> closed cases that no citizen has confirmed</h2>
+        <dl className="grid grid-cols-2 gap-x-8">
+          <div><dt className="text-muted">Closed by departments</dt><dd className="num text-xl font-medium">{formatCount(total.closed)}</dd></div>
+          <div><dt className="text-muted">Proven resolved</dt><dd className="num text-xl font-medium">{formatCount(total.proven)}</dd></div>
+        </dl>
+        <p className="text-sm text-muted">{wallNote} The bright ones are closed, not proven.</p>
+        <p><Link href="/scoreboard" className="btn">Compare the departments</Link></p>
+      </>
+    ) },
+  ];
+
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-line bg-night">
-        <GlassWall panes={panes} still={<StaticWall panes={panes} />} />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,#070c17_0%,rgb(7_12_23/0.94)_34%,rgb(7_12_23/0.3)_54%,transparent_66%)] min-[900px]:block" />
-        <div className="wrap pointer-events-none relative grid content-center gap-7 py-12 min-[900px]:min-h-[min(46rem,calc(100dvh-10rem))] min-[900px]:py-20">
-          <div className="grid gap-6 min-[900px]:max-w-[34rem]">
-            <h1 className="headline text-[2.75rem] leading-[1.05] tracking-[-0.035em] min-[900px]:text-3xl">Closed is not resolved.</h1>
-            <p className="max-w-[27rem] text-lg text-text/90">
-              Departments can close a complaint without fixing it. Glass Wall keeps every case in view until the citizen confirms the fix.
-            </p>
-            <div className="pointer-events-auto flex flex-wrap gap-3">
-              <Link href="/login" className="btn btn-main">Try the demo</Link>
-              <Link href="/scoreboard" className="btn">See the scoreboard</Link>
-            </div>
-          </div>
-          <div className="grid gap-2 min-[900px]:absolute min-[900px]:inset-x-6 min-[900px]:bottom-6">
-            <p className="max-w-md text-sm text-muted">Each pane is a case, {panes.length} taken evenly from all {formatCount(total.filed)}, newest on the right.<span className="hidden min-[900px]:inline"> Point at a pane to see it, click to open it.</span></p>
-            <WallLegend />
-          </div>
-        </div>
-      </section>
+      <Film panes={panes} beats={beats} still={<StaticWall panes={panes} />} />
 
-      <section aria-labelledby="gap" className="wrap grid gap-8 pt-16">
-        <div className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1fr_auto]">
-          <h2 id="gap" className="max-w-[24ch] text-2xl">{formatCount(gap)} closed cases that no citizen has confirmed</h2>
-          <dl className="grid grid-cols-2 gap-x-10">
-            <div><dt className="text-muted">Closed by departments</dt><dd className="num text-xl font-medium">{formatCount(total.closed)}</dd></div>
-            <div><dt className="text-muted">Proven resolved</dt><dd className="num text-xl font-medium">{formatCount(total.proven)}</dd></div>
-          </dl>
-        </div>
-        <div className="grid gap-4"><ProofBar row={total} tall /><ProofLegend /></div>
-      </section>
-
-      <section aria-labelledby="steps" className="wrap grid gap-8 pt-24">
-        <h2 id="steps" className="text-xl">What has to happen before a case counts as resolved</h2>
-        <ol className="window md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="grid content-start gap-3 md:py-7">
-              <p className="num text-lg text-muted" aria-hidden="true">{i + 1}</p>
-              <h3 className="text-lg">{s.title}</h3>
-              <p className="text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p><Link href="/how-it-works" className="link">Read the full rules, time limits and safeguards</Link></p>
-      </section>
+      <section aria-label="All cases by state" className="wrap grid gap-4 pt-16"><ProofBar row={total} tall /><ProofLegend /><p><Link href="/how-it-works" className="link">Read the full rules, time limits and safeguards</Link></p></section>
 
       {story && (
         <section aria-labelledby="story" className="wrap grid gap-6 pt-24">

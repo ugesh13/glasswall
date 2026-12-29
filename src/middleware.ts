@@ -52,4 +52,4 @@ function contentPolicy(nonce: string): string {
   ].join("; ");
 }
 
-export const config = { matcher: ["/((?!api/|_next/|fonts/|favicon|icon|robots.txt|sitemap.xml|og).*)"] };
+export const config = { matcher: ["/((?!api/|_next/|fonts/|film/|favicon|icon|robots.txt|sitemap.xml|og).*)"] };
