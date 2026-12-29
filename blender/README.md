@@ -25,6 +25,8 @@ blender -b --factory-startup -P blender/objects.py -- pictures public/film 480 9
 pnpm exec tsx scripts/film-stills.ts
 ```
 
+Browsers keep the files in `public/film` for a week. After a rebuild of files that are already on the live site, give them new names (for example `street-2.glb`) and change the names in the code. The model and its two light pictures always belong together.
+
 The scripts use Arial Bold from Windows for the letters on the stamp and the signs.
 
 ## How the light works

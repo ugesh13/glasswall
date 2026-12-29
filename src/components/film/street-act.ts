@@ -71,19 +71,28 @@ export interface StreetFiles { model: ArrayBuffer; stamp: ArrayBuffer; night: Te
 
 /** Fetches the street that Blender made. */
 export async function loadStreet(signal: AbortSignal): Promise<StreetFiles> {
+  // Connections break often on mobile networks. One lost file must not cost the visitor the whole film.
+  const twice = async <T>(load: () => Promise<T>): Promise<T> => {
+    try { return await load(); } catch (e) {
+      if (signal.aborted) throw e;
+      await new Promise((done) => setTimeout(done, 500));
+      signal.throwIfAborted();
+      return load();
+    }
+  };
   const pictures = new TextureLoader();
-  const picture = async (url: string) => {
+  const picture = (url: string) => twice(async () => {
     const t = await pictures.loadAsync(url);
     t.colorSpace = SRGBColorSpace;
     t.flipY = false;
     t.anisotropy = 4;
     return t;
-  };
-  const file = async (url: string) => {
+  });
+  const file = (url: string) => twice(async () => {
     const answer = await fetch(url, { signal });
     if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
     return answer.arrayBuffer();
-  };
+  });
   const [model, stamp, night, lamp] = await Promise.all([file("/film/street.glb"), file("/film/stamp.glb"), picture("/film/street-night.webp"), picture("/film/street-lamp.webp")]);
   return { model, stamp, night, lamp };
 }

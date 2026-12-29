@@ -77,6 +77,9 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     await expect(dialog).toBeHidden();
     await expect(asha.getByText("L1 Supervisor").first()).toBeVisible();
     await sup02.goto("/officer?tab=escalations");
+    // The list starts with the most time used. After many demos without a reset, a fresh case is on a later page.
+    const next = sup02.getByRole("link", { name: "Next 20 cases" });
+    while (!(await sup02.getByText(ref).isVisible()) && (await next.isVisible())) await sup02.goto((await next.getAttribute("href"))!);
     await expect(sup02.getByText(ref)).toBeVisible();
   });
 

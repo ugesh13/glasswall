@@ -10,6 +10,7 @@ Nothing blocks the demo. These points need a person from the team.
 | Choose a licence and add a `LICENSE` file | Team | repo root, `README.md` |
 | Decide which internal notes stay in the repo before it becomes public (JudgeQA, RiyaBrief, SCHEDULE, KICKOFF_PROMPT) | Ugesh | `docs/` |
 | Decide about the Cloudflare paid plan for the judging days | Ugesh | `docs/Setup.md`, "Good to know" |
+| Open the live link on the network of the demo day and on two phones with different providers. If it is slow, use another network | Team | see "Slow on some networks" below |
 | Demo video, and the video link in `README.md` | Riya | `docs/DemoScript.md` |
 
 ## Problems that took more than one attempt
@@ -21,3 +22,5 @@ Nothing blocks the demo. These points need a person from the team.
 - **Pages got as wide as the longest word.** Found with a complaint that contained a long web address. Fixed in the base styles, with a test.
 - **The 3D wall stayed invisible for several seconds on a busy computer.** Its opening counted drawn frames instead of real time. It now follows the clock, draws a coarser picture on slow computers, and falls back to the still wall if even that is too slow (`src/components/wall/pace.ts`, with a test).
 - **Demo runs stopped with "Too many complaints".** The limit of 5 per hour counted every request, even a duplicate warning or a typing mistake. It now counts only complaints that were really filed, and the demo reset clears that count.
+- **Slow on some networks.** On the mobile network of the team, Cloudflare serves our address from Paris (its own website from Delhi), so a page needs 1 to 3 seconds and some connections fail. The program itself runs in Mumbai, next to the database. Check with `https://glasswall.ugesh-official13.workers.dev/cdn-cgi/trace`: `colo=BOM` or `DEL` is good, `colo=CDG` is Paris. We cannot change this routing in the code. The browser now keeps the large files, and a lost download is tried twice.
+- **The supervisor did not see the newest case.** The list shows 20 cases, the most time used first, and many demos without a reset had filled the first page. The order is what the specification asks for. Reset the demo before showing it.

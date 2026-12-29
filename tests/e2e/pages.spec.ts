@@ -94,6 +94,15 @@ test.describe("closed doors", () => {
     expect(a["content-security-policy"]).not.toBe(b["content-security-policy"]);
     expect(a["x-powered-by"]).toBeUndefined();
   });
+
+  test("the browser keeps the pictures and 3D files between visits", async ({ request }) => {
+    test.skip(!process.env.BASE_URL, "only the deployed site sends these headers");
+    for (const path of ["/film/street.glb", "/film/city.webp", "/fonts/inter.woff2"]) {
+      const h = (await request.get(path)).headers();
+      expect(Number(/max-age=(\d+)/.exec(h["cache-control"] ?? "")?.[1]), path).toBeGreaterThanOrEqual(86_400);
+      expect(h["x-content-type-options"], path).toBe("nosniff");
+    }
+  });
 });
 
 test("odd words in an address never break a page", async ({ request }) => {
@@ -201,6 +210,22 @@ test.describe("with motion", () => {
       await context.close();
     });
   }
+
+  test("one lost download does not switch the film off", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+    const page = await context.newPage();
+    let model = 0, light = 0;
+    await page.route("**/film/street.glb", (route) => model++ === 0 ? route.abort("connectionreset") : route.continue());
+    await page.route("**/film/street-lamp.webp", (route) => light++ === 0 ? route.abort("connectionreset") : route.continue());
+    await page.goto("/", { waitUntil: "load" });
+    const film = page.locator(".film");
+    await expect(film).toHaveAttribute("data-ready", "true", { timeout: 40_000 });
+    await page.mouse.wheel(0, 700);
+    await expect.poll(() => [model, light], { timeout: 20_000 }).toEqual([2, 2]);
+    await page.waitForTimeout(1500);
+    if (!(await withoutGraphicsCard(page))) await expect(film).not.toHaveAttribute("data-film", "off");
+    await context.close();
+  });
 
   test("the skyline turns back to its resting angle when the pointer leaves", async ({ page }) => {
     await page.goto("/scoreboard", { waitUntil: "networkidle" });
