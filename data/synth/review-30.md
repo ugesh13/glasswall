@@ -38,7 +38,7 @@ Reader: ____________  Date: ____________
 
 **Complaint:** Water cut after meter replacement. Staff changed our water meter at Lane 17, New Bus Stand and left. Since then, for 5 days, not a drop has come through the connection.
 
-**Closing remark:** New meter 1551 was found fitted with the stop cock closed and a choked strainer. Both set right on 24 Dec; water at 13:50.
+**Closing remark:** New meter 1551 was found fitted with the stop cock closed and a choked strainer. Both set right on 23 Dec; water at 13:50.
 
 **Evidence (inspection_note):** Meter reading moving when checked at 13:50.
 
@@ -84,9 +84,9 @@ Reader: ____________  Date: ____________
 
 **Complaint:** Pension stopped after life certificate submission. I submitted my life certificate at Water Tank Road well in time, but my pension has stopped. It is now 10 days and nobody is telling me whether the certificate was recorded.
 
-**Closing remark:** Verified the certificate register at Water Tank Road on 21 Dec, updated file 9593 and removed the payment hold at 09:00. Arrears are added to this release.
+**Closing remark:** Verified the certificate register at Water Tank Road on 22 Dec, updated file 9593 and removed the payment hold at 09:00. Arrears are added to this release.
 
-**Evidence (inspection_note):** Register at Water Tank Road checked on 21 Dec
+**Evidence (inspection_note):** Register at Water Tank Road checked on 22 Dec
 
 - [ ] The label fits. Notes: 
 
@@ -94,7 +94,7 @@ Reader: ____________  Date: ____________
 
 **Complaint:** Monthly money order to hostel student missing. Every month I send hostel fees by money order. This time it was booked at Clock Tower 12 days ago and my son at the hostel has not got it.
 
-**Closing remark:** Money order 4331 was lying with the hostel office unpaid to your son. Recovered and paid to him directly on 8 Dec.
+**Closing remark:** Money order 4331 was lying with the hostel office unpaid to your son. Recovered and paid to him directly on 9 Dec.
 
 **Evidence (document_ref):** Student's signed receipt
 
@@ -142,7 +142,7 @@ Reader: ____________  Date: ____________
 
 **Complaint:** Open gap where a drain cover slab is missing. A footpath slab covering the drain at Mango Grove is missing and there is a deep open gap. Children pass this way to school. It is open for 7 days now.
 
-**Closing remark:** New cover slab placed at Mango Grove on 23 Dec.
+**Closing remark:** New cover slab placed at Mango Grove on 24 Dec.
 
 - [ ] The label fits. Notes: 
 
@@ -174,7 +174,7 @@ Reader: ____________  Date: ____________
 
 **Complaint:** Magazine subscription keeps going to another building. My subscribed magazine is repeatedly delivered to another building and not to New Bus Stand. I have missed issues for 19 days now.
 
-**Closing remark:** Postman shown your letter box on 2 Oct.
+**Closing remark:** Postman shown your letter box on 3 Oct.
 
 **Evidence (inspection_note):** Field visit note
 
@@ -202,7 +202,7 @@ Reader: ____________  Date: ____________
 
 **Complaint:** Main supply pipe burst flooding the lane. The main water pipe at Lane 4, Riverside has burst and water is gushing across the road. It has been like this for 5 days and we cannot walk to our gate without wading. This is my message number 4.
 
-**Closing remark:** Burst pipe at Lane 4, Riverside replaced on 30 Nov.
+**Closing remark:** Burst pipe at Lane 4, Riverside replaced on 1 Dec.
 
 - [ ] The label fits. Notes: 
 

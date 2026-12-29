@@ -8,6 +8,7 @@ import { DAY, HOUR, type Ms, now as clockNow, toMs } from "../clock";
 import type { Db, Tx } from "../db/types";
 import { escalationNotice } from "../escalation";
 import { advance, type Status } from "../state-machine";
+import { explainFor } from "../remark-dates";
 import { remarkKey, similarity } from "../text";
 import type { SubmitClosureInput } from "../validation/schemas";
 import { type CaseRow, lockCase, logEvent, ownerForLevel, type SessionUser } from "./case-row";
@@ -87,7 +88,7 @@ async function recordClosure(tx: Tx, user: SessionUser, caseId: string, input: S
   if (early) return { closureId: closure.id, input: audit, hash, found: { audit: early, source: "precheck", model: null } };
   if (deps.useCache) {
     const [hit] = await tx.query<AuditResult & { model: string }>("select verdict, score, reason_codes, rationale, model from audit_cache where input_hash = $1 and prompt_version = $2", [hash, PROMPT_VERSION]);
-    if (hit) return { closureId: closure.id, input: audit, hash, found: { audit: hit, source: "cache", model: hit.model } };
+    if (hit) return { closureId: closure.id, input: audit, hash, found: { audit: { ...hit, rationale: explainFor(hit.rationale, { remark: input.remark, evidenceNote: note }) }, source: "cache", model: hit.model } };
   }
   return { closureId: closure.id, input: audit, hash, found: null };
 }

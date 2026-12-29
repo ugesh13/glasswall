@@ -1,4 +1,5 @@
 import type { Tx } from "../db/types";
+import { redate } from "../remark-dates";
 import { type SampleRemark, SAMPLES, WEAK_REMARK, withRef } from "../samples";
 import type { CaseDetail } from "./reads";
 
@@ -13,5 +14,7 @@ export async function closureExamples(tx: Tx, c: CaseDetail): Promise<Example[]>
   const [saved] = await tx.query<{ remark: string; evidence_type: SampleRemark["evidenceType"]; evidence_note: string | null }>(
     "select remark, evidence_type, evidence_note from demo_samples where complaint_id = $1 and kind = 'specific'", [c.id],
   );
-  return saved ? [weak, { label: "Fill in a specific remark", sample: { remark: saved.remark, evidenceType: saved.evidence_type, evidenceNote: saved.evidence_note ?? "" } }] : [weak];
+  if (!saved) return [weak];
+  const text = redate({ remark: saved.remark, evidenceNote: saved.evidence_note ?? "" }, c.filedAt, c.now);
+  return [weak, { label: "Fill in a specific remark", sample: { ...text, evidenceType: saved.evidence_type } }];
 }

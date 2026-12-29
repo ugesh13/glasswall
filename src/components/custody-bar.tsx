@@ -14,7 +14,6 @@ const nameOf = (h: { holder: string | null }) => h.holder ?? "Nobody";
 
 export function CustodyBar({ custody, events, filedAt, now }: { custody: readonly Holder[]; events: readonly { type: string; at: Ms }[]; filedAt: Ms; now: Ms }) {
   const bars = holderBars(custody, events, filedAt, now);
-  const reasons = bars.some((b) => b.reason);
   const used = ORDER.filter((p) => bars.some((b) => b.pieces.some((x) => x.phase === p)));
   return (
     <div className="grid gap-6">
@@ -37,19 +36,17 @@ export function CustodyBar({ custody, events, filedAt, now }: { custody: readonl
       <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {used.map((p) => <li key={p} className="flex items-center gap-2"><span className="size-3 rounded-[2px]" style={{ background: PHASE[p].fill }} />{PHASE[p].label}</li>)}
       </ul>
-      <div className="table-scroll">
-        <table className="table">
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Everyone who held this case, scrolls sideways on small screens">
+        <table className="table min-w-[34rem]">
           <caption className="sr-only">Everyone who held this case</caption>
-          <thead><tr><th scope="col">Holder</th><th scope="col">How it reached them</th>{reasons && <th scope="col">Reason</th>}<th scope="col">From</th><th scope="col">Until</th><th scope="col" className="right">Held for</th></tr></thead>
+          <thead><tr><th scope="col">Holder</th><th scope="col">Held for</th><th scope="col">When</th><th scope="col">How it reached them</th></tr></thead>
           <tbody>
             {bars.map((b, i) => (
               <tr key={i}>
                 <th scope="row" className="!text-base !text-text"><Who name={b.holder} /></th>
-                <td>{CUSTODY[b.kind] ?? b.kind}</td>
-                {reasons && <td className="min-w-48 break-words">{b.reason ?? ""}</td>}
-                <td className="whitespace-nowrap">{formatDateTime(b.from)}</td>
-                <td className="whitespace-nowrap">{custody.at(-1)?.from === b.from && b.until === now ? "now" : formatDateTime(b.until)}</td>
-                <td className="num right whitespace-nowrap">{formatHours(b.hours)}</td>
+                <td className="num whitespace-nowrap">{formatHours(b.hours)}</td>
+                <td><span className="whitespace-nowrap">{formatDateTime(b.from)}</span> to <span className="whitespace-nowrap">{custody.at(-1)?.from === b.from && b.until === now ? "now" : formatDateTime(b.until)}</span></td>
+                <td>{CUSTODY[b.kind] ?? b.kind}{b.reason && <span className="block text-sm break-words text-muted">{b.reason}</span>}</td>
               </tr>
             ))}
           </tbody>

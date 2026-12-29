@@ -14,7 +14,7 @@ export function VerifyButtons({ caseId }: { caseId: string }) {
   const close = () => { setAsking(null); clear(); };
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <button type="button" className="btn min-h-16 text-lg" disabled={busy} onClick={() => setAsking("confirm")}><Icon name="check" size={20} className="text-proven" />Yes, it is fixed</button>
         <button type="button" className="btn min-h-16 text-lg" disabled={busy} onClick={() => setAsking("reject")}><Icon name="cross" size={20} className="text-[#f87171]" />No, it is not fixed</button>
       </div>

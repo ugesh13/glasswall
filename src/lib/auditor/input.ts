@@ -1,3 +1,4 @@
+import { withoutDay } from "../remark-dates";
 import { PROMPT_VERSION } from "./prompt";
 
 export interface AuditInput {
@@ -41,12 +42,14 @@ export const auditPayload = (i: AuditInput) => ({
 });
 
 /** Cache key: prompt version, complaint text and closure text. The clock fields (hours, hand-offs,
- *  attempt) are left out on purpose, because they differ on every run of the same demo case. */
+ *  attempt) and the day named in the remark are left out on purpose, because they differ on every run
+ *  of the same demo case. */
 export async function auditHash(i: AuditInput): Promise<string> {
   const { closure, ...complaint } = auditPayload(i).case;
+  const text = withoutDay({ remark: closure.remark, evidenceNote: closure.evidence_note });
   const key = JSON.stringify([
     PROMPT_VERSION, complaint.department, complaint.category, complaint.title, complaint.description,
-    complaint.zone, complaint.priority, closure.remark, closure.evidence_type, closure.evidence_note,
+    complaint.zone, complaint.priority, text.remark, closure.evidence_type, text.evidenceNote,
   ]);
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");

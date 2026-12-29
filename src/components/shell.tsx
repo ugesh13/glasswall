@@ -11,7 +11,7 @@ const HOME_LABEL = { citizen: "My complaints", officer: "Case queue", supervisor
 /** Four panes: two proven, one frosted, one still dark. */
 export function Logo() {
   return (
-    <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight">
+    <span className="inline-flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
       <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
         <rect x="0" y="0" width="9" height="9" rx="1" fill="#2dd4bf" /><rect x="11" y="0" width="9" height="9" rx="1" fill="#f59e0b" fillOpacity="0.75" />
         <rect x="0" y="11" width="9" height="9" rx="1" fill="#334155" /><rect x="11" y="11" width="9" height="9" rx="1" fill="#2dd4bf" fillOpacity="0.55" />
@@ -36,16 +36,16 @@ export function Header({ session }: { session: Session | null }) {
       <SyntheticBanner />
       <div className="glass relative border-x-0 border-t-0">
         <div className="wrap flex min-h-14 items-center gap-2">
-          <Link href="/" className="mr-3 inline-flex min-h-11 items-center"><Logo /></Link>
+          <Link href="/" className="inline-flex sm:mr-3 min-h-11 items-center"><Logo /></Link>
           <DesktopNav extra={home} />
           <div className="ml-auto flex items-center gap-2">
             {session ? (
               <>
-                <p className="text-right text-sm leading-tight">
+                <p className="text-right text-sm leading-tight whitespace-nowrap">
                   <span className="block font-medium">{session.persona?.name ?? "Demo person"}</span>
                   {session.persona?.name !== ROLE[session.user.role] && <span className="block text-muted">{ROLE[session.user.role]}</span>}
                 </p>
-                <form action={signOut}><button className="btn btn-small" type="submit"><Icon name="out" size={14} />Log out</button></form>
+                <form action={signOut}><button className="btn btn-small" type="submit"><Icon name="out" size={14} /><span className="max-sm:sr-only">Log out</span></button></form>
               </>
             ) : (
               <Link href="/login" className="btn btn-small"><Icon name="in" size={14} />Log in</Link>

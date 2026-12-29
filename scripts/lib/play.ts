@@ -4,6 +4,7 @@ import { type AuditInput, auditHash } from "../../src/lib/auditor/input";
 import type { AuditResult } from "../../src/lib/auditor/schema";
 import { DAY, HOUR, SECOND } from "../../src/lib/clock";
 import { computeEscalations, escalationNotice, LEVEL_NAMES, rejectionLevel } from "../../src/lib/escalation";
+import { explainFor, redate } from "../../src/lib/remark-dates";
 import { budgetMs } from "../../src/lib/sla";
 import type { Status } from "../../src/lib/state-machine";
 import { remarkKey } from "../../src/lib/text";
@@ -92,7 +93,10 @@ async function run(plan: Plan, filedAt: number, reference: number, lookup: Looku
   const makeClosure = (text: Closing, officer: Person, at: number): ClosureRow => ({
     id: idFor(`closure:${plan.n}:${s.closures.length + 1}`), attempt: s.closures.length + 1, officer, text, at, submitted: true, audit: null, override: null, response: null, device: deviceOf(officer),
   });
-  const submit = async (closing: Closing, at: number): Promise<ClosureRow> => {
+  /** The labelled test closures stay as they were when the test set was frozen. */
+  const dated = (closing: Closing, at: number): Closing => (plan.split === "test" && s.closures.length === 0 ? closing : redate(closing, filedAt, at));
+  const submit = async (planned: Closing, at: number): Promise<ClosureRow> => {
+    const closing = dated(planned, at);
     const job = await jobFor(closing, at, s.closures.length === 0);
     const row = makeClosure(closing, s.owner!, at);
     if (s.closures.length === 0) { s.labelled = row; s.labelledJob = job; }
@@ -103,7 +107,7 @@ async function run(plan: Plan, filedAt: number, reference: number, lookup: Looku
       missing.push(job); // go on with the likely answer, so that later closures are found in the same round
       audit = isFake(closing.quality) === false ? { verdict: "genuine", score: 80, reason_codes: ["SPECIFIC_ACTION"], rationale: "" } : { verdict: "suspect", score: 30, reason_codes: ["NO_EVIDENCE"], rationale: "" };
     }
-    row.audit = { ...audit, hash: job.hash, at: at + 5 * SECOND, precheck: false };
+    row.audit = { ...audit, rationale: explainFor(audit.rationale, closing), hash: job.hash, at: at + 5 * SECOND, precheck: false };
     log("audit_completed", null, row.audit.at, { verdict: audit.verdict, score: audit.score, reasonCodes: audit.reason_codes, source: "cache" });
     if (audit.verdict !== "genuine") { s.status = "closure_returned"; log("closure_returned", null, row.audit.at); }
     return row;
@@ -138,7 +142,7 @@ async function run(plan: Plan, filedAt: number, reference: number, lookup: Looku
     }
 
     const closeAt = Math.round(c === 0 && plan.closeAt !== null ? plan.closeAt : s.slaStartedAt + work + s.pausedTotalSeconds * SECOND);
-    const firstJob = async (at: number) => { s.labelled = { ...makeClosure(cycle.first, s.owner ?? plan.officer, at), submitted: false }; s.labelledJob = await jobFor(cycle.first, at, true); if (!lookup(s.labelledJob)) missing.push(s.labelledJob); };
+    const firstJob = async (at: number) => { const text = dated(cycle.first, at); s.labelled = { ...makeClosure(text, s.owner ?? plan.officer, at), submitted: false }; s.labelledJob = await jobFor(text, at, true); if (!lookup(s.labelledJob)) missing.push(s.labelledJob); };
     if (!Number.isFinite(closeAt) || closeAt > reference || s.pausedAt !== null) {
       escalate(reference);
       if (c === 0) await firstJob(Number.isFinite(closeAt) ? closeAt : s.slaStartedAt + cycle.factor * budget);
