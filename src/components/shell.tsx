@@ -43,7 +43,7 @@ export function Header({ session }: { session: Session | null }) {
               <>
                 <p className="text-right text-sm leading-tight">
                   <span className="block font-medium">{session.persona?.name ?? "Demo person"}</span>
-                  <span className="block text-muted">{ROLE[session.user.role]}</span>
+                  {session.persona?.name !== ROLE[session.user.role] && <span className="block text-muted">{ROLE[session.user.role]}</span>}
                 </p>
                 <form action={signOut}><button className="btn btn-small" type="submit"><Icon name="out" size={14} />Log out</button></form>
               </>

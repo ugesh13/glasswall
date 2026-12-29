@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDate, refSlug } from "@/lib/format";
 import type { PublicCase } from "@/lib/services/public";
-import { EscalationBadge, SlaChip, StatusChip } from "./chips";
+import { EscalationBadge, SlaChip, StatusChip, Who } from "./chips";
 
 export function PublicCaseTable({ cases, caption }: { cases: readonly PublicCase[]; caption: string }) {
   return (
@@ -17,7 +17,7 @@ export function PublicCaseTable({ cases, caption }: { cases: readonly PublicCase
               <td className="whitespace-nowrap">{formatDate(c.filedAt)}</td>
               <td><div className="flex flex-wrap gap-1.5"><StatusChip status={c.status} /><EscalationBadge level={c.level} /></div></td>
               <td><SlaChip sla={c.sla} /></td>
-              <td className="num whitespace-nowrap">{c.owner ?? "Nobody"}</td>
+              <td><Who name={c.owner} /></td>
             </tr>
           ))}
         </tbody>

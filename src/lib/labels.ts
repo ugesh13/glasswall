@@ -107,6 +107,15 @@ export const EVENT: Record<string, { text: string; icon: IconName; tone: Tone }>
 };
 export const eventLabel = (type: string) => EVENT[type] ?? { text: "Case updated", icon: "file" as const, tone: "quiet" as const };
 
+/** The same events and statuses, told to the person who filed the case. */
+const TO_CITIZEN: Record<string, string> = {
+  filed: "You filed this complaint", info_requested: "The officer asked you a question", info_received: "You answered the question",
+  closure_submitted: "The department says it is done", audit_completed: "The department says it is done", override: "The department says it is done",
+  closure_returned: "The audit sent the closure back to the officer", verified_confirm: "You confirmed it is fixed", verified_reject: "You said it is not fixed",
+  escalated: "Moved one level up automatically", auto_expired: "You did not answer within 7 days",
+};
+export const eventForCitizen = (type: string) => { const e = eventLabel(type); return { ...e, text: TO_CITIZEN[type] ?? e.text.replace(/[.]$/, "") }; };
+
 export const CUSTODY: Record<string, string> = { assign: "Assigned", handoff: "Handed over", escalation: "Escalated", reopen: "Reopened by the citizen", unassigned: "Waiting for an officer" };
 
 const percent = (x: number) => `${Math.round(x * 100)}%`;

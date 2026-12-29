@@ -25,6 +25,8 @@ export async function resetDemo(tx: Tx, user: SessionUser): Promise<{ cases: num
   return { cases: row?.n ?? 0 };
 }
 
+const citizenCode = (id: string): string => `CIT-${id.slice(0, 4).toUpperCase()}`;
+
 export interface IntegrityRow {
   id: string; kind: string; subjectType: string; subject: string; score: number; status: "open" | "dismissed" | "confirmed"; at: Date; count: number; refs: string[]; snippet: string;
 }
@@ -41,8 +43,22 @@ export async function listIntegrity(tx: Tx, status?: string): Promise<IntegrityR
   );
   return rows.map((r) => ({
     id: r.id, kind: r.kind, subjectType: r.subject_type, score: Number(r.score), status: r.status, at: r.created_at, count: Number(r.n), refs: (r.refs ?? []).slice(0, 3), snippet: scrubPII(r.snippet ?? ""),
-    subject: r.subject_type === "citizen" ? `CIT-${r.subject_id.slice(0, 4).toUpperCase()}` : r.subject_type === "department" ? (r.dept ?? "") : (r.refs?.[0] ?? ""),
+    subject: r.subject_type === "citizen" ? citizenCode(r.subject_id) : r.subject_type === "department" ? (r.dept ?? "") : (r.refs?.[0] ?? ""),
   }));
+}
+
+/** The busiest person who was, rightly, left alone. Shown next to the flags so that a reader can see
+ *  where the line is: many complaints in a day are fine, the same complaint many times is not. */
+export async function nearMiss(tx: Tx): Promise<{ subject: string; count: number; categories: number; hours: number; refs: string[] } | null> {
+  const [row] = await tx.query<{ citizen_id: string; n: number; categories: number; hours: number; refs: string[] }>(
+    `select a.citizen_id, w.n, w.categories, w.hours, w.refs from complaints a cross join lateral (
+       select count(*)::int as n, count(distinct b.category_id)::int as categories, array_agg(b.ref_no order by b.filed_at) as refs,
+         ceil(extract(epoch from max(b.filed_at) - a.filed_at) / 3600)::int as hours
+       from complaints b where b.citizen_id = a.citizen_id and b.filed_at between a.filed_at and a.filed_at + interval '24 hours') w
+     where w.n >= 3 and not exists (select 1 from integrity_flags f where f.subject_type = 'citizen' and f.subject_id = a.citizen_id::text)
+     order by w.categories desc, w.n desc, a.filed_at desc limit 1`,
+  );
+  return row ? { subject: citizenCode(row.citizen_id), count: row.n, categories: row.categories, hours: row.hours, refs: row.refs } : null;
 }
 
 export async function decideIntegrity(tx: Tx, user: SessionUser, id: string, status: "dismissed" | "confirmed"): Promise<{ status: string }> {

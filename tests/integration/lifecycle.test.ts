@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { acknowledge, answerInfo, assign, fileComplaint, handoff, requestInfo } from "@/lib/services/complaints";
 import { overrideAudit, submitClosure } from "@/lib/services/closures";
+import { erasePerson } from "@/lib/services/person";
 import { reopenProven, verifyClosure } from "@/lib/services/verify";
 import { runSweep } from "@/lib/services/sweep";
 import { getCase, listMine, listQueue } from "@/lib/services/reads";
@@ -216,13 +217,17 @@ describe("rejection and escalation", () => {
     await toClosure(id);
     await pg.db.asApp((tx) => verifyClosure(tx, asha, id, { decision: "confirm" }, null));
     await travel(pg, 24);
-    expect(await pg.db.asApp((tx) => reopenProven(tx, asha, id, "NOT_FIXED"))).toMatchObject({ status: "rejected_reopened", level: 1 });
+    expect(await pg.db.asApp((tx) => reopenProven(tx, asha, id, "NOT_FIXED", "The lamp failed again"))).toMatchObject({ status: "rejected_reopened", level: 1 });
+    const kept = () => pg.ops("select payload ->> 'comment' as comment, payload ->> 'reasonCode' as reason from complaint_events where complaint_id = $1 and event_type = 'verified_reject'", [id]);
+    expect(await kept()).toEqual([{ comment: "The lamp failed again", reason: "NOT_FIXED" }]);
     await pg.db.asApp((tx) => assign(tx, sup02, id, { officerId: off021.id }));
     expect(await status(id)).toMatchObject({ status: "in_progress", owner_id: off021.id });
     await toClosure(id, off021);
     await expect(pg.ops("update complaints set status = 'resolved_confirmed' where id = $1", [id])).rejects.toThrow(/citizen confirm/);
     await pg.db.asApp((tx) => verifyClosure(tx, asha, id, { decision: "confirm" }, null));
     await expect(pg.db.asApp((tx) => reopenProven(tx, asha, id, "NOT_FIXED"))).rejects.toMatchObject({ status: 409 });
+    await pg.db.asApp((tx) => erasePerson(tx, asha)); // "delete my data" reaches that comment too
+    expect(await kept()).toEqual([{ comment: null, reason: "NOT_FIXED" }]);
   });
 });
 

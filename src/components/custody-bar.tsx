@@ -1,3 +1,4 @@
+import { Who } from "./chips";
 import { type Holder, holderBars, type Phase } from "@/lib/custody";
 import type { Ms } from "@/lib/clock";
 import { formatDateTime, formatHours } from "@/lib/format";
@@ -13,6 +14,7 @@ const nameOf = (h: { holder: string | null }) => h.holder ?? "Nobody";
 
 export function CustodyBar({ custody, events, filedAt, now }: { custody: readonly Holder[]; events: readonly { type: string; at: Ms }[]; filedAt: Ms; now: Ms }) {
   const bars = holderBars(custody, events, filedAt, now);
+  const reasons = bars.some((b) => b.reason);
   const used = ORDER.filter((p) => bars.some((b) => b.pieces.some((x) => x.phase === p)));
   return (
     <div className="grid gap-6">
@@ -26,7 +28,7 @@ export function CustodyBar({ custody, events, filedAt, now }: { custody: readonl
                   : b.pieces.map((p, j) => <span key={j} className="grow-0" style={{ flexGrow: p.share, flexBasis: 0, background: PHASE[p.phase].fill }} />)}
               </div>
               {b.share > 0.14 && (
-                <p className="text-sm leading-snug"><span className="num block truncate font-medium">{nameOf(b)}</span><span className="text-muted">{formatHours(b.hours)}</span></p>
+                <p className="text-sm leading-snug"><span className="block truncate font-medium"><Who name={b.holder} /></span><span className="text-muted">{formatHours(b.hours)}</span></p>
               )}
             </div>
           ))}
@@ -38,12 +40,13 @@ export function CustodyBar({ custody, events, filedAt, now }: { custody: readonl
       <div className="table-scroll">
         <table className="table">
           <caption className="sr-only">Everyone who held this case</caption>
-          <thead><tr><th scope="col">Holder</th><th scope="col">How it reached them</th><th scope="col">From</th><th scope="col">Until</th><th scope="col" className="right">Held for</th></tr></thead>
+          <thead><tr><th scope="col">Holder</th><th scope="col">How it reached them</th>{reasons && <th scope="col">Reason</th>}<th scope="col">From</th><th scope="col">Until</th><th scope="col" className="right">Held for</th></tr></thead>
           <tbody>
             {bars.map((b, i) => (
               <tr key={i}>
-                <th scope="row"><span className="num text-base font-medium text-text">{nameOf(b)}</span></th>
+                <th scope="row" className="!text-base !text-text"><Who name={b.holder} /></th>
                 <td>{CUSTODY[b.kind] ?? b.kind}</td>
+                {reasons && <td className="min-w-48 break-words">{b.reason ?? ""}</td>}
                 <td className="whitespace-nowrap">{formatDateTime(b.from)}</td>
                 <td className="whitespace-nowrap">{custody.at(-1)?.from === b.from && b.until === now ? "now" : formatDateTime(b.until)}</td>
                 <td className="num right whitespace-nowrap">{formatHours(b.hours)}</td>

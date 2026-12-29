@@ -45,14 +45,14 @@ export async function verifyClosure(tx: Tx, user: SessionUser, caseId: string, i
 }
 
 /** A citizen may change their mind once, within 14 days of confirming. */
-export async function reopenProven(tx: Tx, user: SessionUser, caseId: string, reasonCode: string): Promise<VerifyOutcome> {
+export async function reopenProven(tx: Tx, user: SessionUser, caseId: string, reasonCode: string, comment?: string): Promise<VerifyOutcome> {
   const row = await lockOwnCase(tx, user, caseId);
   const now = await clockNow(tx);
   if (row.status !== "resolved_confirmed" || row.proven_at === null) throw conflict("Only a case you confirmed can be reopened.");
   if (now > toMs(row.proven_at) + REOPEN_WINDOW) throw conflict("The 14 days to reopen this case have passed.");
   const [before] = await tx.query("select 1 from complaint_events where complaint_id = $1 and event_type = 'verified_reject' and payload ->> 'afterConfirm' = 'true' limit 1", [caseId]);
   if (before) throw conflict("This case was already reopened once after a confirmation.");
-  await logEvent(tx, { caseId, type: "verified_reject", actor: user, at: now, payload: { reasonCode, afterConfirm: true } });
+  await logEvent(tx, { caseId, type: "verified_reject", actor: user, at: now, payload: { reasonCode, afterConfirm: true, ...(comment ? { comment } : {}) } });
   return reopenAndEscalate(tx, row, await latestClosure(tx, caseId), now);
 }
 

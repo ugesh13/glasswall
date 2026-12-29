@@ -4,12 +4,13 @@ import { scrubPII } from "../scrub";
 import { type SlaState, slaState } from "../sla";
 import type { Status } from "../state-machine";
 import { type CaseRow, slaOf } from "./case-row";
+import { VERIFY_WINDOW } from "./verify";
 
 const PAGE = 20;
 
 export interface CaseListItem {
   id: string; refNo: string; title: string; department: string; deptCode: string; status: Status; priority: string; level: number;
-  owner: string | null; sla: SlaState; lastEvent: string; lastEventAt: Ms; zone: string;
+  owner: string | null; sla: SlaState; answerBy: Ms | null; lastEvent: string; lastEventAt: Ms; zone: string;
 }
 export interface Page<T> { items: T[]; nextCursor: string | null }
 
@@ -22,7 +23,7 @@ const LIST_SQL = `select c.*, d.name as department, d.code, e.event_type as last
 
 const toItem = (r: ListRow, now: Ms): CaseListItem => ({
   id: r.id, refNo: r.ref_no, title: r.title, department: r.department, deptCode: r.code, status: r.status, priority: r.priority, level: r.escalation_level,
-  owner: r.owner, sla: slaState(slaOf(r), now), lastEvent: r.last_event ?? "filed", lastEventAt: toMs(r.last_at ?? r.filed_at), zone: r.zone,
+  owner: r.owner, sla: slaState(slaOf(r), now), answerBy: r.status === "awaiting_citizen_verification" && r.sla_stopped_at ? toMs(r.sla_stopped_at) + VERIFY_WINDOW : null, lastEvent: r.last_event ?? "filed", lastEventAt: toMs(r.last_at ?? r.filed_at), zone: r.zone,
 });
 
 const paged = <T,>(rows: T[], offset: number): Page<T> => ({ items: rows.slice(0, PAGE), nextCursor: rows.length > PAGE ? String(offset + PAGE) : null });
@@ -31,10 +32,14 @@ export const parseCursor = (cursor: string | null | undefined): number => {
   return Number.isInteger(n) && n >= 0 && n < 100_000 ? n : 0;
 };
 
+/** Cases that stand still until the citizen does something. They come first in the citizen's list. */
+export const NEEDS_CITIZEN: readonly Status[] = ["awaiting_citizen_verification", "pending_citizen_info"];
+
 /** Run with asUser: Row Level Security limits the rows to the citizen's own complaints. */
 export async function listMine(tx: Tx, now: Ms, q: { status?: string | null; cursor?: string | null }): Promise<Page<CaseListItem>> {
   const offset = parseCursor(q.cursor);
-  const rows = await tx.query<ListRow>(`${LIST_SQL} where c.citizen_id = (select auth.uid()) and ($1::text is null or c.status::text = $1) order by c.filed_at desc, c.id limit ${PAGE + 1} offset $2`, [q.status ?? null, offset]);
+  const rows = await tx.query<ListRow>(`${LIST_SQL} where c.citizen_id = (select auth.uid()) and ($1::text is null or c.status::text = $1)
+    order by (c.status::text = any($3::text[])) desc, c.filed_at desc, c.id limit ${PAGE + 1} offset $2`, [q.status ?? null, offset, NEEDS_CITIZEN]);
   return paged(rows.map((r) => toItem(r, now)), offset);
 }
 

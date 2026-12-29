@@ -37,7 +37,7 @@ export function stretches(events: readonly Event[], end: Ms): Stretch[] {
   return out;
 }
 
-export interface Holder { holder: string | null; kind: string; from: Ms; until: Ms | null; hours: number }
+export interface Holder { holder: string | null; kind: string; from: Ms; until: Ms | null; hours: number; reason?: string }
 export interface HolderBar extends Holder { until: Ms; share: number; pieces: { phase: Phase; share: number }[] }
 
 /** One entry per holder, each cut into its in-time, late and with-citizen parts. */
