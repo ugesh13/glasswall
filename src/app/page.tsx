@@ -97,7 +97,7 @@ export default async function Home() {
     <>
       <Film panes={panes} beats={beats} still={<StaticWall panes={panes} />} />
 
-      <section aria-label="All cases by state" className="wrap grid gap-4 pt-16"><ProofBar row={total} tall /><ProofLegend /><p><Link href="/how-it-works" className="link">Read the full rules, time limits and safeguards</Link></p></section>
+      <section aria-label="All cases by state" className="wrap grid gap-4 pt-16"><div className="draw"><ProofBar row={total} tall /></div><ProofLegend /><p><Link href="/how-it-works" className="link">Read the full rules, time limits and safeguards</Link></p></section>
 
       {story && (
         <section aria-labelledby="story" className="wrap grid gap-6 pt-24">
@@ -105,7 +105,7 @@ export default async function Home() {
             <h2 id="story" className="text-xl">Anyone can see who held a case, and for how long</h2>
             <p className="text-muted">This {story.case.category.toLowerCase()} case was closed, the citizen rejected it, and it was fixed on the second try. The public sees every holder and every hour, but no name and no complaint text.</p>
           </div>
-          <CustodyBar custody={story.custody} events={story.timeline} filedAt={story.case.filedAt} now={story.at} />
+          <CustodyBar draw custody={story.custody} events={story.timeline} filedAt={story.case.filedAt} now={story.at} />
           <p><Link href={`/case/${refSlug(story.case.refNo)}`} className="link">Open case <span className="num">{story.case.refNo}</span></Link></p>
         </section>
       )}
@@ -116,7 +116,7 @@ export default async function Home() {
             <h2 id="flags" className="text-xl">Slow desks and doubtful closures stand out</h2>
             <p className="text-muted">The system compares departments, officers and zones and marks what needs a second look. {FLAG_NOTE}</p>
           </div>
-          <FlagWindow flags={picked} showKind />
+          <div className="arrive"><FlagWindow flags={picked} showKind /></div>
           <p><Link href="/patterns" className="link">See all {flags.length} flags</Link></p>
         </section>
       )}

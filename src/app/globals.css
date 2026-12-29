@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../components/film/film.css";
+@import "../components/motion/motion.css";
 
 @font-face { font-family: "Inter"; src: url("/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
@@ -30,7 +31,7 @@
 
 @layer base {
   html { color-scheme: dark; background: var(--color-bg); scrollbar-color: #334155 var(--color-bg); -webkit-text-size-adjust: 100%; }
-  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; min-height: 100dvh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+  body { background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: 1rem; line-height: 1.5; min-height: 100dvh; display: flex; flex-direction: column; position: relative; isolation: isolate; -webkit-font-smoothing: antialiased; }
   ::selection { background: rgb(45 212 191 / 0.3); }
   h1, h2, h3 { font-weight: 640; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -54,13 +55,13 @@
   .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 
   /* A window: one frame, divided by thin mullions. It replaces rows of separate cards. */
-  .window { display: grid; gap: 1px; background: var(--color-line); border: 1px solid var(--color-line); border-radius: 8px; overflow: hidden; }
-  .window > * { background: var(--color-pane); padding: 1.25rem 1.5rem; min-width: 0; }
-  .panel { background: var(--color-pane); border: 1px solid var(--color-line); border-radius: 8px; padding: 1.5rem; min-width: 0; }
-  /* Real glass, only where something lies behind it: the header, dialogs and the hero. */
+  .window { display: grid; gap: 1px; background: var(--color-line); border: 1px solid var(--color-line); border-radius: 10px; overflow: hidden; -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
+  .window > * { background: linear-gradient(160deg, rgb(255 255 255 / 0.045), transparent 60%), rgb(14 22 38 / 0.8); padding: 1.25rem 1.5rem; min-width: 0; }
+  .panel { background: linear-gradient(160deg, rgb(255 255 255 / 0.05), transparent 60%), rgb(14 22 38 / 0.74); border: 1px solid var(--color-line); border-radius: 10px; padding: 1.5rem; min-width: 0; -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
   .glass { background: rgb(11 18 32 / 0.72); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--color-line); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border-radius: 6px; font-weight: 560; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(255 255 255 / 0.06); transition: background-color 160ms var(--ease-glass), border-color 160ms var(--ease-glass); text-align: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 1.125rem; border-radius: 6px; font-weight: 560; border: 1px solid rgb(255 255 255 / 0.2); background: rgb(255 255 255 / 0.06); transition: background-color 160ms var(--ease-glass), border-color 160ms var(--ease-glass), transform 160ms var(--ease-glass); text-align: center; }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.32); }
   .btn:disabled { opacity: 0.5; cursor: not-allowed; }
   .btn-main { background: var(--color-text); border-color: var(--color-text); color: #0b1220; }
@@ -86,7 +87,7 @@
   .field-error { display: flex; gap: 0.375rem; align-items: start; color: #fca5a5; font-size: 0.875rem; }
   .field-error svg { flex: none; margin-top: 0.15rem; }
 
-  .table-scroll { overflow-x: auto; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-pane); }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--color-line); border-radius: 10px; background: rgb(14 22 38 / 0.8); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   .table { width: 100%; border-collapse: collapse; text-align: left; }
   .table th { font-size: 0.875rem; font-weight: 520; color: var(--color-muted); }
   .table thead th { vertical-align: bottom; }

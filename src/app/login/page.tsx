@@ -6,7 +6,7 @@ import { Notice, PageHead } from "@/components/page-head";
 import { PersonaButton } from "@/components/forms/persona-button";
 import { PERSONAS } from "@/lib/auth/personas";
 import { env } from "@/lib/env";
-import { ROLE, type IconName } from "@/lib/labels";
+import { ROLE } from "@/lib/labels";
 import { type Search, searchOf } from "@/lib/public-read";
 import { demoLogin } from "../login-actions";
 
@@ -18,7 +18,8 @@ const ERRORS: Record<string, string> = {
   busy: "Too many logins from your network. Wait a minute and try again.",
   failed: "The login did not work. Please try again.",
 };
-const ICONS: Record<string, IconName> = { citizen: "person", officer: "work", supervisor: "up", admin: "gavel" };
+/** Made in Blender: a house key for the people who live there, a stamp, a pile of files, and the clock that the admin can move. */
+const THINGS: Record<string, string> = { asha: "key", ravi: "key-2", off014: "stamp", off021: "stamp", sup02: "files", admin: "clock" };
 const PATH = [
   "As Asha, file a complaint about a streetlight. The time limit starts at once.",
   "As OFF-014, take the case and close it with an empty remark. The audit sends it back.",
@@ -38,8 +39,8 @@ export default async function Login({ searchParams }: { searchParams: Search }) 
         <div className="grid gap-5">
           <form action={demoLogin}>
             <input type="hidden" name="next" value={next ?? ""} />
-            <ul className="window sm:grid-cols-2 [&>li]:p-0">
-              {PERSONAS.map((p) => <li key={p.key}><PersonaButton value={p.key} name={p.name} role={ROLE[p.role]!} does={p.does} icon={ICONS[p.role]!} /></li>)}
+            <ul className="personas">
+              {PERSONAS.map((p) => <li key={p.key}><PersonaButton value={p.key} name={p.name} role={ROLE[p.role]!} does={p.does} thing={THINGS[p.key]!} /></li>)}
             </ul>
           </form>
           <p><Link href="/scoreboard" className="link">Browse as public, without a login</Link></p>

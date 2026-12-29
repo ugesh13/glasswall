@@ -46,9 +46,9 @@ export default function HowItWorks() {
       <nav aria-label="On this page"><ul className="flex flex-wrap gap-x-6">{PARTS.map(([id, label]) => <li key={id}><a href={`#${id}`} className="link inline-flex min-h-11 items-center">{label}</a></li>)}</ul></nav>
 
       <Part id="contract" title="What counts as resolved" lead="Three states look like “closed” in an ordinary portal. Here they are kept apart.">
-        <ul className="window md:grid-cols-3">
-          {(["awaiting_citizen_verification", "closed_unverified", "resolved_confirmed"] as const).map((s) => (
-            <li key={s} className={`tone-${STATUS[s].tone} grid content-start gap-2`}><h3 className="flex items-center gap-2 text-lg"><Icon name={STATUS[s].icon} size={18} className="text-(--tone)" />{STATUS[s].label}</h3><p className="text-muted">{STATUS[s].means}</p></li>
+        <ul className="window arrive md:grid-cols-3">
+          {([["awaiting_citizen_verification", "look"], ["closed_unverified", "closed"], ["resolved_confirmed", "proven"]] as const).map(([s, picture]) => (
+            <li key={s} className={`tone-${STATUS[s].tone} grid content-start gap-2`}><img src={`/film/${picture}.webp`} alt="" width={1200} height={900} className="mb-3 h-auto w-full rounded-md" /><h3 className="flex items-center gap-2 text-lg"><Icon name={STATUS[s].icon} size={18} className="text-(--tone)" />{STATUS[s].label}</h3><p className="text-muted">{STATUS[s].means}</p></li>
           ))}
         </ul>
         <p className="prose-width">The database itself refuses to mark a case as proven when there is no confirmation from its citizen. After a confirmation, the citizen can still reopen the case once within 14 days.</p>

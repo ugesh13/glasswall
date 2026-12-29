@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { Notice, PageHead } from "@/components/page-head";
 import { ProofBar, ProofLegend } from "@/components/proof-bar";
 import { RefSearch } from "@/components/ref-search";
+import { Skyline } from "@/components/skyline";
 import { TableScroll } from "@/components/table-scroll";
 import { DAY, now } from "@/lib/clock";
 import { formatCount, formatPct, isoDay } from "@/lib/format";
@@ -48,8 +49,16 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
         <p>A case counts as proven only after the citizen confirms the fix.</p>
       </PageHead>
 
-      <section aria-label="Totals" className="grid gap-5">
-        <dl className="window sm:grid-cols-3">
+      {total.filed > 0 && (
+        <section aria-label="Departments as towers" className="grid gap-2">
+          <p className="prose-width text-muted">Each tower holds all complaints of one department, sorted by the share that citizens confirmed as fixed. Choose one to open it.</p>
+          <Skyline rows={rows} />
+          <ProofLegend />
+        </section>
+      )}
+
+      <section aria-label="Totals" className="grid gap-5 pt-14">
+        <dl className="window arrive sm:grid-cols-3">
           <div><dt className="text-muted">Filed</dt><dd className="num text-2xl font-medium">{formatCount(total.filed)}</dd></div>
           <div><dt className="text-muted">Closed by departments</dt><dd className="num text-2xl font-medium">{formatCount(total.closed)}</dd></div>
           <div>
@@ -57,8 +66,7 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
             <dd><span className="num text-2xl font-medium">{formatCount(total.proven)}</span><span className="mt-1 flex items-center gap-1.5 text-sm"><Icon name="alert" size={14} className="text-unproven" />{formatCount(total.closed - total.proven)} closed cases are not proven</span></dd>
           </div>
         </dl>
-        <ProofBar row={total} tall />
-        <ProofLegend />
+        <div className="draw"><ProofBar row={total} tall /></div>
       </section>
 
       <section aria-labelledby="departments" className="grid gap-5 pt-16">

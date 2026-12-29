@@ -32,8 +32,8 @@ def stamp():
     ]
 
 
-def key():
-    brass, tag = material("brass", BRASS, 0.22, 0.95), material("tag", "#2dd4bf", 0.4)
+def key(number="21", tone="#2dd4bf"):
+    brass, tag = material("brass", BRASS, 0.22, 0.95), material("tag", tone, 0.4)
     steel, ink = material("steel", "#c8d2e0", 0.2, 0.95), material("ink", "#0b1220", 0.6)
     flat = (math.pi / 2, 0, 0)
     parts = [ring("bow", 0.42, 0.12, (0, 0, 1.75), brass, flat, 48), lathe("neck", [(0, 0), (0.15, 0), (0.15, 0.1), (0.1, 0.14), (0, 0.14)], (0, 0, 1.12), brass, 28),
@@ -41,7 +41,7 @@ def key():
     for z, w in ((-0.06, 0.36), (0.12, 0.26), (0.3, 0.38)):
         parts.append(box("bit", (w, 0.1, 0.12), (w / 2 + 0.04, 0, z), brass, 0.015))
     parts.append(ring("loop", 0.3, 0.035, (0.0, 0.0, 2.34), steel, (math.pi / 2, 0, 0.9), 40))
-    label = [box("tag", (0.78, 0.09, 1.06), (0, 0, -1.2), tag, 0.12, steps=5), text("home", "21", 0.46, (0, -0.052, -0.66), ink, font=FONT)]
+    label = [box("tag", (0.78, 0.09, 1.06), (0, 0, -1.2), tag, 0.12, steps=5), text("home", number, 0.46, (0, -0.052, -0.66), ink, font=FONT)]
     for ob in label:
         ob.rotation_euler.y += 0.45
         ob.location = Vector((0.62, -0.18, 2.12)) + Vector((ob.location.z * math.sin(0.45), ob.location.y, ob.location.z * math.cos(0.45)))
@@ -138,6 +138,7 @@ if __name__ == "__main__":
         folder, size, samples = args[1], int(args[2]) if len(args) > 2 else 480, int(args[3]) if len(args) > 3 else 96
         os.makedirs(folder, exist_ok=True)
         picture(key, os.path.join(folder, "key.webp"), size, samples, (0.35, -1, 0.15), (0, -0.35, 0.25))
+        picture(lambda: key("8", "#f59e0b"), os.path.join(folder, "key-2.webp"), size, samples, (-0.35, -1, 0.15), (0, -0.15, -0.35))
         picture(stamp, os.path.join(folder, "stamp.webp"), size, samples, (-0.55, -1, 0.5), (0.1, 0.12, 0.2))
         picture(files, os.path.join(folder, "files.webp"), size, samples, (-0.55, -1, 0.75))
         picture(clock, os.path.join(folder, "clock.webp"), size, samples, (-0.42, -1, 0.2))
