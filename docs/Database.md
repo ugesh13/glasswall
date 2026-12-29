@@ -292,11 +292,17 @@ begin raise exception 'complaint_events is append-only'; end $$;
 create trigger trg_events_no_update before update or delete on complaint_events
 for each row execute function block_event_mutation();
 -- Consequence: deleting a complaint fails, because the cascade hits this trigger.
--- The demo reset must use TRUNCATE, which does not fire row triggers:
+-- The demo reset lifts the trigger inside its own transaction. The first version used TRUNCATE, but that
+-- locked every visitor out while it waited for open pages (replaced in migration 0012, 30 Dec):
 create or replace function reset_demo_cases() returns void
-language sql security definer set search_path = public as $$
-  truncate complaints, integrity_flags, pattern_flags cascade;
-$$;
+language plpgsql security definer set search_path = public as $$
+begin
+  alter table complaint_events disable trigger trg_events_no_update;
+  delete from integrity_flags;
+  delete from pattern_flags;
+  delete from complaints;
+  alter table complaint_events enable trigger trg_events_no_update;
+end $$;
 revoke all on function reset_demo_cases() from public, anon, authenticated;
 grant execute on function reset_demo_cases() to service_role;
 

@@ -53,7 +53,7 @@
 | `POST /api/admin/sweep` | none | Runs escalation engine + verification-window expiry + pattern flag recompute + integrity detectors. Returns counts |
 | `GET /api/admin/integrity` | `status?` | Open flags |
 | `POST /api/admin/integrity/:id` | `{status:"dismissed"|"confirmed"}` | |
-| `POST /api/admin/reset` | `{confirm:"RESET"}` | Calls the SQL function `reset_demo_cases()` (TRUNCATE), then reloads seed. A plain DELETE fails because the timeline is append-only. Refuses if `DEMO_MODE` is false |
+| `POST /api/admin/reset` | `{confirm:"RESET"}` | Calls the SQL function `reload_demo_cases()`, which empties the cases with `reset_demo_cases()` and reloads the seed. Pages stay readable meanwhile (migration 0012). A plain DELETE outside that function fails because the timeline is append-only. Refuses if `DEMO_MODE` is false |
 
 ## System
 

@@ -39,3 +39,8 @@
 - Live site: every row of `docs/MUST_SHOW.md` was opened and seen working on 29 Dec, version `812acf0a`. Nothing on that list fails.
 - On a machine without a graphics card the film may switch to its still version. Two tests now check that this version is complete.
 - Open: Anthropic key (only prepared audits work without it), contact details on `/grievance`, video, review of 30 cases.
+
+## 30 Dec: M12, live checks (`444c2c5` and later, live version `7dd3013d`)
+- Fixed: a demo reset locked visitors out, one lost download switched the film off, 3D files were fetched again on every visit.
+- Checked: 246 unit and database tests, home page during a live reset (22 of 22 loads complete), whole demo with more than 20 open escalations.
+- Open: on some networks Cloudflare serves the site from Paris, see `docs/BLOCKERS.md`. Try the network of the demo day beforehand.

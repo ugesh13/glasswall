@@ -116,4 +116,16 @@ describe("admin", () => {
     const [shift] = await pg.ops("select round(extract(epoch from c.filed_at - s.filed_at) / 86400)::int as days from complaints c join seed.complaints s using (id) limit 1");
     expect(shift).toEqual({ days: 10 });
   });
+
+  it("a reset never locks visitors out: pages can be read while it runs", async () => {
+    const locks = await pg.db.asApp(async (tx) => {
+      await resetDemo(tx, admin);
+      return tx.query<{ name: string }>("select distinct relation::regclass::text as name from pg_locks where mode = 'AccessExclusiveLock' and relation is not null");
+    });
+    expect(locks).toEqual([]);
+  });
+
+  it("the timeline is still append-only after a reset", async () => {
+    await expect(pg.ops("delete from complaint_events")).rejects.toThrow(/append-only/);
+  });
 });
