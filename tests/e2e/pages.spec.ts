@@ -136,7 +136,41 @@ test("a button never swallows a click while the page is still loading", async ({
   await context.close();
 });
 
+/** What a visitor gets when the film cannot run: every part one below the other, each with its picture. */
+async function expectStills(page: Page) {
+  const film = page.locator(".film");
+  await expect(film).toHaveAttribute("data-film", "off");
+  const titles = film.locator(".film-beats > li :is(h1, h2)");
+  await expect(titles).toHaveCount(7);
+  for (const title of await titles.all()) {
+    await title.scrollIntoViewIfNeeded();
+    await expect(title).toBeVisible();
+    await expect.poll(() => title.evaluate((e) => { let seen = 1; for (let n: Element | null = e; n; n = n.parentElement) seen *= Number(getComputedStyle(n).opacity); return seen; })).toBeGreaterThan(0.95);
+  }
+  await expect.poll(() => film.locator("img").evaluateAll((all) => all.filter((i) => (i as HTMLImageElement).checkVisibility() && !(i as HTMLImageElement).naturalWidth).length)).toBe(0);
+  await expect(film.locator("canvas:visible")).toHaveCount(0);
+}
+
+/** True where the browser has to draw 3D with the processor, as on GitHub's machines. */
+const withoutGraphicsCard = (page: Page) => page.evaluate(() => {
+  const gl = document.createElement("canvas").getContext("webgl2");
+  const info = gl?.getExtension("WEBGL_debug_renderer_info");
+  return !gl || /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+});
+
 test.describe("with motion", () => {
+  test("without 3D, the home page shows all seven parts with their pictures", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+    await context.addInitScript(() => {
+      const real = HTMLCanvasElement.prototype.getContext as (kind: string, ...rest: unknown[]) => unknown;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) { return kind.startsWith("webgl") ? null : real.call(this, kind, ...rest); } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+    const page = await context.newPage();
+    await page.goto("/", { waitUntil: "load" });
+    await expectStills(page);
+    await context.close();
+  });
+
   for (const size of [SIZES[0]!, { name: "phone", width: 390, height: 844 }]) {
     test(`the film on the home page plays on a ${size.name}, and only one part can be read at a time`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, reducedMotion: "no-preference" });
@@ -153,10 +187,15 @@ test.describe("with motion", () => {
       for (let part = 0; part <= 28; part++) {
         await film.evaluate((e, share) => window.scrollTo({ top: share * (e.getBoundingClientRect().bottom + window.scrollY - window.innerHeight), behavior: "instant" }), part / 28);
         await page.waitForTimeout(350);
+        if (await film.getAttribute("data-film") === "off") break;
         for (const title of await shown.allTextContents()) seen.add(title);
         expect(await shown.count()).toBeLessThanOrEqual(1);
       }
-      expect(seen.size).toBe(7);
+      // A computer without a graphics card may be too slow for the film. Then the still version has to be complete.
+      if (await film.getAttribute("data-film") === "off") {
+        expect(await withoutGraphicsCard(page), "the film may only give up without a graphics card").toBe(true);
+        await expectStills(page);
+      } else expect(seen.size).toBe(7);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
       expect(problems).toEqual([]);
       await context.close();
