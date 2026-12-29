@@ -24,7 +24,7 @@
 | Customer logos | Yes | None used. No government logos or emblems either, which also avoids implying official endorsement |
 | Image / font / code licences | Yes | Inter and JetBrains Mono are open-licence fonts; list library licences in README |
 | Accessibility | Yes | WCAG 2.1 AA targets; `/accessibility` statement; axe tests |
-| Sub-processor list | Yes (cheap) | `/data-disclosure` lists Supabase, Vercel, Anthropic with purpose |
+| Sub-processor list | Yes (cheap) | `/data-disclosure` lists Supabase, Cloudflare, Anthropic with purpose |
 | Anthropic training on user data | Check | State that complaint text is sent to the Anthropic API for auditing; confirm the account's data-use terms [NEEDS VERIFICATION] |
 
 ## B2. Legal and compliance prompt (paste into Claude Code at M10)
@@ -73,7 +73,7 @@ Demonstration only. Everything shown is synthetic. Do not submit real complaints
 Name: [Ugesh Kumar or the member the team agrees on]. Role: Team lead, DEV BYTES. Email: [team email, to be filled]. We acknowledge complaints within 48 hours and aim to respond within 15 days. Topics: privacy, content, accessibility, security issues. For security reports, mark the subject "SECURITY".
 
 **/data-disclosure (Synthetic data and sub-processors)**
-All cases, people, departments and numbers in this demo are synthetic. The structure imitates CPGRAMS-style grievance records for realism; it is not CPGRAMS data and has no connection to any government system. Services used: Supabase (database and login, region [region]), Vercel (hosting), Anthropic (AI audit of complaint and closure text). No advertising or analytics providers.
+All cases, people, departments and numbers in this demo are synthetic. The structure imitates CPGRAMS-style grievance records for realism; it is not CPGRAMS data and has no connection to any government system. Services used: Supabase (database and login, region [region]), Cloudflare (hosting), Anthropic (AI audit of complaint and closure text). No advertising or analytics providers.
 
 **/accessibility**
 We aim for WCAG 2.1 AA. Known gaps: [list honestly after the axe run, e.g. 3D hero is decorative and has a text summary]. Report issues via /grievance.

@@ -39,6 +39,7 @@ describe("asking the model for an audit", () => {
   it.each([
     ["cut off", reply(good, "max_tokens")],
     ["refused", reply(null, "refusal")],
+    ["outside the enforced schema", reply(good, "schema_enforcement_failed")],
     ["not in the schema", reply({ ...good, verdict: "approved" })],
     ["extra fields", reply({ ...good, override: true })],
     ["score out of range", reply({ ...good, score: 101 })],

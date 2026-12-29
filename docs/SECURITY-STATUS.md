@@ -1,0 +1,52 @@
+# Security status
+
+Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 against the code and the live site. "Pass" means the control exists and was tried as described. It does not mean that nothing can go wrong.
+
+## A. Checklist
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | Secrets | Pass | gitleaks 8.30.1 over all commits: no leaks. One allowed exception, the Supabase publishable key, which every browser receives anyway (`.gitleaks.toml`). `scripts/check-bundle.mjs` looks for every secret value in the build before each upload. Modules that read secrets import `server-only` |
+| 2 | Settings | Pass | `src/lib/env.ts` checks all settings with zod and names the bad ones, never their values. `.env.example` lists every setting |
+| 3 | Sign-in | Pass | Role comes from `app_metadata` only (`src/lib/auth/claims.ts`, `tests/unit/auth.test.ts`). Session cookies are HttpOnly, Secure and SameSite=Lax (`src/lib/auth/supabase.ts`). Demo sign-in answers 404 when `DEMO_MODE` is not `true` |
+| 4 | Other people's data | Pass | `tests/integration/routes.test.ts` tries every protected route with every wrong role, and expects 404 for somebody else's case. A test fails if a new route file is not in that table |
+| 5 | Admin | Pass | Middleware and every handler check the role. Clock and reset also need demo mode |
+| 6 | Database rules | Pass | `tests/integration/rls.test.ts`: Row Level Security is on for every table, the public cannot read any table, the timeline cannot be changed, nobody can set "proven" by hand, the answer key is unreadable. Section B explains the advisor's findings |
+| 7 | Input | Pass | Every body goes through a strict zod schema with length limits, 16 KB at most. SQL always uses parameters |
+| 8 | Script injection | Pass | No `dangerouslySetInnerHTML`. A complaint with HTML tags was filed and shown as plain text. Public pages use fixed texts and never print what people typed |
+| 9 | Other websites | Pass | Changes need a matching `Origin` and JSON. No CORS header is ever sent, so other sites cannot read answers |
+| 10 | Rate limits | Pass | Stored in the database, so they hold across all servers. Answer 429 with `Retry-After`. Tested for filing and public reads |
+| 11 | AI safety | Pass, with limits | Case text is sent as data. Every answer is checked twice (schema and consistency) and anything else counts as "unavailable", never as approval (`tests/unit/auditor-run.test.ts`). 0 of 20 instruction attempts were accepted. A daily cap is in place |
+| 12 | Headers | Pass | Read from the live site: CSP with a new nonce per request, HSTS, nosniff, DENY, Referrer-Policy, Permissions-Policy. Styles still allow `unsafe-inline`, because React writes style attributes |
+| 13 | Errors | Pass | Visitors get a code, a plain sentence and a request id |
+| 14 | Dependencies | Pass | `pnpm audit`: no known vulnerabilities. One moderate advisory (fflate, inside an image library we never call) was fixed with a version override |
+| 15 | Hidden files | Pass | `/.env`, `/.git/config`, `/package.json` and `/wrangler.jsonc` give 404 on the live site |
+| 16 | Passwords | Pass | Supabase stores the hashes. Demo persons share one random 30-byte password that only the server knows. **Change it after the hackathon** |
+| 17 | Logs | Pass | Request id, path and error name. No request bodies, no case text, no tokens. A test checks this for the auditor |
+| 18 | Uploads | Not applicable | There are none. Evidence is a text reference |
+| 19 | Rebuild | Pass | `pnpm db:push && pnpm seed`. Admin "Reset the demo" restores the cases in seconds |
+
+## B. Findings of the Supabase advisor that we keep on purpose
+
+| Finding | Why it stays |
+|---|---|
+| Six views run with their owner's rights ("security definer view") | This is the design: the public has no right on any table and can read only these six views, which contain no names and no free text |
+| `app_now`, `public_scoreboard` and `public_department_weekly` can be called by anyone | They return the demo time and public totals |
+| `synthetic_truth` has Row Level Security and no rule | No rule means nobody can read it. It is the answer key of the evaluation |
+| Leaked-password check is off | Nobody chooses a password here |
+| Several read rules on one table | One per role, easier to review. The website uses its own role with one rule |
+
+## C. Five risks that remain
+
+1. **Anyone can use the demo persons.** A visitor can press "Reset the demo" or move the clock while somebody else is watching. This is wanted for judging, not for real use.
+2. **No real identity.** One person can play several citizens. The detectors find simple patterns; somebody with many browsers and patience can avoid them.
+3. **The auditor can be fooled.** Twenty attempts on our own texts are a small test. That is why it only advises and the citizen decides.
+4. **The website's database role can read all cases.** Reads for a page step down to the signed-in user, but a mistake in the service code would not always be caught by the database.
+5. **One database for development and the live site.** A mistake in a local script would be visible live.
+
+## D. Not verified
+
+- Live answers of the Anthropic API from the deployed site, because no key is set.
+- Behaviour under heavy load. The highest tested load was six requests at once.
+- Backups and recovery on the side of Supabase and Cloudflare.
+- An outside penetration test.

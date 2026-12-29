@@ -9,7 +9,7 @@ The demo MUST cover every row of docs/MUST_SHOW.md.
 
 ## Stack (do not change without asking)
 Next.js App Router + TypeScript + Tailwind | Supabase (Postgres, Auth, RLS) |
-Anthropic API (@anthropic-ai/sdk, structured outputs) | zod | Vitest + Playwright | pnpm | Vercel.
+Anthropic API (@anthropic-ai/sdk, structured outputs) | zod | Vitest + Playwright | pnpm | Cloudflare Workers (vinext, see docs/DECISIONS.md).
 
 ## Source of truth order
 docs/MUST_SHOW.md > docs/PRD.md > docs/Database.md > docs/API.md > docs/Architecture.md > docs/Design.md.
