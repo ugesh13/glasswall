@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Bill far higher than my usual monthly usage",
+   "description": "My house at {place} usually gets a small bill, but this month it is nearly five times more. We have added no new appliance. I complained {days} days ago and nobody has checked it.",
+   "genuine": [
+    {
+     "remark": "Meter {unit} at {place} tested on {date}. Reading was 4210, bill had taken 4920. Bill revised and excess adjusted.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Site reading 4210 on meter {unit}, photographed and signed by the lineman."
+    },
+    {
+     "remark": "Checked account {unit} on {date}: a digit was typed wrongly at billing. Corrected bill issued for {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised bill for account {unit} dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Meter {unit} read on {date}; bill corrected.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your high bill has been corrected. The matter is resolved.",
+   "wrong_issue": "Loose service wire near the pole was tightened and power supply is now stable.",
+   "referred_away": "Complaint forwarded to the revenue office for necessary action. Closed at this end.",
+   "citizen_blamed": "Consumer did not cooperate for meter checking, hence complaint is closed.",
+   "contradicts": "Bill is correct as the house has been disconnected and no supply was used this month, so full amount is payable.",
+   "ambiguous": "Meter seen at {place}, it appears to be working. Consumption may be high due to seasonal use."
+  },
+  {
+   "title": "Billed on estimate though meter is accessible",
+   "description": "For the last two cycles my bill at {place} shows 'average reading' even though the meter is outside the gate and open. The amount is much more than actual use. Waiting {days} days.",
+   "genuine": [
+    {
+     "remark": "Actual reading of meter {unit} at {place} taken on {date}. Average bills cancelled and both cycles rebilled on real units.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of meter {unit} display taken on {date}."
+    },
+    {
+     "remark": "Visited {place} at {time} on {date}, noted actual units and marked meter {unit} as accessible in the reading route list.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Route list entry updated for meter {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Actual reading taken {date}, estimate reversed.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Actual reading has been taken and estimated billing is stopped.",
+   "wrong_issue": "Street light near the locality has been replaced and is glowing.",
+   "referred_away": "Matter pertains to meter reading agency. Sent to them.",
+   "citizen_blamed": "House was found locked and consumer not reachable. Closing the complaint.",
+   "contradicts": "Actual reading was taken on every visit, so no average bill was ever raised for this connection.",
+   "ambiguous": "Reader has been instructed to take actual reading from next cycle. Present bill may be adjusted later."
+  },
+  {
+   "title": "Payment made but shown as arrears in new bill",
+   "description": "I paid my last bill in full at the {place} counter and have the receipt. The new bill again adds the same amount as arrears with a late fee. I raised this {days} days back.",
+   "genuine": [
+    {
+     "remark": "Receipt matched with counter scroll of {date}. Payment had been posted to a wrong account; moved to {unit}, arrears and late fee removed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Counter scroll entry of {date} and ledger correction for account {unit}."
+    },
+    {
+     "remark": "Payment taken at {place} counter was not uploaded. Uploaded on {date} at {time}; revised bill shows nil arrears.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Payment posted to {unit} on {date}; late fee off.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Payment has been adjusted and arrears removed.",
+   "wrong_issue": "Application for change of name on the connection has been accepted.",
+   "referred_away": "Please approach the cash counter section. Forwarded accordingly.",
+   "citizen_blamed": "Consumer did not bring documents. Complaint closed.",
+   "contradicts": "No payment counter exists at {place} and yet the payment made there was already adjusted last year.",
+   "ambiguous": "Payment appears in our records. Arrears should get adjusted automatically in the coming bill."
+  },
+  {
+   "title": "Bill carries reading of my neighbour's meter",
+   "description": "The meter number printed on my bill is not the one fixed at my flat in {place}. It seems I am paying for my neighbour's usage. Please check, it has been {days} days.",
+   "genuine": [
+    {
+     "remark": "Both meters at {place} checked on {date}. Accounts were interchanged; meter {unit} now mapped to your account and bills redone.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Load on/off test confirmed meter {unit} feeds the complainant's flat."
+    },
+    {
+     "remark": "Meter mapping corrected for {unit} on {date}. Difference of two cycles credited, to show in the next bill.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Mapping correction order for meter {unit} dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Meter {unit} remapped on {date}, bill redone.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter mapping is now correct. No further action needed.",
+   "wrong_issue": "Burnt fuse at the distribution box replaced and supply restored.",
+   "referred_away": "Sent to the metering wing for their information.",
+   "citizen_blamed": "Neighbour and consumer could not settle among themselves, so case is closed.",
+   "contradicts": "Your flat has no meter at all, therefore the meter reading on your bill is verified as correct.",
+   "ambiguous": "Meter number mismatch noted at {place}. Correction has been proposed and is under process."
+  },
+  {
+   "title": "Domestic connection charged at commercial rate",
+   "description": "We only live in the house at {place} and run no shop, but the latest bill applies commercial tariff. The amount has almost doubled. No reply for {days} days.",
+   "genuine": [
+    {
+     "remark": "Premises at {place} inspected on {date}, purely residential. Tariff on account {unit} changed to domestic and difference credited.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspection found no commercial activity at the premises."
+    },
+    {
+     "remark": "Tariff code for {unit} was wrongly changed during data entry. Restored to domestic on {date}; revised bill generated.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Tariff change entry and revised bill for {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "{unit} reset to domestic tariff on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Tariff has been changed to domestic and bill rectified.",
+   "wrong_issue": "Request for extra load sanction has been processed.",
+   "referred_away": "Tariff matters are dealt by the commercial section. Forwarded.",
+   "citizen_blamed": "Consumer did not respond, so commercial tariff is retained and file closed.",
+   "contradicts": "Tariff is already domestic on the bill, which is why the commercial rate charged is correct.",
+   "ambiguous": "Tariff change request taken on record for {unit}. It will apply after verification of premises."
+  },
+  {
+   "title": "Huge bill after old meter was replaced",
+   "description": "The meter at {place} was changed recently. The first bill after that includes a very large number of units, maybe the old reading was added wrongly. Pending for {days} days.",
+   "genuine": [
+    {
+     "remark": "Old meter final reading compared with change slip on {date}. Units were counted twice; bill for new meter {unit} revised.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Meter change slip showing final and initial readings for {unit}."
+    },
+    {
+     "remark": "On {date} initial reading of meter {unit} at {place} was corrected from 500 to 5 in the system. Fresh bill issued.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Installation photo showing initial display of meter {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Double-counted units removed for {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Old and new readings have been reconciled and bill is correct now.",
+   "wrong_issue": "New meter box cover has been fitted to protect from rain.",
+   "referred_away": "Referred to the meter testing lab. Closed here.",
+   "citizen_blamed": "Consumer was not available on phone, closing as not interested.",
+   "contradicts": "No meter was ever replaced at your address, and the new meter's initial reading has been verified as correct.",
+   "ambiguous": "Old meter reading is being traced. As per system, the units billed seem to be in order."
+  },
+  {
+   "title": "Rooftop solar export not deducted from bill",
+   "description": "My rooftop solar at {place} sends power to the grid, but the bill charges full import and shows no export units. I have been following up for {days} days.",
+   "genuine": [
+    {
+     "remark": "Net meter {unit} read on {date}; export units were not configured in billing. Added and bill recalculated with credit.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Import and export registers of meter {unit} noted on site."
+    },
+    {
+     "remark": "Account {unit} moved to net billing on {date}. Export units of earlier cycles credited in the revised statement.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised net billing statement for {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Export units added to {unit} bill on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Solar units are now being adjusted properly.",
+   "wrong_issue": "Tree branches touching the service line were trimmed.",
+   "referred_away": "Solar matters are with the renewable energy cell. Kindly contact them.",
+   "citizen_blamed": "Consumer did not cooperate in explaining the issue. Closed.",
+   "contradicts": "There is no solar system on the premises, so the export units have been fully adjusted.",
+   "ambiguous": "Net meter seen working. Export credit is expected to reflect after system update."
+  },
+  {
+   "title": "Bill raised for a disconnected shop connection",
+   "description": "I got the supply to my shop at {place} permanently disconnected and cleared all dues. Still a fresh bill with fixed charges has come. I objected {days} days ago.",
+   "genuine": [
+    {
+     "remark": "Disconnection of {unit} verified on {date}; it was not updated in billing. Account closed and the fresh bill cancelled.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Disconnection report and bill cancellation entry for {unit}."
+    },
+    {
+     "remark": "Visited {place} on {date}, meter already removed. Billing for {unit} stopped and fixed charges withdrawn.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "No meter or live service line found at the shop."
+    }
+   ],
+   "terse": {
+    "remark": "Bill cancelled, {unit} closed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Connection is closed in records and no more bills will come.",
+   "wrong_issue": "Reconnection of supply has been done as per request.",
+   "referred_away": "Disconnection section to look into it. Forwarded to them.",
+   "citizen_blamed": "Consumer not reachable, hence bill stands and complaint is closed.",
+   "contradicts": "Meter was read at the shop this month and shows heavy use, confirming the disconnection was completed properly.",
+   "ambiguous": "Disconnection request is found in file. Waiver of fixed charges will be considered."
+  },
+  {
+   "title": "Subsidy units missing from this month's bill",
+   "description": "Our home at {place} gets the free units subsidy every month, but this bill has charged the full amount without it. It has been {days} days since I reported.",
+   "genuine": [
+    {
+     "remark": "Subsidy flag on account {unit} had dropped during an update. Restored on {date} and bill reissued with the free units.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reissued bill for {unit} showing subsidy line."
+    },
+    {
+     "remark": "Checked {unit} on {date} at {time}: eligible usage, subsidy omitted. Amount credited against the current bill.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Subsidy restored on {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Subsidy has been applied. Issue solved.",
+   "wrong_issue": "Mobile number has been updated for SMS alerts on bills.",
+   "referred_away": "Subsidy is handled by another department. Please take up with them.",
+   "citizen_blamed": "Consumer failed to follow up properly, complaint disposed.",
+   "contradicts": "Subsidy was already given in this bill, which is why the full unsubsidised amount is shown.",
+   "ambiguous": "Subsidy eligibility for {unit} looks fine. Benefit may be given in the next cycle."
+  },
+  {
+   "title": "Penalty for extra load that we never used",
+   "description": "A penalty for exceeding sanctioned load has been added to the bill of my house at {place}. We have only fans, lights and a fridge. No answer for {days} days.",
+   "genuine": [
+    {
+     "remark": "Load checked at {place} on {date}; connected load is within limit. Penalty on {unit} withdrawn in revised bill.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Appliance-wise load list recorded at the premises."
+    },
+    {
+     "remark": "Demand data of meter {unit} downloaded on {date}. Peak was below sanction; penalty had been wrongly applied and is reversed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Meter data download report for {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Load penalty on {unit} reversed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Penalty has been removed after checking the load.",
+   "wrong_issue": "Voltage fluctuation was checked at the transformer and found normal.",
+   "referred_away": "Forwarded to the technical section for opinion. No action at this desk.",
+   "citizen_blamed": "Consumer did not allow proper discussion, penalty stays. Closed.",
+   "contradicts": "The house has no electricity connection, so the load penalty is confirmed as genuine usage.",
+   "ambiguous": "Load appears normal on visual check at {place}. Penalty review is recommended."
+  },
+  {
+   "title": "Same billing period charged twice",
+   "description": "I received two bills for my connection at {place} covering the same dates, with different amounts. I do not know which to pay. Asked for help {days} days ago.",
+   "genuine": [
+    {
+     "remark": "Duplicate bill on account {unit} cancelled on {date}. Please pay only the bill matching the actual reading; no late fee till then.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Cancellation entry for the duplicate bill on {unit}."
+    },
+    {
+     "remark": "Billing was run twice for {unit}. Second demand reversed on {date} at {time} and corrected statement kept at {place} office.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Duplicate bill on {unit} cancelled {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Duplicate bill is cancelled. Kindly pay the correct one.",
+   "wrong_issue": "Online payment password has been reset for the consumer.",
+   "referred_away": "IT cell to check the billing software. Sent to them.",
+   "citizen_blamed": "Consumer did not revert, both bills treated as valid and closed.",
+   "contradicts": "Only one bill was ever generated, and the second one of the two has now been cancelled twice before it was issued.",
+   "ambiguous": "Two entries are seen for {unit}. One of them will likely be reversed by the accounts side."
+  },
+  {
+   "title": "Decimal digit read as units in my bill",
+   "description": "The meter reader took the red decimal digit also as units at {place}, so my bill shows ten times the real consumption. Still not corrected after {days} days.",
+   "genuine": [
+    {
+     "remark": "Meter {unit} checked on {date}; decimal digit was included. Units corrected and revised bill given at {place}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of meter {unit} display showing the decimal digit."
+    },
+    {
+     "remark": "Reading for {unit} corrected on {date} after site visit at {time}. Excess demand withdrawn, reader briefed on decimal digit.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Site reading of meter {unit} recorded without decimal."
+    }
+   ],
+   "terse": {
+    "remark": "Decimal error fixed on {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Reading mistake has been rectified.",
+   "wrong_issue": "Earthing wire at the meter board was repaired.",
+   "referred_away": "Forwarded to the meter reading contractor for reply.",
+   "citizen_blamed": "Consumer was not cooperative on call. Closed without change.",
+   "contradicts": "The meter has no digits or display, and the reading shown on it was verified as ten times higher and correct.",
+   "ambiguous": "Error in reading is possible. Consumer may pay part amount now while we verify."
+  }
+ ]
+}

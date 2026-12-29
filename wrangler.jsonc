@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glasswall",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  // Run next to the database (Supabase, Mumbai) so several queries per page stay fast.
+  "placement": { "region": "aws:ap-south-1" },
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/30 * * * *"] },
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "b3274d8fbce54b858fc8f342d3fc0581" }],
+  // Plain settings only. Secrets are set with `wrangler secret put` (see docs/Setup.md).
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://ycpyejsqsevbmltipdza.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_DsMPLoTJEeXD9C0JGBKz5g_oemaVcMx",
+    "ANTHROPIC_MODEL": "claude-sonnet-5-6",
+    "AUDIT_PROMPT_VERSION": "v1",
+    "AUDIT_DAILY_CAP": "300",
+    "DEMO_MODE": "true",
+    "DEMO_FALLBACK_AUDITS": "true"
+  },
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_next/static/*", "!/fonts/*"]
+  }
+}

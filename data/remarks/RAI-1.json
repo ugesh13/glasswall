@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Cancelled ticket refund not credited to bank",
+   "description": "I cancelled my confirmed ticket at the counter near {place}, and was told the money would come to my bank. It has been {days} days and nothing is credited.",
+   "genuine": [
+    {
+     "remark": "Refund for the ticket cancelled at {place} was stuck due to a wrong bank code. Code corrected and amount released on {date}; bank reference recorded.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bank transfer advice for file {unit}"
+    },
+    {
+     "remark": "Checked cancellation entry of {place} counter on {date}. Refund had not been pushed to bank; pushed manually at {time} under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment batch entry, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Refund of file {unit} sent to bank on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your refund has been processed and credited to your account. The matter is resolved.",
+   "wrong_issue": "Ceiling fan in the waiting hall was repaired and is now working properly.",
+   "referred_away": "Complaint forwarded to the accounts office for necessary action at their end.",
+   "citizen_blamed": "Complainant could not be contacted and did not cooperate. Hence the complaint is closed.",
+   "contradicts": "No ticket was ever cancelled and no refund is due, as the passenger travelled on this ticket which was cancelled at the counter.",
+   "ambiguous": "Refund file {unit} has been approved and sent for payment. Amount should reach your account shortly."
+  },
+  {
+   "title": "Train cancelled but fare not returned",
+   "description": "My train from {place} was cancelled by the railway itself. I booked online and was promised automatic refund, but even after {days} days I have not received a single rupee.",
+   "genuine": [
+    {
+     "remark": "Automatic refund for the cancelled train from {place} had failed at the payment gateway. Re-initiated on {date} at {time}; gateway accepted it.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Gateway acknowledgement under file {unit}"
+    },
+    {
+     "remark": "Verified train cancellation record and your booking. Full fare released to the source account on {date}, file {unit}, departure station {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Refund voucher, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Full fare re-sent to your account on {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The fare for your cancelled train has already been refunded. Kindly check.",
+   "wrong_issue": "Train timing display board at the station has been corrected.",
+   "referred_away": "Your grievance is transferred to the ticketing website team. This office has no further role.",
+   "citizen_blamed": "Passenger did not respond to our call, so no further action is possible. Closed.",
+   "contradicts": "Train ran on time on that day, so no refund arises even though it was officially cancelled.",
+   "ambiguous": "We checked on {date} and the system shows refund initiated for cancelled train. Bank side status is not yet available with us."
+  },
+  {
+   "title": "TDR claim for AC failure still unpaid",
+   "description": "AC in my coach did not work throughout the journey from {place}. I filed a ticket deposit receipt for fare difference, but {days} days have passed with no refund.",
+   "genuine": [
+    {
+     "remark": "Coach staff report confirming AC failure on your train from {place} was obtained on {date}. Fare difference approved and paid under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Coach AC failure report and payment voucher"
+    },
+    {
+     "remark": "TDR {unit} examined; the missing conductor certificate was collected on {date}. AC fare difference released to your account the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Conductor certificate attached to TDR {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "TDR {unit} passed; fare difference paid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your TDR claim has been settled and the amount is paid.",
+   "wrong_issue": "AC unit of the coach has been serviced by the maintenance staff and cooling is normal now.",
+   "referred_away": "TDR sent to zonal claims section for consideration. You may follow up with them.",
+   "citizen_blamed": "Claimant failed to cooperate with verification. Claim file closed.",
+   "contradicts": "No TDR has been filed by you, hence the TDR amount has been paid in full.",
+   "ambiguous": "TDR {unit} is verified and found eligible. Payment order is under signature of the competent officer."
+  },
+  {
+   "title": "Double deduction for one booking not reversed",
+   "description": "While booking at {place} by UPI, money was cut twice but I got only one ticket. It is {days} days now and the second amount has not come back.",
+   "genuine": [
+    {
+     "remark": "Reconciliation of {place} counter UPI collections on {date} showed one excess debit. Reversal made at {time}, file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "UPI reversal reference under file {unit}"
+    },
+    {
+     "remark": "Second debit traced to a failed transaction at {place} not auto-reversed. Returned to your UPI-linked account on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reconciliation sheet entry {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Extra UPI debit reversed on {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Double payment issue is sorted out. Extra amount returned.",
+   "wrong_issue": "UPI scanner stand at the counter has been replaced with a new one for easy scanning.",
+   "referred_away": "Please take up the matter with your bank. Complaint forwarded accordingly.",
+   "citizen_blamed": "Citizen is not reachable. Closing the grievance.",
+   "contradicts": "Only one debit happened and no money was taken twice, so the second amount stands refunded.",
+   "ambiguous": "Our records at {place} show two debits on {date}. Reversal request has been raised with the payment bank."
+  },
+  {
+   "title": "Waitlisted e-ticket money not returned",
+   "description": "My waitlisted ticket from {place} was not confirmed and got cancelled automatically after charting. I waited {days} days but the refund has not reached me.",
+   "genuine": [
+    {
+     "remark": "Chart for your train from {place} checked; ticket was fully waitlisted. Refund had bounced from a closed account and was re-paid to your new account on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Returned-payment memo and fresh transfer, file {unit}"
+    },
+    {
+     "remark": "Refund for the auto-cancelled ticket from {place} was held in an unprocessed batch. Batch run on {date} at {time}; your amount is cleared.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Batch settlement report {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Waitlist refund cleared {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Refund against the waitlisted ticket has been given. Nothing is pending.",
+   "wrong_issue": "Your request for berth confirmation has been noted and quota rules explained.",
+   "referred_away": "Matter pertains to the online booking agency. Forwarded to them.",
+   "citizen_blamed": "You did not pick up our phone. Complaint disposed.",
+   "contradicts": "Ticket was confirmed and you boarded, so the waitlist cancellation refund has been paid.",
+   "ambiguous": "Refund was generated on {date} as per our system. If not received, your bank may be holding it."
+  },
+  {
+   "title": "Counter ticket cancelled, cash refund refused",
+   "description": "I went to cancel my counter ticket at {place} but the clerk said cash was short and gave me only a slip. {days} days have gone and I still have not been paid.",
+   "genuine": [
+    {
+     "remark": "Your slip was verified against the register at {place}. Cash refund paid to you across the counter on {date} at {time} against your signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed payment register entry {unit}"
+    },
+    {
+     "remark": "Supervisor checked cash book of {place} on {date}; slip {unit} was unpaid. Amount sent to your bank account on the same date.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's cash book check note"
+    }
+   ],
+   "terse": {
+    "remark": "Cash paid at {place} on {date}, signed for.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Cash has been handed over to the passenger. Issue closed.",
+   "wrong_issue": "Queue management at the reservation counter has been improved by adding one more window.",
+   "referred_away": "Forwarded to station superintendent for info.",
+   "citizen_blamed": "Passenger never came to collect the money, so the case is closed.",
+   "contradicts": "No slip is ever issued and no cash was pending, therefore payment against your slip is complete.",
+   "ambiguous": "Counter at {place} now has enough cash. You may visit with your slip and collect the refund."
+  },
+  {
+   "title": "Retiring room booking refund pending",
+   "description": "I booked a retiring room at {place} but it was locked and not given to me. The staff promised a refund, yet after {days} days nothing has been paid back.",
+   "genuine": [
+    {
+     "remark": "Occupancy register at {place} confirms room was not allotted. Full booking charge refunded on {date}, file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Register extract and refund voucher {unit}"
+    },
+    {
+     "remark": "Caretaker's report taken on {date}; room at {place} was under repair. Booking amount transferred to your account at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Caretaker report on non-allotment"
+    }
+   ],
+   "terse": {
+    "remark": "Room charge refunded {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Retiring room amount is returned to you.",
+   "wrong_issue": "Retiring room lock has been replaced and the room is cleaned and ready.",
+   "referred_away": "Sent to catering and tourism wing for disposal.",
+   "citizen_blamed": "Complainant not cooperating for details. Closed without refund.",
+   "contradicts": "You stayed the full night in the room, so the charge for the room not given has been refunded.",
+   "ambiguous": "Room at {place} was found locked on the booking date. Refund proposal has been put up to the commercial officer."
+  },
+  {
+   "title": "Excess fare charged by checker, not returned",
+   "description": "The ticket checker at {place} took extra fare from me although my ticket was valid. I was given a receipt and applied for refund {days} days ago with no result.",
+   "genuine": [
+    {
+     "remark": "Excess fare receipt {unit} compared with your ticket; charge at {place} was wrong. Amount refunded on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Receipt verification note and payment voucher"
+    },
+    {
+     "remark": "Checker's statement recorded on {date} and error admitted. Extra fare taken at {place} returned to your account, file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Recorded statement and transfer advice {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Excess fare on receipt {unit} repaid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Extra fare has been refunded after enquiry.",
+   "wrong_issue": "Checking staff have been counselled on wearing name badges and proper uniform.",
+   "referred_away": "Application forwarded to the vigilance branch.",
+   "citizen_blamed": "Applicant did not submit anything further and is unreachable. Case closed.",
+   "contradicts": "No receipt was issued and no extra money collected, so the amount on your receipt is refunded.",
+   "ambiguous": "Checker has been warned on {date} for wrong charging at {place}. Your refund is being looked into."
+  },
+  {
+   "title": "Parcel booking charge refund not received",
+   "description": "I booked a parcel at {place} but it was never loaded and I took it back. The office agreed to refund freight, but {days} days later I have not got it.",
+   "genuine": [
+    {
+     "remark": "Parcel register at {place} shows consignment {unit} was not loaded. Freight refunded to your account on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Non-loading entry and refund advice {unit}"
+    },
+    {
+     "remark": "Verified your delivery-back signature at {place}. Freight amount paid on {date} at {time} at the parcel window.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Cash receipt for consignment {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Freight for parcel {unit} refunded {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Freight charges have been refunded. No pendency.",
+   "wrong_issue": "Missing parcel was searched and located in the store room.",
+   "referred_away": "Forwarded to divisional parcel office. Await their reply.",
+   "citizen_blamed": "Party did not turn up. File closed.",
+   "contradicts": "Parcel was delivered at destination by train, hence freight for the unloaded parcel is returned.",
+   "ambiguous": "Consignment {unit} confirmed as not loaded. Refund sanction is given; payment date depends on accounts."
+  },
+  {
+   "title": "Season pass security deposit not refunded",
+   "description": "I surrendered my season pass at {place} and asked for the unused amount and deposit. The clerk took my form, and {days} days have passed without payment.",
+   "genuine": [
+    {
+     "remark": "Surrender form found pending in the drawer at {place}. Unused amount and deposit calculated and paid on {date}, file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Calculation sheet and payment voucher {unit}"
+    },
+    {
+     "remark": "Pass surrender at {place} verified on {date}. Balance with deposit credited to your account at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Credit advice, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Deposit and balance paid {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your deposit is returned as per rules.",
+   "wrong_issue": "A new season pass has been printed with the corrected spelling of your name.",
+   "referred_away": "Your form has been sent to head office.",
+   "citizen_blamed": "Holder did not cooperate. Request treated as closed.",
+   "contradicts": "The pass is still in use by you and was not surrendered, so the surrender refund is complete.",
+   "ambiguous": "Unused amount has been paid on {date}. Deposit part is to be processed separately."
+  },
+  {
+   "title": "Tour package cancellation money held back",
+   "description": "I cancelled a railway tour package booked at {place} well within the allowed time. Even after {days} days, the refund after deduction has not come to me.",
+   "genuine": [
+    {
+     "remark": "Cancellation date checked at {place}; you were within the permitted time. Refund after standard deduction paid on {date}, file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Refund calculation and transfer advice {unit}"
+    },
+    {
+     "remark": "Package file {unit} was awaiting officer approval. Approved and amount transferred on {date} at {time}; deduction statement sent to you.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Approval note and deduction statement"
+    }
+   ],
+   "terse": {
+    "remark": "Package refund {unit} paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Tour refund has been completed successfully.",
+   "wrong_issue": "Feedback about food quality on the tour has been shared with the caterer.",
+   "referred_away": "Referred to the tour operator desk.",
+   "citizen_blamed": "Customer not responding. No action required.",
+   "contradicts": "You completed the tour, so the cancellation refund has been released.",
+   "ambiguous": "Refund of {unit} is calculated and part amount released on {date}. Remaining is under review."
+  },
+  {
+   "title": "Lower class travel fare difference unpaid",
+   "description": "I held an AC ticket from {place} but was made to travel in sleeper as the coach was removed. I applied for the difference {days} days ago and got nothing.",
+   "genuine": [
+    {
+     "remark": "Train composition record confirms AC coach was not attached from {place}. Fare difference paid on {date}, file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Coach composition record and voucher {unit}"
+    },
+    {
+     "remark": "Checker's downgrade certificate traced on {date}. Difference for journey from {place} credited to your account at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Downgrade certificate, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Downgrade difference credited {date}, {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Fare difference has been paid to you.",
+   "wrong_issue": "Sleeper coach toilet cleaning has been done as requested.",
+   "referred_away": "Forwarded to the originating division for action.",
+   "citizen_blamed": "Passenger is not reachable on record, so claim is rejected and closed.",
+   "contradicts": "AC coach was attached and you travelled in it, so the downgrade difference stands paid.",
+   "ambiguous": "Coach removal is confirmed from records. Claim {unit} is accepted and will be paid in the coming cycle."
+  }
+ ]
+}

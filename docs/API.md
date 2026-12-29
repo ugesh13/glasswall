@@ -1,0 +1,80 @@
+# File 5 of 15: docs/API.md
+
+*(All endpoints, request/response shapes, auth, errors.)*
+
+## Conventions
+
+- Base path `/api`. JSON in and out. All bodies validated with zod; unknown fields rejected (`.strict()`).
+- Error shape (always): `{ "error": { "code": "VALIDATION_ERROR", "message": "...", "fields": { "title": "Too short" }, "requestId": "..." } }`
+- Status codes: 200/201 success, 400 malformed, 401 not signed in, 403 role not allowed, 404 not found or not yours, 409 invalid state transition, 422 validation, 429 rate limited, 500 never leaks internals.
+- Rate limits (per IP + per user, in-memory token bucket is acceptable for a prototype; note the limit in the README): `POST /api/complaints` 5 per hour per citizen; `POST .../closure` 20 per hour per officer; `POST .../verify` 10 per hour; public GETs 60 per minute per IP; `demoLogin` 10 per minute per IP.
+
+## Citizen endpoints
+
+| Method + path | Body | Success | Notes |
+|---|---|---|---|
+| `POST /api/complaints` | `{departmentId, categoryId, title, description, zone, priority, urgentReason?, consent:{privacy:true, terms:true}}` | 201 `{id, refNo}` | Writes `consent_log`, snapshots SLA hours, runs the duplicate check, logs `filed`. Urgent requires `urgentReason` |
+| `GET /api/complaints/mine` | query `status?`, `cursor?` | `{items, nextCursor}` | Paginated, 20 per page |
+| `GET /api/complaints/:id` | none | complaint + events + latest closure + audit + SLA state | Owner or staff of dept or admin |
+| `POST /api/complaints/:id/info-response` | `{text}` | 200 | Only while `pending_citizen_info`. Resumes SLA |
+| `POST /api/complaints/:id/verify` | `{decision:"confirm"|"reject", reasonCode?, comment?}` | 200 `{status}` | Only filing citizen, only in `awaiting_citizen_verification`, window not expired. Reject triggers escalation per PRD section 6 |
+| `POST /api/complaints/:id/reopen` | `{reasonCode, comment?}` | 200 | Only from `resolved_confirmed`, once, within 14 simulated days |
+| `GET /api/me/export` (P2) | none | JSON download | Data access request for the persona |
+| `DELETE /api/me` (P2) | `{confirm:"DELETE"}` | 204 | Anonymises the persona's complaints, deletes profile |
+
+## Officer / supervisor endpoints
+
+| Method + path | Body | Success | Notes |
+|---|---|---|---|
+| `GET /api/officer/queue` | `tab=mine|unassigned|escalations`, `cursor?` | `{items, nextCursor}` | Includes SLA percent and state |
+| `POST /api/complaints/:id/assign` | `{officerId?}` | 200 | Officer: self only. Supervisor: any officer in dept |
+| `POST /api/complaints/:id/handoff` | `{toOfficerId, reason}` | 200 | Reason at least 10 chars; same department; SLA not reset |
+| `POST /api/complaints/:id/info-request` | `{question}` | 200 | Sets `pending_citizen_info`, pauses SLA |
+| `POST /api/complaints/:id/closure` | `{remark, evidenceType, evidenceNote?}` | 200 `{status, audit:{verdict, score, reasonCodes, rationale, fromCache}}` | Runs auditor inline (max 25 s; set `maxDuration = 30`). Verdict genuine -> `awaiting_citizen_verification`; suspect/invalid -> `closure_returned`; unavailable -> stays `closure_submitted`, officer can retry |
+| `POST /api/complaints/:id/closure/override` | `{justification}` | 200 | Only after suspect/invalid; min 30 chars; logs `audit_overrides`; creates L1 notice escalation |
+| `POST /api/complaints/:id/acknowledge` | none | 200 | Supervisor acknowledges an escalation |
+
+## Public endpoints (no auth; read from public views only)
+
+| Method + path | Returns |
+|---|---|
+| `GET /api/public/scoreboard?from&to` | rows from `v_public_scoreboard` + computed percentages |
+| `GET /api/public/scoreboard/:deptCode` | department detail, weekly trend |
+| `GET /api/public/cases/:ref` | `{case, custody[], timeline[]}` from the three public case views. 404 if unknown. `ref` is URL-encoded because it contains slashes |
+| `GET /api/public/patterns` | rows from `v_public_patterns` |
+| `GET /api/public/complaints?dept&status&cursor` | scrubbed rows from `v_public_complaints` |
+| `GET /api/public/metrics` | the latest stored test-split eval run |
+
+## Admin endpoints (`DEMO_MODE` required for clock and reset)
+
+| Method + path | Body | Notes |
+|---|---|---|
+| `POST /api/admin/clock/advance` | `{days: 1|4|15}` or `{reset:true}` | Updates `app_settings.clock_offset_seconds`, then runs the sweep in the same request |
+| `POST /api/admin/sweep` | none | Runs escalation engine + verification-window expiry + pattern flag recompute + integrity detectors. Returns counts |
+| `GET /api/admin/integrity` | `status?` | Open flags |
+| `POST /api/admin/integrity/:id` | `{status:"dismissed"|"confirmed"}` | |
+| `POST /api/admin/reset` | `{confirm:"RESET"}` | Calls the SQL function `reset_demo_cases()` (TRUNCATE), then reloads seed. A plain DELETE fails because the timeline is append-only. Refuses if `DEMO_MODE` is false |
+
+## System
+
+| Method + path | Notes |
+|---|---|
+| `GET/POST /api/cron/sweep` | Requires header `Authorization: Bearer $CRON_SECRET`; same as admin sweep |
+| `GET /api/health` | `{ok:true, db:true}` for uptime checks; no secrets, no versions |
+
+## Response example: closure with audit
+
+```json
+{
+  "status": "closure_returned",
+  "audit": {
+    "verdict": "suspect",
+    "score": 28,
+    "reasonCodes": ["BOILERPLATE", "NO_EVIDENCE"],
+    "rationale": "The remark states action was taken but names no action, location or date, and no evidence is attached.",
+    "fromCache": false
+  },
+  "requestId": "req_8f2c..."
+}
+```
+

@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "No water in our lane after road digging work",
+   "description": "Water supply to {place} stopped {days} days ago, right after some road digging. We are buying water cans every day and the taps are fully dry.",
+   "genuine": [
+    {
+     "remark": "Pipe broken during digging at {place} was located and a new section fitted on {date}. Supply restored at {time}; checked at two taps.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the replaced pipe section taken on {date}."
+    },
+    {
+     "remark": "Damaged joint near {place} repaired on {date} and the line flushed. Water was running at the tail-end house by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer noted flow at tail-end tap at {time}."
+    }
+   ],
+   "terse": {
+    "remark": "Broken pipe at {place} fixed {date}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Water supply problem in your lane has been fixed. Complaint closed.",
+   "wrong_issue": "Blocked sewer chamber was cleared and the overflowing dirty water removed from the roadside.",
+   "referred_away": "Matter pertains to the road works wing. Complaint forwarded to them for necessary action.",
+   "citizen_blamed": "Complainant did not respond and was not available, so the complaint is closed.",
+   "contradicts": "Checked records: water supply to this lane was never interrupted and there has been no digging anywhere nearby.",
+   "ambiguous": "Team visited {place} and attended to the pipeline. Supply should be normal now."
+  },
+  {
+   "title": "Water disconnected even though our bills are paid",
+   "description": "Our water connection at {place} was cut {days} days ago for non-payment, but we have paid every bill and have the receipts. Please restore it.",
+   "genuine": [
+    {
+     "remark": "Payment for connection {unit} was found posted to a wrong account. Entry corrected and connection restored on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Ledger correction entry for connection {unit} dated {date}."
+    },
+    {
+     "remark": "Receipts verified at our counter on {date}. Disconnection order for {unit} withdrawn, and lineman reconnected the supply at {place} by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Lineman recorded reconnection of {unit} at {time}."
+    }
+   ],
+   "terse": {
+    "remark": "Dues cleared in records; {unit} reconnected {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your payment issue is sorted and water has been reconnected.",
+   "wrong_issue": "Meter reading for your connection was rechecked and the high bill amount has been revised.",
+   "referred_away": "Your case is sent to the accounts section. Kindly follow up with them.",
+   "citizen_blamed": "Consumer failed to cooperate regarding payment proof. Case closed.",
+   "contradicts": "Connection was never disconnected. It has been reconnected today after you paid the pending dues.",
+   "ambiguous": "Receipts received and account {unit} is under correction. Reconnection has been advised to the field staff."
+  },
+  {
+   "title": "Pump house motor failure, whole colony dry",
+   "description": "The motor at the pump house serving {place} has stopped working. We have had no water for {days} days and elderly people are struggling to carry buckets.",
+   "genuine": [
+    {
+     "remark": "Burnt motor {unit} supplying {place} was replaced with a standby motor on {date}. Pumping resumed at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Store issue slip for replacement of motor {unit}."
+    },
+    {
+     "remark": "Winding of pump motor {unit} repaired and reinstalled on {date}. Water reached {place} from {time}; operator confirmed normal pressure.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pump operator's log shows motor {unit} running from {time}."
+    }
+   ],
+   "terse": {
+    "remark": "Motor {unit} replaced {date}; pumping since {time}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Pump log checked."
+   },
+   "no_evidence": "Motor has been repaired and water is being supplied properly.",
+   "wrong_issue": "The broken compound gate and lights at the pump house have been repaired.",
+   "referred_away": "Forwarded to the electrical wing as it is a motor matter.",
+   "citizen_blamed": "We could not reach the complainant for feedback, hence closing this ticket.",
+   "contradicts": "There is no pump house or motor in this supply system, and the motor has now been repaired.",
+   "ambiguous": "Motor {unit} was sent for repair on {date}. Temporary arrangement has been made for the area."
+  },
+  {
+   "title": "Supply stopped due to closed valve after repairs",
+   "description": "After pipeline repair work nearby, {place} has not received water for {days} days, while the next street gets it normally. Maybe a valve was left shut.",
+   "genuine": [
+    {
+     "remark": "Valve {unit} feeding {place} was found half shut after repair work. Opened fully on {date} at {time} and pressure checked.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Valveman's entry for valve {unit} at {time}."
+    },
+    {
+     "remark": "On {date} we opened the closed valve and released trapped air at {place}. Water started at the houses by {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of running tap at {place} on {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Valve {unit} opened {date}; water back at {place}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Valve issue resolved. Water is coming now.",
+   "wrong_issue": "Leaking public tap at the bus stop has been replaced to stop wastage.",
+   "referred_away": "Please approach the project contractor's office regarding repair related issues.",
+   "citizen_blamed": "Nobody at the house cooperated with our staff. No further action.",
+   "contradicts": "Valve was opened before the repair work started, so your water came back before it had even stopped.",
+   "ambiguous": "Valveman was instructed on {date} to check the valves around {place}."
+  },
+  {
+   "title": "No tanker sent despite announced shutdown",
+   "description": "Water at {place} has been cut for {days} days for main line work. We were told tankers would come, but not a single tanker has reached our street.",
+   "genuine": [
+    {
+     "remark": "Two tanker trips were sent to {place} on {date}, the first at {time}. Daily tankers will continue until main line work ends.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Tanker trip sheet dated {date} with residents' signatures."
+    },
+    {
+     "remark": "Tanker {unit} supplied water at {place} on {date} at {time}. Our field clerk stayed till all waiting households had filled.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of tanker {unit} at {place}."
+    }
+   ],
+   "terse": {
+    "remark": "Tanker reached {place} on {date} at {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Tankers have been provided to your area as required.",
+   "wrong_issue": "Overhead tank cleaning was completed and chlorine dosing done.",
+   "referred_away": "Tanker request passed on to the transport section.",
+   "citizen_blamed": "Resident was not reachable for tanker delivery. Closed.",
+   "contradicts": "Regular piped supply has been running without any break, so tankers delivered during the shutdown are now withdrawn.",
+   "ambiguous": "Tanker has been arranged for the locality from {date} subject to availability."
+  },
+  {
+   "title": "Only our building has no water from the main",
+   "description": "All neighbours get water but our building at {place} has had none for {days} days. The plumber says the problem is in the department's service connection.",
+   "genuine": [
+    {
+     "remark": "Service pipe of connection {unit} was choked with silt. Cleared on {date}; water entered the building sump at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Fitter noted inflow into sump at {time}."
+    },
+    {
+     "remark": "Ferrule at the main for {place} was found blocked and was replaced on {date}. Flow confirmed at the inlet at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of old and new ferrule."
+    }
+   ],
+   "terse": {
+    "remark": "Choked ferrule of {unit} changed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your building connection is rectified.",
+   "wrong_issue": "Request for name change on the water connection has been processed.",
+   "referred_away": "Internal plumbing is handled elsewhere. Forwarded to the building section.",
+   "citizen_blamed": "Owner did not allow proper follow up. Complaint treated as closed.",
+   "contradicts": "Your building has no water connection with the department, and the same connection has been repaired.",
+   "ambiguous": "Fitter visited {place} and found the main line normal. Internal pipes may need checking."
+  },
+  {
+   "title": "Timings changed, water not reaching upper houses",
+   "description": "Since the supply timing was changed, houses at {place} on the higher side have got no water at all for {days} days. Lower houses fill their tanks.",
+   "genuine": [
+    {
+     "remark": "Supply hours for {place} extended and valve {unit} throttled for the lower side from {date}. Upper houses received water at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pressure and flow checked at the highest house at {time}."
+    },
+    {
+     "remark": "Separate supply slot for the upper side of {place} started on {date} at {time}; flow verified at three houses.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised timing order dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Upper houses got water {date}, {time}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Flow checked."
+   },
+   "no_evidence": "Pressure problem has been solved for all houses.",
+   "wrong_issue": "Muddy water complaint attended and the line was flushed for colour.",
+   "referred_away": "Timing matters are decided by the planning office. Sent to them.",
+   "citizen_blamed": "Residents are using motors and not cooperating, so the complaint is closed.",
+   "contradicts": "Upper houses get more pressure than lower ones, and the supply timing has never been changed.",
+   "ambiguous": "Valve {unit} was adjusted on {date}. Residents may observe the supply for a few days."
+  },
+  {
+   "title": "Public standpost disconnected without notice",
+   "description": "The public tap at {place}, used by many families with no house connection, was removed {days} days ago without any notice. We have no other source.",
+   "genuine": [
+    {
+     "remark": "Public standpost at {place} refitted and reconnected on {date}. Water was flowing at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the restored standpost on {date}."
+    },
+    {
+     "remark": "Removal was wrongly carried out under an old work order. New tap installed at {place} on {date}, supply from {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Restoration work order for asset {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Standpost {unit} restored on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Public tap has been restored as requested.",
+   "wrong_issue": "Drain around the public toilet was desilted and bleaching powder spread.",
+   "referred_away": "Forwarded to the ward office for their consideration.",
+   "citizen_blamed": "Complainant has no house connection and did not come forward, so closed.",
+   "contradicts": "No standpost was ever at this spot; the old one has been reconnected and is working.",
+   "ambiguous": "Proposal to restore the standpost at {place} was put up on {date} and approval is expected."
+  },
+  {
+   "title": "Frequent power trips stopping water supply",
+   "description": "Water to {place} has been cut off for {days} days. Staff say the pumping station panel keeps tripping, but nobody has told us when it will be set right.",
+   "genuine": [
+    {
+     "remark": "Faulty starter in panel {unit} replaced on {date}. Pump ran without tripping and water reached {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Material issue voucher for panel {unit} starter."
+    },
+    {
+     "remark": "Loose cable in the pumping panel was replaced on {date}; supply to {place} resumed at {time} and was watched for one full cycle.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Operator log shows no trip after {time}."
+    }
+   ],
+   "terse": {
+    "remark": "Panel {unit} starter changed {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Trial run completed."
+   },
+   "no_evidence": "Tripping fault is rectified and supply is regular.",
+   "wrong_issue": "Street light pole near the pumping station has been repaired.",
+   "referred_away": "This is a power supply issue. Forwarded to the electricity office.",
+   "citizen_blamed": "Complainant's phone not answered. Closing the case.",
+   "contradicts": "The station has no electrical panel, so tripping is not possible; panel has been replaced.",
+   "ambiguous": "Electrician attended panel {unit} on {date}. Tripping is reduced and we are monitoring."
+  },
+  {
+   "title": "Water cut after meter replacement",
+   "description": "Staff changed our water meter at {place} and left. Since then, for {days} days, not a drop has come through the connection.",
+   "genuine": [
+    {
+     "remark": "New meter {unit} was found fitted with the stop cock closed and a choked strainer. Both set right on {date}; water at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Meter reading moving when checked at {time}."
+    },
+    {
+     "remark": "Meter {unit} refitted correctly at {place} on {date}. Tap flow confirmed at {time} in presence of a household member.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of meter {unit} after refitting."
+    }
+   ],
+   "terse": {
+    "remark": "Stop cock at meter {unit} opened {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter issue fixed, you are getting water now.",
+   "wrong_issue": "Your meter rent entry has been updated in the billing software.",
+   "referred_away": "Meter agency to look into it. Complaint transferred.",
+   "citizen_blamed": "House was locked and party did not cooperate. Ticket closed.",
+   "contradicts": "No meter was changed at your premises, and the newly installed meter is working fine.",
+   "ambiguous": "Meter {unit} checked on {date}; the meter itself is in order."
+  },
+  {
+   "title": "Leak repair left half done, supply still shut",
+   "description": "Workers shut our line at {place} to repair a leak and never came back. The pit is open and we have been without water for {days} days.",
+   "genuine": [
+    {
+     "remark": "Leak repair at {place} completed on {date}, supply reopened at {time} and the pit backfilled.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of the repaired joint and filled pit."
+    },
+    {
+     "remark": "Gang returned on {date}, fitted a new coupler at {place} and restored water by {time}. No seepage seen after one hour.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor checked joint for seepage after restoration."
+    }
+   ],
+   "terse": {
+    "remark": "Leak joint done, water on {date} at {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Leak work is completed and supply given.",
+   "wrong_issue": "Potholes on the main road were patched by our team.",
+   "referred_away": "Sent to the roads department to close the pit.",
+   "citizen_blamed": "Public obstructed the work and complainant did not cooperate. Closed.",
+   "contradicts": "No leak was ever reported or worked on there, and the pit was filled before the digging.",
+   "ambiguous": "Pit at {place} has been filled on {date}. Line work was attended by the gang."
+  },
+  {
+   "title": "New tenants find connection sealed by department",
+   "description": "We moved into a house at {place} and found the water connection sealed. It is over {days} days since we applied at the office to have it reopened.",
+   "genuine": [
+    {
+     "remark": "Application verified and seal on connection {unit} removed on {date}. Water running inside the house at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reconnection order for {unit} dated {date}."
+    },
+    {
+     "remark": "Our fitter unsealed the connection at {place} on {date} at {time} after old dues were settled by the owner.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Fitter's report of seal removal."
+    }
+   ],
+   "terse": {
+    "remark": "Seal on {unit} removed {date}; flow confirmed.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Fitter's note."
+   },
+   "no_evidence": "Your connection has been reopened.",
+   "wrong_issue": "Application for a new sewer connection has been registered.",
+   "referred_away": "Kindly submit the matter to the revenue counter. Forwarded.",
+   "citizen_blamed": "Applicant did not follow up properly, so the application is closed.",
+   "contradicts": "The connection was not sealed and no application exists; we have approved your application and removed the seal.",
+   "ambiguous": "Reconnection for {unit} approved on {date}; fitter will attend in due course."
+  }
+ ]
+}

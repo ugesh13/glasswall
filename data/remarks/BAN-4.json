@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Closed loan still showing as outstanding",
+   "description": "I paid off my personal loan in full at {place}, but the record still shows a balance outstanding. It has been {days} days and my new application was refused because of it.",
+   "genuine": [
+    {
+     "remark": "Verified final payment against the ledger at {place} and marked loan file {unit} as closed on {date}. Outstanding balance now shows nil.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Updated statement for loan file {unit} showing nil balance"
+    },
+    {
+     "remark": "Bank at {place} passed the closure entry in file {unit} on {date} and sent the corrected status to the credit bureau the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bureau correction letter for file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "File {unit} marked closed, nil due, on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your loan has been marked closed and the balance is now correct. Matter resolved.",
+   "wrong_issue": "Your request for a new ATM card has been processed and the card dispatched to your address.",
+   "referred_away": "Your complaint has been forwarded to the recovery section for necessary action. Closed at our end.",
+   "citizen_blamed": "Complainant did not respond, so the loan status could not be checked. Complaint closed.",
+   "contradicts": "Loan was never sanctioned in your name at any branch, hence the repaid balance entry has been corrected.",
+   "ambiguous": "Closure entry for file {unit} has been initiated at {place}. It should reflect in the credit report in due course."
+  },
+  {
+   "title": "EMI paid but shown as missed in loan account",
+   "description": "My EMI was debited from my account on time, but the loan statement at {place} shows it as missed and adds a penalty. I complained {days} days ago and nothing has changed.",
+   "genuine": [
+    {
+     "remark": "Matched the debit with the loan account at {place}, posted the EMI with its original value date and reversed the penalty on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised statement of loan account {unit} with penalty reversal"
+    },
+    {
+     "remark": "The EMI was lying in a suspense head. It was credited to loan {unit} on {date} at {time}, and late charges were removed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Ledger entry for loan {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "EMI posted to loan {unit}, penalty reversed {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The missed EMI entry has been rectified and the penalty removed.",
+   "wrong_issue": "Interest certificate for income tax purpose has been issued as requested.",
+   "referred_away": "Matter referred to your remitting bank. Kindly pursue with them.",
+   "citizen_blamed": "Customer failed to cooperate with the branch. Penalty stands and the case is closed.",
+   "contradicts": "No penalty was ever charged on this account, and the same penalty has now been refunded.",
+   "ambiguous": "Penalty on loan {unit} has been waived as a goodwill gesture. EMI records are being looked into."
+  },
+  {
+   "title": "Wrong loan amount entered in records",
+   "description": "The loan I took from {place} is smaller than the amount shown in their record. The wrong principal is raising my interest, and I have been asking for correction for {days} days.",
+   "genuine": [
+    {
+     "remark": "Compared sanction letter with system entry at {place}; principal in file {unit} was mistyped. Corrected on {date} and excess interest credited.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sanction letter and corrected schedule for file {unit}"
+    },
+    {
+     "remark": "Principal for loan {unit} reset to the disbursed figure on {date}. Fresh repayment schedule handed over at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "New repayment schedule, loan {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Principal in file {unit} corrected on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Loan amount has been corrected in our system and interest adjusted.",
+   "wrong_issue": "Your registered mobile number has been updated for SMS alerts.",
+   "referred_away": "Forwarded to the head office IT cell for their comments.",
+   "citizen_blamed": "Applicant was not reachable for confirmation of the amount. Grievance closed.",
+   "contradicts": "The amount was always recorded correctly and therefore we have today changed it to the correct figure.",
+   "ambiguous": "We checked file {unit} and found a difference in the figures. Correction has been recommended to the sanctioning officer."
+  },
+  {
+   "title": "Loan in my name that I never took",
+   "description": "My credit report shows a loan from {place} that I never applied for or received. I raised it {days} days back and the entry is still there, affecting my credit record.",
+   "genuine": [
+    {
+     "remark": "Checked KYC papers at {place}; loan {unit} belongs to another person with a similar name. Delinked from your record on {date} and bureau informed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delinking order and bureau letter for loan {unit}"
+    },
+    {
+     "remark": "Officer verified signatures at {place} on {date}; they do not match. Loan {unit} removed from your profile and fraud report filed the same day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Signature verification note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Loan {unit} delinked from your name on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The wrong loan has been removed from your name. No further action needed.",
+   "wrong_issue": "Your insurance premium receipt has been reissued with the correct spelling.",
+   "referred_away": "You may approach the police station or credit bureau for this. We are closing the ticket.",
+   "citizen_blamed": "Complainant did not visit the branch, so it is presumed the loan is accepted.",
+   "contradicts": "Since you have been repaying this loan regularly as you stated, no correction is required.",
+   "ambiguous": "Loan {unit} is under verification and reporting to the bureau has been kept on hold for now."
+  },
+  {
+   "title": "Wrong interest rate applied to my home loan",
+   "description": "My sanction letter shows a lower interest rate, but the loan account at {place} is charging a higher one. I have been following up for {days} days without any correction.",
+   "genuine": [
+    {
+     "remark": "Rate in loan {unit} changed to the sanctioned rate on {date}; excess interest since disbursal credited back to the account.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Interest recalculation sheet for loan {unit}"
+    },
+    {
+     "remark": "Branch at {place} confirmed a wrong scheme code on file {unit}. Code corrected on {date} and revised EMI letter issued.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised EMI letter, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Rate fixed, excess credited to {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Correct interest rate is now applied and the difference has been refunded.",
+   "wrong_issue": "Your request to change the EMI debit date has been accepted.",
+   "referred_away": "Sent to regional office. Please await their reply.",
+   "citizen_blamed": "Borrower did not cooperate in the review. Closed.",
+   "contradicts": "Your loan carries no interest at all, so the higher rate has been reduced.",
+   "ambiguous": "Rate on loan {unit} revised from {date}. Past excess interest, if any, will be examined separately."
+  },
+  {
+   "title": "No-dues shown but collateral still marked as pledged",
+   "description": "I cleared my loan and got a no-dues slip, yet records at {place} still show my property as mortgaged. It has been {days} days and I cannot sell or transfer it.",
+   "genuine": [
+    {
+     "remark": "Release deed for file {unit} signed at {place} on {date}, charge removed from the register and original papers handed to you.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Release deed and charge satisfaction entry, file {unit}"
+    },
+    {
+     "remark": "Charge on the property under loan {unit} was vacated on {date}. Acknowledgement of original title papers taken at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed document return acknowledgement"
+    }
+   ],
+   "terse": {
+    "remark": "Lien on file {unit} released on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Mortgage marking has been removed and your property is free now.",
+   "wrong_issue": "Your locker rent has been adjusted and receipt sent.",
+   "referred_away": "Please contact the sub-registrar office for the needful. Case disposed.",
+   "citizen_blamed": "Party did not turn up to collect papers, so the charge continues. Closed.",
+   "contradicts": "As the loan is still unpaid, the no-dues slip has been honoured and the mortgage is retained as released.",
+   "ambiguous": "Original papers for file {unit} were returned at {place}. Removal of the charge in the register is under process."
+  },
+  {
+   "title": "Co-borrower shown as main borrower wrongly",
+   "description": "I only signed as guarantor for a relative, but {place} has recorded me as the primary borrower. Recovery calls come to me and {days} days have passed since I objected.",
+   "genuine": [
+    {
+     "remark": "Checked the signed agreement in file {unit}; you are guarantor only. Borrower role corrected on {date} and recovery list updated.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Agreement page showing guarantor signature, file {unit}"
+    },
+    {
+     "remark": "Roles in loan {unit} were swapped at data entry. Fixed at {place} on {date} at {time}; calling team told to contact the principal borrower first.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Branch verification note on loan {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "You are now listed as guarantor in {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your status has been changed to guarantor and calls will stop.",
+   "wrong_issue": "Nominee details in your savings account have been updated.",
+   "referred_away": "Transferred to the collection agency to take up.",
+   "citizen_blamed": "Caller could not be contacted. Records left unchanged and complaint closed.",
+   "contradicts": "You have no connection with this loan, so you are now correctly shown as its primary borrower.",
+   "ambiguous": "Recovery calls to you have been paused for file {unit}. The role correction awaits legal opinion."
+  },
+  {
+   "title": "Subsidy not adjusted in my loan account",
+   "description": "The interest subsidy on my education loan was approved, but the account at {place} does not show it. For {days} days my outstanding has remained higher than it should be.",
+   "genuine": [
+    {
+     "remark": "Subsidy received for loan {unit} was found unposted. Credited on {date} and outstanding recalculated at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Statement of loan {unit} showing subsidy credit"
+    },
+    {
+     "remark": "Matched the approval list with file {unit} and applied the subsidy from its due date on {date}. Revised balance letter given.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised balance letter, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Subsidy credited to loan {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Subsidy amount is adjusted and your outstanding is reduced.",
+   "wrong_issue": "Your scholarship bank mandate form has been accepted.",
+   "referred_away": "Forwarded to the education office as they approve subsidy.",
+   "citizen_blamed": "Student did not cooperate with verification. Closed.",
+   "contradicts": "Subsidy was never approved for you, and it has already been credited in full.",
+   "ambiguous": "Subsidy claim for loan {unit} was rechecked and resubmitted on {date}; credit is awaited."
+  },
+  {
+   "title": "Prepayment not reflected in loan schedule",
+   "description": "I made a part prepayment at {place}, but my EMI schedule and principal are unchanged even after {days} days. Interest is still being charged on the old amount.",
+   "genuine": [
+    {
+     "remark": "Part payment moved from advance head to principal of loan {unit} with original date, on {date}. New schedule issued at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "New amortisation schedule, loan {unit}"
+    },
+    {
+     "remark": "Applied your prepayment to loan {unit} on {date} and reversed the extra interest charged since the payment day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Interest reversal voucher for loan {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Prepayment applied to {unit} principal, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your prepayment has been adjusted and schedule updated.",
+   "wrong_issue": "Cheque book for your current account is ready at the counter.",
+   "referred_away": "Your grievance is sent to the loan processing centre.",
+   "citizen_blamed": "Customer not reachable to choose tenure or EMI option. Closing.",
+   "contradicts": "No prepayment was made by you, therefore the prepaid amount has been adjusted against principal.",
+   "ambiguous": "Amount is now shown against principal in loan {unit}. Interest difference will be reviewed at quarter end."
+  },
+  {
+   "title": "My name and address wrong on loan documents",
+   "description": "The loan record at {place} has my name misspelt and carries an old address, so notices go elsewhere. I submitted proof {days} days ago but it is still not corrected.",
+   "genuine": [
+    {
+     "remark": "Name and address in loan file {unit} corrected from your submitted proof on {date}; checked on screen by the officer at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "System printout of borrower details, file {unit}"
+    },
+    {
+     "remark": "Updated borrower spelling and present address for loan {unit} on {date} and reissued the last notice to the new address.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Dispatch entry of reissued notice"
+    }
+   ],
+   "terse": {
+    "remark": "Name and address fixed in {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Name and address have been corrected as per your request.",
+   "wrong_issue": "The EMI amount has been rounded off as per the new schedule.",
+   "referred_away": "Kindly take up with the KYC department. Ticket closed.",
+   "citizen_blamed": "Applicant did not cooperate. No change made.",
+   "contradicts": "Since you gave no address proof at any time, the address has been updated from your submitted proof.",
+   "ambiguous": "Address updated in file {unit}. The name spelling will need a gazette or affidavit to be confirmed."
+  },
+  {
+   "title": "Same loan appears twice in records",
+   "description": "One vehicle loan of mine is showing as two separate accounts in the records of {place}. My total debt looks doubled and this has continued for {days} days.",
+   "genuine": [
+    {
+     "remark": "Duplicate account created during migration was cancelled on {date}; only loan {unit} remains. Bureau updated from {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Cancellation order for the duplicate of loan {unit}"
+    },
+    {
+     "remark": "Checked disbursal vouchers at {place}: one payment only. Extra entry deleted on {date}, keeping file {unit} with full repayment history.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Voucher verification note for file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Duplicate entry removed; {unit} kept, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Duplicate loan entry has been deleted. Your record is now clean.",
+   "wrong_issue": "Vehicle insurance endorsement has been added to the policy.",
+   "referred_away": "Referred to the software vendor desk for action.",
+   "citizen_blamed": "Borrower did not answer. Both accounts retained and complaint closed.",
+   "contradicts": "You took two vehicle loans on one vehicle on the same day with one payment, so the single account is now shown twice.",
+   "ambiguous": "The second account has been frozen so no charges accrue. Deletion needs approval which is being sought."
+  },
+  {
+   "title": "Account wrongly marked as default",
+   "description": "My loan at {place} is marked as a default though every instalment is paid. I have shown the passbook, but after {days} days the default tag is still in the record.",
+   "genuine": [
+    {
+     "remark": "All instalments verified for loan {unit}; default flag removed on {date} and corrected history sent to the credit bureau from {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Instalment ledger and bureau correction for loan {unit}"
+    },
+    {
+     "remark": "Officer checked your passbook against the ledger at {place} on {date}. Three receipts were unposted; posted them and lifted the default tag on {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Passbook reconciliation note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Default tag lifted from {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Default status is removed. Your account is regular now.",
+   "wrong_issue": "Your request for a top-up loan has been noted and eligibility sent.",
+   "referred_away": "Case sent to the legal section. Nothing pending here.",
+   "citizen_blamed": "Complainant could not be contacted, hence default status is maintained.",
+   "contradicts": "Every instalment is unpaid as per your passbook, so the default tag has been removed and also retained.",
+   "ambiguous": "Ledger for loan {unit} shows payments received. The default tag will be reviewed in the next reporting cycle."
+  }
+ ]
+}

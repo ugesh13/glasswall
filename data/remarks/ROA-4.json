@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Stop sign missing at a busy lane junction",
+   "description": "I live near {place}. The stop sign at the junction has been missing for {days} days and vehicles from the side lane drive straight onto the main road without halting.",
+   "genuine": [
+    {
+     "remark": "New stop sign fixed on a steel post at the junction near {place} on {date}. Stop line was also checked and is visible.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of installed stop sign with post, taken on site"
+    },
+    {
+     "remark": "Field staff installed a reflective stop sign, asset {unit}, at {place} at {time} on {date}. Sign faces the side lane traffic.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer checked sign position and height"
+    }
+   ],
+   "terse": {
+    "remark": "Stop sign {unit} refixed at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The missing stop sign has been put back. Issue is resolved and complaint is closed.",
+   "wrong_issue": "Potholes on the stretch have been filled with cold mix and the surface levelled. Complaint closed.",
+   "referred_away": "Your complaint regarding the stop sign is forwarded to the Traffic Wing for necessary action. Closed at our end.",
+   "citizen_blamed": "Complainant could not be contacted to show the location, so the complaint is closed.",
+   "contradicts": "Inspection found the stop sign standing in place all along and in good condition, so no sign was ever missing.",
+   "ambiguous": "Sign work has been taken up at {place} and a new board is fixed at the junction area. Kindly check."
+  },
+  {
+   "title": "No speed breaker warning sign before the hump",
+   "description": "There is a tall speed breaker at {place} but the warning board before it is gone for {days} days. Last night my neighbour's scooter jumped on it and he nearly fell.",
+   "genuine": [
+    {
+     "remark": "Speed breaker warning board installed about 30 metres before the hump at {place} on {date}. Hump also repainted with white stripes.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo showing board and painted hump"
+    },
+    {
+     "remark": "Warning sign {unit} erected on the approach side of the hump near {place} on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order entry for sign {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Hump warning board put up at {place}, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Site checked by line staff"
+   },
+   "no_evidence": "Warning board for the speed breaker is now installed. Matter is settled.",
+   "wrong_issue": "The fused streetlight near the location was replaced with a new LED fitting and is working.",
+   "referred_away": "This has been sent to the ward works office. They will look into it.",
+   "citizen_blamed": "Citizen did not cooperate with our staff. Hence closing the complaint.",
+   "contradicts": "Warning board was repainted on the existing post, which was found intact, though no repair was needed as there is no board there.",
+   "ambiguous": "Speed breaker at {place} has been painted for visibility. Sign board will be seen to as per stock."
+  },
+  {
+   "title": "School zone sign missing near the school gate",
+   "description": "The school zone board near {place} has not been there for {days} days. Children cross here every morning and drivers do not slow down at all.",
+   "genuine": [
+    {
+     "remark": "Two school zone boards fixed on both approaches to the gate at {place} on {date}, before the morning school hours.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of both boards from each approach"
+    },
+    {
+     "remark": "School zone sign {unit} with 20 kmph plate installed near {place} at {time} on {date}. Post set in concrete.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor verified post is firm"
+    }
+   ],
+   "terse": {
+    "remark": "School zone boards fixed at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "School zone signage has been provided as requested. Complaint disposed.",
+   "wrong_issue": "Garbage near the school gate has been cleared and the area swept.",
+   "referred_away": "Kindly approach the school management and the education office regarding children's safety.",
+   "citizen_blamed": "Caller was not available. Complaint closed for non-response.",
+   "contradicts": "Board was installed at {place} a week before it went missing, so your complaint is already attended.",
+   "ambiguous": "One school zone board has been placed near {place} on {date}. Second side is under consideration."
+  },
+  {
+   "title": "One way sign gone, vehicles entering wrongly",
+   "description": "The one way board at the entry of {place} has disappeared since {days} days. Autos and bikes are now coming from the wrong side and causing jams.",
+   "genuine": [
+    {
+     "remark": "One way and no entry boards reinstalled at both ends of the lane at {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of boards at both ends"
+    },
+    {
+     "remark": "Replaced the missing one way sign, asset {unit}, at the entry of {place} on {date} at {time}, with anti-theft bolts.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stores issue slip for sign and bolts"
+    }
+   ],
+   "terse": {
+    "remark": "One way board refixed at {place}, {time} {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "One way sign restored and traffic is now normal.",
+   "wrong_issue": "Illegally parked vehicles were removed from the lane to ease congestion.",
+   "referred_away": "Forwarded to the traffic police unit, as wrong side driving is their subject.",
+   "citizen_blamed": "Complainant did not answer. No further action possible.",
+   "contradicts": "The lane is a two way road with no entry point, so the one way sign at that entry has been refixed.",
+   "ambiguous": "Staff visited {place} and a temporary painted board has been kept at the entry until the proper one arrives."
+  },
+  {
+   "title": "Street name board missing at our lane entrance",
+   "description": "The name board for our lane at {place} is missing for {days} days. Delivery people and even an ambulance driver could not find the house.",
+   "genuine": [
+    {
+     "remark": "New lane name board with correct spelling installed at the entrance near {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the new name board"
+    },
+    {
+     "remark": "Street name board no. {unit} fixed on the corner post at {place} on {date}. Lane number checked against ward road list.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Ward road list entry for the lane"
+    }
+   ],
+   "terse": {
+    "remark": "Lane name board fixed at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Name board work is completed. Thank you for informing.",
+   "wrong_issue": "House numbering survey forms have been updated in the property tax register.",
+   "referred_away": "Matter transferred to the town planning section for their action.",
+   "citizen_blamed": "Residents did not give proper details, therefore closed.",
+   "contradicts": "Name board was fixed at {place} but the lane has no entrance, so nothing was required.",
+   "ambiguous": "Lane name has been painted on the compound wall at {place} as an interim measure."
+  },
+  {
+   "title": "Sharp curve warning sign missing on the road",
+   "description": "There is a sharp bend near {place} and the curve warning sign is missing for {days} days. At night it is very risky for anyone new to the road.",
+   "genuine": [
+    {
+     "remark": "Reflective curve warning signs installed on both sides of the bend near {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Night photo showing reflective signs"
+    },
+    {
+     "remark": "Curve sign {unit} and three chevron boards erected at the bend at {place}; night visibility checked at {time} on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Night check by assistant engineer"
+    }
+   ],
+   "terse": {
+    "remark": "Curve sign put up near {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Curve warning sign has been installed. Road is safe now.",
+   "wrong_issue": "Overgrown bushes on the roadside drain were trimmed.",
+   "referred_away": "Your grievance is passed to the highways division. Please follow up with them.",
+   "citizen_blamed": "Complaint closed as the complainant was not cooperative about the exact bend.",
+   "contradicts": "The road at {place} is fully straight with no bend, and the curve sign there has now been replaced.",
+   "ambiguous": "Reflective tape has been stuck on the poles at the bend near {place}. Sign board is indented."
+  },
+  {
+   "title": "No parking sign removed outside clinic gate",
+   "description": "The no parking board outside the clinic at {place} is missing for {days} days. Cars now block the gate and patients in wheelchairs cannot get in.",
+   "genuine": [
+    {
+     "remark": "No parking sign with tow-away plate reinstalled beside the clinic gate at {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of sign next to the clinic gate"
+    },
+    {
+     "remark": "Fixed no parking board {unit} at {place} on {date} at {time} and painted yellow kerb marking along the gate.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Kerb paint and board verified"
+    }
+   ],
+   "terse": {
+    "remark": "No parking board refixed, {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The no parking sign issue has been attended and solved.",
+   "wrong_issue": "The broken ramp slab at the footpath has been repaired.",
+   "referred_away": "Parking enforcement is not with us. Complaint sent to traffic police.",
+   "citizen_blamed": "Complainant's phone was not reachable, so closing.",
+   "contradicts": "Cars were towed under the existing no parking board, which our records show has not been there.",
+   "ambiguous": "Yellow line painted near the clinic gate at {place} on {date}. Board will be considered."
+  },
+  {
+   "title": "Pedestrian crossing sign not there any more",
+   "description": "The pedestrian crossing sign near {place} is gone for {days} days. I am a senior citizen and vehicles do not stop for us while crossing.",
+   "genuine": [
+    {
+     "remark": "Pedestrian crossing signs refixed on both sides at {place} on {date} and zebra stripes repainted.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of signs and fresh zebra crossing"
+    },
+    {
+     "remark": "Crossing sign {unit} installed near {place} at {time} on {date}; placed clear of tree branches.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Sign visible from approach side"
+    }
+   ],
+   "terse": {
+    "remark": "Crossing sign restored at {place} on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Checked on site"
+   },
+   "no_evidence": "Pedestrian sign is in place now. Grievance redressed.",
+   "wrong_issue": "Footpath tiles near the bus stop have been relaid.",
+   "referred_away": "Forwarded to the concerned section.",
+   "citizen_blamed": "Senior citizen did not come to the site to point out the spot. Closed.",
+   "contradicts": "No crossing sign can be missing as installation at this spot is scheduled for the first time next year, and it has been restored.",
+   "ambiguous": "Zebra lines repainted at {place}. Signage is also being looked after by our team."
+  },
+  {
+   "title": "Direction board to hospital knocked down",
+   "description": "A truck hit the hospital direction board at {place} and it has been missing for {days} days. People keep stopping to ask the way, even in emergencies.",
+   "genuine": [
+    {
+     "remark": "Hospital direction board with arrow reinstalled on a new post at {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of board showing arrow direction"
+    },
+    {
+     "remark": "Damaged post removed and direction board {unit} erected at {place} on {date}; arrow checked against hospital route.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Measurement book entry for new post and board"
+    }
+   ],
+   "terse": {
+    "remark": "Hospital arrow board fixed at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Direction board has been reinstalled. No further action needed.",
+   "wrong_issue": "Debris from the truck accident was cleared and the road washed.",
+   "referred_away": "Please take up with the hospital authority for their own signage.",
+   "citizen_blamed": "Citizen failed to give the truck number, so complaint is closed.",
+   "contradicts": "The old board was straightened on site, though it was reported carried away and no board or post remains there.",
+   "ambiguous": "The fallen board has been collected from {place} on {date} and sent to the yard for repair."
+  },
+  {
+   "title": "Dead end sign missing, vehicles getting stuck",
+   "description": "Our road at {place} ends in a wall but the dead end board is missing for {days} days. Vehicles come in at night, then reverse and hit our gates.",
+   "genuine": [
+    {
+     "remark": "Dead end sign installed at the mouth of the road at {place} on {date}, with a reflective marker on the end wall.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of entry sign and wall marker"
+    },
+    {
+     "remark": "Board {unit} reading dead end fixed at the entry near {place} on {date} at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Entry board confirmed readable from main road"
+    }
+   ],
+   "terse": {
+    "remark": "Dead end board up at {place} since {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Dead end board is fixed. Complaint closed as resolved.",
+   "wrong_issue": "Streetlight timer was adjusted so lights come on earlier in the evening.",
+   "referred_away": "Sent to ward councillor's office for decision.",
+   "citizen_blamed": "Residents did not cooperate, closing the case.",
+   "contradicts": "The road is a through road connecting two main roads, and the dead end sign has been fixed accordingly.",
+   "ambiguous": "Reflective marker put on the end wall at {place}. Entry board is proposed."
+  },
+  {
+   "title": "Height limit sign missing before low arch",
+   "description": "The height limit board before the low arch near {place} has been missing for {days} days. A loaded tempo got stuck there and blocked everyone.",
+   "genuine": [
+    {
+     "remark": "Height limit signs installed on both approaches to the arch near {place} on {date}, after re-measuring clearance.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Arch clearance measured before fixing signs"
+    },
+    {
+     "remark": "Height restriction board {unit} fixed ahead of the arch at {place} on {date} at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of board with arch in background"
+    }
+   ],
+   "terse": {
+    "remark": "Height board fixed before arch, {date}, {place}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Height limit sign has been provided. Problem solved.",
+   "wrong_issue": "The stuck tempo was removed with a crane and traffic restored.",
+   "referred_away": "Arch belongs to another agency. Your complaint is forwarded to them.",
+   "citizen_blamed": "Tempo driver ignored rules; complaint closed.",
+   "contradicts": "New height board confirms there is no arch or bridge anywhere near {place}.",
+   "ambiguous": "Black and yellow stripes painted on the arch at {place} on {date}. Board matter is in process."
+  },
+  {
+   "title": "Road work diversion sign missing at dug stretch",
+   "description": "The road near {place} is dug up but there is no diversion sign for {days} days. People drive in, find the trench and have to turn back in the dark.",
+   "genuine": [
+    {
+     "remark": "Diversion boards with arrows and two barricades placed at both ends of the trench at {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of boards and barricades at both ends"
+    },
+    {
+     "remark": "Reflective diversion sign {unit} set up at the turning before {place} at {time} on {date}, with blinker light.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Evening check of blinker and arrow"
+    }
+   ],
+   "terse": {
+    "remark": "Diversion boards placed at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Diversion signage has been arranged. Kindly treat as closed.",
+   "wrong_issue": "Water pipe leakage inside the trench was plugged.",
+   "referred_away": "The digging is by the water utility. Complaint forwarded to them.",
+   "citizen_blamed": "Complainant could not be reached, hence closed without action.",
+   "contradicts": "Road is fully open and never dug, and diversion boards have been placed for the trench.",
+   "ambiguous": "Contractor has been told to put diversion boards at {place}; one barricade is seen there."
+  }
+ ]
+}

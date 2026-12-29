@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Loose paver blocks wobbling on the footpath",
+   "description": "I walk daily past {place} and several paver blocks are loose and rock under my feet. My mother nearly fell last week. It has been like this for {days} days, please fix it.",
+   "genuine": [
+    {
+     "remark": "Loose paver blocks at {place} were lifted, sand bed re-levelled and blocks relaid with edge locking on {date}. Checked by walking the stretch.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of the relaid stretch at {place}"
+    },
+    {
+     "remark": "Our mason crew reset the rocking blocks at {place} on {date} by {time}. Two cracked blocks were replaced with new ones.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer checked the relaid blocks on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Loose pavers at {place} relaid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The loose paver blocks have been fixed properly. Issue resolved, complaint may be closed.",
+   "wrong_issue": "The streetlight near {place} was not glowing. Bulb and choke replaced on {date}.",
+   "referred_away": "Complaint forwarded to the Water Supply office for necessary action at their end. Closed here.",
+   "citizen_blamed": "Complainant could not be contacted and did not cooperate. Hence complaint is closed.",
+   "contradicts": "Site visited. There is no footpath at {place}, only paver blocks, which are all new and were never laid loose.",
+   "ambiguous": "Team attended {place} and set some of the loose blocks. Remaining portion will be seen as per requirement."
+  },
+  {
+   "title": "Open gap where a drain cover slab is missing",
+   "description": "A footpath slab covering the drain at {place} is missing and there is a deep open gap. Children pass this way to school. It is open for {days} days now.",
+   "genuine": [
+    {
+     "remark": "New precast RCC slab fitted over the open gap at {place} on {date}. Slab is seated flush with the footpath on both sides.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new slab fitted at {place}"
+    },
+    {
+     "remark": "Missing drain slab at {place} replaced on {date} at {time} using work order for asset {unit}. Edges sealed with cement mortar.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order and slab issue entry for asset {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "New cover slab placed at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Slab work is completed and gap is closed. No further action required.",
+   "wrong_issue": "Potholes on the main carriageway near {place} were filled with cold mix on {date}.",
+   "referred_away": "Matter pertains to drainage wing. Your complaint is transferred to them.",
+   "citizen_blamed": "Citizen was not available at site to show the location, so the matter is closed.",
+   "contradicts": "Slab at {place} was inspected on {date} and found never removed; the gap is only a drain with no need of any cover.",
+   "ambiguous": "Barricade placed around the gap at {place} on {date}. Slab is being arranged."
+  },
+  {
+   "title": "Tree roots have lifted and cracked the footpath",
+   "description": "At {place} the roots of a big tree have pushed up the footpath tiles into a hump. Old people trip on it. I noticed it {days} days back and it is getting worse.",
+   "genuine": [
+    {
+     "remark": "Raised tiles at {place} removed and footpath relaid on {date} with a wider tree pit so roots have room. Tree itself was not cut.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo showing level footpath and widened tree pit"
+    },
+    {
+     "remark": "Hump at {place} levelled on {date}. Broken tiles replaced and a gentle concrete ramp given over the thick root. Checked at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Field inspection by works supervisor on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Root hump at {place} levelled, retiled {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Footpath damaged by roots has been repaired and is now fine for walking.",
+   "wrong_issue": "Overhanging branches touching the wires at {place} were trimmed on {date}.",
+   "referred_away": "Forwarded to the Horticulture office as tree is involved. No action from this department.",
+   "citizen_blamed": "Complainant did not cooperate with field staff. Closing the case.",
+   "contradicts": "Tiles at {place} are perfectly level as the tree there was removed years ago and has no roots.",
+   "ambiguous": "Inspected {place} on {date}. Some tiles adjusted; full repair depends on advice about the roots."
+  },
+  {
+   "title": "Footpath dug for cable work and not restored",
+   "description": "The footpath at {place} was dug up for cable laying and left with mud and broken tiles. We are forced to walk on the road for {days} days.",
+   "genuine": [
+    {
+     "remark": "Trench at {place} backfilled, compacted and retiled on {date}. Leftover soil and debris cleared the same day.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of restored footpath at {place}"
+    },
+    {
+     "remark": "Restoration of dug stretch at {place} completed on {date} under job sheet {unit}. Tiles matched with the existing footpath.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Job sheet {unit} signed by site supervisor"
+    }
+   ],
+   "terse": {
+    "remark": "Dug portion at {place} restored on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Restoration done as requested. Public can use the footpath now.",
+   "wrong_issue": "Garbage heap lying near {place} was lifted by the sanitation vehicle on {date}.",
+   "referred_away": "The cable agency is responsible. Complaint sent to the utility coordination office.",
+   "citizen_blamed": "Caller's phone was not reachable. Complaint closed for non-response.",
+   "contradicts": "No digging was ever done at {place}; the trench there has been filled and was never opened.",
+   "ambiguous": "Mud cleared at {place} on {date} and temporary filling done. Tiling to follow after cable testing."
+  },
+  {
+   "title": "Broken kerb stones along the footpath edge",
+   "description": "Kerb stones at {place} are broken and some are lying on the road. Two wheelers hit them at night and the footpath edge is crumbling since {days} days.",
+   "genuine": [
+    {
+     "remark": "Broken kerb stones at {place} replaced with new precast ones on {date} and painted. Loose pieces removed from the road.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new painted kerb line at {place}"
+    },
+    {
+     "remark": "Kerb and footpath edge at {place} rebuilt on {date} by {time}. Fallen stones taken away in the department vehicle.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Edge alignment checked by junior engineer on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Kerb stones at {place} replaced {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Kerb stones are now in order. Work has been done.",
+   "wrong_issue": "Faded zebra crossing near {place} has been repainted on {date}.",
+   "referred_away": "Please approach the Traffic office for this. We have marked it to them.",
+   "citizen_blamed": "Resident did not respond properly when asked, so no further action is possible.",
+   "contradicts": "Kerb stones at {place} are intact since this road has no kerb or footpath edge at all.",
+   "ambiguous": "Stones lying on the road at {place} were stacked aside on {date}. Kerb fixing is included in the work list."
+  },
+  {
+   "title": "Sunken footpath collects water after rain",
+   "description": "A portion of the footpath at {place} has sunk and water stays in it for days. It has become slippery with moss. I am seeing this for {days} days.",
+   "genuine": [
+    {
+     "remark": "Sunken portion at {place} opened, base filled and compacted, and tiles relaid with slope towards the drain on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo taken after water test showing no pooling"
+    },
+    {
+     "remark": "Footpath level raised at {place} on {date}. Water poured at {time} to test and it drained off fully.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Water flow test noted by site engineer"
+    }
+   ],
+   "terse": {
+    "remark": "Sunken patch at {place} raised on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Level checked on {date}"
+   },
+   "no_evidence": "Water stagnation problem on the footpath is solved permanently.",
+   "wrong_issue": "Leaking water supply pipe valve near {place} was tightened on {date}.",
+   "referred_away": "Since it is water logging, case is passed to the storm water office.",
+   "citizen_blamed": "Complainant was not present during visit. Closed.",
+   "contradicts": "The footpath at {place} is raised higher than required, so water cannot collect there, though moss was cleaned from the pool.",
+   "ambiguous": "Stagnant water swept out and moss scraped at {place} on {date}. Sunken level will be monitored."
+  },
+  {
+   "title": "Wheelchair ramp on footpath is broken",
+   "description": "The ramp to get on the footpath at {place} is broken with a big step now. My father uses a wheelchair and cannot go up. This is so for {days} days.",
+   "genuine": [
+    {
+     "remark": "Broken ramp at {place} recast in concrete with gentle slope and rough finish. Curing over and opened on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the new ramp with no step at the edge"
+    },
+    {
+     "remark": "Ramp at {place} rebuilt on {date} as per drawing {unit}; step removed and surface made flush with road level.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Ramp drawing and measurement entry {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Ramp at {place} recast, step gone, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Ramp has been repaired and is wheelchair friendly now.",
+   "wrong_issue": "Handrail paint work at the bus shelter near {place} was completed on {date}.",
+   "referred_away": "Forwarded to the Social Welfare office for accessibility matters.",
+   "citizen_blamed": "Family did not cooperate with our staff, therefore grievance is disposed.",
+   "contradicts": "Ramp repair at {place} is not needed as wheelchair users can easily climb the broken step.",
+   "ambiguous": "A temporary mortar patch was applied on the ramp at {place} on {date}. Slope to be checked later."
+  },
+  {
+   "title": "Broken manhole frame sticking out of walkway",
+   "description": "On the footpath at {place} the concrete around a utility chamber is broken and the iron frame sticks out. I tore my slipper on it. It is there for {days} days.",
+   "genuine": [
+    {
+     "remark": "Frame of chamber {unit} at {place} reset level with the footpath and surrounding concrete redone on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of flush chamber frame after concreting"
+    },
+    {
+     "remark": "Exposed iron edge at {place} fixed on {date}: frame re-bedded, concrete collar cast and cured, barricade removed at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor found no projecting edge on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Chamber frame at {place} reset flush {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Protruding frame issue attended and rectified. Kindly note.",
+   "wrong_issue": "A damaged signboard post at {place} was straightened on {date}.",
+   "referred_away": "Chamber may belong to a utility agency. Letter sent to their office.",
+   "citizen_blamed": "Complainant's number not reachable, so we are closing this.",
+   "contradicts": "Frame at {place} is fully buried under smooth concrete since before the complaint, and was also sticking out when seen.",
+   "ambiguous": "Sharp edge at {place} hammered down and marked with paint on {date}. Concrete work pending material."
+  },
+  {
+   "title": "Footpath blocked by heap of broken slabs",
+   "description": "Old broken footpath slabs are dumped in a heap at {place} and the walking surface below is also damaged. Nobody can pass. It has been {days} days.",
+   "genuine": [
+    {
+     "remark": "Heap of broken slabs removed from {place} and damaged surface below relaid with new tiles on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleared and retiled walkway"
+    },
+    {
+     "remark": "Debris lifted from {place} on {date} at {time}, two trips of tractor. Broken portion underneath concreted the next morning.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Vehicle trip sheet for debris removal"
+    }
+   ],
+   "terse": {
+    "remark": "Slabs cleared, path relaid at {place} {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Heap removed and footpath repaired. Matter is settled.",
+   "wrong_issue": "Stray cattle sitting near {place} were shifted by our staff on {date}.",
+   "referred_away": "This is a solid waste matter. Sent to sanitation office.",
+   "citizen_blamed": "Person did not pick up and did not help us locate the heap. Closed.",
+   "contradicts": "No slabs were found at {place}; the same heap was relaid as footpath and is in use.",
+   "ambiguous": "Heap at {place} removed on {date}. Condition of the surface below will be reviewed for repair."
+  },
+  {
+   "title": "Iron railing and footpath slab broken by vehicle",
+   "description": "A heavy vehicle climbed the footpath at {place} and cracked the slabs badly and bent the edge. Pieces are moving when stepped on, since {days} days.",
+   "genuine": [
+    {
+     "remark": "Cracked slabs at {place} broken out and recast on {date}. Bent edge angle cut and replaced by welder.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of recast slabs and new edge angle"
+    },
+    {
+     "remark": "Damaged slabs at {place} replaced with heavier precast slabs on {date}; no movement when checked at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Load check by walking and tapping, noted on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Cracked slabs at {place} replaced {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Vehicle damage to footpath is repaired now.",
+   "wrong_issue": "No parking board installed near {place} on {date} to stop vehicles.",
+   "referred_away": "Vehicle damage cases are for police. Complaint redirected to them.",
+   "citizen_blamed": "Complainant failed to give vehicle details, so complaint is closed.",
+   "contradicts": "Slabs at {place} were found uncracked and the cracks have been filled today.",
+   "ambiguous": "Loose pieces removed and cracks filled at {place} on {date}. Slab strength not yet tested."
+  },
+  {
+   "title": "Footpath tiles missing outside the market",
+   "description": "Many tiles are missing on the footpath at {place} near the market and there are holes with sharp stones. Shoppers are stumbling for {days} days.",
+   "genuine": [
+    {
+     "remark": "Missing tiles at {place} laid fresh on {date}, holes filled and compacted first. Sharp stones removed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of completed tiling near the market"
+    },
+    {
+     "remark": "Retiling at {place} done on {date} under work slip {unit}. Area was cordoned till {time} next day for setting.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work slip {unit} with tile quantity used"
+    }
+   ],
+   "terse": {
+    "remark": "Missing tiles at {place} laid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All missing tiles are fixed. Shoppers have no problem now.",
+   "wrong_issue": "Encroaching vendor carts at {place} were cleared on {date}.",
+   "referred_away": "Forwarded to the Market Committee office for their action.",
+   "citizen_blamed": "Complainant not interested in follow up as no reply received. Closed.",
+   "contradicts": "Tiles were never fitted at {place} and none are missing, the old ones have been put back.",
+   "ambiguous": "Tiles laid in front portion at {place} on {date}. Rest of the stretch under consideration."
+  },
+  {
+   "title": "Cracked concrete footpath with exposed steel rods",
+   "description": "The concrete footpath at {place} has broken and rusty rods are showing. A child got a cut on the leg. I have been noticing this for {days} days.",
+   "genuine": [
+    {
+     "remark": "Damaged concrete at {place} chipped off, exposed rods cut and covered, and the panel recast on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of recast panel with no rods visible"
+    },
+    {
+     "remark": "Rods at {place} covered on {date}: new concrete panel cast, barricaded for curing and opened on inspection at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Engineer noted smooth surface before opening"
+    }
+   ],
+   "terse": {
+    "remark": "Rods removed, panel recast at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The broken concrete and rods have been taken care of completely.",
+   "wrong_issue": "Streetlight pole {unit} with exposed wiring at {place} was insulated on {date}.",
+   "referred_away": "Since a child was injured, the case is sent to the Health office.",
+   "citizen_blamed": "Parents did not cooperate or share details, so the complaint stands closed.",
+   "contradicts": "The footpath at {place} is made only of soil, so there are no rods, and the rods have been painted.",
+   "ambiguous": "Rods bent inward and a thin cement layer applied at {place} on {date}."
+  }
+ ]
+}

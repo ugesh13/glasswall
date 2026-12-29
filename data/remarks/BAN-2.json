@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Hospital cashless claim pending after discharge",
+   "description": "My father was discharged from hospital near {place}, but the insurer has not settled the claim even after {days} days. The hospital is now asking us to pay the balance.",
+   "genuine": [
+    {
+     "remark": "Claim file {unit} checked with the insurer's desk; the pending discharge summary was received and the approved amount released to the hospital on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Settlement advice on claim file {unit}"
+    },
+    {
+     "remark": "We took up file {unit} with the claims manager on {date}. Payment to the hospital was authorised at {time} and the patient's family informed.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "File {unit}: hospital paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your hospital claim has been settled and the matter is now fully resolved. No further action is needed.",
+   "wrong_issue": "Your request for correction of the nominee's name in the policy record has been processed and the updated schedule has been issued.",
+   "referred_away": "Your grievance has been forwarded to the insurer's regional office for necessary action. This ticket is closed.",
+   "citizen_blamed": "Complainant did not respond to our calls and did not cooperate. Hence the complaint is closed.",
+   "contradicts": "The claim cannot be delayed because the patient has not yet been admitted to any hospital. Closed as premature.",
+   "ambiguous": "Claim file {unit} has been approved by the sanctioning officer and payment will reach the hospital shortly."
+  },
+  {
+   "title": "Motor accident claim stuck after surveyor visit",
+   "description": "My scooter was damaged in an accident and the surveyor inspected it at {place}. It has been {days} days and I have received neither payment nor any reason for the delay.",
+   "genuine": [
+    {
+     "remark": "Surveyor report for vehicle claim {unit} was found unsubmitted. It was obtained on {date} and the repair amount credited to the claimant the same week.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Surveyor report and payment advice, claim {unit}"
+    },
+    {
+     "remark": "Officer met the surveyor regarding the {place} inspection on {date}; assessment was filed and claim {unit} approved for payment at {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Claim {unit} amount credited on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The motor claim has been paid in full to your account. Grievance disposed.",
+   "wrong_issue": "Your premium receipt for renewal of the scooter policy has been re-issued as requested.",
+   "referred_away": "Matter pertains to the surveyor's office. Complaint transferred to them.",
+   "citizen_blamed": "Claimant is not reachable and seems not interested in pursuing. Closing the file.",
+   "contradicts": "No surveyor inspection was needed as your vehicle had no accident, so the claim stands settled.",
+   "ambiguous": "Surveyor has submitted the report for {place}. Claim is under final processing and should be cleared soon."
+  },
+  {
+   "title": "Crop insurance payout not received after flood",
+   "description": "Floods destroyed our paddy near {place} and we filed the crop insurance claim in time. {days} days have passed but no amount has come to my bank account.",
+   "genuine": [
+    {
+     "remark": "Field loss assessment for {place} was verified on {date}; your claim was added to the approved list and the payout sent to your bank account.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Loss assessment note for fields near {place}"
+    },
+    {
+     "remark": "Bank account mismatch in claim {unit} was corrected on {date} and the failed payout was re-sent. Bank confirmed credit at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bank credit confirmation for claim {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Loss verified at {place}; paid {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Field assessment note"
+   },
+   "no_evidence": "Crop insurance amount has already been credited. Issue resolved.",
+   "wrong_issue": "Your application for a fresh crop loan has been processed by the branch and the limit has been sanctioned.",
+   "referred_away": "Sent to the agriculture office for their remarks. Nothing further at our end.",
+   "citizen_blamed": "Farmer failed to cooperate with the department, so the request is closed.",
+   "contradicts": "Records show there is no crop loss as no claim was ever filed by you, hence payment is completed.",
+   "ambiguous": "Loss at {place} has been assessed. Payment is included in the next batch, subject to release of funds."
+  },
+  {
+   "title": "Life insurance death claim delayed for widow",
+   "description": "I submitted my husband's death claim with all papers at the {place} branch. Even after {days} days the policy amount has not been paid and nobody gives a clear answer.",
+   "genuine": [
+    {
+     "remark": "Death claim {unit} was held for nominee verification. Verification was done at {place} branch on {date} and the policy amount was transferred to the nominee.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Transfer advice for death claim {unit}"
+    },
+    {
+     "remark": "Branch officer collected the pending nominee signature on {date} at {time}; claim {unit} was approved and paid the same day with interest for delay.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Claim {unit} paid to nominee on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Death claim has been settled to the nominee. Please treat this as closed.",
+   "wrong_issue": "The address change request on your savings account has been updated at the branch.",
+   "referred_away": "Your complaint is forwarded to head office claims section.",
+   "citizen_blamed": "Nominee did not come forward or cooperate. Case closed.",
+   "contradicts": "The policyholder has confirmed to us on phone that he received the death claim amount.",
+   "ambiguous": "Documents for claim {unit} were verified on {date}. Matter is with the sanctioning authority."
+  },
+  {
+   "title": "Fire damage claim for small shop not settled",
+   "description": "A short circuit fire burnt stock in my shop at {place}. I gave the fire report and bills, yet the insurer has not settled my claim for {days} days.",
+   "genuine": [
+    {
+     "remark": "Stock bills for the shop at {place} were reconciled with the surveyor on {date}. Claim {unit} was approved and payment released.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Approval sheet and payment advice, claim {unit}"
+    },
+    {
+     "remark": "Our officer visited {place} on {date}, completed the pending stock verification and got the insurer to credit the assessed amount by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Stock verification note signed at the shop"
+    }
+   ],
+   "terse": {
+    "remark": "{place} stock checked, paid {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Shop visit note"
+   },
+   "no_evidence": "Your fire claim has been cleared and amount disbursed. Matter closed.",
+   "wrong_issue": "The request for a fire safety certificate for your shop has been noted and the certificate process explained.",
+   "referred_away": "Kindly approach the fire department. Complaint is being marked to them.",
+   "citizen_blamed": "Shop owner was not available, therefore claim grievance is closed.",
+   "contradicts": "Inspection shows there was never any shop at this address, and the shop owner has accepted full settlement.",
+   "ambiguous": "Officer visited {place} and noted the damage. Settlement is being worked out with the insurer."
+  },
+  {
+   "title": "Health reimbursement pending despite all bills",
+   "description": "I paid my surgery bills myself and submitted originals at the {place} office for reimbursement. It is {days} days now and the claim still shows under process.",
+   "genuine": [
+    {
+     "remark": "Reimbursement file {unit} was lying unscanned at {place} office. It was processed on {date} and the eligible amount credited to you.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment advice for file {unit}"
+    },
+    {
+     "remark": "Medical officer's opinion on file {unit} was obtained on {date}; claim passed and the amount sent to your account at {time}. Deductions are listed in the letter.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "File {unit} reimbursed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Reimbursement has been done. Kindly check your account.",
+   "wrong_issue": "Your new health card has been printed and dispatched to your address.",
+   "referred_away": "This is handled by the third party administrator. Forwarded to them for action.",
+   "citizen_blamed": "Complainant has not cooperated in the matter. No further action.",
+   "contradicts": "Claim is rejected as no bills were submitted, and the full bill amount has been paid to you.",
+   "ambiguous": "File {unit} has been processed with some deductions. Balance queries, if any, are being examined."
+  },
+  {
+   "title": "Claim held up over repeated document requests",
+   "description": "The {place} branch keeps asking me for the same documents again and again. My insurance claim has been pending for {days} days although I have acknowledgements.",
+   "genuine": [
+    {
+     "remark": "All documents for claim {unit} were traced at {place} branch on {date}. No fresh papers are needed; the claim was approved and paid.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Document checklist and payment advice, claim {unit}"
+    },
+    {
+     "remark": "Branch manager matched your acknowledgements with file {unit} on {date} at {time}, dropped the repeat request and released the claim amount.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Papers traced; {unit} paid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Documents issue sorted out and claim completed. Grievance resolved.",
+   "wrong_issue": "Staff have been counselled regarding the queue management and seating at the branch.",
+   "referred_away": "Please contact the branch concerned. Your complaint is sent back to them.",
+   "citizen_blamed": "Customer did not submit documents and is not responding. Closed.",
+   "contradicts": "You never visited our branch or submitted any paper, and your acknowledged documents have been processed in full.",
+   "ambiguous": "Documents for claim {unit} are now complete as per branch. Processing has started."
+  },
+  {
+   "title": "Cattle insurance claim unpaid after cow died",
+   "description": "My insured cow died at {place} and the vet certificate and ear tag were submitted. {days} days have gone and the claim amount is still not given to me.",
+   "genuine": [
+    {
+     "remark": "Ear tag {unit} was matched with the policy register on {date}, the vet certificate accepted and the claim amount credited to your account.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Policy register entry and credit advice for tag {unit}"
+    },
+    {
+     "remark": "Officer verified the death at {place} with the veterinary record on {date}; insurer issued payment order at {time} and you were handed a copy.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Verification note recorded at {place}"
+    }
+   ],
+   "terse": {
+    "remark": "Tag {unit} verified, paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Cattle claim is settled. Nothing is pending now.",
+   "wrong_issue": "Vaccination camp for cattle has been arranged in your village as requested.",
+   "referred_away": "Forwarded to the animal husbandry office. Closed from our side.",
+   "citizen_blamed": "Owner could not be contacted, so complaint is filed and closed.",
+   "contradicts": "Our team examined the cow and found it healthy, therefore the death claim has been paid.",
+   "ambiguous": "Ear tag {unit} is verified. There is a query on the vet certificate which is being looked into."
+  },
+  {
+   "title": "Travel baggage claim not decided for weeks",
+   "description": "I filed a travel insurance claim for lost baggage and gave copies at the {place} office. After {days} days there is no payment and no written decision.",
+   "genuine": [
+    {
+     "remark": "Carrier's loss report for claim {unit} was obtained on {date}. The claim was approved and payment made to your account.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Loss report and payment advice, claim {unit}"
+    },
+    {
+     "remark": "Claim {unit} was decided on {date}: part amount paid and a written reason for the balance handed over at {place} office.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Decision letter for claim {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Decision letter for {unit} given {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Baggage claim has been decided and paid. Closed.",
+   "wrong_issue": "Your travel policy dates were amended as per your request.",
+   "referred_away": "Please take this up with the airline. Transferred.",
+   "citizen_blamed": "Passenger did not cooperate with us. Hence closed.",
+   "contradicts": "Your baggage was never lost or reported, so the lost baggage amount has been paid.",
+   "ambiguous": "We have written to the carrier about claim {unit} on {date} and await their reply."
+  },
+  {
+   "title": "Maturity of insured savings policy not paid",
+   "description": "My endowment policy matured and I gave the original bond at {place} branch. Even after {days} days the maturity claim amount has not been credited.",
+   "genuine": [
+    {
+     "remark": "Original bond for policy {unit} was located at {place} branch and sent for payment on {date}. Maturity amount with delay interest is credited.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Credit advice for policy {unit}"
+    },
+    {
+     "remark": "Wrong bank code on policy {unit} was corrected on {date}; the maturity amount was re-released at {time} and credit confirmed.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Policy {unit} maturity paid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Maturity amount is credited and your complaint stands resolved.",
+   "wrong_issue": "A duplicate premium paid certificate for income tax purpose has been issued.",
+   "referred_away": "Sent to divisional office for doing the needful.",
+   "citizen_blamed": "Policyholder not reachable. Complaint closed.",
+   "contradicts": "Your policy has not yet started, and so its maturity amount was already paid last year.",
+   "ambiguous": "Bond for policy {unit} received at branch. Payment has been initiated as per system."
+  },
+  {
+   "title": "Accident cover claim for injured worker stalled",
+   "description": "I was injured at work and filed a personal accident claim through the office at {place}. It has been {days} days without settlement and I cannot work.",
+   "genuine": [
+    {
+     "remark": "Disability certificate on claim {unit} was verified on {date} and the accident benefit released to your account.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Benefit payment advice, claim {unit}"
+    },
+    {
+     "remark": "We obtained the pending employer statement on {date}, placed claim {unit} before the committee and payment was approved and made by {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Claim {unit} benefit released {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your accident claim was looked into and the money has been given. Resolved.",
+   "wrong_issue": "Complaint regarding your pending wages has been noted and the employer advised.",
+   "referred_away": "Labour office may be approached. Forwarding the complaint.",
+   "citizen_blamed": "Applicant is uncooperative and did not attend. Closing.",
+   "contradicts": "Medical records show no accident or claim from you, and the accident benefit has been duly settled.",
+   "ambiguous": "Committee has considered claim {unit}. Outcome will be communicated after minutes are signed."
+  },
+  {
+   "title": "House damage claim after wall collapse pending",
+   "description": "Heavy rain brought down a wall of our insured house at {place}. We informed the insurer at once, but {days} days later the claim is still not settled.",
+   "genuine": [
+    {
+     "remark": "Engineer inspected the damaged wall at {place} on {date}; the assessed amount was approved and credited under claim {unit}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Inspection photos of the damaged wall at {place}"
+    },
+    {
+     "remark": "Delayed assessment for claim {unit} was completed on {date} and the insurer paid the amount. Payment letter given to the family at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment letter for claim {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Wall assessed; {unit} paid {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Engineer's site note"
+   },
+   "no_evidence": "House damage claim is settled now. The issue is solved.",
+   "wrong_issue": "The blocked drain near your house has been cleared to stop rainwater collecting.",
+   "referred_away": "Matter forwarded to the revenue office for relief. Closed here.",
+   "citizen_blamed": "House was locked and family did not cooperate. Complaint closed.",
+   "contradicts": "The wall is standing intact and was never damaged, so your repair claim has been paid.",
+   "ambiguous": "Engineer has visited {place}. Estimate appears higher than assessment, and settlement is being discussed."
+  }
+ ]
+}

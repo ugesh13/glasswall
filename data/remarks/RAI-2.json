@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Overflowing toilet in sleeper coach",
+   "description": "I boarded at {place} and the toilet near my berth is overflowing, with dirty water coming into the aisle. This has been so on this train for {days} days, my co-passenger says.",
+   "genuine": [
+    {
+     "remark": "Cleaning staff attended coach {unit} at {place} on {date} at {time}, cleared the blocked toilet pan, mopped the aisle and disinfected the area.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's note of toilet clearing in coach {unit}, signed on {date}."
+    },
+    {
+     "remark": "Blocked discharge pipe of coach {unit} toilet was opened at {place} on {date}. Flush tested thrice and aisle washed before departure.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the cleared toilet and dry aisle, coach {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Toilet unblocked, coach {unit}, {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The overflowing toilet has been fully repaired and the coach is now clean. No further action is required.",
+   "wrong_issue": "The faulty charging socket near the berth has been replaced and tested by the electrical staff.",
+   "referred_away": "Your grievance regarding the toilet is forwarded to the mechanical section for necessary action at their end.",
+   "citizen_blamed": "Complainant did not respond and could not be reached. Complaint is closed for lack of cooperation.",
+   "contradicts": "Checked the coach and found it has no toilet fitted, so there can be no overflow. Closed.",
+   "ambiguous": "Housekeeping was informed and toilet in coach {unit} was attended. Staff say it is working now."
+  },
+  {
+   "title": "Cockroaches crawling around berths and food tray",
+   "description": "Many cockroaches are coming out from under the seats in my coach and climbing on our food. We got on at {place}. I have travelled this route for {days} days and every time it is same.",
+   "genuine": [
+    {
+     "remark": "Pest control gel and spray treatment done in coach {unit} at {place} on {date}, covering berth joints, under-seat gaps and pantry corner.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Pest control job card for coach {unit} dated {date}."
+    },
+    {
+     "remark": "Coach {unit} was taken for intensive cleaning at {place} on {date}; food waste removed from under berths and anti-cockroach gel applied.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Depot inspection entry at {time} on {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Pest spray done in coach {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Pest control has been carried out and there are no more cockroaches in the coach.",
+   "wrong_issue": "Torn berth cover reported in the coach has been stitched and put back.",
+   "referred_away": "Matter is sent to the pest control contract cell. Kindly await their reply.",
+   "citizen_blamed": "Passengers themselves drop food in the coach, hence cockroaches come. Complaint closed.",
+   "contradicts": "Pest treatment was completed on {date}, though the coach has not yet come to the depot since before the complaint.",
+   "ambiguous": "Spraying was done at {place} as per contractor. Some cockroaches may still appear for a few days."
+  },
+  {
+   "title": "Garbage and food packets not cleared from coach",
+   "description": "Plates, tea cups and food packets are lying all over the floor since we left {place}. Nobody has come to sweep. My family faced this for {days} days in a row on this train.",
+   "genuine": [
+    {
+     "remark": "On-board sweeper was sent to coach {unit} at {place} at {time} on {date}; two bags of waste removed and floor mopped.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of swept floor in coach {unit} taken at {time}."
+    },
+    {
+     "remark": "Missed sweeping round in coach {unit} confirmed. Waste cleared at {place} on {date} and an extra round added after meal service.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Coach attendant's round sheet for {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Coach {unit} swept, waste bagged at {place}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All garbage has been removed and regular sweeping is now being done properly.",
+   "wrong_issue": "Catering vendor has been warned about overcharging for tea and meals.",
+   "referred_away": "Forwarded to the on-board housekeeping contractor. This office has no further role.",
+   "citizen_blamed": "Passenger was not cooperative and did not give details. Hence closed.",
+   "contradicts": "No food or tea is carried or eaten on any train, so no such waste is possible. Closed.",
+   "ambiguous": "Sweeper reports that coach {unit} was cleaned once after your complaint. Litter may have gathered again."
+  },
+  {
+   "title": "Foul urine smell near coach doors and vestibule",
+   "description": "There is a very strong urine smell near the door and vestibule, we cannot sit at our seats. Train was at {place} when I complained. The smell is there for {days} days as per other regulars.",
+   "genuine": [
+    {
+     "remark": "Vestibule and door area of coach {unit} washed with disinfectant at {place} on {date}; leaking toilet outlet causing the smell was sealed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Depot fitter's note on outlet sealing, coach {unit}."
+    },
+    {
+     "remark": "Jet cleaning of vestibule, doorway and drain holes of coach {unit} done at {place} on {date} at {time}, followed by deodoriser.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of washed vestibule, coach {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Vestibule of coach {unit} disinfected on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Bad smell issue is resolved. The area is fresh now.",
+   "wrong_issue": "The jammed coach door latch has been oiled and now closes smoothly.",
+   "referred_away": "Your complaint has been passed to the depot officer for consideration.",
+   "citizen_blamed": "Smell is due to passengers' own misuse of the toilet. Nothing to be done from our side.",
+   "contradicts": "Staff found the coach has no doors or vestibule, therefore no smell exists there.",
+   "ambiguous": "Deodoriser was sprayed near the door of coach {unit}. Source of smell is still being checked."
+  },
+  {
+   "title": "Dirty, stained bedroll and linen in AC coach",
+   "description": "The bedsheet and pillow cover given to me are stained and smell bad, and the blanket has hair on it. I got this at {place}. Same complaint from me {days} days ago also.",
+   "genuine": [
+    {
+     "remark": "Soiled linen in coach {unit} was replaced with a sealed fresh set at {place} on {date}; the stained lot was returned to laundry as rejected.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Linen rejection slip for coach {unit} dated {date}."
+    },
+    {
+     "remark": "Attendant issued you a new bedsheet, pillow cover and blanket at {time} on {date} at {place}. Remaining packets in coach {unit} were checked.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Linen check entry by coach supervisor."
+    }
+   ],
+   "terse": {
+    "remark": "Fresh bedroll given at {place}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Linen has been changed and quality is now maintained.",
+   "wrong_issue": "AC temperature in the coach was adjusted as per passenger comfort.",
+   "referred_away": "Forwarded to the laundry unit for their information.",
+   "citizen_blamed": "Passenger ought to have refused the bedroll at the time of issue. No action needed now.",
+   "contradicts": "No linen was ever supplied in this coach, so your sheet could not have been stained. Closed.",
+   "ambiguous": "Laundry contractor has been cautioned about stained linen. A replacement was offered as per attendant."
+  },
+  {
+   "title": "Washbasin choked and full of stagnant dirty water",
+   "description": "The washbasin outside the toilet is choked with rice and paan, full of dirty water that spills when train moves. Noticed from {place}. My relative says it is like this since {days} days.",
+   "genuine": [
+    {
+     "remark": "Choke in washbasin drain of coach {unit} cleared at {place} on {date}; basin scrubbed and a new strainer fitted.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of drained basin with new strainer."
+    },
+    {
+     "remark": "Plumbing staff rodded the basin pipe of coach {unit} at {time} on {date} at {place}; water now drains freely on test.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Fitter's test entry for coach {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Basin choke cleared, coach {unit}, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Entry in depot register."
+   },
+   "no_evidence": "Washbasin is cleared and working fine now.",
+   "wrong_issue": "Water tank of the coach has been refilled so taps have supply.",
+   "referred_away": "Sent to the carriage and wagon section for needful.",
+   "citizen_blamed": "Complainant's berth could not be found as they did not cooperate. Closed.",
+   "contradicts": "Basin was found dry and unused since the coach has no drain pipe to choke, so no water collected.",
+   "ambiguous": "Standing water was removed from the basin in coach {unit}. Drain pipe may need depot attention."
+  },
+  {
+   "title": "Rats seen running under seats at night",
+   "description": "At night I saw rats running under the lower berth and they bit into our bag. It happened after we crossed {place}. Vendor told me rats are in this rake since {days} days.",
+   "genuine": [
+    {
+     "remark": "Rodent traps and glue boards placed in coach {unit} at {place} on {date}; gap near the vestibule floor, used by rats, was closed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Depot note on trap placement and gap sealing."
+    },
+    {
+     "remark": "Coach {unit} underwent rodent control at {place} on {date}. Food waste under berths cleared and two entry holes plugged with steel mesh.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of meshed holes in coach {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Rat traps set in coach {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Rodent problem has been eliminated from the train completely.",
+   "wrong_issue": "Reading light above the lower berth has been replaced for night use.",
+   "referred_away": "Case referred to the health inspector's office. Closed here.",
+   "citizen_blamed": "Passenger kept eatables in bag which attracted rats. Complaint is therefore closed.",
+   "contradicts": "Traps were checked on {date} and rats removed, though no traps have been placed in this coach so far.",
+   "ambiguous": "Traps were put in coach {unit}. No rat was caught, so it is presumed they have gone."
+  },
+  {
+   "title": "Vomit on seat and floor left uncleaned",
+   "description": "Some passenger vomited on the seat and floor next to mine and it is not cleaned even after telling the attendant at {place}. I have been unwell travelling in such coaches for {days} days.",
+   "genuine": [
+    {
+     "remark": "Cleaner reached coach {unit} at {place} at {time} on {date}, washed the floor and seat with disinfectant and shifted you till the seat dried.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's attendance entry for coach {unit}."
+    },
+    {
+     "remark": "Affected seat cover in coach {unit} removed and replaced at {place} on {date}; floor disinfected. Delay by attendant taken up in writing.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written memo to attendant dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Seat and floor washed at {place}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The area was cleaned promptly and the passenger was satisfied.",
+   "wrong_issue": "Medical first aid box of the coach has been restocked.",
+   "referred_away": "Kindly approach the station office at your destination for this matter.",
+   "citizen_blamed": "Passenger could not be contacted, so it is presumed there is no grievance. Closed.",
+   "contradicts": "Seat was cleaned before the passenger vomited, hence nothing was found. Closed.",
+   "ambiguous": "Attendant says he wiped the area in coach {unit} with a cloth. Disinfectant use is not recorded."
+  },
+  {
+   "title": "Windows and seats covered in thick dust",
+   "description": "Seats, window glass and fan of my coach are full of black dust and our clothes got dirty. Train started from {place} like this. I have seen it unwashed for {days} days.",
+   "genuine": [
+    {
+     "remark": "Coach {unit} given full wash and interior dusting at {place} on {date}, including window glass, sills, fans and seat covers.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Washing line job card for coach {unit}."
+    },
+    {
+     "remark": "Missed primary cleaning of coach {unit} confirmed. Seats vacuumed and windows wiped at {place} at {time} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of cleaned seats and windows."
+    }
+   ],
+   "terse": {
+    "remark": "Coach {unit} washed and dusted on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Coach has been thoroughly washed and dusted.",
+   "wrong_issue": "Broken window shutter has been repaired and now slides up and down.",
+   "referred_away": "Forwarded to originating depot. They may take action as deemed fit.",
+   "citizen_blamed": "Passenger opened the window and let dust in. Closed accordingly.",
+   "contradicts": "The coach has sealed windows and no seats, so dust on them is not possible.",
+   "ambiguous": "Coach {unit} is scheduled for deep cleaning at {place} and was lightly dusted meanwhile."
+  },
+  {
+   "title": "Paan and gutka stains all over coach walls",
+   "description": "The walls near the door and toilet are red with paan spit and it looks very filthy. I saw this while boarding at {place}. These stains are there since {days} days at least.",
+   "genuine": [
+    {
+     "remark": "Paan stains on walls of coach {unit} removed with cleaning agent at {place} on {date}; door corner and toilet entry washed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of walls after cleaning, coach {unit}."
+    },
+    {
+     "remark": "Wall panels of coach {unit} scrubbed at {place} on {date}; faint marks remaining on one panel are marked for repainting at depot.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Depot note listing the panel for repainting."
+    }
+   ],
+   "terse": {
+    "remark": "Paan stains scrubbed, coach {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Stains have been removed and walls are clean now.",
+   "wrong_issue": "Old advertisement stickers on the coach exterior have been peeled off.",
+   "referred_away": "Matter is transferred to the security staff who deal with spitting.",
+   "citizen_blamed": "Public only spits in coaches. Department cannot be held responsible. Closed.",
+   "contradicts": "Walls were freshly painted last night at {place} while the train was running far away from there.",
+   "ambiguous": "A warning notice against spitting was put up and walls of coach {unit} were partly wiped."
+  },
+  {
+   "title": "Dustbins overflowing and no liners in coach",
+   "description": "Both dustbins in the coach are overflowing and have no liners, waste is falling near our feet. Please see, we are past {place}. I travel daily and it is like this for {days} days.",
+   "genuine": [
+    {
+     "remark": "Both bins of coach {unit} emptied, washed and fitted with liners at {place} on {date} at {time}. Fallen waste swept up.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of lined bins in coach {unit}."
+    },
+    {
+     "remark": "Liner stock was short on board. Supplied at {place} on {date}; bins in coach {unit} emptied and attendant told to check after meals.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stores issue slip for bin liners dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Bins emptied and lined at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Dustbins are being emptied regularly now and issue is sorted.",
+   "wrong_issue": "Missing mug chain in the toilet has been fixed.",
+   "referred_away": "Please note your complaint is forwarded to the commercial branch.",
+   "citizen_blamed": "Passengers put oversized waste in bins and did not cooperate with staff. Closed.",
+   "contradicts": "Bins were found empty because this coach has never been provided with any dustbin.",
+   "ambiguous": "Bins in coach {unit} were emptied at {place}. Liners will be provided subject to stock."
+  },
+  {
+   "title": "Coach not cleaned before departure from start point",
+   "description": "My reserved coach came to the platform at {place} with old litter, wet floor and dirty toilets, clearly not cleaned at all. My last trip {days} days back was exactly same.",
+   "genuine": [
+    {
+     "remark": "Washing line record shows coach {unit} was skipped on {date}. It was cleaned at {place} at {time} and the contractor's penalty entry made.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Penalty entry against cleaning contract dated {date}."
+    },
+    {
+     "remark": "On-board team cleaned toilets, mopped the floor and removed old litter in coach {unit} at {place} on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Train supervisor's note for coach {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Coach {unit} cleaned at {place}, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Supervisor's entry."
+   },
+   "no_evidence": "Proper cleaning before departure has been ensured and the problem is solved.",
+   "wrong_issue": "Reservation chart display on the coach has been corrected.",
+   "referred_away": "Forwarded to the depot in-charge. Grievance disposed from this end.",
+   "citizen_blamed": "Passenger did not pick up the phone. Closed.",
+   "contradicts": "Coach was cleaned at the washing line on {date}, but records show it did not enter the line that day.",
+   "ambiguous": "Contractor states coach {unit} was cleaned before departure but the signed checklist is not yet received."
+  }
+ ]
+}

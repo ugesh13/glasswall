@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Minimum balance penalty charged though balance was maintained",
+   "description": "My account at {place} was charged a minimum balance penalty although I kept more than the required amount all month. I complained {days} days ago and the money is still not back.",
+   "genuine": [
+    {
+     "remark": "Checked the daily balance for your account at {place}; it never fell below the limit. Penalty of the month reversed and credited on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Account statement showing reversal credit entry"
+    },
+    {
+     "remark": "Penalty was wrongly applied due to an old account type in the system at {place}. Account type corrected and amount refunded on {date} at {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Penalty reversed at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your minimum balance penalty has been refunded and the matter is fully resolved.",
+   "wrong_issue": "New cheque book has been issued and sent to your registered address as requested.",
+   "referred_away": "Your complaint about the penalty has been forwarded to the head office section for necessary action.",
+   "citizen_blamed": "Complainant did not respond or cooperate with our staff, hence the complaint is closed.",
+   "contradicts": "No penalty was ever debited from your account, and the same penalty has now been refunded in full.",
+   "ambiguous": "Branch at {place} reviewed the balance and says the penalty will be adjusted in the coming cycle."
+  },
+  {
+   "title": "SMS alert fee deducted without any request for the service",
+   "description": "I never asked for SMS alerts, yet my branch at {place} is deducting a fee for them. It has been {days} days since I gave a written request to stop it and refund the amount.",
+   "genuine": [
+    {
+     "remark": "SMS alert service deactivated on {date} and all fees deducted without your consent credited back to your account at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Service deactivation record and credit entry"
+    },
+    {
+     "remark": "No signed consent for SMS alerts found at {place}. Fee stopped from {date} and earlier deductions reversed the same day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Branch officer checked account opening form, no tick for alerts"
+    }
+   ],
+   "terse": {
+    "remark": "SMS fee stopped and refunded on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "SMS charges have been stopped and refunded. Kindly treat the grievance as closed.",
+   "wrong_issue": "Your mobile number has been updated for net banking login as per your request.",
+   "referred_away": "The matter is sent to the digital services cell. They will look into it.",
+   "citizen_blamed": "We tried to reach you but you were not available. Closing the complaint.",
+   "contradicts": "You yourself have never had an account with SMS facility or any deduction, so the refund of alert fee is done.",
+   "ambiguous": "SMS service has been switched off from {date}. Refund of earlier charges is as per bank rules."
+  },
+  {
+   "title": "Annual debit card fee charged for a card never received",
+   "description": "An annual fee for a debit card was cut from my account at {place}, but I never received any card. I have been following up for {days} days without a proper answer.",
+   "genuine": [
+    {
+     "remark": "Card dispatch record shows the card was returned undelivered. Card cancelled and annual fee credited back on {date} at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Courier return entry and reversal voucher"
+    },
+    {
+     "remark": "Verified at {place} that no card was handed over to you. Fee reversed on {date} and the unissued card blocked so no further fee arises.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Card fee reversed, card blocked on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The card fee issue has been sorted out and the amount returned to you.",
+   "wrong_issue": "The faulty ATM near your branch has been repaired and is now dispensing cash.",
+   "referred_away": "Forwarded to the card department for their information and needful.",
+   "citizen_blamed": "Customer did not come to collect the card, so charges are valid and case is closed.",
+   "contradicts": "You have been using the card regularly since issue, though records confirm it was never dispatched; fee refunded.",
+   "ambiguous": "Card was dispatched as per our record, but fee has been kept on hold till delivery is confirmed."
+  },
+  {
+   "title": "Same loan instalment bounce charge debited twice",
+   "description": "My loan account at {place} shows two bounce charges for a single missed instalment. I pointed this out {days} days ago but the extra charge has not been reversed.",
+   "genuine": [
+    {
+     "remark": "Two bounce charges found for one instalment in loan file {unit}. The duplicate was reversed on {date} and the revised statement kept at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised loan statement for file under reference"
+    },
+    {
+     "remark": "System posted the bounce charge twice on the same day. Duplicate entry in loan {unit} cancelled on {date} at {time}; penal interest on it also removed.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Duplicate charge on loan {unit} reversed {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Extra bounce charge has already been reversed. Nothing is pending now.",
+   "wrong_issue": "Your request for change of instalment date has been noted and updated.",
+   "referred_away": "Your loan complaint is transferred to the recovery section for further handling.",
+   "citizen_blamed": "Instalment bounced because you did not keep funds, so complaint is closed without further action.",
+   "contradicts": "Only one charge was ever posted, so the second of the two charges has been refunded.",
+   "ambiguous": "We have reversed one charge in loan {unit} provisionally, subject to audit confirmation."
+  },
+  {
+   "title": "Cash withdrawal fee levied within the free limit",
+   "description": "I was charged for ATM withdrawals at {place} even though I had not crossed the free limit for the month. The complaint is pending for {days} days.",
+   "genuine": [
+    {
+     "remark": "ATM log for {place} shows only the free number of withdrawals. Declined attempts were wrongly counted. Fees credited back on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "ATM transaction log for the month"
+    },
+    {
+     "remark": "Recounted your withdrawals: failed transactions had been included. Charges reversed on {date} and counting setting reported for correction.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "ATM fees refunded on {date} after log check.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The withdrawal charges have been corrected and refunded to the customer.",
+   "wrong_issue": "Cash has been refilled in the ATM at {place} and it is working normally.",
+   "referred_away": "Sent to the ATM network team. Please await their reply.",
+   "citizen_blamed": "Customer not cooperating in the enquiry. Complaint disposed.",
+   "contradicts": "You made no ATM withdrawals at all this month, so the fee on your free withdrawals has been reversed.",
+   "ambiguous": "Charges appear to include one failed transaction; that one fee is refunded, others seem correct."
+  },
+  {
+   "title": "Locker rent charged after the locker was surrendered",
+   "description": "I surrendered my locker at {place} and returned the key, but rent has still been debited from my account. It is {days} days since I complained.",
+   "genuine": [
+    {
+     "remark": "Surrender register at {place} confirms locker {unit} was closed before the rent date. Rent refunded on {date} and locker marked vacant.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Surrender register entry and refund voucher"
+    },
+    {
+     "remark": "Locker {unit} was not closed in the system although key was returned. Closure entered and rent credited back on {date} at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Officer verified locker empty and key in branch stock"
+    }
+   ],
+   "terse": {
+    "remark": "Locker {unit} closed, rent refunded {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Locker rent has been returned and your locker record is corrected.",
+   "wrong_issue": "The jammed lock of your locker has been repaired by the technician.",
+   "referred_away": "Request passed to the regional office for decision on locker rent.",
+   "citizen_blamed": "You did not attend the branch, so the rent stands and the case is closed.",
+   "contradicts": "Your locker is still in your regular use with the key returned by you, and surrender rent has been refunded.",
+   "ambiguous": "Locker closure is now recorded. Rent for the part period may be retained as per agreement."
+  },
+  {
+   "title": "Insurance premium auto-debited without my consent",
+   "description": "A premium for an insurance cover I never agreed to was debited from my savings account at {place}. I asked for a refund {days} days back.",
+   "genuine": [
+    {
+     "remark": "No consent form found at {place} for the cover. Policy cancelled, auto-debit removed and premium credited to your account on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Cancellation letter and credit entry"
+    },
+    {
+     "remark": "Branch could not produce your signed mandate. Full premium refunded on {date} and debit instruction deleted at {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Premium refunded, auto-debit removed {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Unwanted insurance premium has been refunded to you. Grievance resolved.",
+   "wrong_issue": "Your vehicle insurance claim papers have been received and are under scrutiny.",
+   "referred_away": "The insurer is the concerned party. Complaint is forwarded to them.",
+   "citizen_blamed": "Complainant could not be contacted, therefore no further action is possible.",
+   "contradicts": "Premium was never debited from your account, and hence the debited premium is returned.",
+   "ambiguous": "Auto-debit has been stopped. Refund request is sent with our recommendation and is likely to be approved."
+  },
+  {
+   "title": "Charge for account statement that was never requested",
+   "description": "My passbook shows a duplicate statement fee from {place}, but I never asked for any statement. I raised this {days} days ago.",
+   "genuine": [
+    {
+     "remark": "No statement request slip exists at {place}. Entry was posted to the wrong account; fee credited back to you on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reversal voucher and request register check"
+    },
+    {
+     "remark": "The statement fee was keyed in against your account by mistake at {place}. Reversed on {date} at {time} and counter staff informed.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Wrong statement fee reversed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The statement fee matter has been rectified at our end.",
+   "wrong_issue": "Your passbook printing problem is solved and the printer has been replaced.",
+   "referred_away": "Marked to the accounts section for examination.",
+   "citizen_blamed": "Customer failed to bring the passbook, so the complaint is treated as closed.",
+   "contradicts": "The statement was collected by you though you never visited or requested it; the fee is therefore waived.",
+   "ambiguous": "Fee has been reversed as a goodwill gesture, though the request register for that day is not traceable."
+  },
+  {
+   "title": "Account closure charge taken despite long-held account",
+   "description": "On closing my old account at {place}, a closure charge was deducted although the account was many years old. No refund even after {days} days.",
+   "genuine": [
+    {
+     "remark": "Account was older than the period for which closure charge applies. Charge paid to you by transfer on {date} from {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Transfer advice and account opening date record"
+    },
+    {
+     "remark": "Verified opening date in old ledger at {place}. Closure charge was not due and has been sent to your other account on {date}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Closure charge paid back on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Closure charges are refunded. Complaint is settled.",
+   "wrong_issue": "Your new account has been opened and the welcome kit is ready.",
+   "referred_away": "Since the account is closed, the matter is referred to the zonal team.",
+   "citizen_blamed": "You did not share details when asked, hence closed.",
+   "contradicts": "Your account is still open and active, so the closure charge deducted on closing has been refunded.",
+   "ambiguous": "Opening record is partly legible; charge will be refunded if the old date is confirmed."
+  },
+  {
+   "title": "Extra processing fee on gold loan beyond quoted amount",
+   "description": "For my gold loan at {place} I was told one processing fee, but a much higher amount was deducted. I have waited {days} days for the difference.",
+   "genuine": [
+    {
+     "remark": "Sanction letter for loan {unit} shows the lower fee. Excess amount credited to your account on {date} from {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sanction letter and credit entry for difference"
+    },
+    {
+     "remark": "Old fee rate was applied to loan {unit} in error. Difference including tax refunded on {date}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Excess fee on loan {unit} refunded {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Excess processing fee has been returned. No further issue remains.",
+   "wrong_issue": "Purity of your pledged gold was rechecked and the valuation slip is updated.",
+   "referred_away": "Forwarded to the loan processing centre for necessary action.",
+   "citizen_blamed": "Borrower did not cooperate, so fee is taken as accepted.",
+   "contradicts": "The fee deducted was lower than quoted, so the excess over the quoted fee has been refunded.",
+   "ambiguous": "Difference partly refunded for loan {unit}; balance is stated to be tax and documentation charges."
+  },
+  {
+   "title": "Charge debited for a failed online fund transfer",
+   "description": "My transfer from {place} branch account failed, but the bank still kept a service charge on it. It is {days} days and the charge is not returned.",
+   "genuine": [
+    {
+     "remark": "Transfer reference checked: payment failed and was returned, but fee was not. Fee credited on {date} at {time} to your account at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Transaction trail showing failure and fee credit"
+    },
+    {
+     "remark": "Service charge on the failed transfer reversed on {date}. Your statement at {place} now shows both principal and fee returned.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Failed transfer fee credited {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your failed transaction charge has been reversed successfully.",
+   "wrong_issue": "Daily transfer limit on your net banking has been increased.",
+   "referred_away": "Kindly note the case is sent to the payment operations unit.",
+   "citizen_blamed": "No reply from the customer side. Closing.",
+   "contradicts": "The transfer went through successfully and failed, so the charge on it is returned.",
+   "ambiguous": "Fee reversal has been initiated; credit should reflect in a few working days."
+  },
+  {
+   "title": "Non-home branch cash deposit fee wrongly applied",
+   "description": "I deposited cash at my own home branch, {place}, yet was charged the fee meant for other branches. Pending for {days} days.",
+   "genuine": [
+    {
+     "remark": "Your home branch code was outdated after a transfer. Code corrected to {place} and deposit fee refunded on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Deposit slip and corrected branch mapping record"
+    },
+    {
+     "remark": "Deposit slip confirms the cash was given at your home counter at {place}. Fee reversed on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Officer matched slip with counter scroll"
+    }
+   ],
+   "terse": {
+    "remark": "Deposit fee reversed, branch code fixed.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The deposit charge has been refunded and will not happen again.",
+   "wrong_issue": "The cash counting machine at the counter has been serviced.",
+   "referred_away": "Your grievance is forwarded to the other branch for comments.",
+   "citizen_blamed": "Complainant did not produce the slip and is not reachable, so closed.",
+   "contradicts": "You have never deposited any cash with us, and the fee on your deposit has been refunded.",
+   "ambiguous": "Fee refunded for this deposit; branch mapping is being looked into and may need your form."
+  }
+ ]
+}

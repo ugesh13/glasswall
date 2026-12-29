@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Ceiling fan not working in the waiting hall",
+   "description": "I wait daily at {place} and the ceiling fan above the benches has not moved for {days} days. Elderly passengers sit sweating and fanning themselves with newspapers.",
+   "genuine": [
+    {
+     "remark": "Electrician replaced the burnt capacitor of fan no. {unit} at {place} on {date}. Fan was run for half an hour and found working at all speeds.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Electrical section test entry for fan {unit}, dated {date}"
+    },
+    {
+     "remark": "Fan at {place} had a jammed bearing. It was taken down and a spare fan fitted on {date} at {time}. Old motor sent for repair.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the spare fan fitted and running"
+    }
+   ],
+   "terse": {
+    "remark": "Fan {unit} capacitor changed on {date}, running.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The fan in the waiting hall has been repaired and is now working properly. Complaint closed.",
+   "wrong_issue": "Tube lights on the foot overbridge were replaced and the switch board cover was fixed. Lighting is now adequate.",
+   "referred_away": "Your grievance regarding the fan is forwarded to the electrical section for necessary action at their end. Closed here.",
+   "citizen_blamed": "Passenger could not be contacted to show which fan is faulty, hence the complaint is closed.",
+   "contradicts": "Checked the site: there has never been any ceiling fan or fan point in this waiting hall, and the existing fan is working fine.",
+   "ambiguous": "Electrician attended {place} on {date} and tightened the connections. Fan may stop again as the motor is old."
+  },
+  {
+   "title": "Drinking water tap broken and leaking",
+   "description": "The drinking water tap at {place} is broken and water has been gushing out for {days} days. The floor is slippery and there is no proper way to fill a bottle.",
+   "genuine": [
+    {
+     "remark": "Plumber fitted a new push-type tap at {place} on {date} at {time}. Leak stopped and the floor around the booth was mopped dry.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new tap with dry floor below"
+    },
+    {
+     "remark": "Broken tap and cracked elbow joint of water booth {unit} were replaced on {date}. Flow checked and no leakage seen.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Plumbing inspection entry for booth {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "New tap fitted at booth {unit} on {date}. No leak.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Water tap problem has been solved. There is no leakage now.",
+   "wrong_issue": "The drain near the platform end was desilted and bleaching powder was sprinkled to remove the bad smell.",
+   "referred_away": "Matter has been passed on to the works office. Passenger may follow up with them.",
+   "citizen_blamed": "Complainant did not come to the station office to explain the problem. No further action.",
+   "contradicts": "Water supply point at this spot was removed last year, so there is no tap. Tap has been checked and is in order.",
+   "ambiguous": "Valve below the booth at {place} was shut on {date} to stop the leak. New tap will be fitted when stock arrives."
+  },
+  {
+   "title": "Broken bench on the platform with sharp edges",
+   "description": "A steel bench at {place} is broken, with one leg gone and sharp edges sticking out. It has been like this for {days} days and my saree got torn on it.",
+   "genuine": [
+    {
+     "remark": "Damaged bench no. {unit} at {place} was removed on {date} and a new three-seater bench was bolted to the floor the same day.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the new bench fixed in position"
+    },
+    {
+     "remark": "Welder fixed a new leg and ground down the sharp edges of the bench at {place} on {date} by {time}. Checked for shaking.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Works inspection note on bench repair, {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Bench {unit} welded and edges smoothed, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Bench has been repaired as requested. Passengers are using it without any issue.",
+   "wrong_issue": "All platform benches were washed and the litter around them was cleared by the cleaning staff.",
+   "referred_away": "Forwarded to the stores office regarding procurement of benches. This ticket stands disposed.",
+   "citizen_blamed": "Passenger did not cooperate in identifying the bench, so the case is closed.",
+   "contradicts": "The bench is of solid concrete with no legs or metal parts. The broken leg has been welded.",
+   "ambiguous": "Broken bench at {place} has been cordoned off with tape on {date}. Replacement is proposed."
+  },
+  {
+   "title": "Passenger lift stuck and out of order",
+   "description": "The lift at {place} has been out of order for {days} days. My father uses a wheelchair and we had to ask strangers to carry him up the stairs to catch our train.",
+   "genuine": [
+    {
+     "remark": "Lift {unit} at {place}: faulty door sensor replaced on {date}. Five trial runs with load done and lift opened for passengers at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Lift maintenance log entry for unit {unit}"
+    },
+    {
+     "remark": "Technician replaced the failed control relay of the lift at {place} on {date}. Station staff rode it to both levels and confirmed working.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Service report for lift {unit} dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Lift {unit} relay replaced, running since {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The lift is functional now. Inconvenience is regretted.",
+   "wrong_issue": "The escalator handrail on the other side of the station was cleaned and lubricated.",
+   "referred_away": "Complaint sent to the lift maintenance agency. Kindly await their response.",
+   "citizen_blamed": "Complainant's phone was not reachable. Closing the complaint.",
+   "contradicts": "Lift was found working all through these {days} days with no fault at any time, and the faulty part has now been replaced.",
+   "ambiguous": "Technician visited {place} on {date} and reset the lift. It worked at that time, but the cause of stoppage is not yet found."
+  },
+  {
+   "title": "Toilet door latch broken in ladies washroom",
+   "description": "The door latch in the ladies toilet at {place} has been broken for {days} days. Women have to ask someone to stand guard outside, which is very embarrassing.",
+   "genuine": [
+    {
+     "remark": "Carpenter fixed new steel latches on the ladies toilet doors at {place} on {date}. Lady supervisor checked that each door locks from inside.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's check note on door latches, {date}"
+    },
+    {
+     "remark": "Broken latch on cubicle {unit} replaced and the loose door hinge tightened on {date} at {time}. Door now shuts and locks fully.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new latch in locked position"
+    }
+   ],
+   "terse": {
+    "remark": "New latch fixed on cubicle {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Latch has been provided in the ladies washroom. Issue resolved.",
+   "wrong_issue": "Toilet was cleaned with disinfectant and a new dustbin was kept near the wash basin.",
+   "referred_away": "This is referred to the sanitation contract cell for further needful.",
+   "citizen_blamed": "Complainant was not present when staff visited, therefore no action is possible.",
+   "contradicts": "The ladies toilet at this location has no doors at all by design, and the latch was found intact.",
+   "ambiguous": "Latch changed on one cubicle at {place} on {date}. Other doors will be seen during routine maintenance."
+  },
+  {
+   "title": "Train display board showing blank screen",
+   "description": "The train indicator board at {place} has been blank for {days} days. People keep running from one end to the other to find their coach and platform.",
+   "genuine": [
+    {
+     "remark": "Burnt power supply of display board {unit} at {place} replaced on {date}. Board showed correct train details from {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of board displaying train details"
+    },
+    {
+     "remark": "Damaged data cable to the indicator at {place} was relaid on {date}. Output matched with the announcement room for three trains.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Telecom inspection note for board {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Board {unit} power unit replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Display board is working fine now. No further action required.",
+   "wrong_issue": "Volume of the platform loudspeaker was increased so that announcements are clearly heard.",
+   "referred_away": "Forwarded to the signal and telecom office for disposal.",
+   "citizen_blamed": "Passenger did not respond, so it is presumed the problem is not there.",
+   "contradicts": "Board was displaying all trains correctly throughout, as verified from its switched-off and disconnected screen.",
+   "ambiguous": "Board at {place} restarted on {date} and came on. Some letters are still dim."
+  },
+  {
+   "title": "Damaged platform shelter roof leaking rain",
+   "description": "The shelter roof at {place} has a broken sheet and rainwater pours straight onto passengers. It has been {days} days and there is nowhere dry to stand.",
+   "genuine": [
+    {
+     "remark": "Two cracked roofing sheets above {place} were replaced on {date} and the joints sealed. Water was poured on top to test; no dripping.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of new sheets from below"
+    },
+    {
+     "remark": "Works gang changed the broken sheet and rusted hooks of shelter bay {unit} on {date}, finishing at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Works supervisor's note for bay {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Sheet replaced at bay {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Roof leakage has been attended and rectified completely.",
+   "wrong_issue": "Waterlogging on the approach road was pumped out and the potholes were filled with gravel.",
+   "referred_away": "Your request is transferred to the engineering office. No action pending with us.",
+   "citizen_blamed": "Complainant failed to give a convenient time for visit. Closed.",
+   "contradicts": "There is no shelter or roof of any kind at this spot, and the leaking sheet has been sealed.",
+   "ambiguous": "Tarpaulin tied over the broken sheet at {place} on {date}. Permanent replacement will follow after the rains."
+  },
+  {
+   "title": "Foot overbridge stair step broken",
+   "description": "One step on the foot overbridge stairs at {place} is broken with the edge missing. For {days} days people have been tripping there, especially during the evening rush.",
+   "genuine": [
+    {
+     "remark": "Broken step on the overbridge at {place} was recast with a new anti-slip edge. Stairs reopened on {date} at {time} after curing.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of repaired step with new edge strip"
+    },
+    {
+     "remark": "Mason rebuilt the damaged step, no. {unit} from bottom, on {date}. Engineer checked the adjoining steps and found them sound.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Engineer's stair inspection note, {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Step {unit} recast, stairs reopened {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The stair step has been repaired and is safe for use now.",
+   "wrong_issue": "The overbridge was repainted and new direction signs were put up at both ends.",
+   "referred_away": "Complaint is marked to the bridge section for kind perusal.",
+   "citizen_blamed": "Passenger did not share further details when expected. Hence dropped.",
+   "contradicts": "The overbridge has only a ramp and no steps, and the broken step has been rebuilt.",
+   "ambiguous": "Yellow paint and a caution board put at the broken step at {place} on {date}. Repair estimate is being prepared."
+  },
+  {
+   "title": "Phone charging points dead in waiting room",
+   "description": "None of the charging sockets at {place} have worked for {days} days. Two are hanging out of the wall with wires visible, which looks dangerous for children.",
+   "genuine": [
+    {
+     "remark": "Four damaged sockets at {place} replaced and fixed flush in a new board on {date}. Each tested with a charger at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new socket board"
+    },
+    {
+     "remark": "Electrician closed the exposed wiring, changed the tripped breaker and fitted new sockets on board {unit} on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Electrical safety check entry for board {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Sockets on board {unit} replaced, tested {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Charging points have been set right. All sockets are working.",
+   "wrong_issue": "A faulty tube light in the waiting room was replaced and the fan regulator changed.",
+   "referred_away": "Forwarded to the concerned electrical office. Please contact them for status.",
+   "citizen_blamed": "Complainant did not pick up the call, so the matter is treated as closed.",
+   "contradicts": "The room has no electricity connection or sockets, and all sockets were found charging phones normally.",
+   "ambiguous": "Exposed wires at {place} were taped and supply switched off on {date}. Sockets are yet to be replaced."
+  },
+  {
+   "title": "Wheelchair ramp railing has come loose",
+   "description": "The railing along the ramp at {place} has come off its base and swings when held. It has been so for {days} days and my mother nearly fell while using it.",
+   "genuine": [
+    {
+     "remark": "Ramp railing at {place} was re-anchored with new base plates and bolts on {date}. Pulled and checked by the works supervisor; it is firm.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's firmness check note, {date}"
+    },
+    {
+     "remark": "Welder rejoined the broken railing posts and grouted the base at post {unit} on {date} by {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of welded and grouted railing base"
+    }
+   ],
+   "terse": {
+    "remark": "Railing post {unit} bolted and firm, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Railing is fixed now. Passengers can use the ramp safely.",
+   "wrong_issue": "A wheelchair with a torn seat was repaired and kept ready at the enquiry counter.",
+   "referred_away": "Sent to the accessibility cell for consideration. Closed at station level.",
+   "citizen_blamed": "Complainant did not accompany staff to the ramp, so it could not be verified.",
+   "contradicts": "This ramp was built without any railing, and the existing railing was found perfectly tight.",
+   "ambiguous": "Railing at {place} tied with wire for support on {date}. Welding is planned."
+  },
+  {
+   "title": "Ticket vending machine screen smashed",
+   "description": "The ticket vending machine at {place} has a cracked screen and does not respond to touch. For {days} days everyone has been crowding at the one counter.",
+   "genuine": [
+    {
+     "remark": "Touch screen of vending machine {unit} at {place} replaced on {date}. A test ticket was printed successfully at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Test ticket and service report for machine {unit}"
+    },
+    {
+     "remark": "Damaged machine at {place} was swapped with a standby unit on {date}. Staff watched passengers buy tickets on it.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of standby machine in use"
+    }
+   ],
+   "terse": {
+    "remark": "Screen of machine {unit} changed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Vending machine is now operational. Kindly use the same.",
+   "wrong_issue": "An extra booking clerk was posted at the counter to reduce the queue during peak hours.",
+   "referred_away": "Forwarded to the commercial office who deal with the machine vendor.",
+   "citizen_blamed": "Passenger was not available for feedback, so complaint is closed as not pursued.",
+   "contradicts": "Screen is undamaged and was never cracked; the new replacement screen is working well.",
+   "ambiguous": "Machine {unit} restarted on {date}. It accepts touch on part of the screen; vendor has been informed."
+  },
+  {
+   "title": "Cloak room lockers with broken locks",
+   "description": "Several lockers at {place} have broken locks and doors that will not close. It has been {days} days and I had to carry all my luggage with me the whole day.",
+   "genuine": [
+    {
+     "remark": "New locks fitted on the damaged lockers at {place}, including no. {unit}, on {date}. Each was locked and opened twice to check.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Cloak room in-charge's locker check list, {date}"
+    },
+    {
+     "remark": "Bent door of locker {unit} straightened and a new lock with two keys provided on {date} at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of repaired locker door closed"
+    }
+   ],
+   "terse": {
+    "remark": "Locker {unit} lock replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All lockers have been repaired. Facility is available to passengers.",
+   "wrong_issue": "The cloak room rate chart was reprinted and displayed at the entrance.",
+   "referred_away": "Referred to the parcel office for action as deemed fit.",
+   "citizen_blamed": "Complainant did not bring the luggage again to try the locker. Closed.",
+   "contradicts": "The cloak room has only open racks and no lockers, and all the locker locks have been changed.",
+   "ambiguous": "Some locks at {place} were changed on {date}. Remaining lockers are marked not for use."
+  }
+ ]
+}

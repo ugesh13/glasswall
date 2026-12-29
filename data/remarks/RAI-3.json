@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Platform display shows train on time when it is running late",
+   "description": "The display board at {place} has been showing my evening train as on time even when it comes over an hour late. This has happened repeatedly for {days} days and passengers keep waiting on the platform without knowing.",
+   "genuine": [
+    {
+     "remark": "On {date} the display at {place} was found not receiving the running status feed. The data link was restored and the board matched the control office timing for three trains.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Board readings checked against control log for three trains."
+    },
+    {
+     "remark": "Technician replaced the faulty network switch feeding the display at {place} on {date}. Late running now appears on the board.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of board showing revised arrival time."
+    }
+   ],
+   "terse": {
+    "remark": "Display feed at {place} restored {date}, delay now shows.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The display board issue has been rectified and correct late running information is now being shown to passengers.",
+   "wrong_issue": "The broken fan and tube light near the platform bench have been replaced. Complaint closed.",
+   "referred_away": "Complaint forwarded to the telecom section for necessary action at their end. Closed here.",
+   "citizen_blamed": "Complainant did not respond to our call, hence the display complaint is closed.",
+   "contradicts": "There is no display board at this location, and the board is showing correct delay timings at all times.",
+   "ambiguous": "Display at {place} was restarted on {date} and was working at the time of checking. Staff will keep watching it."
+  },
+  {
+   "title": "No announcement made about late running at the station",
+   "description": "For the last {days} days there has been no announcement at {place} when trains are delayed. My elderly mother and I stood waiting without any idea how late the train was, and nobody at the station announced anything.",
+   "genuine": [
+    {
+     "remark": "Speaker line to {place} was found cut. It was joined on {date} and a test delay announcement was clearly audible there at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Audibility test at the spot recorded in station diary."
+    },
+    {
+     "remark": "From {date}, the duty announcer has been instructed in writing to announce every delay above 15 minutes at {place}, with each announcement entered in a register.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written duty instruction and announcement register."
+    }
+   ],
+   "terse": {
+    "remark": "Cut speaker wire at {place} joined and tested on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Test announcement heard at spot."
+   },
+   "no_evidence": "Announcements are now being made properly for all late trains. The grievance stands resolved.",
+   "wrong_issue": "Drinking water tap on the platform has been repaired and water supply is normal now.",
+   "referred_away": "Matter has been sent to the commercial branch for suitable action.",
+   "citizen_blamed": "Passenger did not cooperate in giving further details about announcements. Case closed.",
+   "contradicts": "Announcements were made every time without fail, and the announcement system which was out of order will be repaired next month.",
+   "ambiguous": "Announcer has been counselled regarding delay announcements at {place}. The system was found working on {date}."
+  },
+  {
+   "title": "Delay SMS alert received after the train had already left",
+   "description": "I booked a ticket from {place} and the message about revised timing reached me only after the revised departure. For {days} days I have been getting such late alerts on other bookings also, so the alert is of no use.",
+   "genuine": [
+    {
+     "remark": "Alert logs showed messages for {place} were queued in batches. Batch interval was removed on {date}; test alerts now reach within two minutes of a timing change.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Before and after message delivery log."
+    },
+    {
+     "remark": "On {date} at {time} we corrected the trigger so that an SMS goes to passengers boarding at {place} as soon as control enters a delay. Verified on a delayed train the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery report for that day's delayed train."
+    }
+   ],
+   "terse": {
+    "remark": "SMS batching removed {date}; test alert arrived in 2 min.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "SMS alert problem has been sorted out. You will receive all messages on time henceforth.",
+   "wrong_issue": "Your refund for the cancelled ticket has been processed to the original payment mode.",
+   "referred_away": "Forwarded to the IT cell. Kindly await their reply.",
+   "citizen_blamed": "Your mobile must have been switched off or out of network, so the complaint is closed.",
+   "contradicts": "Our records show no SMS service is provided for your booking, and all alerts to you were delivered well before departure.",
+   "ambiguous": "IT team reports the SMS queue was cleared on {date}. Delivery time depends on the mobile operator also."
+  },
+  {
+   "title": "Enquiry counter staff could not tell how late the train was",
+   "description": "At the enquiry counter at {place} I was told different delay timings each time I asked, and once the clerk said he had no information. This has been going on for {days} days whenever I travel for work.",
+   "genuine": [
+    {
+     "remark": "The counter terminal at {place} had lost its login to the running status system. Access was restored on {date} and the clerk on duty showed live timings at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor checked live status screen at the counter."
+    },
+    {
+     "remark": "From {date} a delay sheet updated from the control office every 30 minutes is kept at the {place} counter and signed by each shift clerk.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed shift-wise delay sheet."
+    }
+   ],
+   "terse": {
+    "remark": "Status terminal at {place} counter restored on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Staff now give accurate information to all passengers. Issue is resolved.",
+   "wrong_issue": "Additional ticket window has been opened to reduce the queue during morning hours.",
+   "referred_away": "Your complaint is transferred to the station superintendent's office for disposal.",
+   "citizen_blamed": "Complainant was not available at the counter when our staff went looking, so no further action is needed.",
+   "contradicts": "The enquiry counter has remained closed throughout, and the clerk there gave you correct timings every time.",
+   "ambiguous": "Clerks at {place} were briefed on {date} to check the system before answering passengers."
+  },
+  {
+   "title": "Mobile app shows wrong current location of delayed train",
+   "description": "The train tracking app shows the train has already crossed {place} while it is actually still far behind. I have noticed this wrong status for {days} days and missed planning my pickup twice because of it.",
+   "genuine": [
+    {
+     "remark": "The location reporting point for {place} was mapped to the wrong station code. Mapping corrected on {date}; app position matched the actual arrival at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Screenshot of app position beside station log."
+    },
+    {
+     "remark": "Manual passing times for {place} were being entered in advance. The practice was stopped on {date} and entries are now made only after the train actually passes.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written order to control staff."
+    }
+   ],
+   "terse": {
+    "remark": "Wrong station mapping for {place} corrected on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "App is showing correct train location now. Please check.",
+   "wrong_issue": "The app login and password reset problem has been fixed by our team.",
+   "referred_away": "The matter pertains to the app development unit and has been marked to them.",
+   "citizen_blamed": "User may not have updated the app. Closed as the user did not reply.",
+   "contradicts": "The app does not show train location at all, and the location shown for your train was fully accurate.",
+   "ambiguous": "App data for {place} was refreshed on {date}. Some lag may still occur due to network conditions."
+  },
+  {
+   "title": "Waiting hall board not updated for many hours",
+   "description": "The manual notice board in the waiting hall at {place} still carries old delay entries, and new late trains are not written on it. I have seen this for {days} days and people who cannot use phones are badly affected.",
+   "genuine": [
+    {
+     "remark": "Old entries on the {place} board were cleared on {date}. A named shift duty now updates it hourly, with time of writing marked against each train.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of updated board with entry times."
+    },
+    {
+     "remark": "Inspected {place} at {time}: two delayed trains were correctly written. Hourly update has been added to the porter-cum-attendant's duty list.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Entries tallied with control position."
+    }
+   ],
+   "terse": {
+    "remark": "Board at {place} updated {time}; hourly duty assigned.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Board checked."
+   },
+   "no_evidence": "The notice board is being updated regularly now. No further action required.",
+   "wrong_issue": "Waiting hall chairs have been repaired and the floor cleaned.",
+   "referred_away": "Sent to the station office to look into it.",
+   "citizen_blamed": "Complainant did not come to the office to explain the matter, therefore closed.",
+   "contradicts": "The board is updated every hour, though no staff has been posted to write on it and no chalk or marker is available.",
+   "ambiguous": "Board at {place} has been written up with today's late trains on {date}."
+  },
+  {
+   "title": "Coach position and platform change told at the last minute",
+   "description": "My train was late and the platform was changed without timely information at {place}. We had to run over the foot bridge with luggage. Such last minute changes without notice have happened often in the past {days} days.",
+   "genuine": [
+    {
+     "remark": "From {date}, any platform change for delayed trains at {place} must be announced and displayed at least 20 minutes before arrival. Order issued to the panel and announcer.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written order with staff acknowledgement."
+    },
+    {
+     "remark": "Checked at {place} on {date} at {time}: a platform change was announced and shown on the display 25 minutes before the delayed train arrived.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor timed the announcement and arrival."
+    }
+   ],
+   "terse": {
+    "remark": "20-min notice for platform change ordered at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Platform changes are now informed well in advance. Matter resolved.",
+   "wrong_issue": "Lift at the foot over bridge has been serviced and is working.",
+   "referred_away": "Referred to the operating branch for their consideration.",
+   "citizen_blamed": "Passenger should have arrived earlier and listened carefully. No action required.",
+   "contradicts": "Platform was not changed for any train, and the change was announced one hour in advance as per rule.",
+   "ambiguous": "Staff at {place} were reminded on {date} to give early notice, though operating reasons may force late changes."
+  },
+  {
+   "title": "Helpline gives no update on a badly delayed train",
+   "description": "I called the railway helpline from {place} about my delayed night train and was kept on hold, then cut off. I have faced this several times in {days} days and could not decide whether to wait at the station or go home.",
+   "genuine": [
+    {
+     "remark": "Call logs for {date} confirm your call dropped due to one faulty line. The line was restored the same day and a test call at {time} got train status in three minutes.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Call log and test call record."
+    },
+    {
+     "remark": "A second operator has been rostered for the night shift from {date} to handle delay queries, including those from {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised night duty roster."
+    }
+   ],
+   "terse": {
+    "remark": "Night shift second operator posted from {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Helpline is functioning properly and calls are being answered promptly now.",
+   "wrong_issue": "Your complaint about catering quality has been taken up with the food vendor.",
+   "referred_away": "Forwarded to the call centre agency. This office has no further role.",
+   "citizen_blamed": "We tried calling you but you did not pick up. Closing the complaint.",
+   "contradicts": "No call was ever received from you, and our operator gave you the full delay details during that call.",
+   "ambiguous": "The call centre was advised on {date} to reduce waiting time. Average hold time is being monitored."
+  },
+  {
+   "title": "Expected arrival time keeps getting pushed every few minutes",
+   "description": "The expected time for my train at {place} was revised again and again by ten minutes, finally becoming three hours. For {days} days the estimates have been like this, so relatives coming to receive us wait for hours.",
+   "genuine": [
+    {
+     "remark": "Estimates for {place} were ignoring a track work speed restriction. It was added to the system on {date}; the next day's estimate at {time} was within 10 minutes of actual arrival.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Estimated versus actual arrival report."
+    },
+    {
+     "remark": "From {date}, control staff must enter a realistic expected time for {place} whenever a train is held, with the reason, instead of rolling 10-minute revisions.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Instruction issued to control desk."
+    }
+   ],
+   "terse": {
+    "remark": "Speed limit added to ETA system for {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The estimation system has been improved and accurate timings are now given.",
+   "wrong_issue": "Cleanliness of the coach toilets has been attended by housekeeping staff.",
+   "referred_away": "Delay is an operating matter. Complaint passed to the concerned section.",
+   "citizen_blamed": "Complainant has not given proper cooperation, so the grievance is disposed of.",
+   "contradicts": "The estimate was never revised after it was first announced, and all of its revisions were accurate.",
+   "ambiguous": "The delays near {place} on {date} were due to track work. Estimates were updated as information came in."
+  },
+  {
+   "title": "Delay information at small halt station is completely missing",
+   "description": "At the small halt at {place} there is no display, no announcer and no staff to tell us if the passenger train is late. We have been waiting blindly for {days} days, sometimes in the dark, with school children also.",
+   "genuine": [
+    {
+     "remark": "From {date} the ticket agent at {place} receives delay updates by phone from the next station and writes them on a board at the booking window.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of board with that day's entry."
+    },
+    {
+     "remark": "A speaker linked to the neighbouring station was fitted at {place} and tested on {date} at {time}. Delay announcements are audible on the platform.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Test announcement heard at both platform ends."
+    }
+   ],
+   "terse": {
+    "remark": "Delay board started at {place} booking window on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Arrangements for giving train information at the halt have been made.",
+   "wrong_issue": "Two new lights have been installed on the platform for passenger safety.",
+   "referred_away": "Your request is forwarded to the planning office for examination.",
+   "citizen_blamed": "Villagers did not cooperate with our staff, so nothing further can be done.",
+   "contradicts": "The station announcer at the halt has been making regular announcements, although no announcer is posted there.",
+   "ambiguous": "Proposal for a display at {place} was submitted on {date} and is awaiting sanction."
+  },
+  {
+   "title": "Delay information given only in one language",
+   "description": "Late train announcements at {place} are made in only one language, which many of us do not follow well. For {days} days I have had to ask co-passengers each time to know how late my train is running.",
+   "genuine": [
+    {
+     "remark": "Announcement messages in the local language and English were added to the system at {place} on {date}. Both were played for a delayed train at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Both language versions heard by the supervisor."
+    },
+    {
+     "remark": "From {date} the {place} announcer reads every delay notice in the local language also, using a printed script kept at the desk.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Printed script and duty instruction."
+    }
+   ],
+   "terse": {
+    "remark": "Local language delay announcement added at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Announcements are now made in all required languages.",
+   "wrong_issue": "Signboards at the entrance have been repainted in three languages.",
+   "referred_away": "Forwarded to the language section for needful.",
+   "citizen_blamed": "Complainant could not be reached to confirm which language is needed. Closed.",
+   "contradicts": "Announcements at this station are already given in your language, and recording in your language has not yet been started.",
+   "ambiguous": "Recordings in the local language were requested for {place} on {date}; announcer is reading them manually when free."
+  },
+  {
+   "title": "Digital display unit is blank during delays",
+   "description": "The display unit number is not visible to me, but the screen near the entrance at {place} has stayed blank for {days} days. With several trains running late, there is no way to read the revised timings there.",
+   "genuine": [
+    {
+     "remark": "Display unit {unit} at {place} had a burnt power supply. It was replaced on {date} and revised timings were visible at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of lit screen showing delayed trains."
+    },
+    {
+     "remark": "Unit {unit} could not be repaired on site, so a spare screen was mounted at {place} on {date} and connected to the live running feed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Spare screen checked against control timings."
+    }
+   ],
+   "terse": {
+    "remark": "Unit {unit} power supply replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The blank screen has been repaired and is working fine.",
+   "wrong_issue": "The ticket vending machine near the entrance has been reset and is issuing tickets.",
+   "referred_away": "Case marked to the electrical maintenance contractor. Closed at this level.",
+   "citizen_blamed": "You have not provided the unit number despite being asked, so we are closing this.",
+   "contradicts": "Screen {unit} was never blank during these days and its burnt power supply has now been replaced.",
+   "ambiguous": "Unit {unit} was switched off and on again on {date} and display came back. Cause not yet identified."
+  }
+ ]
+}

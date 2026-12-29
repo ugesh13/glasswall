@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Power goes off every evening during dinner time",
+   "description": "For the last {days} days, electricity at {place} goes off every evening around dinner time and stays off for an hour or more. My children cannot study and cooking becomes very difficult.",
+   "genuine": [
+    {
+     "remark": "Evening overload found on the transformer feeding {place}. Two house connections shifted to a lighter phase on {date}; load readings at {time} were within limit.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Phase-wise load readings before and after balancing, recorded {date}."
+    },
+    {
+     "remark": "Transformer {unit} at {place} was tripping on evening overload. Damaged LT fuse set replaced and load redistributed on {date} by the line staff.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new fuse set on transformer {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Phases balanced on transformer {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The evening power cut problem has been fully resolved. Supply is now normal and no further action is required.",
+   "wrong_issue": "The wrong meter reading in your last bill has been corrected and the excess amount will be adjusted in the next billing cycle.",
+   "referred_away": "Your complaint about evening power cuts has been forwarded to the concerned sub-division office for necessary action. Closed at this end.",
+   "citizen_blamed": "Complainant did not respond and did not cooperate with our staff, hence the complaint is closed.",
+   "contradicts": "Our records show there was not a single interruption at {place} in the past month, and the evening cut you reported has now been repaired.",
+   "ambiguous": "Line staff visited {place} and attended to the transformer. Supply was found normal at the time of visit."
+  },
+  {
+   "title": "Supply trips many times a day and damages appliances",
+   "description": "At {place} the power goes and comes back eight to ten times daily since {days} days. My fridge stabiliser keeps clicking and I am afraid our appliances will burn out.",
+   "genuine": [
+    {
+     "remark": "Loose jumper on the pole near {place} was sparking and causing repeated trips. Jumper replaced and clamps tightened on {date} at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of the pole jumper."
+    },
+    {
+     "remark": "Traced repeated tripping to a cracked insulator on the line to {place}. Insulator changed on {date}; feeder log shows no trip till {time} next day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Feeder trip log extract following the insulator change."
+    }
+   ],
+   "terse": {
+    "remark": "Sparking jumper at {place} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Frequent tripping issue has been rectified by our team. Kindly note the complaint is disposed of as resolved.",
+   "wrong_issue": "The broken streetlight near your house has been replaced with a new LED fitting and is working properly.",
+   "referred_away": "The matter has been transferred to the maintenance wing for examination at their end.",
+   "citizen_blamed": "Our staff tried to reach you but you were not available. Complaint closed for non-response.",
+   "contradicts": "Trips are due to a fault in the underground cable which has been replaced, though {place} is served only by overhead lines and no work was needed.",
+   "ambiguous": "Some loose connections near {place} were tightened on {date}. Tripping is expected to reduce; kindly observe."
+  },
+  {
+   "title": "Lights go out whenever there is slight wind or drizzle",
+   "description": "Even a small drizzle or breeze cuts off power at {place}, and it has happened repeatedly in the past {days} days. Sometimes we wait the whole night for it to come back.",
+   "genuine": [
+    {
+     "remark": "Tree branches were touching the overhead line near {place}. Branches trimmed along three spans on {date} and line checked at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of the cleared spans near the line."
+    },
+    {
+     "remark": "Sagging conductors near {place} were clashing in wind. Re-tensioned and spacers fitted on {date}. Lineman's inspection entered in the section register.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Section register entry on re-tensioning and spacers, {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Branches on the line at {place} cut on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Necessary repairs for rain-related power failure have been completed and the issue will not occur again.",
+   "wrong_issue": "Your request for a new single-phase connection has been processed and the meter has been sanctioned.",
+   "referred_away": "Tree cutting comes under the horticulture wing. Your complaint has been sent to them. Closed.",
+   "citizen_blamed": "Residents did not cooperate with the line staff, so nothing further can be done. Complaint closed.",
+   "contradicts": "Power cuts were caused by heavy storms only, and since there has been no rain or wind at all, the line damaged by rain has been repaired.",
+   "ambiguous": "Tree trimming was done on part of the line near {place} on {date}. Remaining portion will be taken up as per schedule."
+  },
+  {
+   "title": "Long night-time outages with no information",
+   "description": "Since {days} days, {place} is losing power late at night for two to three hours. Nobody tells us why, and elderly people in our house cannot sleep in this heat.",
+   "genuine": [
+    {
+     "remark": "Night outages at {place} traced to a failing cable joint. New joint made on {date}, supply charged at {time} and night log checked thereafter.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Night shift log for the feeder after the joint repair."
+    },
+    {
+     "remark": "Overheated isolator contact on the feeder to {place} was opening at night. Isolator unit {unit} replaced on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer's note on burnt contact and replacement of {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Faulty cable joint near {place} remade {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Night supply is now stable. The grievance has been addressed to satisfaction.",
+   "wrong_issue": "Low voltage complaint has been noted and a capacitor has been checked in another locality.",
+   "referred_away": "Kindly approach the night fuse-call centre for this matter. This grievance is closed here.",
+   "citizen_blamed": "Complainant's phone was not reachable. Closing the complaint.",
+   "contradicts": "No outage can occur at night since supply to {place} is checked only during day hours, and the fault has been removed.",
+   "ambiguous": "Night outages were mainly due to high summer demand. Staff have been instructed to monitor the feeder serving {place}."
+  },
+  {
+   "title": "Transformer fuse blows again and again in our lane",
+   "description": "The transformer fuse near {place} keeps blowing and we lose power for hours. It has been going on for {days} days, and each time the lineman only puts a temporary wire.",
+   "genuine": [
+    {
+     "remark": "Temporary fuse wire removed from transformer {unit} and correctly rated HRC fuses fitted on {date}. Overloaded LT cable end also re-crimped.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of HRC fuses installed on transformer {unit}."
+    },
+    {
+     "remark": "Load test at {time} on {date} showed transformer {unit} overloaded. Part of the load near {place} moved to the adjacent transformer the same day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Load test sheet and load transfer entry for {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "HRC fuses fitted on transformer {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Fuse problem has been permanently solved. No more interruptions will happen.",
+   "wrong_issue": "The leaning electric pole on the main road has been straightened and concreted.",
+   "referred_away": "Proposal matter pertains to the planning section; your complaint is forwarded to them.",
+   "citizen_blamed": "Residents are using too many appliances. As consumers have not cooperated, the complaint is closed.",
+   "contradicts": "The transformer at {place} has no fuse fitted, so the blown fuse was replaced and the issue is closed.",
+   "ambiguous": "Fuse replaced at {place} on {date} and supply restored. Load on the transformer may be reviewed later."
+  },
+  {
+   "title": "Shop business suffering due to daytime power cuts",
+   "description": "I run a small flour mill at {place}. For {days} days the power is cut several times during working hours, customers are going away and grain is stuck in the machine.",
+   "genuine": [
+    {
+     "remark": "Daytime cuts at {place} were due to a defective breaker on the feeder. Breaker {unit} repaired and tested on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Test report for breaker {unit}."
+    },
+    {
+     "remark": "Burnt service cable tap supplying {place} was breaking contact under mill load. Replaced with higher size cable on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Site note recording burnt tap and new cable size."
+    }
+   ],
+   "terse": {
+    "remark": "Burnt cable tap at {place} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your commercial supply problem is resolved and regular power is being given to your unit.",
+   "wrong_issue": "Your application for change of tariff category has been examined and the tariff is revised.",
+   "referred_away": "Sent to the commercial section for further action as you are a business consumer.",
+   "citizen_blamed": "You did not cooperate during the visit, therefore the case is closed.",
+   "contradicts": "Supply to {place} was uninterrupted during all working hours, and the daytime tripping has been corrected by our team.",
+   "ambiguous": "Interruptions on some days were due to planned maintenance. Feeder near {place} was also checked on {date}."
+  },
+  {
+   "title": "Only our side of the street keeps losing power",
+   "description": "Houses across the road have light, but our side at {place} loses power again and again for the last {days} days. It seems one phase is faulty.",
+   "genuine": [
+    {
+     "remark": "One phase conductor had a burnt connector near {place}. Connector replaced on {date} at {time}; all three phases tested live.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Phase voltage readings taken after connector replacement."
+    },
+    {
+     "remark": "Faulty phase fuse unit in distribution box {unit} serving your side of {place} was changed on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the new fuse unit inside box {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Burnt phase connector fixed at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Phase fault has been cleared and supply restored on your side of the street.",
+   "wrong_issue": "The open drain cover near the sub-station has been replaced for public safety.",
+   "referred_away": "Forwarded to the testing division for phase checking. Treated as closed.",
+   "citizen_blamed": "Complainant could not be contacted, so the complaint is treated as withdrawn.",
+   "contradicts": "The whole area including the opposite houses is on one single wire, so your side cannot have a separate fault; fault repaired.",
+   "ambiguous": "Phase supply at {place} was checked and found all right at {time}. Intermittent fault, if any, will be attended."
+  },
+  {
+   "title": "Scheduled cuts exceed the announced timings",
+   "description": "A notice said power would be off for two hours only, but at {place} it goes for five or six hours and this has repeated over {days} days without any fresh notice.",
+   "genuine": [
+    {
+     "remark": "Shutdown log confirms overruns at {place} during conductor replacement. Work finished on {date}; no further shutdown is planned for this job.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Shutdown log showing actual timings and work completion."
+    },
+    {
+     "remark": "Overrun was due to a second fault found during work. It was repaired and supply to {place} restored on {date} at {time}. Notice lapse is admitted.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Engineer's note on the second fault and restoration time."
+    }
+   ],
+   "terse": {
+    "remark": "Line work done {date}; extra shutdowns ended.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Shutdown timings are now being strictly followed and the issue stands resolved.",
+   "wrong_issue": "Your duplicate electricity bill has been issued and the earlier copy cancelled.",
+   "referred_away": "Shutdown schedules are decided by the grid office. Your complaint is passed on to them.",
+   "citizen_blamed": "Public did not read the notice properly and did not cooperate. Closed.",
+   "contradicts": "Power was never off for more than two hours at {place}, and the reason for the six hour overrun has been removed.",
+   "ambiguous": "Maintenance work near {place} took longer than planned. It is mostly complete as of {date}."
+  },
+  {
+   "title": "Repeated cuts stop our water pump from running",
+   "description": "Our building at {place} depends on a pump for water. Due to repeated power cuts since {days} days, the overhead tank remains empty and residents are buying water.",
+   "genuine": [
+    {
+     "remark": "Damaged underground service cable to {place} was causing repeated cuts. Faulty section replaced on {date}; pump run tested at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the replaced cable section."
+    },
+    {
+     "remark": "Loose neutral at pillar box {unit} near {place} was tripping your supply. Terminal replaced and earthing checked on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspection note on neutral terminal at pillar {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Pillar box {unit} neutral repaired on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Power to your building is restored and your water pump will work without any trouble.",
+   "wrong_issue": "The leaking water pipeline near your building has been repaired and water pressure is normal.",
+   "referred_away": "As this concerns water supply, the complaint is sent to the water office.",
+   "citizen_blamed": "Building residents did not cooperate in giving access. Complaint closed.",
+   "contradicts": "Your building has no electric connection on record, and the repeated power cuts to it have now been rectified.",
+   "ambiguous": "Cable near {place} has been temporarily joined on {date}. Permanent replacement is under consideration."
+  },
+  {
+   "title": "Frequent cuts after new transformer was installed",
+   "description": "A new transformer was put near {place}, but since then power cuts have increased. In the last {days} days we have had outages almost daily.",
+   "genuine": [
+    {
+     "remark": "Protection setting on new transformer {unit} was too low and tripping it. Breaker rating corrected on {date} and load verified at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised setting record for transformer {unit}."
+    },
+    {
+     "remark": "Poorly crimped lugs on the new transformer at {place} were overheating. All lugs re-crimped on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the re-crimped terminals."
+    }
+   ],
+   "terse": {
+    "remark": "Breaker rating on {unit} corrected, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "New transformer is working perfectly now and the complaint has been resolved.",
+   "wrong_issue": "Fencing work around the old transformer yard in another area has been completed.",
+   "referred_away": "The installing contractor's work is handled by the projects wing; complaint forwarded to them.",
+   "citizen_blamed": "Complainant did not attend when called. No further action.",
+   "contradicts": "No new transformer was installed at {place}; its wiring defect has been corrected and the case is closed.",
+   "ambiguous": "New transformer at {place} inspected on {date}. No major defect seen; minor adjustments were made."
+  },
+  {
+   "title": "Low voltage followed by total power failure daily",
+   "description": "Every afternoon at {place} the fans slow down and then power goes completely. This is happening since {days} days and our inverter does not get time to charge.",
+   "genuine": [
+    {
+     "remark": "Undersized, joint-filled LT line to {place} was heating up. Damaged stretch replaced on {date}; voltage measured normal at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Voltage readings at the tail end before and after replacement."
+    },
+    {
+     "remark": "Transformer {unit} feeding {place} had low oil and was tripping on heating. Oil topped up and leak sealed on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of sealed leak and oil level gauge on {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "LT line stretch at {place} renewed {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Voltage and supply are both normal now. Complaint closed as resolved.",
+   "wrong_issue": "Your inverter wiring query has been noted; consumers may engage a private electrician for internal wiring.",
+   "referred_away": "Forwarded to the circle office for augmentation proposal. No action pending here.",
+   "citizen_blamed": "Consumer was not cooperative and not reachable, hence closed.",
+   "contradicts": "Voltage at {place} has always been normal with no outage, and the low voltage fault has now been cured.",
+   "ambiguous": "Voltage at {place} was measured slightly low on {date}. A proposal to strengthen the line has been noted."
+  },
+  {
+   "title": "Power fails repeatedly and restoration takes hours",
+   "description": "In {days} days we have had many breakdowns at {place}. Each time we phone the complaint centre, it takes four or five hours before anyone comes to restore supply.",
+   "genuine": [
+    {
+     "remark": "Repeat breakdowns at {place} were from a punctured cable, now replaced on {date}. Delay in attending is admitted; a second night crew is rostered.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Duty roster order and cable replacement work entry."
+    },
+    {
+     "remark": "Failed lightning arrester {unit} near {place} was causing the breakdowns. Replaced on {date} at {time}; call log delays reviewed with shift staff.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Note on arrester failure and review of call attendance times."
+    }
+   ],
+   "terse": {
+    "remark": "Failed arrester {unit} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Staff have been sensitised, faults are fixed and restoration is now prompt.",
+   "wrong_issue": "The complaint about an incorrect name on your bill has been rectified in our records.",
+   "referred_away": "Delay complaints are dealt with by the customer care cell. Forwarded to them for disposal.",
+   "citizen_blamed": "You were not reachable when we called, so the complaint is closed.",
+   "contradicts": "No calls were ever received from {place}, and the delay in attending those calls has been corrected.",
+   "ambiguous": "Staff attended the latest breakdown at {place} on {date}. Response time depends on crew availability."
+  }
+ ]
+}

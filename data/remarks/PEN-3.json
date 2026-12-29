@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Pay revision arrears not credited after order",
+   "description": "My pension was revised but the arrears have not come to my account. I submitted the papers at {place} {days} days ago and nobody has told me anything.",
+   "genuine": [
+    {
+     "remark": "Revision arrears for file {unit} were calculated and the bill was passed on {date}. Credit to your account was confirmed with the bank statement at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Arrears bill and bank credit advice in file {unit}"
+    },
+    {
+     "remark": "We checked file {unit} on {date}: the revised amount was missing in the system. It is entered now and the arrears were released at {time} the same day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Verification note on file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Arrears for file {unit} credited on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your revision arrears have been paid in full. The matter is resolved and the complaint is closed.",
+   "wrong_issue": "Your change of address has been updated in our records and future letters will go to the new address.",
+   "referred_away": "This relates to the treasury section. Your complaint has been forwarded to them for necessary action.",
+   "citizen_blamed": "Pensioner could not be contacted and did not cooperate. Complaint is closed.",
+   "contradicts": "No pension revision has ever been applied in your case, and the arrears on that revision were already paid before you applied.",
+   "ambiguous": "Arrears bill for file {unit} has been prepared and sent for payment. Amount should reflect shortly."
+  },
+  {
+   "title": "Dearness relief arrears missing for several months",
+   "description": "The increased dearness relief started in my pension, but the earlier months' difference is not paid. I enquired at {place} and have been waiting {days} days.",
+   "genuine": [
+    {
+     "remark": "Dearness relief difference for file {unit} was worked out month by month and credited on {date}. A copy of the calculation is kept at {place} for you to collect.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Month-wise DR calculation sheet, file {unit}"
+    },
+    {
+     "remark": "On {date} we found the DR difference was skipped in the monthly run for file {unit}. A supplementary bill was raised and passed at {time}; payment advice is at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Supplementary bill entry for file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "DR difference for {unit} paid on {date}; checked.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Ledger checked for {unit}"
+   },
+   "no_evidence": "DR arrears issue has been sorted out. No further action is required.",
+   "wrong_issue": "Your medical reimbursement claim has been scrutinised and sent for sanction.",
+   "referred_away": "Matter pertains to your disbursing bank. Kindly take it up with them.",
+   "citizen_blamed": "Complaint closed as the complainant did not respond to us.",
+   "contradicts": "Dearness relief has not been increased at all, so the difference for those months has been paid to you.",
+   "ambiguous": "DR difference has been credited as per our system on {date}. Please check your passbook for the full amount."
+  },
+  {
+   "title": "Family pension arrears pending after husband's death",
+   "description": "My family pension started late and the amount for the earlier months is still not paid. I gave the documents at {place} {days} days back. I am finding it hard to manage.",
+   "genuine": [
+    {
+     "remark": "Family pension file {unit} was verified on {date}. Arrears from the date of entitlement were sanctioned and credited; sanction letter is ready at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sanction letter in file {unit}"
+    },
+    {
+     "remark": "Our dealing clerk met you at {place} on {date}, collected the pending succession paper, and the arrears for file {unit} were released at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note and release entry, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Family pension arrears, file {unit}, paid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Family pension arrears have been released. Grievance disposed of.",
+   "wrong_issue": "Your request for a duplicate pensioner identity card has been processed and the card is printed.",
+   "referred_away": "Forwarded to the office where the deceased employee last served. They will see to it.",
+   "citizen_blamed": "Applicant is not cooperating in the matter, hence the grievance is closed.",
+   "contradicts": "Arrears have been credited to your late husband's own pension this month, as he has confirmed receipt.",
+   "ambiguous": "Arrears sanctioned on {date} vide file {unit}. Payment is under process at the accounts end."
+  },
+  {
+   "title": "Gratuity revision difference still not received",
+   "description": "After the pay revision I should get a difference in gratuity. I have visited {place} many times and it is {days} days since my application.",
+   "genuine": [
+    {
+     "remark": "Revised gratuity for file {unit} was calculated, approved on {date} and the difference credited. Approval copy is available at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Gratuity revision approval, file {unit}"
+    },
+    {
+     "remark": "Service record for {unit} was rechecked on {date}, one missing pay fixation entry corrected, and the gratuity difference bill passed at {time}. Payment advice issued at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Service record correction noted in {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Gratuity difference for {unit} credited {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your gratuity difference has been settled. Kindly treat this as closed.",
+   "wrong_issue": "Your leave encashment certificate has been corrected and reissued.",
+   "referred_away": "Sent to your former department for their action.",
+   "citizen_blamed": "Pensioner did not turn up, so no further action can be taken.",
+   "contradicts": "As you are still in regular service, gratuity does not arise, and the difference has therefore been paid.",
+   "ambiguous": "Gratuity revision was discussed with the section on {date} and the file {unit} has been moved for approval."
+  },
+  {
+   "title": "Commutation difference pending after revision",
+   "description": "The extra commuted value due after my pension revision has not been paid. My request is lying at {place} for {days} days with no reply.",
+   "genuine": [
+    {
+     "remark": "Additional commutation value for file {unit} was authorised on {date} and credited. The authority letter can be collected from {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Commutation authority in file {unit}"
+    },
+    {
+     "remark": "File {unit} was traced at {place} on {date} where it was lying without signature. It was signed and the difference released at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "File movement check for {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Commutation difference paid on {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The commutation amount has already been given to you. Case closed.",
+   "wrong_issue": "Restoration of your income tax deduction statement has been done as requested.",
+   "referred_away": "Your petition is transferred to the accounts office for disposal.",
+   "citizen_blamed": "Phone not reachable. Closing the complaint.",
+   "contradicts": "You never retired, so your commutation difference was paid along with your salary.",
+   "ambiguous": "Commutation authority for {unit} has been issued on {date}. Bank has to act on it."
+  },
+  {
+   "title": "Arrears held up after life certificate was submitted",
+   "description": "My pension was stopped for want of life certificate. It has restarted, but the held months are not paid. I submitted at {place} and {days} days have gone.",
+   "genuine": [
+    {
+     "remark": "Life certificate for file {unit} was matched on {date} and all held months were released together. Credit advice is at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Release advice for held months, file {unit}"
+    },
+    {
+     "remark": "We found your certificate received at {place} but not entered. Entry was made on {date} and the withheld amount released at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inward register checked against file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Held months for {unit} released on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Withheld pension has been restored and paid. Nothing is pending.",
+   "wrong_issue": "Your nomination form has been updated with the new nominee details.",
+   "referred_away": "Please approach your bank branch for this. We have marked a copy to them.",
+   "citizen_blamed": "Delay is due to the pensioner. Not responding to calls. Closed.",
+   "contradicts": "Your pension was never stopped, and the held months have now been released.",
+   "ambiguous": "Life certificate is accepted on {date} and regular pension is running. Held amount will be taken up in the coming cycle."
+  },
+  {
+   "title": "Arrears credited only partly, balance pending",
+   "description": "I received only part of my pension arrears and no calculation was given. I asked at {place} for the balance {days} days ago.",
+   "genuine": [
+    {
+     "remark": "Calculation for file {unit} was redone on {date}; a short payment was confirmed and the balance credited. Statement is kept at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised arrears statement, file {unit}"
+    },
+    {
+     "remark": "On {date} at {time} the section officer explained the calculation to you at {place}. Balance for two missed months was then passed under file {unit} and credited.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Meeting note and credit entry in {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Balance arrears for {unit} paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Full arrears have been paid correctly. There is no balance.",
+   "wrong_issue": "Your pension payment order has been corrected for the spelling of your name.",
+   "referred_away": "Forwarded to the audit wing. Await their reply.",
+   "citizen_blamed": "Complainant has not cooperated with the office. Treated as closed.",
+   "contradicts": "No arrears amount was ever credited to you, therefore the balance stands fully settled with the earlier part payment.",
+   "ambiguous": "Calculation checked on {date} and found in order as per rules. Statement can be requested at {place}."
+  },
+  {
+   "title": "Arrears sent to old closed bank account",
+   "description": "My arrears were sent to my old account which is closed, and the money has not reached me. I informed {place} {days} days ago with the new account details.",
+   "genuine": [
+    {
+     "remark": "Returned arrears for file {unit} were traced, your new account was verified on {date} and the amount re-credited. Return and re-credit advice is at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bank return memo and fresh credit advice, {unit}"
+    },
+    {
+     "remark": "New account details were updated in file {unit} on {date} after checking your passbook at {place}. The returned amount was sent again at {time} and credit confirmed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Passbook verification and credit confirmation"
+    }
+   ],
+   "terse": {
+    "remark": "Arrears re-sent to new account on {date}; credited.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The amount has reached your new account. Issue resolved.",
+   "wrong_issue": "Your request to shift pension drawing to another district has been noted and approved.",
+   "referred_away": "Account matters are with the bank. Contact your branch manager.",
+   "citizen_blamed": "Pensioner gave trouble in verification and was not available. Closed.",
+   "contradicts": "The closed account has successfully received the money and you have withdrawn it from there this week.",
+   "ambiguous": "Account details changed in our records on {date}. Amount will be re-sent once the bank returns it."
+  },
+  {
+   "title": "Arrears after court or appeal order not paid",
+   "description": "An appeal order was passed in my favour for pension arrears, but payment is not made. I gave the order copy at {place} {days} days ago.",
+   "genuine": [
+    {
+     "remark": "The appeal order was entered in file {unit}, arrears sanctioned on {date} and credited. Sanction order copy is available at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sanction order implementing appeal, file {unit}"
+    },
+    {
+     "remark": "Legal cell confirmed the order on {date}. Arrears bill for {unit} was passed at {time} and payment advice given to you at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment advice copy, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Appeal order arrears, {unit}, credited {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Order has been complied with and dues paid. Closed.",
+   "wrong_issue": "Your application for a certified copy of your service book has been accepted.",
+   "referred_away": "Referred to the legal cell for opinion.",
+   "citizen_blamed": "Applicant did not submit anything further and is not reachable.",
+   "contradicts": "The appeal was never decided, so the arrears ordered in it have been released to you.",
+   "ambiguous": "Appeal order received and sanction proposal for {unit} sent on {date}. Competent authority approval is awaited."
+  },
+  {
+   "title": "Old age additional pension arrears not given",
+   "description": "I became eligible for additional pension on age, but the arrears from that date are not paid. My request is at {place} since {days} days.",
+   "genuine": [
+    {
+     "remark": "Date of birth in file {unit} was verified on {date}; additional pension was applied from the due date and arrears credited. Calculation is at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Age proof and arrears calculation, file {unit}"
+    },
+    {
+     "remark": "Our staff verified your age proof at {place} on {date}. System was updated at {time} and arrears for file {unit} released the same day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Age verification note, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Age-based arrears for {unit} paid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Additional pension with arrears has been given. Matter closed.",
+   "wrong_issue": "Your health scheme card renewal has been completed.",
+   "referred_away": "Sent to the pension disbursing office for needful.",
+   "citizen_blamed": "Senior citizen did not come to office, so complaint is closed.",
+   "contradicts": "You are not yet born as per our age rule, and arrears have been paid from your eligibility date.",
+   "ambiguous": "Additional pension has started from this month. Arrears from the due date are noted in file {unit}."
+  },
+  {
+   "title": "Arrears stuck due to wrong recovery deduction",
+   "description": "A recovery was wrongly cut from my pension arrears without any notice. I complained at {place} {days} days ago and the amount is not returned.",
+   "genuine": [
+    {
+     "remark": "Recovery in file {unit} was rechecked on {date} and found wrongly posted. The deducted amount was refunded; correction order is at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Recovery reversal order, file {unit}"
+    },
+    {
+     "remark": "On {date} we compared the ledger for {unit}: the recovery belonged to another entry. It was reversed at {time} and the refund credited to your account.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Ledger comparison note for {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Wrong recovery refunded on {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Deducted amount has been returned to you. No action pending.",
+   "wrong_issue": "Your monthly pension slip is now being made available at the counter.",
+   "referred_away": "Recovery was advised by another office. Please take up with them.",
+   "citizen_blamed": "Complainant was not cooperative during discussion. Closing the case.",
+   "contradicts": "No deduction was made from your arrears, and the deducted amount has been refunded.",
+   "ambiguous": "Recovery is under review and we feel it may be reversed. Noted in file {unit} on {date}."
+  },
+  {
+   "title": "Disability pension arrears pending since sanction",
+   "description": "My disability pension was sanctioned but arrears for the earlier period are not credited. I followed up at {place} and {days} days have passed.",
+   "genuine": [
+    {
+     "remark": "Disability element arrears for file {unit} were computed from the sanction date, passed on {date} and credited. Computation sheet is at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Computation sheet and credit advice, {unit}"
+    },
+    {
+     "remark": "Medical board report was missing from file {unit}. We obtained it on {date}, passed the arrears at {time} and informed you in person at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "File completion and release note, {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Disability arrears for {unit} credited on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your disability arrears are cleared. Thank you for your patience.",
+   "wrong_issue": "Your travel concession request has been examined and a reply issued.",
+   "referred_away": "Forwarded to the medical board office.",
+   "citizen_blamed": "Unable to reach the pensioner. Grievance closed.",
+   "contradicts": "Disability pension was rejected and never sanctioned, hence the sanctioned arrears have been paid.",
+   "ambiguous": "Arrears passed for payment on {date} for file {unit}; we have not yet received bank confirmation."
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Diabetes tablets not available at health centre",
+   "description": "I went to the health centre at {place} for my sugar tablets and was told there is no stock. It has been {days} days and I am buying them from a private shop.",
+   "genuine": [
+    {
+     "remark": "Metformin stock received at the {place} health centre on {date} and entered in the stock register. Pharmacist resumed issuing from {time} the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stock register entry for the receipt"
+    },
+    {
+     "remark": "Emergency indent raised and 30-day supply of diabetes tablets moved from the block store to {place} on {date}. Counter checked and issuing confirmed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Counter check by visiting medical officer"
+    }
+   ],
+   "terse": {
+    "remark": "Sugar tablets restocked at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your grievance is resolved. Diabetes tablets are now available and the matter has been taken care of.",
+   "wrong_issue": "The drinking water cooler at the health centre has been repaired and the waiting area cleaned.",
+   "referred_away": "Your complaint regarding sugar tablets has been forwarded to the District Drug Store for necessary action at their end.",
+   "citizen_blamed": "Complainant could not be contacted and did not cooperate with the office. Hence the grievance is closed.",
+   "contradicts": "No diabetes medicine is prescribed or supplied to any patient at this centre, and the tablets were issued to you regularly throughout this period.",
+   "ambiguous": "Stock of diabetes tablets has been indented for {place} and part supply is expected to have reached. Patients are being served as per availability."
+  },
+  {
+   "title": "Blood pressure medicine out of stock for weeks",
+   "description": "My father takes BP medicine from the dispensary near {place}. For the last {days} days the counter staff keep saying come next week. We cannot afford to buy it outside every month.",
+   "genuine": [
+    {
+     "remark": "Amlodipine supply reached the dispensary near {place} on {date}. Your father can collect a one month quota from counter 2 with the OP slip.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery challan received at dispensary"
+    },
+    {
+     "remark": "Visited the dispensary near {place} on {date} at {time}. BP tablets were in stock and being issued. Reorder level has been marked in the register.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's visit note on BP stock"
+    }
+   ],
+   "terse": {
+    "remark": "BP tablets in stock near {place}, checked {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Shelf stock checked at counter"
+   },
+   "no_evidence": "BP medicine problem has been solved. Kindly collect. No further action is required.",
+   "wrong_issue": "The BP measuring machine at the dispensary has been calibrated and is working properly now.",
+   "referred_away": "The matter pertains to the procurement section. Your petition is transferred to them for further action.",
+   "citizen_blamed": "You did not come back to the counter as advised, so the complaint is being closed from our side.",
+   "contradicts": "Records show BP medicine was never out of stock, and fresh stock has also been supplied today to end the shortage.",
+   "ambiguous": "Pharmacist informs that BP tablets came last week near {place}. Quantity received and current balance are yet to be verified."
+  },
+  {
+   "title": "No anti-rabies vaccine after dog bite",
+   "description": "A stray dog bit my son near {place}. The health centre said the anti-rabies vaccine is over and we had to travel to town. They say it has been unavailable for {days} days.",
+   "genuine": [
+    {
+     "remark": "20 vials of anti-rabies vaccine delivered to the health centre serving {place} on {date} and kept in the cold chain fridge. Next dose can be taken there.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Vaccine issue voucher from block store"
+    },
+    {
+     "remark": "Vaccine restocked on {date}. ANM phoned your family at {time} and fixed your son's next dose at the centre near {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Call and dose schedule noted in OP register"
+    }
+   ],
+   "terse": {
+    "remark": "Rabies vaccine back at {place} centre from {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Anti-rabies vaccine shortage has been rectified. Complaint closed as action completed.",
+   "wrong_issue": "Request sent to the sanitation team and stray dog catching drive has been completed in the locality.",
+   "referred_away": "Dog bite cases may be taken up with the veterinary wing. Your complaint is forwarded to them.",
+   "citizen_blamed": "Family went to a town hospital on their own and did not inform us. Closed for non-cooperation.",
+   "contradicts": "Your son received the full course at our centre near {place} during the days when the vaccine was out of stock.",
+   "ambiguous": "Some vials were arranged for the centre near {place}. Whether they are enough for all pending dose patients is being seen."
+  },
+  {
+   "title": "Child's fever syrup not given at PHC",
+   "description": "I took my daughter to the PHC at {place} with fever. The doctor wrote paracetamol syrup but the pharmacy had none. Others say there has been no syrup for {days} days.",
+   "genuine": [
+    {
+     "remark": "Paracetamol syrup, 100 bottles, received at PHC {place} on {date}. Pharmacy is issuing it against prescriptions again.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stock receipt entry for paediatric syrup"
+    },
+    {
+     "remark": "Medical officer checked the PHC pharmacy at {place} on {date}, found no syrup, and got bottles transferred from a nearby sub-centre by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Transfer noted by medical officer"
+    }
+   ],
+   "terse": {
+    "remark": "Fever syrup restocked at PHC {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Syrup is available now. Issue sorted out.",
+   "wrong_issue": "Fogging was carried out to control mosquitoes and prevent fever cases in the area.",
+   "referred_away": "Forwarded to the Taluk Health Office for their information and needful.",
+   "citizen_blamed": "Parent did not answer and did not bring the child again. Grievance closed.",
+   "contradicts": "The PHC does not treat children, so there was no question of any syrup being prescribed to your daughter there.",
+   "ambiguous": "Syrup was indented on {date} for PHC {place}. Staff say supply has started, but the register is not yet updated."
+  },
+  {
+   "title": "Iron and folic acid tablets missing for pregnant women",
+   "description": "I am five months pregnant and the sub-centre at {place} has not given iron tablets for {days} days. The health worker says supply has not come.",
+   "genuine": [
+    {
+     "remark": "IFA tablets supplied to sub-centre {place} on {date}. ANM delivered your one month quota at home the same day and took your signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed entry in antenatal register"
+    },
+    {
+     "remark": "IFA stock of 2,000 tablets placed at {place} sub-centre on {date}. Please collect on the antenatal day; ANM will be present from {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Stock counted by health supervisor"
+    }
+   ],
+   "terse": {
+    "remark": "IFA tablets given to you at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Iron tablets have been provided to all beneficiaries. Problem stands resolved.",
+   "wrong_issue": "Your maternity benefit application has been checked and sent for payment processing.",
+   "referred_away": "Kindly approach the Women and Child Development office. Complaint is marked to them.",
+   "citizen_blamed": "Beneficiary was not available at home. No further action possible, hence closed.",
+   "contradicts": "Iron tablets were distributed to you every week by the sub-centre during the period when no supply had arrived.",
+   "ambiguous": "ANM has been given some IFA strips for {place} and will distribute during field visits in the coming days."
+  },
+  {
+   "title": "Asthma inhaler refill refused due to no stock",
+   "description": "I am an asthma patient and depend on the free inhaler from the hospital at {place}. No refill has been given for {days} days and my breathing is getting worse at night.",
+   "genuine": [
+    {
+     "remark": "Salbutamol inhalers received at {place} hospital on {date}. One has been reserved in your name at the pharmacy; collect any time after {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Name entry in pharmacy reservation list"
+    },
+    {
+     "remark": "Local purchase of 30 inhalers approved and received at {place} hospital on {date}. Pharmacist confirmed issue to waiting patients.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Local purchase bill and stock entry"
+    }
+   ],
+   "terse": {
+    "remark": "Inhaler kept for you at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Inhaler issue is resolved and patients are getting their refills without any difficulty.",
+   "wrong_issue": "Smoke nuisance from garbage burning near the hospital has been stopped after warning the persons concerned.",
+   "referred_away": "This relates to the chest clinic at district level. Your request is sent there.",
+   "citizen_blamed": "Patient failed to visit the pharmacy in proper time. Complaint closed.",
+   "contradicts": "Inhalers are tablets taken after food and your monthly strip has already been handed over.",
+   "ambiguous": "Inhalers are reported to be back at {place} hospital. Please check with the pharmacy before going."
+  },
+  {
+   "title": "ORS and zinc unavailable during diarrhoea cases",
+   "description": "Many children around {place} have loose motions and the sub-centre has had no ORS packets or zinc tablets for {days} days. Parents are spending from their pocket.",
+   "genuine": [
+    {
+     "remark": "500 ORS packets and zinc strips delivered to the sub-centre at {place} on {date}. ASHA workers started door distribution by {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Issue voucher for ORS and zinc"
+    },
+    {
+     "remark": "Health supervisor visited {place} on {date}, restocked ORS and zinc at the sub-centre and gave packets to families with sick children.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of stock and distribution at sub-centre"
+    }
+   ],
+   "terse": {
+    "remark": "ORS and zinc reached {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "ORS and zinc are fully available. Necessary action has been taken.",
+   "wrong_issue": "Chlorination of the overhead water tank has been done as a precaution.",
+   "referred_away": "Water contamination may be the cause. Complaint is transferred to the water supply office.",
+   "citizen_blamed": "Residents did not cooperate with our staff, so the matter is closed.",
+   "contradicts": "There are no children living around {place}, though ORS has been distributed to all of them.",
+   "ambiguous": "ORS packets were sent to {place}. Zinc tablets are still awaited from the store as per the pharmacist."
+  },
+  {
+   "title": "TB medicine supply interrupted at local centre",
+   "description": "I am on TB treatment and the centre at {place} could not give my medicine. I have been told to wait for {days} days. I am worried that breaking the course will harm me.",
+   "genuine": [
+    {
+     "remark": "Your TB drug box, file {unit}, was brought from the district store on {date} and handed to you at {place}. Treatment card updated.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Treatment card entry against file number"
+    },
+    {
+     "remark": "TB supervisor delivered a one month strip supply to the {place} centre on {date} at {time} and watched you take the first dose.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's dose observation note"
+    }
+   ],
+   "terse": {
+    "remark": "TB drugs for file {unit} issued on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your TB medicine matter has been attended to and supply is regular now.",
+   "wrong_issue": "Your nutrition support amount has been verified and the bank details updated.",
+   "referred_away": "Forwarded to the District TB Officer for action. This office may treat the complaint as closed.",
+   "citizen_blamed": "Patient is irregular and not reachable. Closed as patient is not interested.",
+   "contradicts": "Your TB course was completed last year, and today's dose has been supplied to continue it.",
+   "ambiguous": "Medicine for a few days was given from another patient's spare stock at {place}. Full box is expected later."
+  },
+  {
+   "title": "Eye drops after cataract surgery not supplied",
+   "description": "After my mother's cataract operation we were to get free eye drops from the hospital at {place}. For {days} days the pharmacy has said the drops are out of stock.",
+   "genuine": [
+    {
+     "remark": "Antibiotic eye drops arrived at {place} hospital pharmacy on {date}. Two bottles issued to your mother against case sheet {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Pharmacy issue slip for case sheet"
+    },
+    {
+     "remark": "Eye OP staff arranged the drops from the district hospital and handed them over at {place} on {date} at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Handover noted in eye OP register"
+    }
+   ],
+   "terse": {
+    "remark": "Eye drops issued to your mother on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Eye drops have been given. Grievance disposed.",
+   "wrong_issue": "A date for the second eye operation has been noted in the surgery waiting list.",
+   "referred_away": "Please take up with the eye camp organisers. We have passed on your petition to them.",
+   "citizen_blamed": "Attender did not follow instructions of pharmacy staff. No action needed.",
+   "contradicts": "Your mother has not undergone any eye operation here, but her post-surgery drops were issued from our counter.",
+   "ambiguous": "Drops of a similar composition are now stocked at {place}. Doctor's advice may be taken on whether they suit."
+  },
+  {
+   "title": "Thyroid tablets not stocked for two visits",
+   "description": "I have visited the government dispensary at {place} twice for thyroid tablets and returned empty handed. There has been no supply for {days} days as per the staff.",
+   "genuine": [
+    {
+     "remark": "Thyroxine 50 mcg stock received at {place} dispensary on {date}. You may collect two months' supply with your old slip.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stock book entry for thyroxine"
+    },
+    {
+     "remark": "Checked at {place} on {date}: thyroxine was nil. Indent sent the same day and 1,000 tablets received by {time} next working day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Indent copy and receipt entry"
+    }
+   ],
+   "terse": {
+    "remark": "Thyroxine available at {place} since {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Thyroid tablets are being supplied properly. Your complaint has been rectified.",
+   "wrong_issue": "Laboratory technician has been posted and thyroid blood tests are now being done.",
+   "referred_away": "Your grievance is sent to the Medical Stores Corporation. Await their reply.",
+   "citizen_blamed": "Your phone was not picked up. Closing the complaint.",
+   "contradicts": "Our dispensary has had full stock all along; the new stock that ended the shortage came after you collected it.",
+   "ambiguous": "Thyroid tablets of a different strength are available at {place}. Staff can advise on splitting the dose."
+  },
+  {
+   "title": "Snake bite antivenom not kept at rural centre",
+   "description": "The night duty staff at the centre near {place} told us there is no snake antivenom and referred my relative far away. Villagers say it has been missing for {days} days.",
+   "genuine": [
+    {
+     "remark": "10 vials of anti-snake venom stocked at the centre near {place} on {date}, with expiry checked. Night staff shown the storage place.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stock entry with batch and expiry"
+    },
+    {
+     "remark": "Medical officer inspected the centre near {place} on {date} at {time}; antivenom vials are now in the fridge and a minimum stock is fixed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of vials in the centre fridge"
+    }
+   ],
+   "terse": {
+    "remark": "Antivenom stocked near {place} on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Vials counted by medical officer"
+   },
+   "no_evidence": "Antivenom is now kept at the centre. Public need not worry. Closed.",
+   "wrong_issue": "Bushes around the health centre compound have been cleared to keep snakes away.",
+   "referred_away": "Ambulance delay and referral matters are with the emergency services cell. Forwarded to them.",
+   "citizen_blamed": "Relatives left in a hurry and did not cooperate with duty staff. Hence no case is made out.",
+   "contradicts": "Antivenom was given to your relative at our centre that night, and stock will be procured for the first time soon.",
+   "ambiguous": "Antivenom was received at the block hospital for centres including {place}. Onward distribution is being arranged."
+  },
+  {
+   "title": "Only half quantity of medicines given each month",
+   "description": "At the clinic in {place} I am given medicine for only a few days instead of the full month, saying stock is short. This is going on for {days} days and I must travel again and again.",
+   "genuine": [
+    {
+     "remark": "Stock replenished at {place} clinic on {date}. Pharmacist instructed to issue the full 30-day quota; you received yours at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Issue register showing 30-day quota"
+    },
+    {
+     "remark": "Audit of {place} clinic pharmacy on {date} found low indent quantity. Monthly indent raised and extra stock received; full issue restarted.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pharmacy audit note and revised indent"
+    }
+   ],
+   "terse": {
+    "remark": "Full month issue restarted at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Full quantity is being given to everyone. The issue is solved.",
+   "wrong_issue": "Token system introduced to reduce waiting time in the queue at the clinic.",
+   "referred_away": "Quantity rules are decided at state level. Your suggestion has been forwarded upwards.",
+   "citizen_blamed": "Patient argued with staff and did not cooperate, therefore complaint is filed.",
+   "contradicts": "You were given the full month's medicine each time, and the shortfall in your quantity has now been made up.",
+   "ambiguous": "Full quota is being given for most medicines at {place}. One or two items may still be issued weekly."
+  }
+ ]
+}

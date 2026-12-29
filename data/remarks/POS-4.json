@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Registered letter delivered to the neighbouring house",
+   "description": "A registered letter meant for me at {place} was handed to my neighbour. They kept it unopened and gave it to me only after {days} days.",
+   "genuine": [
+    {
+     "remark": "Delivery sheet checked on {date}: article was signed for at the next door. Beat postman for {place} was counselled and told to verify name and house number before taking signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery sheet entry showing signature from wrong house"
+    },
+    {
+     "remark": "Supervisor visited {place} on {date} at {time}, confirmed with you and the neighbour that the letter went to the wrong door, and corrected the house numbering in the postman's beat list.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note with statements of both households"
+    }
+   ],
+   "terse": {
+    "remark": "Postman for {place} counselled on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The wrong delivery issue has been fully resolved. Letters are now reaching your house correctly.",
+   "wrong_issue": "The damaged letter box outside the post office counter has been repainted and its lock replaced.",
+   "referred_away": "Your grievance regarding the registered letter is forwarded to the divisional office for necessary action.",
+   "citizen_blamed": "Complainant did not cooperate in the enquiry about the letter. Hence the grievance is closed.",
+   "contradicts": "Records show the registered letter was never booked or received at any office, so it was correctly delivered to you on the first day.",
+   "ambiguous": "Postman has been spoken to about {place}. He says the house numbers are confusing and he will be careful in future."
+  },
+  {
+   "title": "Parcel marked delivered but never reached me",
+   "description": "Tracking shows my parcel as delivered, but nothing came to my house at {place}. I have been waiting for {days} days and nobody at the counter can tell me who received it.",
+   "genuine": [
+    {
+     "remark": "Parcel traced on {date} to another flat near {place} with a similar number. It was collected back and handed to you at {time} against your signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Fresh delivery receipt signed by complainant"
+    },
+    {
+     "remark": "Scan location checked on {date}; parcel had been left at a shop near {place}. Our staff recovered it and you received it the same day. Delivery agent given written warning.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Warning memo and recipient acknowledgement"
+    }
+   ],
+   "terse": {
+    "remark": "Parcel recovered and handed to you on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your missing parcel has been located and delivered to you. Matter closed.",
+   "wrong_issue": "Your request for change of delivery address has been updated in our records for future articles.",
+   "referred_away": "The complaint about the parcel has been sent to the sorting hub. Kindly await their reply.",
+   "citizen_blamed": "We could not reach you regarding the parcel, so the complaint is being closed.",
+   "contradicts": "As the parcel is still in transit and yet to reach our office, the delivery made to your house is confirmed as correct.",
+   "ambiguous": "Delivery agent states he gave the parcel to someone at {place} on {date}. No signature is available, we have advised him."
+  },
+  {
+   "title": "Another person's mail keeps coming to my address",
+   "description": "For the past {days} days, letters addressed to a stranger are being dropped at my home in {place}. I have returned them twice but it keeps happening.",
+   "genuine": [
+    {
+     "remark": "Addressee found on {date} to have shifted out. Forwarding entry made and the postman for {place} instructed to return such mail to the office, not drop it at your house.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Entry in redirection register"
+    },
+    {
+     "remark": "Visited {place} on {date}, collected the stranger's letters lying with you and corrected the sorting slip that wrongly mapped that name to your door number.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note listing letters collected"
+    }
+   ],
+   "terse": {
+    "remark": "Sorting slip for {place} corrected on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Necessary correction has been done and you will not receive other persons' letters now.",
+   "wrong_issue": "The delay in your speed post booking refund has been taken up and the amount is under process.",
+   "referred_away": "Matter is referred to the sender to correct the address. No further action at this office.",
+   "citizen_blamed": "Since you accepted the letters and did not cooperate, the grievance is closed.",
+   "contradicts": "Our enquiry shows no article of any kind has ever been delivered at your address, so there is no wrong mail.",
+   "ambiguous": "Postman has been told about the stranger's letters. Some bulk mail may still come till senders update their lists."
+  },
+  {
+   "title": "Passport envelope given to wrong person",
+   "description": "My passport envelope was due at {place} but was handed to someone else with a similar name. It has been {days} days and I have travel coming up.",
+   "genuine": [
+    {
+     "remark": "Envelope retrieved on {date} from the other person near {place}, seal found intact, and handed to you at {time} after checking your identity proof.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed handover receipt noting seal intact"
+    },
+    {
+     "remark": "Our inspector located the passport envelope on {date} and delivered it to you at {place}. Delivery staff now must match full name and address for such articles.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspector's handover note"
+    }
+   ],
+   "terse": {
+    "remark": "Passport envelope handed to you {date}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your passport has been sorted out and there is nothing more to worry about.",
+   "wrong_issue": "Your money order complaint has been checked and the payment voucher is found in order.",
+   "referred_away": "You are requested to approach the passport issuing office. Complaint transferred to them.",
+   "citizen_blamed": "You were not available, so the envelope issue could not be pursued. Closed.",
+   "contradicts": "The passport envelope was delivered to you in person on the due date, and the other person has returned it to us for delivery to you.",
+   "ambiguous": "We have identified who took the envelope and he has promised to return it to you shortly."
+  },
+  {
+   "title": "Cheque book sent to old flat despite address change",
+   "description": "I gave a change of address request, yet my cheque book was delivered to my old flat instead of {place}. I came to know {days} days later.",
+   "genuine": [
+    {
+     "remark": "Address change request had not been entered in the beat register. Entered on {date}, and cheque book collected from the old flat and given to you at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Beat register entry and delivery acknowledgement"
+    },
+    {
+     "remark": "Staff recovered the cheque book on {date} at {time}, delivered it unopened at {place} and updated your new address for all further articles.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Recovery and handover note"
+    }
+   ],
+   "terse": {
+    "remark": "New address {place} entered in register on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your new address is updated and the cheque book problem is solved.",
+   "wrong_issue": "Your savings passbook has been printed up to date at the counter.",
+   "referred_away": "This pertains to your bank. The grievance is forwarded to them for disposal.",
+   "citizen_blamed": "Complainant failed to inform the old flat occupants. Case closed on this ground.",
+   "contradicts": "No address change was needed since you have never lived anywhere except the old flat, where delivery was rightly made to you.",
+   "ambiguous": "Address has now been noted by the postman. The cheque book may be collected by you from the old flat."
+  },
+  {
+   "title": "Parcels for Lane addresses swapped between two homes",
+   "description": "I received a parcel meant for another family and mine seems to have gone to them. I live at {place} and it has been {days} days.",
+   "genuine": [
+    {
+     "remark": "On {date} both parcels were exchanged at {place} in presence of our supervisor. Labels had been mixed while loading; agents now scan each label at the door.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of both parcel labels taken at exchange"
+    },
+    {
+     "remark": "Your parcel was picked up from the other family and delivered to you at {time} on {date}. Theirs was collected from you against receipt.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Two signed receipts for the exchange"
+    }
+   ],
+   "terse": {
+    "remark": "Both parcels exchanged at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The parcel swap has been rectified to everyone's satisfaction.",
+   "wrong_issue": "Weighing machine at the parcel booking counter has been calibrated as requested.",
+   "referred_away": "Forwarded to the private courier desk for their comments.",
+   "citizen_blamed": "You did not respond properly to our staff, so no further action is possible.",
+   "contradicts": "Only one parcel was booked for this entire area and it was never dispatched, hence no swap has taken place.",
+   "ambiguous": "Your parcel has been collected from the other family and kept at the office for you. Delivery will be arranged."
+  },
+  {
+   "title": "Speed post delivered to security guard without consent",
+   "description": "My speed post was left with a guard at the wrong building instead of my door at {place}. I searched for {days} days before finding it.",
+   "genuine": [
+    {
+     "remark": "Enquiry on {date} confirmed the article was left at the adjacent building. Agent warned in writing and {place} marked for doorstep delivery only.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written warning issued to delivery agent"
+    },
+    {
+     "remark": "Visited {place} on {date}, showed the postman the correct building and entrance, and added a landmark note to the beat list.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Note of joint visit with postman"
+    }
+   ],
+   "terse": {
+    "remark": "Agent warned in writing on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Strict action has been taken and doorstep delivery is now being done.",
+   "wrong_issue": "The long queue at the speed post booking counter has been addressed by opening one more window.",
+   "referred_away": "Sent to the delivery section in-charge for needful.",
+   "citizen_blamed": "You have already found the article yourself and did not attend our call. Closed.",
+   "contradicts": "Tracking confirms the speed post is still unbooked, so the guard could not have received anything from our staff.",
+   "ambiguous": "Guard says he accepted it in good faith. Staff have been advised generally about doorstep delivery."
+  },
+  {
+   "title": "Pension letter delivered to a different lane",
+   "description": "A pension department letter for my father was delivered in another lane, not at {place}. We got it from a stranger after {days} days, past the reply date.",
+   "genuine": [
+    {
+     "remark": "Error confirmed on {date}: two lanes had been sorted into one bundle. Separate bundle made for {place}, and a letter certifying the late delivery given to your father.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Late delivery certificate issued to addressee"
+    },
+    {
+     "remark": "Sorting case for {place} relabelled on {date} and the postman briefed at {time}. Our supervisor also met your father and noted the delay for the pension office.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's note of meeting and relabelling"
+    }
+   ],
+   "terse": {
+    "remark": "Lane sorting for {place} separated on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The sorting mistake is corrected and your father's letters are safe now.",
+   "wrong_issue": "Your father's monthly pension amount has been verified and no shortfall is seen.",
+   "referred_away": "Kindly take up with the pension department. We have marked a copy to them.",
+   "citizen_blamed": "Addressee was not reachable for enquiry. Grievance closed.",
+   "contradicts": "The letter reached your father before the date it was posted, so no delay has occurred.",
+   "ambiguous": "Sorting staff have been cautioned. Whether the reply date can be extended depends on the pension office."
+  },
+  {
+   "title": "Money order paid to someone else with same name",
+   "description": "A money order sent to me was paid to another person having my name. I visit the branch at {place} and have had no payment for {days} days.",
+   "genuine": [
+    {
+     "remark": "Payment voucher checked on {date}; signature did not match yours. Amount paid to you at {place} at {time} and recovery from the wrong payee started.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment receipt signed by complainant"
+    },
+    {
+     "remark": "On {date} we verified your identity at {place}, paid the full amount and made full address and ID check compulsory for this beat.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Voucher number and identity verification record"
+    }
+   ],
+   "terse": {
+    "remark": "Money order amount paid to you on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Payment has been settled. No further grievance remains.",
+   "wrong_issue": "Your recurring deposit instalment has been correctly posted in the account.",
+   "referred_away": "Case forwarded to the accounts office for examination.",
+   "citizen_blamed": "You did not cooperate with verification, so the claim is closed.",
+   "contradicts": "The money order was never paid out to anyone, and the other person has already signed for receiving it correctly on your behalf.",
+   "ambiguous": "Voucher shows a signature in your name. We have asked the postman to explain and will consider payment."
+  },
+  {
+   "title": "Exam hall ticket delivered at the wrong house",
+   "description": "My exam hall ticket sent by post went to a wrong house instead of {place}. I got it only after {days} days of running around.",
+   "genuine": [
+    {
+     "remark": "Confirmed on {date} that the pin area slip had your street under the wrong beat. Slip corrected and the postman for {place} shown the new mapping.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised beat mapping sheet"
+    },
+    {
+     "remark": "Met you at {place} on {date}, recorded that the envelope reached a wrong house, and counselled the postman at {time} to check the full address.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Statement recorded from complainant"
+    }
+   ],
+   "terse": {
+    "remark": "Beat mapping for {place} fixed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Issue with your hall ticket delivery has been taken care of.",
+   "wrong_issue": "The stamp shortage at the counter has been resolved with fresh stock.",
+   "referred_away": "Please contact the examination authority. Your complaint is passed on to them.",
+   "citizen_blamed": "Since you collected the ticket on your own and did not help the enquiry, it is closed.",
+   "contradicts": "Hall ticket is lying undelivered at our office, though you say you received it, so delivery was made correctly.",
+   "ambiguous": "Postman was new on the beat and has been guided. We expect no repeat."
+  },
+  {
+   "title": "Office documents left at shop downstairs, wrong unit",
+   "description": "Courier with my documents for unit {unit} was left at a shop downstairs at {place} without asking me. It lay there for {days} days.",
+   "genuine": [
+    {
+     "remark": "On {date} our supervisor confirmed unit {unit} was bypassed. Agent counselled, and the delivery list now says hand over only at unit {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor visit note with shop owner's account"
+    },
+    {
+     "remark": "Delivery record checked on {date}: shopkeeper signed for unit {unit}. Agent issued a memo and instructed to take signature only from the addressee at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed delivery record and memo"
+    }
+   ],
+   "terse": {
+    "remark": "Unit {unit} marked hand-delivery only, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Delivery to your unit has been regularised and the problem is fixed.",
+   "wrong_issue": "Your request for a franking licence renewal has been processed.",
+   "referred_away": "Forwarded to the courier franchise supervisor. Contact them for status.",
+   "citizen_blamed": "Your unit was probably closed and you never followed up. Closing the complaint.",
+   "contradicts": "There is no shop or ground floor at your building, yet the shop confirms the documents were delivered to unit {unit} correctly.",
+   "ambiguous": "Agent reports unit {unit} was locked when he came, so he left it downstairs. He is told to call first next time."
+  },
+  {
+   "title": "Magazine subscription keeps going to another building",
+   "description": "My subscribed magazine is repeatedly delivered to another building and not to {place}. I have missed issues for {days} days now.",
+   "genuine": [
+    {
+     "remark": "On {date} found the building names were similar. Added a landmark for {place} in the beat list and recovered two copies, handed to you at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of recovered copies with address labels"
+    },
+    {
+     "remark": "Postman accompanied by supervisor to {place} on {date} and shown your letter box. Sorting slot now carries your building name in bold.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Field visit note"
+    }
+   ],
+   "terse": {
+    "remark": "Postman shown your letter box on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Field visit note"
+   },
+   "no_evidence": "Magazines are now being delivered to the correct building without any problem.",
+   "wrong_issue": "The broken public post box near the market has been replaced.",
+   "referred_away": "Please take up with the magazine publisher. Copy forwarded to them.",
+   "citizen_blamed": "You were not reachable to confirm the issues missed, hence closed.",
+   "contradicts": "The magazine has been delivered daily to your building, although it is a monthly issue and none was received by us.",
+   "ambiguous": "Postman has been told the correct building. Missed issues could not be traced and may be asked from the publisher."
+  }
+ ]
+}

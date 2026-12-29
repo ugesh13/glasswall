@@ -1,0 +1,15 @@
+node_modules
+.env*
+!.env.example
+.dev.vars*
+.next
+next-env.d.ts
+/dist/
+.vinext/
+.wrangler/
+.cloudflare/
+*.tsbuildinfo
+/test-results/
+/playwright-report/
+/coverage/
+/.scratch/

@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Live wire hanging low across the lane",
+   "description": "A live wire is hanging very low across {place} for {days} days. I have to bend to pass under it and school children walk the same way. Please fix it before someone gets a shock.",
+   "genuine": [
+    {
+     "remark": "Line staff re-tensioned the sagging wire at {place} on {date} and fixed a spacer. Ground clearance checked and found adequate.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of the span, taken {date}"
+    },
+    {
+     "remark": "Replaced the stretched conductor span at {place} on {date} at {time}. Supply restored after checking clearance.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Lineman's site note recording new span and clearance"
+    }
+   ],
+   "terse": {
+    "remark": "Sagging wire at {place} re-tightened on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The hanging wire has been pulled up and the problem is fully solved now.",
+   "wrong_issue": "Replaced the fused street light bulb near the complainant's lane. Light is working.",
+   "referred_away": "Matter pertains to the sub-division office. Complaint forwarded to them for necessary action.",
+   "citizen_blamed": "Complainant could not be contacted and did not show the spot. Complaint closed.",
+   "contradicts": "Site visited. There is no overhead wire of any kind in this area, only underground cable, so nothing can be hanging.",
+   "ambiguous": "Team attended {place} and did the needful on the loose wire. Some more work may be taken up later."
+  },
+  {
+   "title": "Electric pole leaning and about to fall",
+   "description": "The electric pole at {place} has been tilting badly for {days} days, after the heavy rain. It is leaning towards our house and the wires are pulling on it. We are scared at night.",
+   "genuine": [
+    {
+     "remark": "Pole {unit} at {place} was straightened and its base concreted on {date}. A stay wire was also fitted.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of upright pole {unit} with new concrete base"
+    },
+    {
+     "remark": "Removed leaning pole at {place} and erected new pole {unit} on {date}; all wires shifted to it by {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order for pole replacement, pole {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Pole {unit} straightened and stay fitted on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Site check of pole {unit}"
+   },
+   "no_evidence": "Pole is now standing properly. Work completed as requested.",
+   "wrong_issue": "Transformer oil was topped up and the load balanced. Voltage is now normal.",
+   "referred_away": "Your case has been sent to the civil works wing as it concerns soil condition.",
+   "citizen_blamed": "House owner did not cooperate with our staff, hence the complaint is being closed.",
+   "contradicts": "Pole was removed permanently last week and it is also standing straight and in good condition at the same spot.",
+   "ambiguous": "Stay wire provided to the pole on {date}. Pole is still slightly tilted but considered safe for now."
+  },
+  {
+   "title": "Rusted pole with corroded base near bus stop",
+   "description": "An iron pole at {place} is badly rusted at the bottom and there is a hole in it. I noticed it {days} days ago. People stand next to it waiting for the bus. It may break any time.",
+   "genuine": [
+    {
+     "remark": "Corroded pole {unit} at {place} was replaced with a new concrete pole on {date}. Old pole carried away from site.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new pole {unit} at the spot"
+    },
+    {
+     "remark": "JE inspected {place} on {date} and found the base of pole {unit} unsafe. It was replaced the same day by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "JE's note on corrosion and replacement"
+    }
+   ],
+   "terse": {
+    "remark": "Rusted pole {unit} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Rusted pole issue has been rectified by our department.",
+   "wrong_issue": "Trees touching the line near the market were trimmed.",
+   "referred_away": "Forwarded to the stores section regarding pole availability.",
+   "citizen_blamed": "Complainant was not available. No further action is required.",
+   "contradicts": "The pole is made of wood, so there cannot be any rust. It was also repainted to remove the rust.",
+   "ambiguous": "Rusted portion of pole {unit} was wrapped with a welded sleeve on {date}. Replacement will be considered in due course."
+  },
+  {
+   "title": "Snapped wire lying on the road",
+   "description": "A wire broke and is lying on the ground at {place}. I had reported it earlier too, and it is {days} days now. We have put stones around it but cattle and children go near.",
+   "genuine": [
+    {
+     "remark": "Supply to the line was isolated and the snapped conductor at {place} rejoined and raised on {date} by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Lineman's note on jointing and restoration"
+    },
+    {
+     "remark": "Removed the fallen wire at {place} on {date}. It was a dead disused line, so it was cut and taken away fully.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleared road at the spot"
+    }
+   ],
+   "terse": {
+    "remark": "Fallen wire at {place} rejoined on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Lineman's restoration note"
+   },
+   "no_evidence": "Broken wire has been attended and restored.",
+   "wrong_issue": "Your meter box cover has been replaced with a new one.",
+   "referred_away": "Please approach the local area office with this complaint. Closed at this end.",
+   "citizen_blamed": "Caller did not pick up the phone, so we could not proceed. Closed.",
+   "contradicts": "No wire has ever broken there. The broken wire has also been repaired successfully.",
+   "ambiguous": "Staff reached {place} and switched off the line. Restoration of the wire is planned."
+  },
+  {
+   "title": "Sparking at pole-top joint every evening",
+   "description": "For {days} days there is heavy sparking from the joint on top of the pole at {place}, mostly in the evening. Burning pieces fall down on the footpath where we walk.",
+   "genuine": [
+    {
+     "remark": "Burnt jumper on pole {unit} at {place} was replaced with a new clamp on {date}. No sparking seen on load till {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Evening load check note for pole {unit}"
+    },
+    {
+     "remark": "Loose joint on pole {unit} remade with proper connectors on {date} at {time}. Damaged insulator also changed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new connectors and insulator"
+    }
+   ],
+   "terse": {
+    "remark": "Burnt jumper on pole {unit} changed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Sparking problem is solved. Now there is no issue at all.",
+   "wrong_issue": "Corrected the wrong reading in your last electricity bill.",
+   "referred_away": "Transferred to the maintenance division. They will see.",
+   "citizen_blamed": "Complainant did not respond properly to our staff. Hence disposed.",
+   "contradicts": "Joint was repaired on {date} without any shutdown while it was still sparking and the line fully live, by hand.",
+   "ambiguous": "Checked pole {unit} at {time} in the morning and no sparking was observed. Complaint treated as resolved."
+  },
+  {
+   "title": "Tree branches rubbing against bare wires",
+   "description": "Branches of a big tree are touching the bare wires at {place}. During wind there are flashes and crackling sound. This has been going on for {days} days and the tree is next to my gate.",
+   "genuine": [
+    {
+     "remark": "Branches touching the line at {place} were cut on {date} under shutdown till {time}. Clear gap now left around wires.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of trimmed tree and clear wires"
+    },
+    {
+     "remark": "Tree pruned at {place} on {date} and insulating sleeves put on the nearby span.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Site note on pruning and sleeve fitting"
+    }
+   ],
+   "terse": {
+    "remark": "Branches near wires at {place} cut on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Tree cutting work has been done and wires are safe.",
+   "wrong_issue": "Garbage lying near the pole has been cleared by sweeping staff.",
+   "referred_away": "Tree cutting is not our subject. Forwarded to the horticulture office.",
+   "citizen_blamed": "Resident did not cooperate for tree cutting. Case closed.",
+   "contradicts": "Tree was cut down to the root on {date} and the same branches will be trimmed again as they still touch nothing.",
+   "ambiguous": "Some lower branches were trimmed on {date}. Upper branches could not be reached with available ladder."
+  },
+  {
+   "title": "Open junction box with exposed wires",
+   "description": "The box fixed on the pole at {place} has no door and naked wires are sticking out at a child's height. It is like this for {days} days. During rain water goes inside it.",
+   "genuine": [
+    {
+     "remark": "New lockable cover fitted on box {unit} at {place} on {date}; exposed ends insulated and dressed inside.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of closed and locked box {unit}"
+    },
+    {
+     "remark": "Replaced damaged box {unit} and raised it higher on the pole at {place} on {date} by {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Material issue slip for new box {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Box {unit} covered and locked on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Box checked on site"
+   },
+   "no_evidence": "The box has been closed. Kindly note the issue is resolved.",
+   "wrong_issue": "Street light timer was reset so lights now switch off at sunrise.",
+   "referred_away": "Sent to the metering wing for their remarks.",
+   "citizen_blamed": "Complainant unreachable. Closing the ticket.",
+   "contradicts": "Box door was found intact and locked, and we have also fitted the missing door.",
+   "ambiguous": "Box {unit} covered with a plastic sheet on {date} as temporary measure. Door is on indent."
+  },
+  {
+   "title": "Current leakage from pole during rains",
+   "description": "Whenever it rains, the pole at {place} gives a shock on touching. My neighbour's goat got a jolt. We have been avoiding it for {days} days. Please check the earthing urgently.",
+   "genuine": [
+    {
+     "remark": "Cracked insulator causing leakage on pole {unit} at {place} replaced on {date}. New earthing done and tested.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Earth resistance test sheet for pole {unit}"
+    },
+    {
+     "remark": "Tested pole {unit} on {date} at {time}, found leakage from a damaged service wire, replaced it and rechecked: no voltage on pole.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Voltage test note before and after"
+    }
+   ],
+   "terse": {
+    "remark": "Leakage on pole {unit} fixed and tested, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Test reading on pole {unit}"
+   },
+   "no_evidence": "Earthing has been done and there is no current in the pole now.",
+   "wrong_issue": "Low voltage complaint attended by changing the transformer tap.",
+   "referred_away": "Forwarded to the testing laboratory section for further action.",
+   "citizen_blamed": "Complainant was not at home during visit, so complaint is closed.",
+   "contradicts": "Leakage cannot happen as there is no supply in this locality since years, yet earthing was repaired to stop it.",
+   "ambiguous": "Pole {unit} tested on a dry day, {date}, and no leakage found."
+  },
+  {
+   "title": "Broken stay wire blocking the footpath",
+   "description": "The support wire of the pole at {place} has come loose and is lying across the footpath for {days} days. An old man tripped on it yesterday, and the pole has started shaking.",
+   "genuine": [
+    {
+     "remark": "New stay wire with guard fitted to pole {unit} at {place} on {date}; anchor moved off the footpath.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new stay and yellow guard"
+    },
+    {
+     "remark": "Stay of pole {unit} re-anchored and tightened on {date} at {time}. Loose wire removed from footpath at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Site note on stay re-anchoring"
+    }
+   ],
+   "terse": {
+    "remark": "Stay wire of pole {unit} refitted on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Support wire has been fixed properly by our team.",
+   "wrong_issue": "Footpath tiles near the sub-station were relaid.",
+   "referred_away": "Referred to the roads department as it is on the footpath.",
+   "citizen_blamed": "Complainant did not come to the spot to assist. Closed.",
+   "contradicts": "Stay wire was tightened although this pole has never had any stay wire or support.",
+   "ambiguous": "Loose stay wire coiled and tied to pole {unit} on {date}. Pole appears stable."
+  },
+  {
+   "title": "Wires passing too close to our balcony",
+   "description": "Bare electric wires run hardly an arm's length from our first floor balcony at {place}. We cannot dry clothes and are worried for the kids. I raised this {days} days back.",
+   "genuine": [
+    {
+     "remark": "Fitted a cross-arm extension on pole {unit} on {date}, moving the wires away from the balcony at {place}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo showing increased gap from balcony"
+    },
+    {
+     "remark": "Replaced bare wires with insulated bunched cable along {place} on {date}. Work finished by {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Completion report for cable replacement"
+    }
+   ],
+   "terse": {
+    "remark": "Bare span at {place} changed to cable, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Span checked after work"
+   },
+   "no_evidence": "Wires have been shifted away. No danger now.",
+   "wrong_issue": "Applied for load enhancement has been processed for your connection.",
+   "referred_away": "This is a building permission matter. Forwarded to the town planning office.",
+   "citizen_blamed": "You did not cooperate with the estimate process, so closed.",
+   "contradicts": "Wires have been moved underground on {date}, and they remain at safe distance on the same overhead poles.",
+   "ambiguous": "Site seen on {date}. Temporary PVC pipe put on one wire near the balcony; shifting estimate under preparation."
+  },
+  {
+   "title": "Transformer fencing broken, live parts open",
+   "description": "The fence around the transformer at {place} is broken and the gate is missing for {days} days. Wires and terminals are within reach and children go in to fetch their ball.",
+   "genuine": [
+    {
+     "remark": "Fence repaired and new locked gate fixed around transformer {unit} at {place} on {date}. Danger board put up.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of locked gate and danger board"
+    },
+    {
+     "remark": "New mesh fencing erected for transformer {unit} on {date}; gate locked at {time} and key kept with area lineman.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order for fencing, transformer {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Gate and fence of unit {unit} fixed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Fencing work is complete and the area is secured.",
+   "wrong_issue": "Blown fuse of the transformer was replaced and supply restored.",
+   "referred_away": "Forwarded to the projects office for fencing proposal.",
+   "citizen_blamed": "Local residents keep going inside, so nothing can be done. Closed.",
+   "contradicts": "The transformer at this spot is mounted inside a sealed room, so its broken open fence was repaired.",
+   "ambiguous": "Danger board hung at transformer {unit} on {date} and public advised. Fence repair to follow."
+  },
+  {
+   "title": "Old damaged pole left standing after new one",
+   "description": "A new pole was put up at {place} but the old cracked one is still standing next to it with some wires hanging. It has been {days} days and it looks ready to fall.",
+   "genuine": [
+    {
+     "remark": "Remaining wires shifted to the new pole and old cracked pole {unit} removed from {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of spot with only the new pole"
+    },
+    {
+     "remark": "Old pole {unit} dismantled on {date} by {time} and returned to stores; hanging wires at {place} cleared.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stores return slip for old pole {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Old pole {unit} removed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Old pole has been taken away. Matter closed.",
+   "wrong_issue": "New connection pole erected for another applicant in the next street.",
+   "referred_away": "Contractor section to take up. Complaint forwarded.",
+   "citizen_blamed": "Complainant did not reply, so we assume the problem is no more.",
+   "contradicts": "Old pole was removed on {date} and has now been braced so that it stays standing.",
+   "ambiguous": "Wires shifted from the old pole on {date}. Dismantling is assigned to the contractor."
+  }
+ ]
+}

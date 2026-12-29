@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Single streetlight dead outside my house",
+   "description": "The streetlight in front of my house at {place} has not been glowing for {days} days. It is pitch dark at our gate and my parents are scared to step out after dinner.",
+   "genuine": [
+    {
+     "remark": "Replaced the fused LED fitting on pole {unit} at {place} on {date}. Tested at {time} and the light is glowing.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Night photo of pole {unit} lit"
+    },
+    {
+     "remark": "Lineman found a burnt driver in the lamp at {place}. New driver fitted on {date} and switched on for checking.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Lineman note: driver burnt, replaced"
+    }
+   ],
+   "terse": {
+    "remark": "New LED fitted on pole {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The streetlight has been repaired and is now working properly. Complaint closed.",
+   "wrong_issue": "Pothole near the culvert has been filled with cold mix and levelled. Road is now motorable.",
+   "referred_away": "Complaint forwarded to the electricity distribution office for necessary action at their end.",
+   "citizen_blamed": "Complainant did not respond and could not be reached. Hence the complaint is closed.",
+   "contradicts": "Checked at noon and the light was glowing brightly all night for the past month, so no fault ever existed.",
+   "ambiguous": "Lamp at {place} was attended by our staff and found working at the time of visit."
+  },
+  {
+   "title": "Entire lane dark, all five lamps off",
+   "description": "All the streetlights along {place} are off since {days} days. Not even one pole is working. Women coming back from the evening shift are using mobile torches to walk.",
+   "genuine": [
+    {
+     "remark": "Tripped MCB in the feeder box for {place} was replaced on {date}. All five lamps checked glowing at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Feeder box MCB replaced, 5 of 5 lamps on"
+    },
+    {
+     "remark": "Damaged cable span at {place} was changed on {date}. Lane lights tested after sunset at {time}, all on.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of lit lane after cable change"
+    }
+   ],
+   "terse": {
+    "remark": "Feeder MCB changed, all lamps on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All lights in the lane have been restored. No further action required.",
+   "wrong_issue": "Blocked roadside drain was desilted and the waste removed from the lane.",
+   "referred_away": "This matter pertains to the ward electrical section. Your petition is transferred to them.",
+   "citizen_blamed": "Residents did not cooperate with the staff, so the complaint is being disposed of.",
+   "contradicts": "Only one lamp was reported faulty and the other four were never off. That one is set right.",
+   "ambiguous": "Fault in the lane supply was rectified on {date}. Some fittings may need replacement later."
+  },
+  {
+   "title": "Streetlight stays on all day, off at night",
+   "description": "The pole light at {place} burns the whole afternoon but goes off once it is dark. This has been happening for {days} days and the road is useless to walk on at night.",
+   "genuine": [
+    {
+     "remark": "Timer in the switch box serving {place} was wrongly set. Reset on {date} and verified ON at {time} after dusk.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Timer setting corrected and verified"
+    },
+    {
+     "remark": "Faulty photocell on pole {unit} replaced on {date}. Light now switches on at dusk, seen on at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Store issue slip for one photocell, pole {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Timer reset for pole {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Timing problem is solved and the light is functioning as it should.",
+   "wrong_issue": "Leaning electric pole was straightened and its base concreted.",
+   "referred_away": "Sent to the automation cell for their information and needful action.",
+   "citizen_blamed": "Complainant was not available to show the pole. Closing the complaint.",
+   "contradicts": "The light was found switched off during the day and on at night, and no timer exists on this road.",
+   "ambiguous": "Switch was operated manually on {date} and the light came on. Timer will be looked into."
+  },
+  {
+   "title": "Flickering lamp near the bus stop",
+   "description": "The streetlight at {place} keeps blinking on and off the whole night for the last {days} days. It hurts the eyes and most of the time the bus stop stays dark.",
+   "genuine": [
+    {
+     "remark": "Loose neutral connection at pole {unit} tightened and faulty driver changed on {date}. Watched till {time}, no flicker.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Loose neutral and weak driver found"
+    },
+    {
+     "remark": "Flickering fitting at {place} was removed and a new LED fixed on {date}. Steady light seen at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new fitting lit at bus stop"
+    }
+   ],
+   "terse": {
+    "remark": "Driver replaced, flicker stopped {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Flickering issue has been rectified by the concerned staff.",
+   "wrong_issue": "Bus stop bench and roof sheet have been repaired.",
+   "referred_away": "Forwarded to the transport office since the light is near a bus stop.",
+   "citizen_blamed": "Citizen's phone was not reachable. Complaint closed for non-response.",
+   "contradicts": "The lamp was replaced, although there is no lamp or pole anywhere near this bus stop.",
+   "ambiguous": "Connection at the pole was tightened on {date}. Flickering not noticed during the short visit."
+  },
+  {
+   "title": "Broken lamp cover and bulb after storm",
+   "description": "In the storm the lamp head on the pole at {place} broke and is hanging by a wire. No light for {days} days and we fear it may fall on someone passing below.",
+   "genuine": [
+    {
+     "remark": "Hanging lamp head on pole {unit} removed and new fitting with bracket fixed on {date} at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of pole {unit}"
+    },
+    {
+     "remark": "Crew secured the loose wire and installed a new luminaire at {place} on {date}. Glow tested at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order for luminaire at pole {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Broken lamp head replaced, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Damaged light has been replaced. Kindly treat as resolved.",
+   "wrong_issue": "Fallen tree branches were cleared from the carriageway after the storm.",
+   "referred_away": "Referred to the disaster relief desk as it is storm damage.",
+   "citizen_blamed": "Complainant failed to cooperate during visit, so no further action.",
+   "contradicts": "Inspection shows the lamp cover is intact and was never damaged, and we have replaced the broken one.",
+   "ambiguous": "Hanging portion removed on {date} for safety. New fitting will be fixed subject to stock."
+  },
+  {
+   "title": "Cable cut by digging, lights gone",
+   "description": "After some digging work at {place}, the underground cable got cut and the streetlights have not come on for {days} days. The trench is also open and it is very dark.",
+   "genuine": [
+    {
+     "remark": "Cut cable at {place} jointed and trench backfilled on {date}. Lights tested at {time} and working.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Cable joint done, lamps tested"
+    },
+    {
+     "remark": "New cable length laid across the dug portion at {place} on {date}. Supply restored from box {unit} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Material issue entry for cable"
+    }
+   ],
+   "terse": {
+    "remark": "Cable jointed, lights on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Cable problem sorted and supply restored.",
+   "wrong_issue": "Road surface patching over the trench is completed. Vehicles can pass.",
+   "referred_away": "The agency which did the digging is to be approached. Forwarded to the works section.",
+   "citizen_blamed": "Applicant could not be contacted for showing the cut location. Closed.",
+   "contradicts": "No digging or cable work is possible here as these lights run without any wiring at all.",
+   "ambiguous": "Temporary overhead wire given on {date} to restore lights; permanent joint is pending."
+  },
+  {
+   "title": "Pole box open and light not working",
+   "description": "The junction box at the bottom of the pole at {place} is open with wires showing, and the lamp is off for {days} days. Children play right next to it.",
+   "genuine": [
+    {
+     "remark": "Wires insulated, new junction box cover fixed and lamp restored on pole {unit} on {date} at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of closed box and lit lamp"
+    },
+    {
+     "remark": "Burnt connector inside the box at {place} replaced and cover locked on {date}. Lamp checked on at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Connector replaced, cover locked"
+    }
+   ],
+   "terse": {
+    "remark": "Box sealed and lamp restored {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Box has been closed and light is working. Matter is over.",
+   "wrong_issue": "Open manhole cover near the park has been replaced.",
+   "referred_away": "Letter sent to the child safety committee for further steps.",
+   "citizen_blamed": "Complainant did not come to the spot when called, hence dropped.",
+   "contradicts": "The box was found sealed since installation, so we have today removed exposed wires from it without opening.",
+   "ambiguous": "Box cover tied shut on {date}. Lamp fault is under observation."
+  },
+  {
+   "title": "Newly installed pole never switched on",
+   "description": "A new pole was put up at {place} but the light has never worked, it is now {days} days. We were happy to get it but the corner is as dark as before.",
+   "genuine": [
+    {
+     "remark": "New pole {unit} was not connected to the feeder. Connection given on {date}, lamp seen glowing at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supply was not connected; now done"
+    },
+    {
+     "remark": "Wiring for the new pole at {place} completed and tested on {date} at {time}. It is added to the switching circuit.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Completion entry for pole {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Pole {unit} connected to supply {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "New light is commissioned and operational.",
+   "wrong_issue": "Painting and numbering of old poles in the area is completed.",
+   "referred_away": "Forwarded to the projects wing who installed the pole.",
+   "citizen_blamed": "Resident was not reachable for confirmation. Complaint closed.",
+   "contradicts": "The light has been working well for a year, though the pole was put up only recently.",
+   "ambiguous": "Connection request for the new pole raised on {date} and wiring partly done."
+  },
+  {
+   "title": "Tree branches blocking a dead lamp",
+   "description": "The lamp at {place} is covered by thick branches and also seems to be off since {days} days. The footpath below is completely dark and people trip on the tiles.",
+   "genuine": [
+    {
+     "remark": "Branches around pole {unit} trimmed and dead lamp replaced on {date}. Footpath lit when checked at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo showing clear, lit lamp"
+    },
+    {
+     "remark": "At {place}, pruning done and blown fuse changed on {date}. Lamp verified on at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Fuse blown; pruned and replaced"
+    }
+   ],
+   "terse": {
+    "remark": "Pruned branches, changed fuse {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Obstruction removed and light restored.",
+   "wrong_issue": "Broken footpath tiles have been relaid for a short stretch.",
+   "referred_away": "Sent to the horticulture section for tree cutting.",
+   "citizen_blamed": "Citizen did not permit entry or cooperate. Complaint closed.",
+   "contradicts": "There are no trees anywhere on this stretch, and the branches we cut have restored the light.",
+   "ambiguous": "Branches trimmed on {date}. Lamp should be visible now, night check not yet done."
+  },
+  {
+   "title": "Repeat fault: light failed again",
+   "description": "The light at {place} was repaired recently but it stopped again within a week and has been off for {days} days. This is the same trouble coming back.",
+   "genuine": [
+    {
+     "remark": "Repeat failure traced to water entering the holder on pole {unit}. Sealed fitting installed on {date}, on at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Water ingress found; sealed fitting used"
+    },
+    {
+     "remark": "Damaged wire causing repeated fuse failure at {place} replaced on {date}. Lamp checked glowing at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of old burnt wire and lit lamp"
+    }
+   ],
+   "terse": {
+    "remark": "Burnt wire replaced, lamp on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Already repaired earlier and now again set right permanently.",
+   "wrong_issue": "High mast light at the market circle has been serviced.",
+   "referred_away": "Forwarded to the earlier repair contractor cell for reply.",
+   "citizen_blamed": "Complainant keeps raising the same issue and was not available. Closed.",
+   "contradicts": "This light has never been attended before and never failed, so the repeat fault is fixed.",
+   "ambiguous": "Lamp changed again on {date}. Root cause of repeated failure not yet confirmed."
+  },
+  {
+   "title": "Dim light barely lights the crossing",
+   "description": "The streetlight at {place} has become so weak that it only glows like a small candle for {days} days. Vehicles cannot see people crossing there.",
+   "genuine": [
+    {
+     "remark": "Degraded LED module on pole {unit} replaced on {date}. Brightness at the crossing checked at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Old module dim; new one fitted"
+    },
+    {
+     "remark": "Weak lamp at {place} swapped for a new fitting on {date}, seen at full brightness at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Night photo of lit crossing"
+    }
+   ],
+   "terse": {
+    "remark": "Dim LED module replaced {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Brightness issue has been corrected as requested.",
+   "wrong_issue": "Zebra crossing lines have been repainted at the junction.",
+   "referred_away": "Forwarded to traffic police for road safety measures.",
+   "citizen_blamed": "Complainant did not answer. No further action taken.",
+   "contradicts": "The lamp was measured dazzlingly bright at noon, which proves it was never dim at night.",
+   "ambiguous": "Cover of the lamp was cleaned on {date} and light appears somewhat better."
+  },
+  {
+   "title": "Lights off near school after meter fault",
+   "description": "Three lamps near the school at {place} are not working for {days} days, and the meter box there makes a buzzing sound. Tuition children return in full darkness.",
+   "genuine": [
+    {
+     "remark": "Burnt contactor in meter box {unit} replaced on {date}. All three lamps at {place} on at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Store slip for contactor, box {unit}"
+    },
+    {
+     "remark": "Loose buzzing contactor at {place} changed on {date}; three lamps tested at {time}, no noise heard.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Contactor faulty; 3 lamps restored"
+    }
+   ],
+   "terse": {
+    "remark": "Contactor changed, 3 lamps on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter box fault cleared and all lamps are glowing.",
+   "wrong_issue": "Speed breaker has been laid in front of the school.",
+   "referred_away": "Forwarded to the meter testing office for action.",
+   "citizen_blamed": "Caller could not be reached, so the complaint is treated as closed.",
+   "contradicts": "All three lamps were already on throughout, and they were restored after being off.",
+   "ambiguous": "Meter box was checked on {date} and two lamps came on. Third is being followed up."
+  }
+ ]
+}

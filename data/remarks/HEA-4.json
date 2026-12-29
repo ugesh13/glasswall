@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Toilets at the health centre left filthy",
+   "description": "The patient toilet at the health centre near {place} is stinking and choked with dirty water. It has been like this for {days} days and women are avoiding it.",
+   "genuine": [
+    {
+     "remark": "Choked drain of the patient toilet at {place} health centre was cleared and the toilet scrubbed and disinfected on {date}. Water flow checked at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of toilet before and after cleaning"
+    },
+    {
+     "remark": "Sanitary supervisor inspected the toilet at {place} on {date}. Blockage removed, floor washed with disinfectant, and twice-daily cleaning chart put up.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's visit entry with cleaning chart"
+    }
+   ],
+   "terse": {
+    "remark": "Toilet drain at {place} cleared and washed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The toilet problem has been fully resolved and it is now absolutely clean. Complaint may be closed.",
+   "wrong_issue": "The broken bench in the waiting hall has been repaired and repainted by the carpenter.",
+   "referred_away": "Complaint about the toilet is forwarded to the works section for necessary action at their end.",
+   "citizen_blamed": "Complainant could not be contacted and did not cooperate, hence the matter is closed.",
+   "contradicts": "No toilet facility exists for patients at this health centre, so there is nothing to be cleaned.",
+   "ambiguous": "Sweeper was instructed on {date} to clean the toilet at {place} and keep it usable."
+  },
+  {
+   "title": "Used syringes and cotton lying in the ward",
+   "description": "I saw used syringes and blood-stained cotton lying on the floor beside the beds at the health centre at {place}. My family says it has been so for {days} days.",
+   "genuine": [
+    {
+     "remark": "Used syringes and soiled cotton in the ward at {place} were collected into colour-coded bins on {date} and the floor disinfected. Staff nurse briefed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Ward inspection note by medical officer"
+    },
+    {
+     "remark": "Biomedical waste from the {place} ward was handed over to the collection vehicle on {date} at {time}. Puncture-proof sharps box placed near the beds.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Waste handover register entry"
+    }
+   ],
+   "terse": {
+    "remark": "Sharps cleared from {place} ward, new box kept on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Ward round note"
+   },
+   "no_evidence": "All medical waste has been removed properly and the staff are now following every rule.",
+   "wrong_issue": "Stock of fever tablets has been replenished at the pharmacy counter of the centre.",
+   "referred_away": "The matter is sent to the biomedical waste cell for doing the needful.",
+   "citizen_blamed": "Closed as the complainant did not come forward to show where the syringes were lying.",
+   "contradicts": "The centre has never given any injection or dressing, so no syringe or cotton can be there.",
+   "ambiguous": "Ward was checked on {date} and found clean at that time. Staff deny that waste was lying on the floor."
+  },
+  {
+   "title": "Garbage heap piling up at the clinic entrance",
+   "description": "A big heap of garbage is lying right at the entrance of the health centre at {place}. I have been seeing it for {days} days, with flies and dogs all over it.",
+   "genuine": [
+    {
+     "remark": "Garbage heap at the entrance of {place} health centre was lifted by tractor on {date} and the spot limed. Covered bin placed beside the gate.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleared entrance with new bin"
+    },
+    {
+     "remark": "On {date} at {time} two sanitation workers removed the waste at the {place} centre gate. Daily lifting added to their duty list.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised duty list of sanitation workers"
+    }
+   ],
+   "terse": {
+    "remark": "Heap at {place} gate lifted and limed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Garbage has been cleared completely and the entrance is being maintained very well.",
+   "wrong_issue": "Streetlight near the health centre gate has been replaced with a new bulb.",
+   "referred_away": "Forwarded to the municipal sanitation office as garbage lifting pertains to them.",
+   "citizen_blamed": "Complainant did not answer and seems not interested. Grievance closed.",
+   "contradicts": "The centre has no entrance or gate, therefore no garbage can be lying there.",
+   "ambiguous": "Part of the garbage at {place} was lifted on {date}; the remaining will be taken when the vehicle is free."
+  },
+  {
+   "title": "Bedsheets are stained and never changed",
+   "description": "My mother was admitted at the health centre at {place} and the bedsheet had old stains and bad smell. It was not changed for {days} days even after we asked.",
+   "genuine": [
+    {
+     "remark": "All bedsheets in the ward at {place} were replaced with washed ones on {date}. Change-of-linen register started, to be signed daily by the nurse.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Linen register first page"
+    },
+    {
+     "remark": "Ward in-charge at {place} changed the stained sheets on {date} at {time} and sent the old lot for washing. Spare set of sheets kept in the ward.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Ward in-charge's note"
+    }
+   ],
+   "terse": {
+    "remark": "Fresh sheets put on all beds at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Bedsheets are now being changed regularly without fail. No issue remains.",
+   "wrong_issue": "The ceiling fan above the ward bed has been repaired and is working.",
+   "referred_away": "Your complaint regarding linen is transferred to the district stores office.",
+   "citizen_blamed": "Patient's family did not cooperate with staff, so the complaint is disposed of.",
+   "contradicts": "The centre has no beds and admits nobody, so the question of bedsheets does not arise.",
+   "ambiguous": "New bedsheets have been indented on {date}; meanwhile staff say available sheets are being changed."
+  },
+  {
+   "title": "Drinking water point covered in slime",
+   "description": "The drinking water tap and filter for patients at the health centre at {place} has green slime and paan spit around it. It is like this since {days} days.",
+   "genuine": [
+    {
+     "remark": "Water point at {place} health centre was scraped and disinfected on {date}, filter candles changed and the basin drain opened.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleaned water point"
+    },
+    {
+     "remark": "Health inspector visited {place} on {date} at {time}, got the tap area and storage tank cleaned, and fixed a weekly cleaning day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspector's visit note"
+    }
+   ],
+   "terse": {
+    "remark": "Filter and tap area at {place} cleaned on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Drinking water area is now hygienic and safe for all patients.",
+   "wrong_issue": "A leaking pipeline on the main road outside has been welded.",
+   "referred_away": "Sent to the water supply department for further action.",
+   "citizen_blamed": "Citizen was not reachable for showing the spot, hence closing.",
+   "contradicts": "Cleaning was completed on {date}, before the water point was ever installed at the centre.",
+   "ambiguous": "Area around the tap was washed on {date}. Filter replacement is under process."
+  },
+  {
+   "title": "Mosquitoes breeding in stagnant water behind PHC",
+   "description": "Dirty water is standing behind the health centre at {place} and mosquito larvae can be seen. Patients are bitten all day. It has been stagnant for {days} days.",
+   "genuine": [
+    {
+     "remark": "Stagnant water behind {place} health centre was pumped out on {date}, the low patch filled with soil and larvicide sprayed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of filled patch"
+    },
+    {
+     "remark": "Field worker opened the blocked outlet behind the {place} centre on {date} and fogging was done at {time}. No larvae seen on recheck.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Larval survey note"
+    }
+   ],
+   "terse": {
+    "remark": "Water drained and larvicide put at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Mosquito problem is solved and there is no water stagnation anywhere now.",
+   "wrong_issue": "Mosquito nets have been distributed to households in another ward.",
+   "referred_away": "Referred to the drainage division as the stagnant water is their subject.",
+   "citizen_blamed": "Complainant refused to cooperate, so no action is possible. Closed.",
+   "contradicts": "Water cannot collect behind the centre as there is no open space on any side of the building.",
+   "ambiguous": "Fogging was done around {place} on {date}. Water will dry up on its own in a few days."
+  },
+  {
+   "title": "Dressing room floor has dried blood and dust",
+   "description": "The dressing room at the {place} health centre has dried blood on the floor and dusty tables. I went for wound dressing over {days} days and nothing was cleaned.",
+   "genuine": [
+    {
+     "remark": "Dressing room at {place} was washed with disinfectant and tables wiped on {date}. Cleaning after each session is now entered in a log.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Dressing room cleaning log"
+    },
+    {
+     "remark": "Medical officer checked the {place} dressing room on {date} at {time}, got floor and trolley disinfected, and named one attendant for daily cleaning.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Medical officer's round note"
+    }
+   ],
+   "terse": {
+    "remark": "Dressing room at {place} disinfected on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Checked by staff nurse"
+   },
+   "no_evidence": "Dressing room is spotless now and infection control is being strictly followed.",
+   "wrong_issue": "Additional bandage rolls and antiseptic have been supplied to the centre.",
+   "referred_away": "Complaint is marked to the block office for information and needful.",
+   "citizen_blamed": "Complainant has not turned up again, so it is presumed he has no grievance.",
+   "contradicts": "The dressing room has been closed for years, so no dressing was done there recently.",
+   "ambiguous": "Staff were warned on {date} to keep the dressing room clean. Surprise visit will be made later."
+  },
+  {
+   "title": "Cobwebs, bird droppings in waiting hall",
+   "description": "The waiting hall of the health centre at {place} is full of cobwebs and pigeon droppings fall on the chairs. We have complained at the counter for {days} days.",
+   "genuine": [
+    {
+     "remark": "Waiting hall at {place} was swept, cobwebs removed and chairs washed on {date}. Mesh fixed on the ventilator where pigeons were entering.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of mesh and cleaned hall"
+    },
+    {
+     "remark": "Deep cleaning of the {place} waiting hall done on {date} till {time}. Nests removed and chairs disinfected; mesh work order issued for ventilators.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order for ventilator mesh"
+    }
+   ],
+   "terse": {
+    "remark": "Hall at {place} swept and chairs washed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Waiting hall has been thoroughly cleaned and pigeons will not trouble anyone again.",
+   "wrong_issue": "Token system has been introduced at the counter to reduce waiting time.",
+   "referred_away": "Forwarded to the building maintenance wing for their consideration.",
+   "citizen_blamed": "Public themselves dirty the hall and do not cooperate. Complaint closed.",
+   "contradicts": "The hall is fully air sealed with no opening, and no chairs have ever been kept there.",
+   "ambiguous": "Cobwebs were removed on {date}. Pigeons keep coming back, which is beyond staff control."
+  },
+  {
+   "title": "Overflowing dustbins inside the health centre",
+   "description": "Dustbins inside the health centre at {place} are overflowing with food waste and tissues. They have not been emptied for {days} days and the smell is unbearable.",
+   "genuine": [
+    {
+     "remark": "All bins inside {place} health centre were emptied and washed on {date}. Two extra lidded bins kept and emptying fixed twice a day.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of emptied and new bins"
+    },
+    {
+     "remark": "Supervisor found the bins at {place} full, had them emptied on {date} at {time}, and started a signed emptying chart near the counter.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bin emptying chart"
+    }
+   ],
+   "terse": {
+    "remark": "Bins at {place} emptied and washed at {time} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Dustbins are being emptied on time now. The issue stands rectified.",
+   "wrong_issue": "The open manhole on the approach lane has been covered with a new slab.",
+   "referred_away": "Transferred to the solid waste contractor cell. No further action by this office.",
+   "citizen_blamed": "Complainant's details are incomplete and he did not respond, so closed.",
+   "contradicts": "There are no dustbins anywhere in the centre, and they were emptied this morning.",
+   "ambiguous": "Bins were emptied on {date}. Staff say visitors fill them again quickly, so some overflow is expected."
+  },
+  {
+   "title": "Cockroaches and rats in the medicine counter area",
+   "description": "Cockroaches and rats are running around the medicine counter and store of the health centre at {place}. I have noticed it for {days} days, it is very unhygienic.",
+   "genuine": [
+    {
+     "remark": "Pest control spraying and rat trapping done at the {place} counter and store on {date}. Waste cartons removed and wall hole sealed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Pest control service slip"
+    },
+    {
+     "remark": "Pharmacist and supervisor cleared the {place} store on {date}, gel bait applied at {time}, and next pest check fixed after a fortnight.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Store inspection note"
+    }
+   ],
+   "terse": {
+    "remark": "Pest spraying done at {place} counter on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All cockroaches and rats have been eliminated from the premises permanently.",
+   "wrong_issue": "Medicine counter timings have been extended by one hour for the public.",
+   "referred_away": "Request is sent to the district vector control office for necessary orders.",
+   "citizen_blamed": "Complainant did not give cooperation during enquiry, therefore dropped.",
+   "contradicts": "The centre has no medicine counter or store, so rats cannot be present there.",
+   "ambiguous": "Spraying was done once on {date}. Staff report fewer cockroaches, rats not checked."
+  },
+  {
+   "title": "Labour room bathroom without cleaning or water",
+   "description": "The bathroom attached to the delivery room at {place} health centre is dirty with blood stains and waste. My sister had to use it and it was uncleaned for {days} days.",
+   "genuine": [
+    {
+     "remark": "Labour room bathroom at {place} was disinfected and waste removed on {date}. Attendant now posted for cleaning after every delivery.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Attendant duty order"
+    },
+    {
+     "remark": "Nursing supervisor inspected the {place} delivery room bathroom on {date} at {time}; stains removed, lidded bin placed and flush checked.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Nursing supervisor's note"
+    }
+   ],
+   "terse": {
+    "remark": "Delivery room bathroom at {place} cleaned on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Seen by duty nurse"
+   },
+   "no_evidence": "The bathroom is maintained in perfect condition and the grievance is redressed.",
+   "wrong_issue": "Baby weighing machine in the delivery room has been calibrated.",
+   "referred_away": "Forwarded to the maternal health programme office for appropriate action.",
+   "citizen_blamed": "Family left the centre and did not follow up, so the complaint is closed.",
+   "contradicts": "No delivery has ever been conducted at this centre, so no one could have used that bathroom.",
+   "ambiguous": "Bathroom cleaned on {date}. Water supply to it is irregular and estimate is being prepared."
+  },
+  {
+   "title": "Spit stains and dirty walls in the corridor",
+   "description": "The corridor and staircase of the health centre at {place} are covered with gutka spit and the floor is not mopped. It has continued for {days} days.",
+   "genuine": [
+    {
+     "remark": "Corridor and stairs at {place} health centre were scrubbed on {date}, spit-stained walls repainted and a no-spitting board fixed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of repainted corridor"
+    },
+    {
+     "remark": "Contract cleaner's supervisor was called to {place} on {date}; corridor mopped by {time} and morning and afternoon mopping entered in the duty chart.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Mopping duty chart"
+    }
+   ],
+   "terse": {
+    "remark": "{place} corridor scrubbed and mopped on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Corridor and walls have been cleaned and will remain clean henceforth.",
+   "wrong_issue": "Handrail of the staircase has been tightened by the maintenance staff.",
+   "referred_away": "Sent to the cleaning contract section at head office. Awaiting their reply.",
+   "citizen_blamed": "Visitors like the complainant are responsible for spitting, hence no case. Closed.",
+   "contradicts": "The health centre is a single room with no corridor or stairs, yet both were mopped.",
+   "ambiguous": "Corridor is mopped daily as per staff. Old stains on the wall could not be fully removed on {date}."
+  }
+ ]
+}

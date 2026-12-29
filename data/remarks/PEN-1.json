@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Monthly pension not credited this month",
+   "description": "My monthly pension has not come into my account for {days} days. I checked the passbook at {place} twice and there is no entry. I depend on this money for medicines.",
+   "genuine": [
+    {
+     "remark": "Pension for the missed month was released on {date} after the failed payment file was corrected. Credit to your account at {place} was confirmed at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment advice for file {unit} dated {date}"
+    },
+    {
+     "remark": "We found file {unit} was left out of the monthly pay run. A supplementary bill was passed on {date}; amount is due in your account at {place}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "File {unit}: pension credited on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The pension has been credited to your account and the problem is fully solved. Kindly check.",
+   "wrong_issue": "Your change of residential address has been updated in our records for file {unit} on {date}.",
+   "referred_away": "Your grievance is forwarded to the concerned bank for necessary action at their end.",
+   "citizen_blamed": "Complainant could not be contacted. Grievance is closed due to non-cooperation.",
+   "contradicts": "Pension was credited on time every month without any gap, so no action is required.",
+   "ambiguous": "Bill for file {unit} was passed on {date}. Amount should reach your account at {place} in due course."
+  },
+  {
+   "title": "Pension stopped after life certificate submission",
+   "description": "I submitted my life certificate at {place} well in time, but my pension has stopped. It is now {days} days and nobody is telling me whether the certificate was recorded.",
+   "genuine": [
+    {
+     "remark": "Your life certificate received at {place} was not entered in the system. It was entered on {date} and the held pension for file {unit} was released the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Life certificate acknowledgement and release order, {unit}"
+    },
+    {
+     "remark": "Verified the certificate register at {place} on {date}, updated file {unit} and removed the payment hold at {time}. Arrears are added to this release.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Register at {place} checked on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Certificate entered {date}; hold on {unit} lifted.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Life certificate issue is resolved and pension is restored. Matter closed.",
+   "wrong_issue": "Your request for a duplicate pensioner identity card has been processed at {place}.",
+   "referred_away": "Matter is transferred to the life certificate section for further necessary action.",
+   "citizen_blamed": "Pensioner did not respond properly, hence the complaint is being closed.",
+   "contradicts": "No life certificate is needed from any pensioner, so pension was never held for it.",
+   "ambiguous": "Life certificate has been noted in file {unit} on {date}. Pension will be restored as per the usual cycle."
+  },
+  {
+   "title": "First pension not started after retirement",
+   "description": "I retired from service and gave all papers at {place}, but my first pension has still not been credited after {days} days. I have no other income at present.",
+   "genuine": [
+    {
+     "remark": "The pension payment order for file {unit} was pending for one signature. It was signed on {date} and first payment with arrears was sent to your bank at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed pension payment order {unit}"
+    },
+    {
+     "remark": "Your papers from {place} were incomplete at our end due to a missing service entry. We completed it from office records on {date} and issued the payment order.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Payment order for {unit} issued on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your pension has been started. No further action is pending from our side.",
+   "wrong_issue": "Your leave encashment query has been answered and the file {unit} noted accordingly.",
+   "referred_away": "Please approach your last working office. Your complaint is sent to them.",
+   "citizen_blamed": "Retiree failed to follow up with the office. Case closed.",
+   "contradicts": "Your pension has been running regularly for many years, hence no new start is required.",
+   "ambiguous": "Payment order for file {unit} is prepared and sent for approval on {date}. First credit is expected soon."
+  },
+  {
+   "title": "Pension sent to old closed bank account",
+   "description": "I had informed the office at {place} about my new bank account, but pension seems to have gone to the old closed one. I have not received anything for {days} days.",
+   "genuine": [
+    {
+     "remark": "The old account was still in file {unit}. New account details were updated on {date} and the returned amount was sent again to the new account at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bank return memo and re-payment advice for {unit}"
+    },
+    {
+     "remark": "Your account change letter was traced at {place}. We corrected the record on {date} and confirmed with the bank that the returned pension is credited.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Change letter traced at {place}"
+    }
+   ],
+   "terse": {
+    "remark": "New account set for {unit}; repaid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Bank details are corrected and your money has reached you.",
+   "wrong_issue": "Nominee name in file {unit} has been corrected as requested.",
+   "referred_away": "Kindly take up the matter with your bank. Copy of complaint forwarded to them.",
+   "citizen_blamed": "You did not inform us properly, so the grievance stands closed.",
+   "contradicts": "The old account is active and you withdrew the pension from it this month, as per our record of the closed account.",
+   "ambiguous": "Account number in file {unit} is updated from {date}. The returned amount will be adjusted by the bank."
+  },
+  {
+   "title": "Family pension not credited to widow",
+   "description": "I am receiving family pension after my husband passed away. It has not been credited for {days} days, though I visited the office at {place} and was only told to wait.",
+   "genuine": [
+    {
+     "remark": "Family pension on file {unit} was held due to a name mismatch. We matched it with the death record on file and released all pending months on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Release order for {unit} dated {date}"
+    },
+    {
+     "remark": "Officer at {place} reviewed your case on {date}, cleared the system hold and sent the pending family pension to your account at {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Family pension on {unit} paid {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your family pension is now being paid. Complaint disposed.",
+   "wrong_issue": "Death gratuity claim form has been received and filed under {unit}.",
+   "referred_away": "Forwarded to the treasury section. They will look into it.",
+   "citizen_blamed": "Applicant was not available and did not cooperate with staff. Closed.",
+   "contradicts": "Since the pensioner himself is drawing the pension regularly, no family pension is due or pending.",
+   "ambiguous": "Spoke to you at {place} on {date}. Hold on file {unit} is being removed."
+  },
+  {
+   "title": "Pension arrears not paid after revision",
+   "description": "My pension was revised but the arrears have not been credited. I got the revision letter and submitted a copy at {place}, and {days} days have passed without payment.",
+   "genuine": [
+    {
+     "remark": "Arrears on file {unit} were calculated and the bill passed on {date}. The amount was credited to your account at {time} the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Arrear calculation sheet and bill for {unit}"
+    },
+    {
+     "remark": "The revision letter you gave at {place} had not reached the accounts desk. It was processed on {date} and arrears are paid; statement is posted to you.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Arrears for {unit} credited on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All arrears have been cleared as per rules.",
+   "wrong_issue": "Your income tax deduction statement for file {unit} has been issued.",
+   "referred_away": "Sent to accounts branch for their information and action.",
+   "citizen_blamed": "Citizen did not cooperate in the matter, therefore arrears complaint is closed.",
+   "contradicts": "Your pension was never revised, so there cannot be any arrears, though our office issued the revision letter.",
+   "ambiguous": "Arrears for file {unit} worked out on {date}. Payment will be included with a coming pension."
+  },
+  {
+   "title": "Only part of pension amount credited",
+   "description": "This time only a small part of my usual pension was credited and the balance is missing for {days} days. No slip or reason was given to me at {place}.",
+   "genuine": [
+    {
+     "remark": "A recovery was wrongly applied to file {unit}. It was cancelled on {date} and the balance amount was credited to your account.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Recovery cancellation order for {unit}"
+    },
+    {
+     "remark": "Checked your pay slip at {place} on {date}: an incorrect deduction caused the shortfall. Balance paid at {time} and corrected slip handed over.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pay slip verified at {place}"
+    }
+   ],
+   "terse": {
+    "remark": "Balance for {unit} paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The short payment has been made good. You will find the full amount.",
+   "wrong_issue": "Your request to change pension disbursing branch is accepted for {unit}.",
+   "referred_away": "Complaint is referred to the audit office.",
+   "citizen_blamed": "Pensioner could not be reached, so the matter is treated as closed.",
+   "contradicts": "Full pension was credited and also nothing was credited this month, hence no balance is due.",
+   "ambiguous": "Deduction on file {unit} was for an earlier excess payment. Details can be seen at {place}."
+  },
+  {
+   "title": "Pension held due to wrong death entry",
+   "description": "My pension has stopped because the records wrongly show me as deceased. I went to {place} in person, but even after {days} days the pension is not credited.",
+   "genuine": [
+    {
+     "remark": "You were verified in person at {place} on {date}. The wrong death entry in file {unit} was removed and held pension released at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "In-person verification at {place} on {date}"
+    },
+    {
+     "remark": "The death entry belonged to another file and was marked on yours by mistake. Corrected on {date}; all held months are paid into your account.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Correction order for {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Death entry on {unit} removed {date}; paid.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Record is set right and pension is restored.",
+   "wrong_issue": "Spelling of your father's name has been corrected in file {unit}.",
+   "referred_away": "Please contact the records office. Your case is passed on to them.",
+   "citizen_blamed": "Person did not cooperate during enquiry. File closed.",
+   "contradicts": "As the pensioner is deceased, the complaint submitted by him in person is closed without payment.",
+   "ambiguous": "Your visit to {place} is recorded on {date} and correction of the entry has been recommended."
+  },
+  {
+   "title": "Pension missing for three months in a row",
+   "description": "No pension has been credited to me for {days} days now, covering three months. I have written to the office at {place} two times and received no reply at all.",
+   "genuine": [
+    {
+     "remark": "All three months on file {unit} were stopped by an expired verification flag. Flag cleared and the three months paid together on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Consolidated payment advice for {unit}"
+    },
+    {
+     "remark": "Your two letters were found unattended at {place}. Case was taken up on {date}, payment for three months sent at {time}, and a written reply posted.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "3 months for {unit} paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your grievance is redressed and all dues are paid.",
+   "wrong_issue": "Your medical reimbursement claim has been checked and passed at {place}.",
+   "referred_away": "Letter forwarded to higher office for suitable orders.",
+   "citizen_blamed": "Complainant is not reachable. Hence closed.",
+   "contradicts": "Only one day of delay occurred, and this was before your pension fell due.",
+   "ambiguous": "One month has been released for file {unit} on {date}; the remaining months are under process."
+  },
+  {
+   "title": "Pension failed after bank branch merger",
+   "description": "After my bank branch at {place} was merged with another, my pension stopped coming. It has been {days} days and each side says the fault is with the other.",
+   "genuine": [
+    {
+     "remark": "The old branch code in file {unit} was causing rejection. New code entered on {date} and the rejected pension was paid again at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Rejection report and fresh advice for {unit}"
+    },
+    {
+     "remark": "We confirmed the new branch code with the bank on {date}, updated your record and resent the pending pension for the branch formerly at {place}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Branch code fixed for {unit} on {date}; paid.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Merger related problem is sorted and payment is done.",
+   "wrong_issue": "A new cheque book request has been noted against file {unit}.",
+   "referred_away": "This is a bank merger matter. Forwarded to the bank.",
+   "citizen_blamed": "You have not cooperated with the bank, so we are closing this complaint.",
+   "contradicts": "No branch was merged and pension is going to the merged branch correctly.",
+   "ambiguous": "New branch code has been added to file {unit} on {date}. Next payment should go through."
+  },
+  {
+   "title": "Pension credit shown online but not received",
+   "description": "The status shows my pension as paid, but my passbook at {place} has no credit even after {days} days. I need the office to trace where the money has gone.",
+   "genuine": [
+    {
+     "remark": "Traced the payment for file {unit}: it was returned by the bank though status showed paid. It was re-sent on {date} and credit confirmed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bank transaction trace for {unit}"
+    },
+    {
+     "remark": "Took up the transaction with the bank on {date}. Amount was lying in suspense at {place} and was moved to your account at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Branch ledger at {place} checked"
+    }
+   ],
+   "terse": {
+    "remark": "Traced and credited for {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Amount has been traced and credited. Kindly confirm.",
+   "wrong_issue": "Your online login password has been reset for file {unit}.",
+   "referred_away": "Since status shows paid from our side, complaint is sent to the bank.",
+   "citizen_blamed": "Citizen did not cooperate by checking properly. Closed.",
+   "contradicts": "Payment was never generated, and your passbook already shows the credit.",
+   "ambiguous": "Our system shows file {unit} as paid on {date}. Please verify again at {place}."
+  },
+  {
+   "title": "Pension not credited after transfer of records",
+   "description": "I shifted and asked for my pension records to be moved to the office at {place}. Since then, for {days} days, neither office has credited my pension.",
+   "genuine": [
+    {
+     "remark": "Records for file {unit} were received but not activated at {place}. Activated on {date} and pension for the gap period released.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Activation order and transfer memo for {unit}"
+    },
+    {
+     "remark": "We collected the last payment certificate from the earlier office, entered it at {place} on {date} and sent your pending pension at {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "{unit} activated on {date}; dues paid.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Transfer is complete and pension is flowing normally now.",
+   "wrong_issue": "Your request for a travel concession certificate has been issued from {place}.",
+   "referred_away": "Forwarded to your previous pension office for necessary action.",
+   "citizen_blamed": "Pensioner shifted and did not cooperate. Complaint closed.",
+   "contradicts": "You never applied for any transfer, and your transferred file is already closed as per your request.",
+   "ambiguous": "Transfer papers for file {unit} reached {place} on {date}. Pension will be processed from here."
+  }
+ ]
+}

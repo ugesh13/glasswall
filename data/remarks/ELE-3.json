@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Meter display completely blank for several days",
+   "description": "The meter at my house in {place} has had a blank display for {days} days. Power is coming, but I cannot read any units and I am worried the bill will be guesswork.",
+   "genuine": [
+    {
+     "remark": "Blank meter {unit} at {place} replaced with a new meter on {date}. Display is working and opening reading was noted in front of the resident.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Meter change sheet with old and new readings"
+    },
+    {
+     "remark": "Lineman checked {place} on {date} at {time}, found the display of meter {unit} dead. New meter installed the same visit and sealed.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new meter with display on"
+    }
+   ],
+   "terse": {
+    "remark": "Meter {unit} at {place} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Blank display problem has been rectified and meter is now working fine.",
+   "wrong_issue": "Sagging service wire near the pole was tightened and tree branches were trimmed.",
+   "referred_away": "Complaint is forwarded to the meter testing wing for necessary action at their end.",
+   "citizen_blamed": "Consumer did not cooperate with our staff, hence complaint is closed.",
+   "contradicts": "Meter reading was taken from the display and found clear and correct, so no fault exists from the start.",
+   "ambiguous": "Staff visited {place} on {date} and reset the meter {unit}. Display is expected to remain normal now."
+  },
+  {
+   "title": "Meter running fast even with appliances switched off",
+   "description": "Even after switching off everything, the meter at {place} keeps counting units quickly. This is going on for {days} days and I fear a very high bill. Please test it.",
+   "genuine": [
+    {
+     "remark": "Accuracy test of meter {unit} at {place} done on {date}. It read fast beyond limit, so it was replaced and bill correction entry raised.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Meter test report for unit {unit}"
+    },
+    {
+     "remark": "Check meter fitted alongside {unit} at {place} on {date}. Comparison confirmed fast running; faulty meter changed at {time} after that.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Check meter comparison readings"
+    }
+   ],
+   "terse": {
+    "remark": "Fast meter {unit} tested and replaced on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Test result: running fast"
+   },
+   "no_evidence": "Meter has been tested and set right. No further issue.",
+   "wrong_issue": "Streetlight outside the premises was replaced and is glowing now.",
+   "referred_away": "Kindly approach the billing office for your high bill. Matter transferred to them.",
+   "citizen_blamed": "Phone was not picked up by the consumer. Closing the grievance.",
+   "contradicts": "Meter was tested and found running fast, therefore it is certified accurate and retained.",
+   "ambiguous": "Meter {unit} at {place} was observed for some time on {date}; reading appeared normal during the visit."
+  },
+  {
+   "title": "Meter not moving though we are using electricity",
+   "description": "Our meter at {place} has stopped recording for {days} days although fans and fridge run as usual. I do not want one big bill later, so please change it.",
+   "genuine": [
+    {
+     "remark": "Stopped meter {unit} at {place} confirmed under load on {date}. Replaced with new meter; final reading of old one recorded.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Replacement order with final reading"
+    },
+    {
+     "remark": "On {date} at {time} technician found meter {unit} not recording at {place}. New meter fixed, sealed and checked with load on.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of old and new meter readings"
+    }
+   ],
+   "terse": {
+    "remark": "Stuck meter at {place} changed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter is recording properly now. Issue resolved.",
+   "wrong_issue": "Fuse at the distribution transformer was replaced and supply restored to the area.",
+   "referred_away": "Sent to the stores section regarding this case. They will look into it.",
+   "citizen_blamed": "Resident was not available, so nothing could be done. Case closed.",
+   "contradicts": "Supply to the house was never connected, so the meter cannot record. Complaint closed as resolved.",
+   "ambiguous": "New meter has been allotted against number {unit} for {place}; installation team informed on {date}."
+  },
+  {
+   "title": "Burning smell and black marks on the meter box",
+   "description": "There is a burning smell and black marks on our meter at {place}. We noticed it {days} days back. Children play nearby and we are scared it may catch fire.",
+   "genuine": [
+    {
+     "remark": "Attended {place} on {date} at {time}. Burnt terminal block and meter {unit} replaced, loose connection tightened, no heating seen after load test.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of meter box"
+    },
+    {
+     "remark": "Burnt meter {unit} at {place} removed on {date}; new meter and new incoming cable piece fitted to stop sparking.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Cause: loose terminal screw"
+    }
+   ],
+   "terse": {
+    "remark": "Burnt meter {unit} replaced at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Burning problem is solved. Meter is safe now.",
+   "wrong_issue": "Monthly bill was revised and the late fee removed from the account.",
+   "referred_away": "This is a fire safety matter. Please contact the fire office; forwarded accordingly.",
+   "citizen_blamed": "Consumer is not cooperating in the matter, so the file is closed.",
+   "contradicts": "Burnt meter was inspected; it is brand new with no marks and was never installed at any house.",
+   "ambiguous": "Temporary jointing done at {place} on {date} to stop the smell. Meter {unit} to be seen again."
+  },
+  {
+   "title": "Glass cover of meter broken and rainwater going in",
+   "description": "The front cover of the meter at {place} is cracked and water is collecting inside for {days} days. During rain it makes a crackling sound.",
+   "genuine": [
+    {
+     "remark": "Cracked meter {unit} at {place} replaced on {date} and a weatherproof box fitted over the new one.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new meter inside closed box"
+    },
+    {
+     "remark": "Visited {place} at {time} on {date}. Water-damaged meter removed, new sealed meter {unit} installed, wall entry point closed.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Old meter had water inside"
+    }
+   ],
+   "terse": {
+    "remark": "Broken meter at {place} changed on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Cover cracked, water inside"
+   },
+   "no_evidence": "Cover has been repaired. Water will not enter now.",
+   "wrong_issue": "Drain near the lane was cleaned so that rainwater does not stagnate.",
+   "referred_away": "Matter pertains to the civil works section and has been passed to them.",
+   "citizen_blamed": "Citizen could not be contacted. Hence disposed.",
+   "contradicts": "Cover is intact and was also replaced today because of the same crack that does not exist.",
+   "ambiguous": "Plastic sheet tied over meter {unit} at {place} on {date} as protection; replacement indent raised."
+  },
+  {
+   "title": "Meter seal found broken, please check and reseal",
+   "description": "I found the seal of my meter at {place} broken {days} days ago. I have not touched it. Please check and reseal so I am not accused of tampering later.",
+   "genuine": [
+    {
+     "remark": "Meter {unit} at {place} inspected on {date}; no internal tampering found. New seal fixed and your report recorded in the file.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sealing certificate for unit {unit}"
+    },
+    {
+     "remark": "Resealing done at {place} on {date} at {time} after checking terminals of meter {unit}. Copy of sealing slip given to resident.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Terminals undisturbed; new seal applied"
+    }
+   ],
+   "terse": {
+    "remark": "Meter {unit} checked and resealed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Seal issue is taken care of. You need not worry.",
+   "wrong_issue": "Name correction on the electricity bill has been completed.",
+   "referred_away": "Forwarded to vigilance office. This office has no further role.",
+   "citizen_blamed": "Consumer failed to cooperate. Seal matter closed.",
+   "contradicts": "Seal was found intact and unbroken, so a new seal was put to repair the broken one, which was never opened.",
+   "ambiguous": "Resident's report about broken seal at {place} noted in register on {date}. No penalty is proposed as of now."
+  },
+  {
+   "title": "Smart meter not sending readings, getting estimated bills",
+   "description": "The smart meter at {place} is not sending readings for {days} days and I am getting estimated bills much higher than our normal use.",
+   "genuine": [
+    {
+     "remark": "Communication module of meter {unit} at {place} replaced on {date}. Readings received in system; estimated bill marked for revision.",
+     "evidence_type": "document_ref",
+     "evidence_note": "System reading log after {date}"
+    },
+    {
+     "remark": "Field visit to {place} on {date}: network module of {unit} was faulty and changed. Actual reading noted at {time} for bill correction.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of meter reading taken"
+    }
+   ],
+   "terse": {
+    "remark": "Module of meter {unit} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Smart meter is now communicating and bills will be correct.",
+   "wrong_issue": "Mobile number for bill alerts has been updated in our records.",
+   "referred_away": "Forwarded to the IT cell for the needful.",
+   "citizen_blamed": "Consumer did not respond, complaint closed from our side.",
+   "contradicts": "Your meter is an old dial type with no communication facility, and its remote readings are arriving normally.",
+   "ambiguous": "Manual reading of meter {unit} taken at {place} on {date}. Remote communication will be monitored."
+  },
+  {
+   "title": "Meter box hanging loose from the wall",
+   "description": "Our meter at {place} has come off its fixing and is hanging by the wires for {days} days. Any pull can break the wire. Kindly fix it urgently.",
+   "genuine": [
+    {
+     "remark": "Meter {unit} at {place} refixed on a new board with proper screws on {date}; wires secured and insulation checked.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of meter fixed firmly on wall"
+    },
+    {
+     "remark": "Crew reached {place} at {time} on {date}, isolated supply, mounted meter {unit} firmly and restored power.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Wires found undamaged after remounting"
+    }
+   ],
+   "terse": {
+    "remark": "Meter at {place} refixed on wall, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter has been fixed properly.",
+   "wrong_issue": "Voltage fluctuation was checked at the transformer and tap setting adjusted.",
+   "referred_away": "House owner's wall issue. Sent to the local building office.",
+   "citizen_blamed": "Applicant not reachable. Closed.",
+   "contradicts": "Meter was already firmly fixed while hanging loose, so no work was required.",
+   "ambiguous": "Lineman tied the meter {unit} in position at {place} on {date}. Board to be provided."
+  },
+  {
+   "title": "Meter reading on display jumped suddenly",
+   "description": "The reading on our meter at {place} jumped by thousands of units within {days} days. We are a small family and this is simply not possible.",
+   "genuine": [
+    {
+     "remark": "Meter {unit} tested on {date}; register found defective. Meter at {place} replaced and abnormal units withheld pending bill revision.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Test report showing register fault"
+    },
+    {
+     "remark": "Downloaded data of meter {unit} from {place} on {date} showed a sudden false jump. Meter changed at {time}; correction sent to billing.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Meter data download report"
+    }
+   ],
+   "terse": {
+    "remark": "Defective meter {unit} replaced on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Reading register faulty"
+   },
+   "no_evidence": "Reading has been corrected. Please pay the revised amount.",
+   "wrong_issue": "New connection application for the first floor has been processed.",
+   "referred_away": "Please take up the units with the accounts office. Transferred.",
+   "citizen_blamed": "Consumer not cooperative during follow up. Closed.",
+   "contradicts": "Reading has gone down on its own because the meter never showed any number at all.",
+   "ambiguous": "Reading of {unit} verified at {place} on {date}; it matches the display, so units appear to be consumed."
+  },
+  {
+   "title": "Beeping and red error code on new meter",
+   "description": "The meter at {place} is beeping and showing an error code with a red light since {days} days. Nobody has told us what it means.",
+   "genuine": [
+    {
+     "remark": "Error on meter {unit} at {place} traced on {date} to reversed wiring at terminals. Wiring corrected; code and beep cleared.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of display without error"
+    },
+    {
+     "remark": "Technician at {place} on {date}, {time}: earth leakage indication due to damaged outgoing wire. Wire replaced, meter {unit} now shows no alarm.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Leakage cause and wire change noted"
+    }
+   ],
+   "terse": {
+    "remark": "Wiring fault on meter {unit} fixed, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Error code has been cleared and beeping stopped.",
+   "wrong_issue": "Duplicate bill copy has been issued as requested.",
+   "referred_away": "Forwarded to the manufacturer's service desk.",
+   "citizen_blamed": "Consumer did not give proper details, so closing.",
+   "contradicts": "Meter has no display or light of any kind, and the error code on it was found to be normal.",
+   "ambiguous": "Meter {unit} restarted at {place} on {date} and beeping stopped during our visit. Cause not identified."
+  },
+  {
+   "title": "Wrong meter number linked to our connection",
+   "description": "The meter number on my bill does not match the meter at {place}. For {days} days I have been asking for correction, as we may be paying for someone else.",
+   "genuine": [
+    {
+     "remark": "Site check at {place} on {date} confirmed meter {unit} is yours. Records corrected and wrongly billed months marked for adjustment.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Meter mapping correction order"
+    },
+    {
+     "remark": "Verified both meters at {place} on {date} by switching off supply one by one. Meter {unit} now mapped to your connection.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Switch-off test confirmed mapping"
+    }
+   ],
+   "terse": {
+    "remark": "Meter {unit} correctly mapped on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter number has been corrected in records.",
+   "wrong_issue": "Faulty street pole near the house has been replaced.",
+   "referred_away": "Sent to computer section for further action.",
+   "citizen_blamed": "Consumer unavailable for verification. Grievance closed.",
+   "contradicts": "Bill and meter numbers match exactly as they did not match, so records were changed back.",
+   "ambiguous": "Request to change meter number to {unit} entered on {date}. It should reflect from a coming bill cycle."
+  },
+  {
+   "title": "Replacement promised but faulty meter still not changed",
+   "description": "I was told my faulty meter at {place} would be replaced, but even after {days} days nobody has come. We are still getting average bills.",
+   "genuine": [
+    {
+     "remark": "Pending replacement done: new meter {unit} installed at {place} on {date}. Average billing stopped from this date.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed meter installation report"
+    },
+    {
+     "remark": "Delay was due to stock shortage. Meter fitted at {place} on {date} at {time}, number {unit}; past average bills sent for review.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of installed meter and number"
+    }
+   ],
+   "terse": {
+    "remark": "New meter {unit} fitted at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Meter replacement completed. Complaint resolved.",
+   "wrong_issue": "Load enhancement request has been approved for your connection.",
+   "referred_away": "Your case is sent to stores office as meter is to be issued by them.",
+   "citizen_blamed": "Consumer did not cooperate for replacement. Closed.",
+   "contradicts": "Replacement was completed last week; the new meter is still awaited from stores and not yet fitted.",
+   "ambiguous": "Meter {unit} has been issued from stores for {place} on {date}. Fitting will be done by the field team."
+  }
+ ]
+}

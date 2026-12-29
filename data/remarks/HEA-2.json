@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "No doctor at the clinic during morning OPD hours",
+   "description": "I went to the health clinic at {place} in the morning and there was no doctor. People say this is going on for {days} days. I had to return home with fever.",
+   "genuine": [
+    {
+     "remark": "Attendance register for the clinic at {place} checked on {date}. Doctor was absent without leave; a relief doctor is posted for OPD from that day and a show-cause memo is issued.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Show-cause memo and relief posting order, file {unit}"
+    },
+    {
+     "remark": "Block medical officer visited {place} on {date} at {time}. The relief doctor was seeing patients and the OPD register showed entries from opening time.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note of block medical officer with OPD register entries"
+    }
+   ],
+   "terse": {
+    "remark": "Relief doctor on duty at {place} from {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Doctor is now attending the clinic regularly. The complaint has been resolved and may be closed.",
+   "wrong_issue": "The broken water cooler in the clinic waiting area has been repaired and drinking water is now available to patients.",
+   "referred_away": "Your complaint about the absent doctor has been forwarded to the District Health Office for necessary action at their end.",
+   "citizen_blamed": "Complainant could not be reached and did not cooperate with our enquiry. Hence the grievance is closed.",
+   "contradicts": "Doctor was present on all of the last {days} days and saw every patient, including during the hours when the clinic was found without any doctor.",
+   "ambiguous": "We spoke with the clinic in-charge at {place}, who says the doctor was on training for some days and is back now. Matter treated as settled."
+  },
+  {
+   "title": "Nurse missing on the weekly vaccination day",
+   "description": "I took my baby to the clinic at {place} for vaccination but the nurse was not there. I have been trying for {days} days and the dose is now getting delayed.",
+   "genuine": [
+    {
+     "remark": "Substitute nurse deputed to {place} and a vaccination session held on {date}. Your child's due dose can be checked against the session register entry.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Vaccination session register, page {unit}"
+    },
+    {
+     "remark": "Supervisor checked {place} on {date} at {time}. The deputed nurse was present with the vaccine carrier and had started giving due doses to waiting children.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's session monitoring note"
+    }
+   ],
+   "terse": {
+    "remark": "Substitute nurse held session at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Vaccination is being done properly now and the nurse is available. Issue solved.",
+   "wrong_issue": "Mosquito fogging has been carried out in the lanes around {place} as per the weekly schedule.",
+   "referred_away": "The matter is sent to the immunisation section for their information and needful action.",
+   "citizen_blamed": "Parent did not bring the child to the clinic, so no further action is required. Case closed.",
+   "contradicts": "Records show your baby received the due dose from our nurse at the clinic on the very day you found no nurse there.",
+   "ambiguous": "Nurse was on leave due to a family matter. A session is planned at {place} around {date}; please bring the child then."
+  },
+  {
+   "title": "Pharmacist absent so medicines not given out",
+   "description": "The medicine counter at the {place} clinic stays shut because the pharmacist does not come. For {days} days I am buying my sugar tablets from outside.",
+   "genuine": [
+    {
+     "remark": "A pharmacist from the block store is posted at {place} from {date}. Counter was opened at {time} and monthly diabetes tablets are being issued against the OPD slip.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Duty order for relief pharmacist, file {unit}"
+    },
+    {
+     "remark": "Visited {place} on {date}: counter was locked. Keys handed to a trained staff nurse for dispensing till the pharmacist rejoins, and absence reported for salary cut.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note recording locked counter and interim arrangement"
+    }
+   ],
+   "terse": {
+    "remark": "Counter at {place} reopened {date}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Pharmacist issue has been sorted out and medicines are being distributed to all patients.",
+   "wrong_issue": "New benches and a ceiling fan have been provided in the registration area of the clinic.",
+   "referred_away": "Forwarded to the medical stores department as it concerns medicines. They will take it up.",
+   "citizen_blamed": "Citizen was not available on phone to confirm the details. Closing the complaint.",
+   "contradicts": "Medicine counter at {place} has remained open daily with the pharmacist present throughout the last {days} days, so all tablets were available.",
+   "ambiguous": "Pharmacist is attending on some days of the week. Patients are advised to come on those days for their tablets."
+  },
+  {
+   "title": "Lab technician not coming, blood tests stopped",
+   "description": "My doctor asked for a blood test but the lab at {place} is closed as the technician is absent. It has been {days} days and my treatment is stuck.",
+   "genuine": [
+    {
+     "remark": "Technician from the nearby centre now covers the lab at {place} on fixed days, starting {date}. Sample collection from {time} has been put up on the notice board.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of lab duty notice at the clinic"
+    },
+    {
+     "remark": "Lab at {place} reopened on {date} after the technician was recalled from unauthorised absence. Pending test slips are being cleared first.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Lab register entries and recall letter {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Lab at {place} working since {date}; checked.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Lab register seen during visit"
+   },
+   "no_evidence": "Lab services have resumed and all tests are being done. No further action needed.",
+   "wrong_issue": "The faulty weighing machine in the examination room has been replaced with a new one.",
+   "referred_away": "Your request is transferred to the laboratory services cell. Kindly follow up with them.",
+   "citizen_blamed": "Patient did not wait for the technician and left on his own. Grievance closed.",
+   "contradicts": "Your blood test was completed in our lab at {place} and the report handed over during the period the lab was shut.",
+   "ambiguous": "Technician post has a temporary gap. Samples can be given at {place} and will be sent out for testing, subject to transport."
+  },
+  {
+   "title": "Clinic found locked with no staff at all",
+   "description": "At {time} or so, one should expect the clinic open, but at {place} the gate was locked and nobody was inside. Neighbours say it is so for {days} days.",
+   "genuine": [
+    {
+     "remark": "Inspected {place} on {date} at {time} and found the gate locked. Staff on roster have been served notice and two staff from the block team posted from the next morning.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspection note with time of visit and roster names by post"
+    },
+    {
+     "remark": "Clinic at {place} was opened on {date} by a relief team. Opening time is now logged daily in the gate register and countersigned by the supervisor.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Gate register and relief team order {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Clinic at {place} seen open {date}, {time}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Field visit note"
+   },
+   "no_evidence": "Clinic is open and all staff are attending as usual. Complaint disposed.",
+   "wrong_issue": "Garbage dumped near the clinic compound wall has been cleared by the sanitation workers.",
+   "referred_away": "Complaint is marked to the local civic body since the premises belong to them. Disposed at our level.",
+   "citizen_blamed": "Complainant appears to have visited at the wrong time and did not respond to us. Closed.",
+   "contradicts": "The clinic at {place} is a round-the-clock centre with staff inside at all times, and its gate has never been locked.",
+   "ambiguous": "Staff say they were out on a field health drive on some of these days. Clinic was found open on {date}."
+  },
+  {
+   "title": "Doctor leaves long before duty hours end",
+   "description": "The doctor at {place} comes for a short while and goes away before noon. For {days} days I and other working people are not able to get consultation.",
+   "genuine": [
+    {
+     "remark": "Surprise check at {place} on {date} at {time} found the doctor had left early. Written explanation called for and twice-daily attendance marking started.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Surprise check note with register status at time of visit"
+    },
+    {
+     "remark": "Warning letter issued to the doctor at {place} on {date}. Supervisor will verify afternoon presence each week for the next month and record it.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Warning letter reference {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "{date}: doctor found at {place} at {time}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Afternoon check entry"
+   },
+   "no_evidence": "Doctor has been instructed and is now sitting for full duty hours daily.",
+   "wrong_issue": "The delay in issuing medical fitness certificates has been addressed and pending certificates are signed.",
+   "referred_away": "Forwarded to the establishment branch to look into service conduct. No action pending with this office.",
+   "citizen_blamed": "Complainant did not give a statement when asked, so the allegation cannot be taken forward.",
+   "contradicts": "The doctor's duty at this clinic ends at the time you mention, though the clinic board and complaint concern a full-day post still unfilled by anyone.",
+   "ambiguous": "Doctor states that afternoons are spent on home visits. Register at {place} shows some visits noted, not for all days."
+  },
+  {
+   "title": "Lady doctor absent on antenatal check-up days",
+   "description": "I am expecting and went to {place} for my check-up, but the lady doctor was not there. It is {days} days now and I still have not been examined.",
+   "genuine": [
+    {
+     "remark": "A lady medical officer was deputed to {place} on {date}; antenatal check-ups started at {time}. Health worker has been asked to escort pending cases.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Deputation order and antenatal register, ref {unit}"
+    },
+    {
+     "remark": "Visited {place} on {date}. Lady doctor is on sanctioned leave; a fixed antenatal day with a visiting doctor is now notified and displayed at the clinic.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of displayed antenatal clinic schedule"
+    }
+   ],
+   "terse": {
+    "remark": "Lady doctor deputed to {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Antenatal check-ups are now happening regularly and your concern has been addressed.",
+   "wrong_issue": "Your maternity benefit application has been verified and sent for payment processing.",
+   "referred_away": "Please approach the district hospital. Your complaint has been forwarded there.",
+   "citizen_blamed": "Patient has not cooperated and did not come again. Matter closed.",
+   "contradicts": "Your full antenatal examination was done by the lady doctor at {place} on the day you reported her absent.",
+   "ambiguous": "Health worker has noted your name and the doctor is expected next week at {place}. Kindly attend."
+  },
+  {
+   "title": "Night duty staff missing at the health centre",
+   "description": "We took my father to the centre at {place} at night and no staff was on duty. Locals tell me night duty is empty since {days} days.",
+   "genuine": [
+    {
+     "remark": "Night roster for {place} was found unfilled. From {date} one nurse and one attendant are posted each night; checked at {time} and both were present.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Night inspection note and revised roster"
+    },
+    {
+     "remark": "Revised night duty order for {place} issued on {date}, naming posts for every night of the month. Absence for earlier nights is under written enquiry.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Night duty order {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Night check {date}, {time}: nurse present.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Night visit entry"
+   },
+   "no_evidence": "Night duty staff are available now. Necessary arrangements have been made.",
+   "wrong_issue": "The ambulance tyre has been changed and the vehicle is back in service for patient transport.",
+   "referred_away": "Sent to the emergency services wing for their view. This ticket is closed here.",
+   "citizen_blamed": "Family could not be contacted for details of the night in question. Closed for want of response.",
+   "contradicts": "Your father was attended by our night nurse at {place} and discharged, so there was no absence of staff that night.",
+   "ambiguous": "Night staff were possibly resting in the inner room. They have been told to keep the front light on and the bell working."
+  },
+  {
+   "title": "Dentist not attending on scheduled clinic days",
+   "description": "Board at {place} says dentist sits on fixed days, but I went many times in {days} days and the chair was empty. My tooth pain is getting worse.",
+   "genuine": [
+    {
+     "remark": "Dentist's absence at {place} confirmed from register on {date}. A visiting dentist now covers the listed days, first sitting from {time} that day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Visiting dentist order and register, ref {unit}"
+    },
+    {
+     "remark": "Dentist was on long medical leave. Board at {place} corrected on {date} with the new visiting day, and waiting patients noted for the first sitting.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of corrected timing board"
+    }
+   ],
+   "terse": {
+    "remark": "Visiting dentist sat at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Dentist is attending on all scheduled days now. Problem rectified.",
+   "wrong_issue": "Eye screening camp was organised successfully and spectacles were advised to several patients.",
+   "referred_away": "Referred to the dental college unit. Complainant may enquire there.",
+   "citizen_blamed": "You did not attend on the proper day or answer our follow-up, so the complaint is dropped.",
+   "contradicts": "No dentist days are listed for this clinic and yet the dentist has attended every listed day without fail.",
+   "ambiguous": "Dentist reports attending but leaving for an official meeting on some days. Timings will be looked at."
+  },
+  {
+   "title": "Community health worker not visiting our area",
+   "description": "The health worker assigned to {place} has not visited for {days} days. Elderly people here are missing their blood pressure checks.",
+   "genuine": [
+    {
+     "remark": "Another health worker was assigned to {place} and did a house-to-house round on {date}. Blood pressure of elderly residents was recorded in the field diary.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Field diary entries, book {unit}"
+    },
+    {
+     "remark": "Supervisor went to {place} on {date} at {time}, confirmed the gap with residents and fixed a weekly visit day under a new worker.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor visit note with residents' feedback"
+    }
+   ],
+   "terse": {
+    "remark": "BP round done at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Health worker is visiting your area regularly and elderly are being checked.",
+   "wrong_issue": "Chlorine tablets were distributed to households for drinking water safety.",
+   "referred_away": "Forwarded to the social welfare office since it concerns elderly persons.",
+   "citizen_blamed": "Residents' doors were closed and complainant did not cooperate. No further action.",
+   "contradicts": "Our worker checked every elderly resident of {place} weekly during these {days} days while she was marked on continuous leave.",
+   "ambiguous": "Worker says she visited {place} but many houses were locked. She has been told to visit again."
+  },
+  {
+   "title": "Staff sign the register and then disappear",
+   "description": "At the {place} clinic the staff mark attendance and go out. Patients have been waiting for hours like this for {days} days with nobody at the desk.",
+   "genuine": [
+    {
+     "remark": "Unannounced check at {place} on {date} at {time}: two posts signed in but not present. Both marked absent for the day and explanation memos issued.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Check note comparing register with persons present"
+    },
+    {
+     "remark": "Attendance at {place} shifted to in-and-out marking with supervisor countersign from {date}. Memos issued to those found missing.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Office order and memo reference {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Absentees at {place} issued memos on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Strict instructions have worked and all staff now remain at their seats throughout duty.",
+   "wrong_issue": "The token display at the registration counter has been repaired to manage the queue better.",
+   "referred_away": "Complaint sent to the vigilance cell. This office has nothing further to add.",
+   "citizen_blamed": "Complainant did not submit names of staff or respond, hence closed.",
+   "contradicts": "Register at {place} shows nobody signed in on these days, therefore staff were at their desks attending patients all day.",
+   "ambiguous": "Staff explain they step out for field duty after signing. A movement register will be kept, though past entries are not available."
+  },
+  {
+   "title": "Counsellor absent at clinic for many weeks",
+   "description": "I was told to meet the counsellor at {place} for follow-up, but the room is always empty. I have waited {days} days and nobody gives a date.",
+   "genuine": [
+    {
+     "remark": "Counsellor post at {place} is vacant. From {date} a counsellor from the block centre sits there on a fixed weekly day, from {time}. Your follow-up is listed first.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Deputation order and appointment list, ref {unit}"
+    },
+    {
+     "remark": "Checked on {date}: counselling room at {place} unattended. Counsellor recalled from other duty and resumed sittings; appointment book opened for waiting persons.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note and appointment book check"
+    }
+   ],
+   "terse": {
+    "remark": "Counsellor at {place} from {date}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Counselling services are running smoothly and the counsellor is available to all.",
+   "wrong_issue": "The nutrition supplement stock has been refilled and is being given to eligible persons.",
+   "referred_away": "Your case is forwarded to the mental health programme office for further course.",
+   "citizen_blamed": "Person did not turn up or take our calls. Closing as not interested.",
+   "contradicts": "You completed your follow-up session with the counsellor at {place} last week, although no counsellor has been posted there during this period.",
+   "ambiguous": "A counsellor may be available on request at {place}. Please leave your name at the front desk to get a date."
+  }
+ ]
+}

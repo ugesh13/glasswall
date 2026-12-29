@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Drain overflowing onto the road and blocking walking",
+   "description": "The drain at {place} has been overflowing for {days} days. Dirty water is all over the road and we have to step on bricks to cross. Please get it cleared.",
+   "genuine": [
+    {
+     "remark": "Desilted the choked drain at {place} on {date}; removed silt and plastic waste, and water was flowing freely by {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of the drain at {place}"
+    },
+    {
+     "remark": "Sanitation gang cleared a blockage under the road slab at {place} on {date} and washed the road. Overflow stopped.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor checked flow on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Drain at {place} desilted on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your drain overflow has been fixed and water is now flowing properly.",
+   "wrong_issue": "Replaced the damaged streetlight bulb near {place} on {date}. Light is working now.",
+   "referred_away": "Complaint forwarded to the Roads section for necessary action at their end.",
+   "citizen_blamed": "Complainant was not available to show the spot, hence the complaint is closed.",
+   "contradicts": "Inspected {place} and found there is no drain anywhere in this area, and overflow has been cleared.",
+   "ambiguous": "Staff visited {place} on {date} and did some cleaning. Situation should be normal now."
+  },
+  {
+   "title": "Sewage water entering our ground floor house",
+   "description": "Since {days} days the drain water is coming inside our house at {place}. The floor is wet, it smells badly and my children are falling sick. Kindly help urgently.",
+   "genuine": [
+    {
+     "remark": "Suction machine used on {date} at {place} to clear the blocked line beside your house. Backflow into the ground floor stopped by {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Suction machine log entry for unit {unit}"
+    },
+    {
+     "remark": "On {date} we removed a collapsed brick and silt from the drain outside {place}. Water receded and bleaching powder was spread near the entrance.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleared drain and dry doorway"
+    }
+   ],
+   "terse": {
+    "remark": "Backflow at {place} cleared by suction on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Checked at {time}"
+   },
+   "no_evidence": "The sewage entry problem has been resolved. No further action required.",
+   "wrong_issue": "Drinking water tanker was sent to {place} on {date} as requested.",
+   "referred_away": "Matter pertains to health and hence sent to the health office.",
+   "citizen_blamed": "House owner did not cooperate with our team. Closing the complaint.",
+   "contradicts": "Drain at {place} was dry and clean for the last one month, so no water could have entered any house. Cleaned the same.",
+   "ambiguous": "Line near {place} was rodded on {date}. Water inside the house is the resident's to remove; we expect no more entry."
+  },
+  {
+   "title": "Manhole cover overflowing near school gate",
+   "description": "A manhole near {place} is overflowing for the last {days} days. School children walk through this filthy water daily. Someone will slip and fall.",
+   "genuine": [
+    {
+     "remark": "Jetting machine cleared the choked sewer at manhole {unit} near {place} on {date}. Overflow stopped and the area was disinfected.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of manhole {unit} after jetting"
+    },
+    {
+     "remark": "Removed cloth and debris from manhole near {place} on {date} at {time} and reseated the cover. No overflow on recheck.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer's recheck note"
+    }
+   ],
+   "terse": {
+    "remark": "Manhole {unit} unchoked on {date}, overflow stopped.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Manhole has been attended and overflow is stopped.",
+   "wrong_issue": "Speed breaker near the school at {place} was repainted on {date}.",
+   "referred_away": "Forwarded to the school management and the Education office for needful.",
+   "citizen_blamed": "Your phone was not reachable so we could not proceed. Case closed.",
+   "contradicts": "No manhole exists near {place}; the overflowing manhole there has been repaired.",
+   "ambiguous": "Manhole {unit} near {place} cleaned on {date}. It may overflow again if shops keep dumping waste."
+  },
+  {
+   "title": "Broken drain wall causing water to spill into lane",
+   "description": "The side wall of the drain at {place} has broken and water is spilling into our lane for {days} days. Cleaning alone will not solve it, the wall needs repair.",
+   "genuine": [
+    {
+     "remark": "Rebuilt the broken drain side wall at {place}, finished on {date}. Water now stays within the drain.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new wall section"
+    },
+    {
+     "remark": "Mason team repaired the damaged brickwork at {place} under work order {unit} and removed fallen debris on {date}. Spillage stopped.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Drain wall at {place} rebuilt on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Wall seen intact"
+   },
+   "no_evidence": "Wall repair work is completed. Kindly note.",
+   "wrong_issue": "Leaking tap joint on the supply pipe at {place} was tightened on {date}.",
+   "referred_away": "Sent to the Works division as wall repair is not handled by this desk.",
+   "citizen_blamed": "Residents did not give cooperation for the work, so the file is closed.",
+   "contradicts": "Drain wall at {place} is in perfect condition and was never damaged; repair done.",
+   "ambiguous": "Estimate for wall repair at {place} prepared on {date}; temporary sandbags placed to hold the water."
+  },
+  {
+   "title": "Garbage choking the drain behind the market",
+   "description": "Vegetable waste and plastic from the market have choked the drain at {place}. It has been overflowing for {days} days and flies are everywhere.",
+   "genuine": [
+    {
+     "remark": "Removed vegetable waste and plastic from the drain at {place} on {date}; flow restored and waste carted away in vehicle {unit}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleared stretch and loaded vehicle"
+    },
+    {
+     "remark": "Cleared the market drain at {place} by {time} on {date} and fixed an iron grating at the mouth to stop waste entering.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Grating checked by supervisor"
+    }
+   ],
+   "terse": {
+    "remark": "Market waste removed from drain, {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Garbage removed and drain is now perfectly fine.",
+   "wrong_issue": "Fogging for mosquitoes was carried out in the park near {place} on {date}.",
+   "referred_away": "Referred to the Market Committee for action.",
+   "citizen_blamed": "Public themselves throw waste in drains. Hence nothing further, closed.",
+   "contradicts": "Drain at {place} was cleared, though our team could not enter the lane or reach the drain at all.",
+   "ambiguous": "Surface waste lifted from {place} on {date}. Deep desilting will be taken up as per schedule."
+  },
+  {
+   "title": "Rainwater drain overflows after even light rain",
+   "description": "Even a small shower makes the drain at {place} overflow and the whole street floods. This is going on for {days} days. Please check where it is blocked.",
+   "genuine": [
+    {
+     "remark": "Found the outlet culvert near {place} packed with silt; cleared it on {date}. Water drained normally when tested with a tanker at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Flow test done at {time}"
+    },
+    {
+     "remark": "Desilted the storm drain from {place} to culvert {unit} on {date}. Street did not flood in the test flush.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of culvert {unit} before and after"
+    }
+   ],
+   "terse": {
+    "remark": "Culvert near {place} cleared, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Blockage identified and rectified. Flooding will not occur.",
+   "wrong_issue": "Pothole on the street at {place} filled with gravel on {date}.",
+   "referred_away": "Flooding is a disaster matter. Passed to the disaster cell.",
+   "citizen_blamed": "Complainant did not respond, so blockage could not be checked. Closed.",
+   "contradicts": "Rain flooding is natural and there is no blockage; blockage has been removed.",
+   "ambiguous": "Drain at {place} cleaned on {date}. No rain since, so performance is yet to be seen."
+  },
+  {
+   "title": "Overflow near drinking water handpump",
+   "description": "Drain water has been overflowing around the handpump at {place} for {days} days. We are scared the drinking water will get contaminated.",
+   "genuine": [
+    {
+     "remark": "Cleared the choked drain beside the handpump at {place} on {date}, disinfected the platform and took a water sample for testing.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sample slip no. {unit}"
+    },
+    {
+     "remark": "Desilted the drain and raised its edge near the handpump at {place} on {date}. No water around the pump at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of dry handpump platform"
+    }
+   ],
+   "terse": {
+    "remark": "Drain by handpump cleared {date}; area disinfected.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Water is safe and the overflow issue is solved.",
+   "wrong_issue": "Handpump handle at {place} was replaced on {date}.",
+   "referred_away": "Forwarded to the water testing lab. Please follow up there.",
+   "citizen_blamed": "Caller did not pick up. Complaint treated as not serious and closed.",
+   "contradicts": "There is no handpump or drain at {place}; we have cleaned around the handpump.",
+   "ambiguous": "Bleaching powder spread around the handpump at {place} on {date}. Water appeared clear to our staff."
+  },
+  {
+   "title": "Drain cleaned but silt left on the road",
+   "description": "Workers cleaned the drain at {place} but left the black silt heaped on the road for {days} days. It is sliding back and the drain is overflowing again.",
+   "genuine": [
+    {
+     "remark": "Lifted all silt heaps from {place} on {date} using vehicle {unit} and cleared the portion that had choked again.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of road with silt removed"
+    },
+    {
+     "remark": "Silt removed from the road at {place} on {date} by {time}; drain re-flushed and overflow stopped.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Sanitary inspector's visit note"
+    }
+   ],
+   "terse": {
+    "remark": "Silt lifted and drain reflushed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All silt has been lifted and drain is working.",
+   "wrong_issue": "Door-to-door garbage collection timing at {place} was revised from {date}.",
+   "referred_away": "Sent to the contractor for information.",
+   "citizen_blamed": "Resident was arguing with workers, so no further action will be taken.",
+   "contradicts": "No silt was ever taken out of this drain, and the silt heaps have been removed.",
+   "ambiguous": "Part of the silt at {place} was lifted on {date}; the rest is being left to dry before removal."
+  },
+  {
+   "title": "Overflowing drain breeding mosquitoes near homes",
+   "description": "Stagnant overflow from the drain at {place} has been standing for {days} days. Mosquitoes have increased a lot and two neighbours have fever.",
+   "genuine": [
+    {
+     "remark": "Unblocked the drain at {place} on {date}, pumped out stagnant water and sprayed larvicide by {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo after dewatering"
+    },
+    {
+     "remark": "On {date} cleared the blockage at {place}; standing water drained fully. Fogging done the same evening with machine {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Fogging register entry for {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Stagnant water drained at {place} on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "No standing water seen"
+   },
+   "no_evidence": "Mosquito and drain problem both have been taken care of.",
+   "wrong_issue": "Stray cattle were removed from {place} on {date}.",
+   "referred_away": "Fever cases are to be reported to the health centre. Forwarded.",
+   "citizen_blamed": "You did not come to receive our team, so the complaint is disposed.",
+   "contradicts": "Water at {place} has not been standing at all, we pumped it out fully.",
+   "ambiguous": "Fogging done at {place} on {date}. Drain will be seen to when the gang is free."
+  },
+  {
+   "title": "Sewer overflow from the new apartment side",
+   "description": "Sewage is overflowing at {place} from the line near the new flats for {days} days. The smell is unbearable and we cannot open our windows.",
+   "genuine": [
+    {
+     "remark": "Cleared construction rubble from chamber {unit} at {place} on {date}. Sewage overflow stopped by {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of rubble taken out"
+    },
+    {
+     "remark": "Jetted the sewer line at {place} on {date} and issued a written notice to the flats' builder against dumping debris.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Notice copy, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Chamber {unit} cleared {date}; overflow ended.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Sewer line has been made through. Smell issue is over.",
+   "wrong_issue": "Building plan complaint about the new flats was noted on {date}.",
+   "referred_away": "It is the builder's responsibility. Forwarded to town planning.",
+   "citizen_blamed": "Complainant failed to give proper details, therefore closed.",
+   "contradicts": "The line at {place} has no connection anywhere and carries no sewage, its blockage is removed.",
+   "ambiguous": "Rodding done at {place} on {date}; flow improved but the line appears undersized for the new flats."
+  },
+  {
+   "title": "Drain slab missing and overflow hiding the gap",
+   "description": "At {place} the drain slab is missing and overflow water has covered it for {days} days. Nobody can see the gap and an old man nearly fell in.",
+   "genuine": [
+    {
+     "remark": "Cleared the choke and fixed a new slab over the drain at {place} on {date}. No water on the path now.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new slab fitted"
+    },
+    {
+     "remark": "Barricaded the gap on {date}, then desilted the drain and laid slab no. {unit} at {place} by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Slab seating checked on site"
+    }
+   ],
+   "terse": {
+    "remark": "New slab laid and choke cleared, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Slab is fixed and there is no danger now.",
+   "wrong_issue": "Footpath tiles near the bus stop at {place} were reset on {date}.",
+   "referred_away": "Slab supply is with the Stores section. Transferred to them.",
+   "citizen_blamed": "Nobody from your side attended the visit. Closed.",
+   "contradicts": "Slab at {place} was never missing as it was not visible under water; new slab not needed and has been fitted.",
+   "ambiguous": "Barricade placed at {place} on {date} and slab has been indented. Overflow reduced."
+  },
+  {
+   "title": "Repeat overflow at the same corner every week",
+   "description": "The drain at {place} keeps overflowing again within days of each cleaning. This time it is {days} days and no one has come. Please find the real cause.",
+   "genuine": [
+    {
+     "remark": "Traced the repeat choke to a sagged pipe at {place}; replaced that section on {date} and flushed the line.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Measurement book entry {unit}"
+    },
+    {
+     "remark": "Checked levels on {date}, found reverse slope at {place} and relaid the drain bed. Water flowing properly at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Level check note by junior engineer"
+    }
+   ],
+   "terse": {
+    "remark": "Sagged pipe replaced at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Root cause found and permanently solved.",
+   "wrong_issue": "Water supply timing for {place} was restored to normal on {date}.",
+   "referred_away": "Forwarded to the planning cell for their consideration.",
+   "citizen_blamed": "Citizen keeps complaining repeatedly and does not cooperate. Closed.",
+   "contradicts": "This is the first complaint of overflow and the drain has never choked; repeat choke is fixed.",
+   "ambiguous": "Drain at {place} cleaned again on {date}. A slope problem is suspected; survey to be proposed."
+  }
+ ]
+}

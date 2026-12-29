@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Household garbage not picked up from our lane",
+   "description": "No garbage vehicle has come to {place} for {days} days. All of us are keeping waste bags inside our homes and the smell is becoming unbearable. Please send someone to collect it.",
+   "genuine": [
+    {
+     "remark": "Collection vehicle was sent to {place} on {date} at {time}. All pending household waste was lifted and the lane was added back to the daily route.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of {place} taken on {date}"
+    },
+    {
+     "remark": "Route driver had skipped {place} after a route change. Supervisor corrected the route sheet and waste was collected on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised route sheet dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Waste lifted from {place} on {date}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Garbage has been collected and the problem is fully resolved now.",
+   "wrong_issue": "Leaking drinking water pipeline joint was repaired and water supply pressure is now normal.",
+   "referred_away": "Complaint is forwarded to the ward sanitation office for necessary action at their end.",
+   "citizen_blamed": "Complainant could not be contacted and did not cooperate, hence the complaint is closed.",
+   "contradicts": "Our vehicle has been collecting from your lane every single morning without any gap, so there is no pending waste.",
+   "ambiguous": "Vehicle visited {place} and collected waste. Regular service will be looked after by the concerned staff."
+  },
+  {
+   "title": "Community dustbin overflowing near the market",
+   "description": "The big dustbin at {place} has not been emptied for {days} days. Waste is spilling on the road, stray dogs are pulling it around and shoppers have to walk through it.",
+   "genuine": [
+    {
+     "remark": "Bin no. {unit} at {place} was emptied on {date} and the spilled waste around it was swept and loaded. Emptying is now marked for every morning.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of emptied bin {unit} dated {date}"
+    },
+    {
+     "remark": "Compactor cleared the overflowing bin at {place} at {time} on {date}. Area was sprinkled with disinfectant powder.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Sanitary inspector checked the spot on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Bin {unit} emptied and area swept on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Dustbin has been emptied as required. No further action needed.",
+   "wrong_issue": "Streetlight near the market was replaced and is working since evening.",
+   "referred_away": "Matter pertains to the market committee. Your complaint has been sent to them.",
+   "citizen_blamed": "Shopkeepers themselves keep throwing waste in the bin, so overflow is their fault. Complaint closed.",
+   "contradicts": "There is no dustbin kept anywhere at this location, therefore nothing was overflowing.",
+   "ambiguous": "Bin {unit} was partly emptied on {date}. Remaining waste will be taken up as vehicle becomes free."
+  },
+  {
+   "title": "Door-to-door collection stopped in our apartment block",
+   "description": "Door-to-door collection has stopped at {place} since {days} days. Earlier a worker came every morning. Now senior citizens in our block have to carry waste far away themselves.",
+   "genuine": [
+    {
+     "remark": "The regular worker was on leave and no substitute was posted. A substitute started door-to-door collection at {place} on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Duty roster entry dated {date} for substitute worker"
+    },
+    {
+     "remark": "Supervisor visited {place} on {date} at {time}, collected pending waste with a helper and fixed the daily collection timing with residents.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor visit note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Door collection restarted at {place} from {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Door-to-door service has been restarted and is running smoothly.",
+   "wrong_issue": "Blocked sewer line behind the building was cleared using a jetting machine.",
+   "referred_away": "Your grievance is transferred to the contractor cell for further necessary action.",
+   "citizen_blamed": "Residents do not come out when the worker arrives. Nothing more can be done, closing.",
+   "contradicts": "Door-to-door collection was never provided to this block, so there is nothing that could have stopped.",
+   "ambiguous": "Spoke to the worker, who says he is visiting {place}. He has been told to be more regular."
+  },
+  {
+   "title": "Garbage truck passes by without stopping at our street",
+   "description": "The garbage truck drives past {place} without stopping. For {days} days nobody has taken our waste, even though we stand outside with bins when we hear the vehicle.",
+   "genuine": [
+    {
+     "remark": "Checked GPS log of vehicle {unit} and found no halt at {place}. Driver was instructed and the stop was made on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "GPS halt report of vehicle {unit} for {date}"
+    },
+    {
+     "remark": "Added {place} as a compulsory stop for vehicle {unit}. Field staff rode along on {date} and confirmed that waste was taken from the street.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Field staff ride-along note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Vehicle {unit} halted and collected on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Driver has been instructed and he is now stopping properly. Issue solved.",
+   "wrong_issue": "Speed breaker request for the street has been noted and marking work was painted.",
+   "referred_away": "Forwarded to the transport section as the matter concerns the vehicle driver.",
+   "citizen_blamed": "Residents were late in bringing out their bins. Department is not responsible. Closed.",
+   "contradicts": "No vehicle passes through your street at all, hence the question of not stopping does not arise.",
+   "ambiguous": "Driver of vehicle {unit} states he stopped on {date}. No complaint from his side."
+  },
+  {
+   "title": "Waste heap left on the roadside after drain cleaning",
+   "description": "Workers cleaned the drain at {place} and left the muck and garbage heaped on the roadside. It has been lying there for {days} days and is sliding back into the drain.",
+   "genuine": [
+    {
+     "remark": "Tractor trolley removed the drain muck and garbage heap from {place} on {date}. The roadside was scraped and lime powder spread.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of cleared roadside at {place}, {date}"
+    },
+    {
+     "remark": "Heap at {place} was loaded in two trips and cleared by {time} on {date}. Gang has been told to lift muck the same day in future.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Muck heap at {place} removed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The waste heap has been removed and the road is clean.",
+   "wrong_issue": "Broken drain cover slab was replaced with a new one.",
+   "referred_away": "This is work of the drainage wing. Complaint sent to them for disposal.",
+   "citizen_blamed": "Caller did not pick up the phone, so the complaint is treated as closed.",
+   "contradicts": "Drain was not cleaned in this area at any time, so no muck can be lying on the road.",
+   "ambiguous": "Most of the heap at {place} was lifted on {date}. Wet silt left to dry before removal."
+  },
+  {
+   "title": "Garbage dumped on vacant plot not being cleared",
+   "description": "A vacant plot at {place} has become a dumping point and nobody has cleared it for {days} days. Flies and mosquitoes are entering nearby houses. Children play just next to it.",
+   "genuine": [
+    {
+     "remark": "JCB and trolley cleared the dumped waste from the plot at {place} on {date}. A no-dumping board was put up and the spot added to weekly checks.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of cleared plot and board dated {date}"
+    },
+    {
+     "remark": "Inspected {place} on {date}. Waste on the plot was removed the same day and anti-larval spray done at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspection note of {date} with spray entry"
+    }
+   ],
+   "terse": {
+    "remark": "Plot at {place} cleared and sprayed, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Checked by inspector on {date}"
+   },
+   "no_evidence": "Plot has been cleaned completely and dumping has stopped.",
+   "wrong_issue": "Tree branches touching the overhead wires were trimmed.",
+   "referred_away": "Plot is private property. Complaint is forwarded to the revenue office.",
+   "citizen_blamed": "Local people are only dumping there. Unless they stop, we cannot act. Complaint closed.",
+   "contradicts": "Waste was cleared before anyone started dumping there, so the plot has remained empty throughout.",
+   "ambiguous": "Notice issued to the plot owner on {date} to clean the site. Follow-up will be done."
+  },
+  {
+   "title": "Wet waste lying uncollected and giving foul smell",
+   "description": "Only dry waste is being taken from {place}. Kitchen wet waste has not been collected for {days} days, it is rotting and there are worms in the buckets.",
+   "genuine": [
+    {
+     "remark": "Wet waste compartment of vehicle {unit} was under repair. It was back on {date} and all pending wet waste at {place} was collected.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Workshop job card for vehicle {unit}"
+    },
+    {
+     "remark": "A separate auto tipper collected the pending wet waste from {place} on {date} at {time}. Both wet and dry will now be taken daily.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Pending wet waste taken from {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Wet waste is now being collected properly along with dry waste.",
+   "wrong_issue": "Dry waste collection timing has been shifted to the evening as per request.",
+   "referred_away": "Forwarded to the composting unit for their comments.",
+   "citizen_blamed": "Household did not segregate properly. Complaint closed without further visit.",
+   "contradicts": "Wet waste was collected daily during these days and nothing was left in any bucket.",
+   "ambiguous": "Residents advised to keep wet waste separately. Staff will collect it, instruction given on {date}."
+  },
+  {
+   "title": "School gate surrounded by uncollected garbage",
+   "description": "Garbage is piled up right outside the school gate at {place} and has not been lifted for {days} days. My daughter and other children have to jump over it to go inside.",
+   "genuine": [
+    {
+     "remark": "Garbage outside the school gate at {place} was lifted on {date} before {time}. A covered bin, no. {unit}, was placed away from the entrance.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of clear gate and bin {unit}, {date}"
+    },
+    {
+     "remark": "Cleared the pile at {place} on {date} and assigned a sweeper to check the gate every school morning.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sweeper beat allotment order dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "School gate at {place} cleared on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Area outside the school is now neat and clean. Matter resolved.",
+   "wrong_issue": "School drinking water tank was cleaned and chlorinated.",
+   "referred_away": "Kindly approach the school management. Copy of complaint sent to education office.",
+   "citizen_blamed": "Parent did not come to meet our staff, so no action is possible.",
+   "contradicts": "The gate was checked and the school building does not have any gate or entrance on that side or any side.",
+   "ambiguous": "Pile reduced at {place} on {date}. School has been asked not to put its waste outside."
+  },
+  {
+   "title": "Festival waste still not removed from community ground",
+   "description": "After the function, leaf plates, flowers and food waste are lying at {place} for {days} days. Nobody from sanitation has come and cows are eating the plastic.",
+   "genuine": [
+    {
+     "remark": "Special gang of sanitation workers cleared festival waste from {place} on {date}. Plastic was sent separately to the sorting shed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sorting shed receipt entry dated {date}"
+    },
+    {
+     "remark": "Two trolley loads of leaf plates, flowers and food waste removed from {place}; work finished at {time} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Ground photo taken after clearing on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Festival waste cleared from {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All function waste has been disposed of by our team.",
+   "wrong_issue": "Temporary water tanker was arranged for the function as requested.",
+   "referred_away": "Organisers are to be contacted. Complaint passed on to the permissions desk.",
+   "citizen_blamed": "Organisers and residents made the mess, so they should clean. Closing the complaint.",
+   "contradicts": "Waste was removed on the spot before the function had even started, so nothing is pending.",
+   "ambiguous": "Sweeping done at {place} on {date}. Some waste may remain at the corners."
+  },
+  {
+   "title": "Sweeper collects garbage only from the front houses",
+   "description": "At {place} the collector takes waste only from houses on the main road. Those of us at the back have had no pickup for {days} days although we have asked him many times.",
+   "genuine": [
+    {
+     "remark": "Supervisor walked the full lane at {place} on {date}, got waste collected from the rear houses and marked them on the beat map.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Updated beat map dated {date}"
+    },
+    {
+     "remark": "Handcart was given to the collector for the narrow rear portion of {place}. Rear houses were covered on {date} by {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor checked rear houses on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Rear houses at {place} covered on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Collector is now taking garbage from all houses without fail.",
+   "wrong_issue": "Potholes on the main road portion were filled with gravel.",
+   "referred_away": "Complaint marked to the personnel section regarding staff behaviour.",
+   "citizen_blamed": "Back-side residents do not keep waste ready in time, therefore closed.",
+   "contradicts": "There are no houses behind the main road there, so all houses are already covered.",
+   "ambiguous": "Collector has been warned on {date} and has promised to visit the back side also."
+  },
+  {
+   "title": "Collection vehicle broken down and no replacement sent",
+   "description": "We are told the garbage vehicle for {place} has broken down, but no other vehicle has been sent for {days} days. Waste is now piling at every corner.",
+   "genuine": [
+    {
+     "remark": "Replacement tipper {unit} was deployed to {place} on {date} and cleared all corner heaps. It will run the route until repair is over.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Vehicle deployment slip for {unit} dated {date}"
+    },
+    {
+     "remark": "Broken vehicle was repaired and resumed on {date}. It cleared the backlog at {place} by {time}.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Spare tipper {unit} cleared {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Alternate vehicle arrangement has been made and waste is cleared.",
+   "wrong_issue": "Water tanker breakdown has been attended and supply restored.",
+   "referred_away": "Sent to the workshop section as vehicle repair is under them.",
+   "citizen_blamed": "Complainant's phone was switched off. Complaint closed.",
+   "contradicts": "The regular vehicle never broke down and collected from your area on all these days.",
+   "ambiguous": "Replacement vehicle {unit} requested on {date}; it is likely to have covered the area."
+  },
+  {
+   "title": "Commercial waste from eateries left lying on footpath",
+   "description": "Food stalls leave their waste on the footpath at {place} and it has not been collected for {days} days. The stink is very bad and we have seen rats running about at night.",
+   "genuine": [
+    {
+     "remark": "Footpath at {place} was cleared and washed on {date}. A night pickup at {time} has been started for the food stalls.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Night pickup order dated {date}"
+    },
+    {
+     "remark": "Inspector visited {place} on {date}, got the waste lifted and issued written notices to the stall owners to use covered bins.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspection note and notice copies dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Footpath at {place} cleared, washed {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Strict action has been taken and the footpath is cleared of all waste.",
+   "wrong_issue": "Encroaching signboards on the footpath were removed.",
+   "referred_away": "Forwarded to the food licence office for action against stall owners.",
+   "citizen_blamed": "Complainant refused to give names of stall owners, so the case is closed.",
+   "contradicts": "Footpath was found clean because the stalls there produce no waste of any kind.",
+   "ambiguous": "Stall owners warned on {date}. Waste at {place} to be lifted by them as agreed."
+  }
+ ]
+}

@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Money order to my mother never reached her village",
+   "description": "I sent a money order from {place} to my mother for her medicines. It has been {days} days and she has still not received a single rupee.",
+   "genuine": [
+    {
+     "remark": "Traced money order {unit}; it was lying unpaid at the delivery office. Postman paid your mother in cash at {place} on {date}, signature taken.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed payee receipt for money order {unit}"
+    },
+    {
+     "remark": "Money order {unit} booked at {place} was not forwarded due to an entry error. Re-sent on {date} and paid to the payee at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor checked booking and payment registers"
+    }
+   ],
+   "terse": {
+    "remark": "Money order {unit} paid to payee on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your money order has been paid to your mother. Problem is solved.",
+   "wrong_issue": "The broken letter box near the post office has been repaired and repainted.",
+   "referred_away": "Your complaint is forwarded to the delivery division office for necessary action at their end.",
+   "citizen_blamed": "Sender could not be contacted and did not cooperate. Complaint is closed.",
+   "contradicts": "No money order was ever booked by you, though the amount was paid to the payee last week.",
+   "ambiguous": "Money order {unit} shows as paid in our system. Payee may please check with family members."
+  },
+  {
+   "title": "Payee says signature on money order receipt is forged",
+   "description": "Records show my money order paid {days} days ago at {place}, but my father never got it and says the signature on the receipt is not his.",
+   "genuine": [
+    {
+     "remark": "Compared signatures for money order {unit}; they do not match. Amount paid to your father at {place} on {date} and inquiry opened against the delivery staff.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Fresh receipt and signature comparison report"
+    },
+    {
+     "remark": "Inspector visited {place} on {date}, recorded your father's statement, confirmed wrong payment and handed him the full amount.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inspector's statement and payment note"
+    }
+   ],
+   "terse": {
+    "remark": "Wrong payment confirmed; father paid on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Inspector verified signature and payment"
+   },
+   "no_evidence": "Matter investigated and amount has been given to the correct person.",
+   "wrong_issue": "Delay in delivery of your speed post parcel has been looked into and parcel delivered.",
+   "referred_away": "Forgery allegation is sent to the vigilance section. This office has no further role.",
+   "citizen_blamed": "Your father did not come forward for verification, hence the case is closed.",
+   "contradicts": "Receipt is genuine and signed by your father, so we have now recovered the money he never received and returned it to you.",
+   "ambiguous": "Signature was checked by the branch staff and appears to be alright. Payment treated as correct."
+  },
+  {
+   "title": "Deducted amount but no money order was booked",
+   "description": "I paid cash at the {place} counter for a money order {days} days ago. The clerk gave a slip, but it is not showing anywhere and nobody has been paid.",
+   "genuine": [
+    {
+     "remark": "Counter cash at {place} was checked on {date}; your amount was found unbooked. Booked as money order {unit} and paid to payee same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Booking receipt and payment entry for {unit}"
+    },
+    {
+     "remark": "Verified your slip against the {place} day book. Clerk had missed the entry. Full amount and charges refunded to you on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed refund voucher"
+    }
+   ],
+   "terse": {
+    "remark": "Unbooked amount refunded to you on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The entry has been corrected and your money order is completed.",
+   "wrong_issue": "Additional counter has been opened to reduce queue during pension days.",
+   "referred_away": "Kindly note your complaint has been passed to the accounts office.",
+   "citizen_blamed": "Complainant did not produce co-operation in the matter. Closed.",
+   "contradicts": "Your money order was delivered to the payee before it was booked at our counter.",
+   "ambiguous": "We checked the {place} records and the clerk says the amount was adjusted. Matter may be treated as settled."
+  },
+  {
+   "title": "Money order delivered to wrong person in same lane",
+   "description": "My money order was to be paid to me at {place}, but the postman gave it to another person with a similar name. {days} days have passed without my money.",
+   "genuine": [
+    {
+     "remark": "Postman confirmed wrong payment of money order {unit}. Amount recovered and handed to you at {place} on {date} after ID check.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Your signed receipt and recovery memo"
+    },
+    {
+     "remark": "Supervisor visited {place} on {date} at {time}, collected the money from the wrong recipient and paid you in full.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note signed by both parties"
+    }
+   ],
+   "terse": {
+    "remark": "Recovered and paid to you at {place} on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Supervisor witnessed payment"
+   },
+   "no_evidence": "Money has been recovered and handed over to the right person.",
+   "wrong_issue": "Your request for change of address has been updated in our records.",
+   "referred_away": "Case referred to the local police station. Please follow up with them.",
+   "citizen_blamed": "You were not at home when we came, so nothing more can be done.",
+   "contradicts": "Payment was correctly made to you, and the other person has agreed to return it.",
+   "ambiguous": "Postman has been warned and told to recover the amount from the other person at the earliest."
+  },
+  {
+   "title": "Festival money order delayed beyond the festival",
+   "description": "I sent festival money to my sister through money order from {place}. The festival is over, {days} days have gone, and she is still waiting.",
+   "genuine": [
+    {
+     "remark": "Money order {unit} was held at the sorting point for want of a PIN correction. Corrected and paid to your sister on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment acknowledgement for {unit}"
+    },
+    {
+     "remark": "Pending money order {unit} from {place} was released on {date}; your sister received it at {time}. Booking charges refunded for the delay.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payee receipt and charge refund voucher"
+    }
+   ],
+   "terse": {
+    "remark": "Sister received money order {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Delay is regretted. Your sister has received the money.",
+   "wrong_issue": "Festival greeting post counter has now been set up for customers.",
+   "referred_away": "Forwarded to the destination post office for reply.",
+   "citizen_blamed": "Customer not reachable on phone. Grievance disposed.",
+   "contradicts": "Money order was delivered in time for the festival and is still in transit.",
+   "ambiguous": "Money order {unit} was dispatched from our end on {date}. It should have reached by now."
+  },
+  {
+   "title": "Payee told there is no cash at the village post office",
+   "description": "My grandmother has gone to {place} several times in the last {days} days for her money order and is told there is no cash to pay it.",
+   "genuine": [
+    {
+     "remark": "Extra cash sent to {place} on {date}; money order {unit} was paid to your grandmother at {time} the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Cash remittance entry and payee receipt"
+    },
+    {
+     "remark": "Officer visited {place} on {date}, paid money order {unit} at your grandmother's home and raised the branch cash limit.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Officer's visit and payment note"
+    }
+   ],
+   "terse": {
+    "remark": "Cash arranged; {unit} paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Sufficient cash is now provided and she has been paid.",
+   "wrong_issue": "Leaking roof of the branch post office has been repaired.",
+   "referred_away": "The head post office handles cash supply. Your complaint is sent there.",
+   "citizen_blamed": "Payee did not wait at the office, therefore the complaint is closed.",
+   "contradicts": "Branch had ample cash on all days, so she was paid on each of her visits and still remains unpaid.",
+   "ambiguous": "Cash has been sent to {place}. Grandmother can collect the money order on any working day."
+  },
+  {
+   "title": "Returned money order not given back to sender",
+   "description": "My money order was returned as the payee had shifted, but {days} days later the amount has not come back to me at {place}.",
+   "genuine": [
+    {
+     "remark": "Returned money order {unit} was found unentered at {place}. Amount paid back to you on {date} against signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sender's refund receipt for {unit}"
+    },
+    {
+     "remark": "Traced the return advice for {unit} and refunded the full amount at {place} counter on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Return advice and counter voucher"
+    }
+   ],
+   "terse": {
+    "remark": "Returned amount paid to you on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your returned amount has been refunded.",
+   "wrong_issue": "The payee's new address has been noted for future letter delivery.",
+   "referred_away": "Please approach the destination office, as the return was started there.",
+   "citizen_blamed": "Sender did not respond. No further action.",
+   "contradicts": "Amount was never returned by the destination office and we have already refunded it from that return.",
+   "ambiguous": "Return of {unit} is confirmed and refund is under process at {place}."
+  },
+  {
+   "title": "Postman asked for a cut and kept the money order",
+   "description": "The postman at {place} wanted a share from my money order. I refused, and for {days} days he has not paid it to me.",
+   "genuine": [
+    {
+     "remark": "Money order {unit} paid to you in full at {place} on {date} before the postmaster. Postman removed from the beat pending inquiry.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Payment receipt and beat change order"
+    },
+    {
+     "remark": "Inspector recorded your statement on {date}, got {unit} paid to you in full at {time} and issued a charge memo to the postman.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Statement, payment and memo noted"
+    }
+   ],
+   "terse": {
+    "remark": "Paid in full on {date}; inquiry opened.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Payment made before inspector"
+   },
+   "no_evidence": "Strict action has been taken and you got your full money.",
+   "wrong_issue": "Postman has been instructed to deliver ordinary letters before noon.",
+   "referred_away": "Sent to the sub-divisional office for action as deemed fit.",
+   "citizen_blamed": "No written proof given by complainant and he did not cooperate. Closed.",
+   "contradicts": "The postman never held your money order and he has now returned it from his bag.",
+   "ambiguous": "Postman denies asking for any share. He has been counselled and asked to pay the money order soon."
+  },
+  {
+   "title": "Monthly money order to hostel student missing",
+   "description": "Every month I send hostel fees by money order. This time it was booked at {place} {days} days ago and my son at the hostel has not got it.",
+   "genuine": [
+    {
+     "remark": "Money order {unit} was lying with the hostel office unpaid to your son. Recovered and paid to him directly on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Student's signed receipt"
+    },
+    {
+     "remark": "Traced {unit}, booked at {place}, to a wrong delivery office. Redirected and paid to your son on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Redirection slip and payment entry"
+    }
+   ],
+   "terse": {
+    "remark": "Son paid for {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Amount has been delivered to your son at the hostel.",
+   "wrong_issue": "Your registered letter to the college has been delivered.",
+   "referred_away": "Matter is with the hostel area post office. Kindly await their reply.",
+   "citizen_blamed": "Your son was not available, so case is closed.",
+   "contradicts": "Your son collected the money one day before you booked it.",
+   "ambiguous": "Hostel warden's office has received the money order. They will hand it over to the student."
+  },
+  {
+   "title": "Electronic money order status stuck as in transit",
+   "description": "I booked an electronic money order at {place} and was told it would be paid quickly. After {days} days the status still says in transit.",
+   "genuine": [
+    {
+     "remark": "Server entry for {unit} had failed. Re-transmitted on {date} and payment to your payee confirmed at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Transaction log and payee acknowledgement"
+    },
+    {
+     "remark": "Checked {unit} booked at {place}; it never reached the paying office. Paid manually to the payee on {date} with approval.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Manual payment approval and receipt"
+    }
+   ],
+   "terse": {
+    "remark": "{unit} re-sent and paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Technical issue is resolved and the payment is done.",
+   "wrong_issue": "Card payment machine at the counter is working again.",
+   "referred_away": "Ticket raised with the technical cell. This grievance is closed here.",
+   "citizen_blamed": "Customer failed to follow up at the counter. Hence closed.",
+   "contradicts": "Electronic money orders cannot be delayed, yours is paid and still in transit.",
+   "ambiguous": "Status of {unit} was refreshed on {date} and now shows received at destination office."
+  },
+  {
+   "title": "Only part of the money order amount was paid",
+   "description": "My wife at {place} received less than the amount I sent by money order. It is {days} days now and the balance has not been given.",
+   "genuine": [
+    {
+     "remark": "Voucher for {unit} confirms short payment. Balance paid to your wife at {place} on {date} against her signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Balance payment receipt"
+    },
+    {
+     "remark": "Postmaster verified the postman's cash account on {date}, recovered the shortfall and paid it to your wife at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Cash account check and payment note"
+    }
+   ],
+   "terse": {
+    "remark": "Balance for {unit} paid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The balance amount has been paid to your wife.",
+   "wrong_issue": "Money order commission rates are now displayed on the notice board.",
+   "referred_away": "Forwarded to accounts branch for checking.",
+   "citizen_blamed": "Your wife did not cooperate with staff, so the complaint stands closed.",
+   "contradicts": "Full amount was paid at first visit, and the remaining balance was also paid later.",
+   "ambiguous": "Voucher for {unit} shows the full figure with a thumb impression, so no short payment appears to be there."
+  },
+  {
+   "title": "Deceased payee's money order not refunded to family",
+   "description": "The payee of my money order passed away before delivery. For {days} days the office at {place} has neither paid his family nor refunded me.",
+   "genuine": [
+    {
+     "remark": "Money order {unit} was held undelivered at {place}. As sender, you were refunded the full amount on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Refund voucher signed by sender"
+    },
+    {
+     "remark": "Verified the payee's death with the delivery staff, cancelled {unit} and paid the amount back to you at {time} on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Cancellation order and receipt"
+    }
+   ],
+   "terse": {
+    "remark": "{unit} cancelled, refunded to you {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Amount is settled with the concerned family.",
+   "wrong_issue": "Savings account nomination form of the deceased has been accepted.",
+   "referred_away": "Legal heir matters are sent to the divisional office for decision.",
+   "citizen_blamed": "Family members did not turn up. Complaint closed.",
+   "contradicts": "Payee personally signed for the money order after his death was reported.",
+   "ambiguous": "Refund of {unit} has been sanctioned on {date}; you will be informed when to collect it."
+  }
+ ]
+}

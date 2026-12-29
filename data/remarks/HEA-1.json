@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Stagnant water in blocked open drain breeding mosquitoes",
+   "description": "I live near {place}. The open drain has been blocked for {days} days and the water is standing. Mosquito larvae are visible and we cannot sit outside in the evening.",
+   "genuine": [
+    {
+     "remark": "Drain at {place} was desilted on {date} and the standing water let out. Larvicide sprayed along the full stretch after flow was restored.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of the drain taken at {place} on {date}."
+    },
+    {
+     "remark": "Sanitary worker team cleared plastic and silt choking the drain at {place} on {date} by {time}. Water is flowing and no larvae found on dip check.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Dip check after clearing recorded nil larvae."
+    }
+   ],
+   "terse": {
+    "remark": "Drain at {place} cleared and larvicided on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The mosquito breeding problem in your drain has been fully resolved. Complaint is closed.",
+   "wrong_issue": "The broken streetlight has been replaced with a new LED fitting and is now glowing properly.",
+   "referred_away": "Your complaint about the blocked drain is forwarded to the Engineering wing for necessary action. Closed at our end.",
+   "citizen_blamed": "Complainant did not respond and did not cooperate with staff. Hence the complaint is closed.",
+   "contradicts": "Inspected the site and found there is no drain anywhere at {place}, so the blocked drain has been cleaned and closed.",
+   "ambiguous": "Larvicide was sprayed near {place} on {date}. Drain is expected to flow normally now."
+  },
+  {
+   "title": "Vacant plot filled with rainwater and garbage",
+   "description": "There is an empty plot beside my house at {place}. Rainwater has collected with garbage for {days} days and swarms of mosquitoes come into our rooms every night.",
+   "genuine": [
+    {
+     "remark": "Visited the vacant plot at {place} on {date}. Water pumped out, garbage lifted and the low patch filled with debris-free soil.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of the plot before pumping and after filling."
+    },
+    {
+     "remark": "On {date} larvicide was applied to the pooled water at {place} and notice served to the plot owner to fill the pit. Re-check fixed after one week.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Owner notice copy kept under file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Plot at {place} drained and garbage lifted, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Water in the vacant plot has been removed and there are no mosquitoes now.",
+   "wrong_issue": "Stray cattle roaming on the road were caught and shifted to the cattle shed.",
+   "referred_away": "Since the plot is private land, the matter is sent to the Revenue office. No further action from this section.",
+   "citizen_blamed": "Staff could not find the complainant at home. Complaint closed for non-cooperation.",
+   "contradicts": "Plot has been concrete-paved for years and is bone dry, so the collected rainwater was pumped out today.",
+   "ambiguous": "Team visited {place} on {date} and sprayed around the plot. Owner will be told to remove the water."
+  },
+  {
+   "title": "No fogging done in our lane despite dengue fear",
+   "description": "No fogging has been done at {place} for {days} days. Mosquitoes have increased badly and two children in our lane have fever. Please send the fogging team.",
+   "genuine": [
+    {
+     "remark": "Fogging done at {place} on {date} from {time}, covering both sides of the lane. Source check also done in nearby houses and two containers emptied.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Fogging round and source check entered in the field register."
+    },
+    {
+     "remark": "Fogging machine {unit} was run at {place} on {date} at {time}. Health worker visited the fever households and advised testing at the health centre.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Fogging log entry for machine {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Lane at {place} fogged on {date} at {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Fogging has been completed in your area as requested.",
+   "wrong_issue": "Drinking water pipeline leakage has been repaired and supply is restored.",
+   "referred_away": "Request for fogging is forwarded to the ward office for their consideration.",
+   "citizen_blamed": "Phone not picked up by complainant, so fogging request is closed.",
+   "contradicts": "Fogging is done daily in your lane without any gap, including all the {days} days, so team fogged it for the first time.",
+   "ambiguous": "Fogging vehicle went through the main road near {place} on {date}. Inner lanes are narrow."
+  },
+  {
+   "title": "Overhead tank without lid has mosquito larvae",
+   "description": "The overhead water tank of the building at {place} has no lid for {days} days. We can see larvae in the water coming from the tap and residents are worried.",
+   "genuine": [
+    {
+     "remark": "Inspected the tank at {place} on {date}. Tank drained, scrubbed and refilled, and a new lid fixed by the building caretaker in our presence.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the cleaned tank with lid fitted."
+    },
+    {
+     "remark": "Larvae confirmed in the tank at {place} on {date}. Water emptied the same day and lid notice issued; lid found fitted on revisit at {time} next day.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Revisit found lid in place and no larvae."
+    }
+   ],
+   "terse": {
+    "remark": "Tank at {place} emptied, lid fitted {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Lid seen in place."
+   },
+   "no_evidence": "The tank issue has been attended and set right. No larvae now.",
+   "wrong_issue": "The public toilet block was washed and disinfected by the cleaning staff.",
+   "referred_away": "Tank maintenance is referred to the Water Supply office. Complaint disposed.",
+   "citizen_blamed": "Residents did not cooperate for inspection. Closing the complaint.",
+   "contradicts": "Building at {place} has no overhead tank at all. Lid has been fixed on the tank and larvae removed.",
+   "ambiguous": "Residents were advised on {date} to clean the tank at {place} and cover it with a lid."
+  },
+  {
+   "title": "Discarded tyres at repair shop collecting water",
+   "description": "A repair shop at {place} has piled old tyres on the footpath. Water has been standing inside them for {days} days and mosquitoes are biting us even in daytime.",
+   "genuine": [
+    {
+     "remark": "On {date} all old tyres on the footpath at {place} were emptied and removed. Shop owner warned in writing against storing them in the open.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written warning filed under no. {unit}."
+    },
+    {
+     "remark": "Inspection at {place} on {date}: larvae found in tyres. Water tipped out, tyres sprayed and shifted under a covered shed by the owner by {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the cleared footpath."
+    }
+   ],
+   "terse": {
+    "remark": "Tyres removed from {place} footpath on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Action was taken against the shop and the tyres are no longer a problem.",
+   "wrong_issue": "Encroaching hoarding board near the junction has been taken down.",
+   "referred_away": "Matter relates to footpath encroachment and is transferred to the Town Planning section.",
+   "citizen_blamed": "Complainant could not be contacted. Treated as not interested and closed.",
+   "contradicts": "Tyres were found completely dry and never held any water, and the stagnant water in them was drained.",
+   "ambiguous": "Shop owner at {place} was told on {date} to clear the tyres and he agreed to do it shortly."
+  },
+  {
+   "title": "Construction site pit full of stagnant water",
+   "description": "Work has stopped at a construction site near {place}. The foundation pit is full of green water for {days} days and our whole street is troubled by mosquitoes.",
+   "genuine": [
+    {
+     "remark": "Pit at {place} dewatered using a pump on {date}, and the remaining wet patches treated with larvicide. Builder served notice to keep it dry.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Notice to builder, reference {unit}."
+    },
+    {
+     "remark": "Too deep to drain fully at once. Larvicide applied to the pit at {place} on {date}, pumping began at {time}, and weekly treatment is scheduled till it is dry.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pumping and first treatment recorded by field worker."
+    }
+   ],
+   "terse": {
+    "remark": "Pit at {place} pumped dry on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Pit seen dry after pumping."
+   },
+   "no_evidence": "Stagnant water at the construction site has been cleared completely.",
+   "wrong_issue": "Construction noise during night hours has been stopped after warning the workers.",
+   "referred_away": "Sent to Building Permission office as the site is under their control. Closed.",
+   "citizen_blamed": "Complainant did not come to show the site, therefore no action is possible.",
+   "contradicts": "Construction is going on in full swing with the building completed, so the empty foundation pit was drained.",
+   "ambiguous": "Oil balls were dropped in the pit near {place} on {date}. Water is still there as builder has to pump it."
+  },
+  {
+   "title": "Broken septic tank cover letting mosquitoes out",
+   "description": "The septic tank cover behind the houses at {place} is cracked open. For {days} days mosquitoes have been coming out in large numbers, especially after sunset.",
+   "genuine": [
+    {
+     "remark": "Cracked septic tank cover at {place} sealed with a new slab on {date}. Vent pipe fitted with fine mesh and the tank treated against larvae.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new slab and meshed vent pipe."
+    },
+    {
+     "remark": "Visited {place} on {date} at {time}. Larvicide put into the tank and the gap closed with cement; owner to replace the full slab, revisit planned in a week.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Gap sealing and larvicide noted by inspector."
+    }
+   ],
+   "terse": {
+    "remark": "Septic cover at {place} sealed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Septic tank cover repaired. Grievance redressed.",
+   "wrong_issue": "Overflowing dustbin at the corner was emptied by the garbage vehicle.",
+   "referred_away": "This is a sanitation engineering matter, hence forwarded to the concerned section.",
+   "citizen_blamed": "Household did not cooperate with our staff. Case closed.",
+   "contradicts": "Cover is intact with no crack since installation, and the broken cover has now been replaced.",
+   "ambiguous": "Temporary sheet placed over the septic tank at {place} on {date}. Proper slab to be arranged by residents."
+  },
+  {
+   "title": "Fogging done only on main road, inner lanes skipped",
+   "description": "The fogging vehicle came only up to the main road and never entered {place}. We have been suffering with mosquitoes for {days} days in the inner houses.",
+   "genuine": [
+    {
+     "remark": "Hand-held fogging done inside {place} on {date} at {time}, as the vehicle cannot enter. All inner houses up to the dead end were covered.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Hand fogging of inner houses noted in the register."
+    },
+    {
+     "remark": "Portable fogger {unit} used in the inner lane at {place} on {date}. Lane added to the hand-fogging round so it is not skipped again.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised round chart listing the lane."
+    }
+   ],
+   "terse": {
+    "remark": "Inner lane at {place} hand-fogged {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Inner lanes have also been covered under fogging now.",
+   "wrong_issue": "Potholes on the main road have been patched with tar.",
+   "referred_away": "Forwarded to the vehicle section since it concerns the fogging vehicle route.",
+   "citizen_blamed": "Residents keep doors closed and do not cooperate with fogging, so complaint is closed.",
+   "contradicts": "Vehicle fogged every inner house from inside the lane, though the lane is too narrow for any vehicle to enter.",
+   "ambiguous": "Fogging was repeated near the entry of {place} on {date}. Smoke would have reached inside."
+  },
+  {
+   "title": "Air coolers and pots breeding mosquitoes in hostel",
+   "description": "The hostel next to {place} keeps unused coolers and flower pots full of water for {days} days. Mosquitoes are breeding there and coming to our house.",
+   "genuine": [
+    {
+     "remark": "Inspected the hostel beside {place} on {date}. Coolers drained and dried, flower pot trays emptied, and warden given written advice on weekly checks.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed advice copy, file {unit}."
+    },
+    {
+     "remark": "Larvae found in three coolers at the hostel near {place} on {date}. All emptied before {time} and pots turned upside down.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of dry coolers and inverted pots."
+    }
+   ],
+   "terse": {
+    "remark": "Hostel coolers near {place} emptied {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "No water left in coolers."
+   },
+   "no_evidence": "Hostel has been dealt with and all breeding points are destroyed.",
+   "wrong_issue": "Loudspeaker disturbance from the hostel function has been stopped.",
+   "referred_away": "Hostel matters are sent to the Education office for necessary action.",
+   "citizen_blamed": "Complainant gave no help in identifying the matter and was unavailable. Closed.",
+   "contradicts": "Hostel has no coolers or pots and has been demolished, and all its coolers have been drained.",
+   "ambiguous": "Warden informed over phone on {date} and he said the coolers will be emptied."
+  },
+  {
+   "title": "Public fountain with dirty water and larvae",
+   "description": "The park fountain at {place} is not working and has dirty water for {days} days. Larvae are floating and people walking there are getting bitten.",
+   "genuine": [
+    {
+     "remark": "Fountain basin at {place} emptied, scrubbed and dried on {date}. It will be kept dry until the pump is repaired.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the dry basin."
+    },
+    {
+     "remark": "Larvicide applied to the fountain at {place} on {date} and water drained by {time}. Drain hole cleared so rain does not collect again.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Basin checked: empty, outlet clear."
+    }
+   ],
+   "terse": {
+    "remark": "Fountain basin at {place} drained {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Fountain has been cleaned and larvae eliminated.",
+   "wrong_issue": "Broken benches in the park were repaired and painted.",
+   "referred_away": "Fountain belongs to the Parks wing. Complaint forwarded to them and closed here.",
+   "citizen_blamed": "Complainant not reachable on the given contact. Closing without action.",
+   "contradicts": "Fountain is running with fresh flowing water all along, so the stagnant dirty water was removed.",
+   "ambiguous": "Some Gambusia fish were released into the fountain at {place} on {date} to control larvae."
+  },
+  {
+   "title": "Cellar of apartment flooded and breeding mosquitoes",
+   "description": "The cellar of the apartment at {place} is flooded with seepage water for {days} days. The association is not acting and mosquitoes are reaching upper floors.",
+   "genuine": [
+    {
+     "remark": "Cellar at {place} inspected on {date}. Seepage water pumped out, larvicide sprayed, and notice given to the association to repair the leak.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Notice to association, no. {unit}."
+    },
+    {
+     "remark": "Association pumped out the cellar at {place} under our supervision on {date}; finished at {time}. Remaining puddles treated with larvicide.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of the cellar floor after pumping."
+    }
+   ],
+   "terse": {
+    "remark": "Cellar at {place} pumped out on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Cellar floor found drained."
+   },
+   "no_evidence": "Cellar water has been removed and the issue is solved permanently.",
+   "wrong_issue": "Lift in the apartment was checked and found working.",
+   "referred_away": "Internal matter of apartment. Forwarded to the Registrar of societies.",
+   "citizen_blamed": "Association and complainant did not cooperate, so nothing further. Closed.",
+   "contradicts": "The apartment has no cellar. Water from the cellar has been pumped out fully.",
+   "ambiguous": "Notice issued on {date} to the association at {place} to drain the cellar. Compliance awaited."
+  },
+  {
+   "title": "Weeds and marshy patch along canal bank",
+   "description": "The canal bank near {place} is covered with thick weeds and water patches for {days} days. Mosquitoes rise in clouds and old people are falling sick.",
+   "genuine": [
+    {
+     "remark": "Weeds cut and marshy pockets drained along the bank at {place} on {date}. Larvicide sprayed on the patches that could not be drained.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of the cleared bank."
+    },
+    {
+     "remark": "First stretch of the bank at {place} cleared on {date} and fogged at {time}. Balance stretch is pending and not yet claimed as done; due in next round.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Cleared and pending stretches marked in the field note."
+    }
+   ],
+   "terse": {
+    "remark": "Canal weeds cut near {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Canal bank has been cleaned and mosquito menace is controlled.",
+   "wrong_issue": "Fallen tree branch on the road near the canal was removed.",
+   "referred_away": "Canal is with the Irrigation office. Your petition is passed on to them.",
+   "citizen_blamed": "Complainant did not attend the site visit, hence complaint is treated as closed.",
+   "contradicts": "There is no canal or water body within reach of {place}, and its bank has been cleared of weeds.",
+   "ambiguous": "Fogging done near the canal at {place} on {date}. Weed removal will depend on labour availability."
+  }
+ ]
+}

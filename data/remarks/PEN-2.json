@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Life certificate rejected for fingerprint mismatch",
+   "description": "I gave my life certificate at {place}, but the machine would not match my fingerprints as they have worn with age. It has been {days} days and nobody has told me any other way.",
+   "genuine": [
+    {
+     "remark": "Our official verified the pensioner in person at {place} on {date} and accepted a signed life certificate in place of the fingerprint. Entry updated under file {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note of in-person verification, file {unit}"
+    },
+    {
+     "remark": "Face authentication was done for the pensioner at {place} on {date} at {time} as fingerprints failed. Certificate accepted and marked in file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Acceptance slip recorded in file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Verified in person at {place} on {date}; accepted.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Verification note dated {date}"
+   },
+   "no_evidence": "The fingerprint problem has been solved and your life certificate is now accepted.",
+   "wrong_issue": "The address in the pension record has been corrected as per the request received.",
+   "referred_away": "Your grievance has been forwarded to the biometric vendor cell for necessary action.",
+   "citizen_blamed": "Pensioner did not cooperate during fingerprint capture. Grievance closed.",
+   "contradicts": "Fingerprints matched successfully at the first attempt, so there was no rejection at any stage.",
+   "ambiguous": "Staff at {place} were told to try face authentication for this pensioner. It should go through now."
+  },
+  {
+   "title": "Online life certificate shows rejected without reason",
+   "description": "My digital life certificate submitted from {place} shows 'rejected' on the portal with no reason written. I have waited {days} days and I do not know what to correct.",
+   "genuine": [
+    {
+     "remark": "Checked on {date}: the certificate was rejected due to a wrong pension order number. Corrected it in file {unit} and accepted the certificate the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Correction and acceptance entry in file {unit}"
+    },
+    {
+     "remark": "Rejection was due to an old bank account number in our record. Updated on {date}; fresh certificate taken at {place} and accepted at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Accepted certificate record, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Order number fixed, accepted on {date}. File {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Rejection has been removed and the certificate is approved now.",
+   "wrong_issue": "Your request for a duplicate pension payment order has been processed.",
+   "referred_away": "The matter pertains to the portal team. Forwarded to them.",
+   "citizen_blamed": "Applicant filled the form wrongly and did not respond. Hence closed.",
+   "contradicts": "No life certificate was ever submitted by you, therefore the question of rejection does not arise.",
+   "ambiguous": "Rejection reason seems to be a data mismatch in file {unit}. Correction has been initiated."
+  },
+  {
+   "title": "Manual life certificate not taken at counter",
+   "description": "I carried my signed paper life certificate to {place} but the clerk refused it, saying only online is allowed. I have no smartphone and it is {days} days now.",
+   "genuine": [
+    {
+     "remark": "The paper certificate was received at {place} on {date} at {time} and entered in file {unit}. Counter staff were instructed in writing to accept paper forms.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stamped acknowledgement and staff instruction, file {unit}"
+    },
+    {
+     "remark": "Supervisor visited {place} on {date}, took your signed certificate at the counter, issued a stamped receipt and updated file {unit} as accepted.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor visit note with receipt entry"
+    }
+   ],
+   "terse": {
+    "remark": "Paper form accepted at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your paper certificate has been accepted. Issue resolved.",
+   "wrong_issue": "Drinking water and seating have been arranged for senior citizens at the counter.",
+   "referred_away": "You may approach the bank branch for this. Complaint transferred.",
+   "citizen_blamed": "Citizen was unwilling to use the online method. No further action.",
+   "contradicts": "Your certificate was submitted online by you from your smartphone, so no counter visit was needed.",
+   "ambiguous": "Counter staff at {place} have been advised to accept paper certificates. You may visit again."
+  },
+  {
+   "title": "Pension stopped though certificate was given on time",
+   "description": "I submitted my life certificate at {place} before the due date and have the slip, yet my pension is stopped saying it was never received. {days} days have passed.",
+   "genuine": [
+    {
+     "remark": "Traced your slip to the inward register at {place}. Certificate entered in file {unit} on {date} and pension with arrears released the same day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Inward register entry and release order, file {unit}"
+    },
+    {
+     "remark": "The certificate was lying unentered at {place}. It was accepted on {date}; arrears bill passed at {time} and pension restarted under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Passed arrears bill, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Slip traced; pension restored on {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Pension has been restarted and all dues are paid.",
+   "wrong_issue": "Your medical reimbursement claim has been verified and sent for sanction.",
+   "referred_away": "Sent to the treasury office for their action.",
+   "citizen_blamed": "Pensioner failed to submit the certificate in time. Case closed.",
+   "contradicts": "Pension was never stopped and has been credited every month without break.",
+   "ambiguous": "Certificate is now marked received in file {unit}. Pension should resume in the coming cycle."
+  },
+  {
+   "title": "Home visit not arranged for bedridden pensioner",
+   "description": "My mother is bedridden at {place} and cannot come to the office for her life certificate. We asked for a home visit {days} days ago but nobody came.",
+   "genuine": [
+    {
+     "remark": "Our official visited the pensioner at {place} on {date} at {time}, verified her and collected the life certificate. Accepted in file {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Home visit note signed by family member"
+    },
+    {
+     "remark": "Home verification done at {place} on {date}. Certificate with attending doctor's note taken and approved under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Certificate and doctor's note filed in {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Home visit done {date}; certificate accepted.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Home visit note dated {date}"
+   },
+   "no_evidence": "Home visit has been completed and the certificate is accepted.",
+   "wrong_issue": "A wheelchair ramp has been provided at the office entrance.",
+   "referred_away": "Request passed on to the area office for doing the needful.",
+   "citizen_blamed": "Family was not available. Closing the complaint.",
+   "contradicts": "The pensioner came to our counter herself and completed the verification.",
+   "ambiguous": "An official went towards {place} on {date} for the visit. Verification formalities are being completed."
+  },
+  {
+   "title": "Certificate rejected due to name spelling difference",
+   "description": "At {place} my life certificate was refused because my name is spelt differently in the identity proof and pension record. I am running around for {days} days.",
+   "genuine": [
+    {
+     "remark": "Compared both documents on {date}, corrected the spelling in pension file {unit} and accepted your life certificate at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Name correction order in file {unit}"
+    },
+    {
+     "remark": "Your one-and-same-person declaration was taken at {place} on {date}. Name amended in file {unit} and certificate approved at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Declaration filed in {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Spelling corrected, certificate accepted {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Name has been corrected and there is no problem now.",
+   "wrong_issue": "Date of retirement has been rechecked and found to be correct.",
+   "referred_away": "Kindly contact the identity card office. Our role ends here.",
+   "citizen_blamed": "Complainant has given wrong documents and is not cooperating. Closed.",
+   "contradicts": "Names in both records match exactly and your certificate was never refused.",
+   "ambiguous": "Name correction note has been put up in file {unit} on {date}. Certificate will be taken after approval."
+  },
+  {
+   "title": "Counter machine out of order, certificate not taken",
+   "description": "The biometric device at {place} has not been working and I was sent back many times without my life certificate being taken. It is {days} days since my first visit.",
+   "genuine": [
+    {
+     "remark": "Replaced the faulty biometric device at {place} on {date}. Your certificate was captured at {time} the same day and accepted, file {unit}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new device installed at counter"
+    },
+    {
+     "remark": "Device was still under repair on {date}, so we accepted your signed paper certificate at {place} and marked it in file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Acknowledgement entry, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "New device fitted {date}; certificate taken.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Device check note"
+   },
+   "no_evidence": "The machine is repaired and your certificate has been taken.",
+   "wrong_issue": "The token display board at the counter has been repaired.",
+   "referred_away": "Complaint sent to the IT section.",
+   "citizen_blamed": "Pensioner did not wait for his turn. No action required.",
+   "contradicts": "The device at this counter has worked without any fault and you were never sent back.",
+   "ambiguous": "Device at {place} was restarted on {date} and is reported working. Pensioner may come again."
+  },
+  {
+   "title": "Certificate from abroad not accepted",
+   "description": "I am staying with my son and sent an attested life certificate by post to {place}. After {days} days I am told it is not acceptable, without any explanation.",
+   "genuine": [
+    {
+     "remark": "Checked the posted certificate on {date}; attestation is by an authorised officer. Accepted it at {place} and updated file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Attested certificate filed in {unit}"
+    },
+    {
+     "remark": "Attestation seal was unclear, so we verified you by video call on {date} at {time} and accepted the certificate under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Video verification record, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Posted certificate accepted {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your certificate from abroad is accepted now.",
+   "wrong_issue": "Change of bank branch for pension credit has been noted.",
+   "referred_away": "Please take up the matter with the embassy concerned.",
+   "citizen_blamed": "Pensioner is out of station and cannot be contacted. Closed.",
+   "contradicts": "We have not received any post from you, though it was examined and accepted earlier.",
+   "ambiguous": "Your posted certificate is traced at {place}. Attestation appears in order and acceptance is under process."
+  },
+  {
+   "title": "Wrongly marked as deceased, certificate refused",
+   "description": "When I went to {place} with my life certificate, they said the record shows I have expired and refused it. I am alive and waiting {days} days for correction.",
+   "genuine": [
+    {
+     "remark": "Verified you in person at {place} on {date}, removed the wrong death entry in file {unit} and accepted your life certificate.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Record restoration order, file {unit}"
+    },
+    {
+     "remark": "The death entry belonged to another pensioner with a similar name. Corrected on {date}; your certificate accepted at {time} under file {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Inquiry note on mistaken entry"
+    }
+   ],
+   "terse": {
+    "remark": "Death entry removed {date}; certificate accepted.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Record is corrected and you are shown as alive now.",
+   "wrong_issue": "Family pension application form has been issued to the nominee.",
+   "referred_away": "Forwarded to the registrar of deaths.",
+   "citizen_blamed": "Person did not prove that he is alive despite being told. Closed.",
+   "contradicts": "As the pensioner has expired, the life certificate cannot be accepted and the matter is settled.",
+   "ambiguous": "We met you at {place} and agree the entry looks wrong. Restoration proposal is sent for approval."
+  },
+  {
+   "title": "Bank says accepted but department shows pending",
+   "description": "My bank at {place} took my life certificate and gave a receipt, but the department still shows it as pending after {days} days. My pension may be held.",
+   "genuine": [
+    {
+     "remark": "Obtained the certificate record from the bank at {place} on {date}, matched it with file {unit} and marked it accepted. Pension is not held.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bank confirmation filed in {unit}"
+    },
+    {
+     "remark": "Upload had failed due to a wrong order number. Corrected and synced on {date} at {time}; file {unit} now shows accepted.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Status entry for file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Matched bank receipt, accepted {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Status is updated from pending to accepted.",
+   "wrong_issue": "Your income tax deduction statement has been sent to you.",
+   "referred_away": "It is for the bank to resolve. Please visit your branch.",
+   "citizen_blamed": "You did not follow up with the bank properly. Complaint closed.",
+   "contradicts": "The bank never took any certificate or gave a receipt, and it is already accepted.",
+   "ambiguous": "Bank at {place} was written to on {date}. Pension will continue meanwhile as per usual practice."
+  },
+  {
+   "title": "Certificate refused for unclear photograph",
+   "description": "My life certificate given at {place} was returned because the photo was not clear. Nobody informed me and I came to know only after {days} days.",
+   "genuine": [
+    {
+     "remark": "Took a fresh photograph at {place} on {date} at {time} and accepted the certificate. File {unit} updated.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Clear photograph attached to file {unit}"
+    },
+    {
+     "remark": "Official met you at {place} on {date}, collected a new photo and certificate, and approved both in file {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit and collection note"
+    }
+   ],
+   "terse": {
+    "remark": "New photo taken {date}; accepted.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Photo issue is sorted out and certificate is approved.",
+   "wrong_issue": "Your pensioner identity card has been reprinted.",
+   "referred_away": "Forwarded to the scanning agency.",
+   "citizen_blamed": "Pensioner submitted a bad photo and was not reachable. Closed.",
+   "contradicts": "Your certificate was never returned, and the photograph was never required for it.",
+   "ambiguous": "A new photo was received at {place} on {date}. It is being checked for clarity."
+  },
+  {
+   "title": "Re-submitted certificate rejected a second time",
+   "description": "I submitted my life certificate again at {place} after the first rejection, and it has been rejected once more. {days} days gone and no pension officer will meet me.",
+   "genuine": [
+    {
+     "remark": "Pension officer met you at {place} on {date}, found an old date of birth in file {unit}, corrected it and accepted the certificate.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Correction and acceptance entry, file {unit}"
+    },
+    {
+     "remark": "Both rejections were due to a duplicate record. Merged into file {unit} on {date}; certificate accepted at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Record merge order, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Duplicate record removed; accepted {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Officer has looked into it and the second rejection is reversed.",
+   "wrong_issue": "Revision of dearness relief on your pension has been calculated.",
+   "referred_away": "Your case is marked to another section. Please await their reply.",
+   "citizen_blamed": "Citizen argued with staff and did not cooperate. Grievance closed.",
+   "contradicts": "This is your first submission and it was accepted without any earlier rejection.",
+   "ambiguous": "Officer discussed the case on {date} and noted a mismatch in file {unit}. It is expected to be cleared."
+  }
+ ]
+}

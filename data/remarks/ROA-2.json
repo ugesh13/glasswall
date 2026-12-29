@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Deep pothole causing two-wheelers to skid",
+   "description": "There is a deep pothole at {place} and two scooters have already skidded on it. I reported it because it has been like this for {days} days and it is risky at night.",
+   "genuine": [
+    {
+     "remark": "Pothole at {place} cut square, filled with hot mix and rolled on {date}. Surface is now level with the road.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos taken at {place} on {date}."
+    },
+    {
+     "remark": "Our gang patched the skidding spot at {place} on {date} at {time}. Loose gravel was also swept off.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Filled and rolled pothole at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The pothole has been filled and the road is now safe for all two-wheelers.",
+   "wrong_issue": "Fused streetlight bulb replaced and the pole wiring checked. Light is working.",
+   "referred_away": "Complaint forwarded to the concerned sub-division office for necessary action. Closed at this end.",
+   "citizen_blamed": "Complainant did not respond to our call, so the matter is closed.",
+   "contradicts": "No action needed as this location has no road, only a garden.",
+   "ambiguous": "Patching work was taken up in this area recently and the pothole near your location should be covered."
+  },
+  {
+   "title": "Pothole filled with water outside school gate",
+   "description": "A big pothole full of rainwater is right outside the school gate at {place}. My child and others have to walk on the road to avoid it. It has been {days} days.",
+   "genuine": [
+    {
+     "remark": "Water pumped out and pothole at {place} filled with wet mix and bitumen on {date}, before school opening at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer checked the school gate patch on {date}; no water standing."
+    },
+    {
+     "remark": "On {date} we drained the pit at {place}, laid a compacted base and topped it with asphalt. Children can use the footpath side again.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of repaired patch at school gate dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "School gate pit at {place} repaired on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Site checked on {date}."
+   },
+   "no_evidence": "Issue at school gate has been resolved fully. No further problem.",
+   "wrong_issue": "Garbage lying near the school wall has been lifted by the cleaning staff.",
+   "referred_away": "Since this is near a school, the file is sent to the Education Office for their action.",
+   "citizen_blamed": "Closed as the parent was not cooperating with our staff.",
+   "contradicts": "Pothole repaired yesterday; the same pothole will be inspected for the first time next month.",
+   "ambiguous": "Water has been cleared from the spot at {place}. Road repair will be seen as per programme."
+  },
+  {
+   "title": "Road caved in after pipeline trench work",
+   "description": "The trench dug for a pipeline at {place} was filled loosely and has now sunk into a long pothole. Autos refuse to enter our lane for {days} days now.",
+   "genuine": [
+    {
+     "remark": "Sunken trench at {place} re-excavated, soil compacted in layers and black-topped on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order for unit {unit}, completed {date}."
+    },
+    {
+     "remark": "Loose filling removed and trench at {place} relaid with stone base and asphalt, finished {date} by {time}. Autos can pass.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Sunk trench at {place} relaid on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Trench portion is levelled properly now and vehicles are moving.",
+   "wrong_issue": "Leaking water pipeline joint has been tightened and supply restored.",
+   "referred_away": "This is due to pipeline work. Passed to the water supply wing. Nothing pending with roads.",
+   "citizen_blamed": "Resident could not be reached at home. Complaint disposed.",
+   "contradicts": "Road is in perfect condition as no digging has ever happened and the trench we filled is fine.",
+   "ambiguous": "Gravel has been put in the trench at {place} for now. Final surfacing will follow."
+  },
+  {
+   "title": "Pothole at junction slowing all traffic",
+   "description": "At the junction near {place} there is a wide pothole in the middle of the turn. Vehicles brake suddenly and there is a jam every evening since {days} days.",
+   "genuine": [
+    {
+     "remark": "Junction pothole at {place} filled with bituminous mix and compacted with roller during night work on {date} from {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Night work photo of the junction turn, {date}."
+    },
+    {
+     "remark": "Damaged turning portion at {place} milled and resurfaced on {date}. Traffic was checked at {time} and moving freely.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Evening visit on {date} found the turn level."
+    }
+   ],
+   "terse": {
+    "remark": "Junction patch done at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Traffic problem solved as the pothole has been repaired.",
+   "wrong_issue": "Traffic signal timer at the junction has been reset to reduce evening jam.",
+   "referred_away": "Jam is a traffic matter. Forwarded to traffic police.",
+   "citizen_blamed": "Closed because complainant did not come to show the spot.",
+   "contradicts": "Pothole filled, but the roller could not come so no filling material was put.",
+   "ambiguous": "Team visited the junction on {date} and did the needful as far as possible."
+  },
+  {
+   "title": "Broken road edge near bus stop",
+   "description": "The road edge next to the bus stop at {place} has broken into a pothole. Old people find it hard to board the bus. This is going on for {days} days.",
+   "genuine": [
+    {
+     "remark": "Broken edge at bus stop, {place}, rebuilt with concrete shoulder and asphalt patch on {date}. Barricade removed at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of rebuilt edge at bus stop, {date}."
+    },
+    {
+     "remark": "On {date} the crew squared off the broken edge at {place}, compacted the base and laid fresh mix flush with the carriageway.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Bus stop road edge fixed, {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Road edge is repaired and passengers have no difficulty now.",
+   "wrong_issue": "Bus shelter roof sheet has been replaced and seats painted.",
+   "referred_away": "Matter pertains to bus stop, hence sent to the transport office.",
+   "citizen_blamed": "Person who complained was not available, therefore no further action.",
+   "contradicts": "Edge repaired on {date}. Repair not yet started as material is awaited.",
+   "ambiguous": "Edge has been filled with debris at {place} to help boarding for the time being."
+  },
+  {
+   "title": "Earlier pothole patch broke again",
+   "description": "The pothole at {place} was patched once but the material came out after one rain. Now it is bigger than before and has stayed so for {days} days.",
+   "genuine": [
+    {
+     "remark": "Failed patch at {place} dug out fully, tack coat applied and relaid with hot mix on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Rework entry against unit {unit} dated {date}."
+    },
+    {
+     "remark": "We removed the old loose material at {place}, fixed the side drainage edge and laid a new compacted patch on {date}. Rechecked at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Recheck found patch firm with no loose stones."
+    }
+   ],
+   "terse": {
+    "remark": "Old patch removed, relaid at {place} {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Repatching has been done with good quality material this time.",
+   "wrong_issue": "Blocked storm water drain cover has been replaced.",
+   "referred_away": "Forwarded to the contractor cell for their perusal.",
+   "citizen_blamed": "Citizen was repeatedly complaining and not cooperating. Closed.",
+   "contradicts": "As per records this pothole was never patched before and the earlier patch is still intact.",
+   "ambiguous": "Contractor has been told to redo the patch under unit {unit} and says work is over."
+  },
+  {
+   "title": "Potholes along the lane to the clinic",
+   "description": "There are several potholes in a row on the lane at {place} leading to the clinic. Patients in autos get severe jerks. We have waited {days} days.",
+   "genuine": [
+    {
+     "remark": "All potholes on the clinic lane at {place} filled and rolled on {date}. Stretch checked end to end at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of the full clinic lane stretch, {date}."
+    },
+    {
+     "remark": "Clinic approach at {place} given continuous patch work on {date}, covering the whole row of pits under work order {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work order {unit} marked complete on {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Clinic lane pits at {place} filled {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All potholes are attended and the lane is smooth now.",
+   "wrong_issue": "Two streetlights near the clinic have been repaired.",
+   "referred_away": "Sent to Health Department as it concerns the clinic.",
+   "citizen_blamed": "Caller phone not picked up, so complaint closed.",
+   "contradicts": "Only one pit was reported and none exist; all of them have been filled.",
+   "ambiguous": "Major pits on the lane at {place} were filled on {date}. Smaller ones are being observed."
+  },
+  {
+   "title": "Pothole around a raised manhole cover",
+   "description": "The road around a manhole at {place} has broken into a ring-shaped pothole. The cover sticks out and hits vehicle bottoms. It is {days} days now.",
+   "genuine": [
+    {
+     "remark": "Broken ring around manhole at {place} concreted and cover level matched with road on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo with straight edge across cover, {date}."
+    },
+    {
+     "remark": "Manhole frame at {place} reset and surrounding road rebuilt on {date}; opened to traffic at {time} after curing.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Manhole surround levelled, {place}, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Level checked on {date}."
+   },
+   "no_evidence": "Manhole area has been made level and safe.",
+   "wrong_issue": "Sewage overflow cleared by suction machine.",
+   "referred_away": "Manhole belongs to sewerage wing; complaint transferred to them.",
+   "citizen_blamed": "Residents objected to questions and did not cooperate, hence closed.",
+   "contradicts": "Cover was lowered to road level and it still stands high, so work is complete.",
+   "ambiguous": "Some mortar was applied round the cover at {place}. Level correction depends on the sewerage wing."
+  },
+  {
+   "title": "Huge pothole in front of vegetable market",
+   "description": "A huge pothole in front of the market at {place} splashes dirty water on vendors and their goods. It has not been attended for {days} days.",
+   "genuine": [
+    {
+     "remark": "Market front pothole at {place} emptied, base filled with stone and topped with asphalt on {date} before {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor visit on {date}: patch level, no splashing."
+    },
+    {
+     "remark": "Laid paver blocks over the damaged portion in front of the market at {place} on {date}, as asphalt fails there due to water.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of paver section dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Market pothole at {place} filled {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Vendors' problem is solved and the pothole is closed.",
+   "wrong_issue": "Encroaching vegetable stalls have been removed from the roadside.",
+   "referred_away": "Forwarded to market committee. No action from our side.",
+   "citizen_blamed": "Vendors did not cooperate, so closing the complaint.",
+   "contradicts": "Filled the pothole inside the closed building; there is no road in front of the market.",
+   "ambiguous": "Work at market front was started on {date}; most of the pit is covered."
+  },
+  {
+   "title": "Pothole hidden in the dark on a curve",
+   "description": "On the curve at {place} there is a pothole which cannot be seen after sunset. A cyclist fell last week. Please fix it, it is {days} days old.",
+   "genuine": [
+    {
+     "remark": "Curve pothole at {place} filled and compacted on {date}; white edge line repainted so riders can see the bend.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Daylight photo of filled curve, {date}."
+    },
+    {
+     "remark": "Visited {place} at {time} on {date}, filled the pit with cold mix and rolled it, then confirmed the curve is level.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Field note of {date} records pit closed."
+    }
+   ],
+   "terse": {
+    "remark": "Pit on curve at {place} closed, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The dangerous pothole has been taken care of.",
+   "wrong_issue": "New streetlight installed on the curve for better visibility.",
+   "referred_away": "Request sent to the planning section for consideration.",
+   "citizen_blamed": "Closed since the cyclist has not given a statement and complainant is unreachable.",
+   "contradicts": "Pothole cannot exist as it is not visible at night, yet it has been filled.",
+   "ambiguous": "Warning drum placed at the curve on {date} and filling is planned with the next batch of mix."
+  },
+  {
+   "title": "Pothole blocking the gate of our building",
+   "description": "A pothole just outside our building gate at {place} is so deep that cars scrape while entering. We have been managing with bricks for {days} days.",
+   "genuine": [
+    {
+     "remark": "Bricks removed and pothole at gate, {place}, filled with compacted base and asphalt on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of gate entrance after repair, {date}."
+    },
+    {
+     "remark": "Gate-side pit at {place} repaired on {date} at {time}; a test entry by our vehicle showed no scraping.",
+     "evidence_type": "none",
+     "evidence_note": null
+    }
+   ],
+   "terse": {
+    "remark": "Gate pothole at {place} filled on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your gate pothole is rectified. Kindly note.",
+   "wrong_issue": "Tree branch blocking the building gate has been trimmed.",
+   "referred_away": "Advised to take up with the building society. Case transferred.",
+   "citizen_blamed": "Flat owner did not allow us time and was not reachable. Closed.",
+   "contradicts": "Repair completed inside your flat as requested.",
+   "ambiguous": "Staff reached your gate on {date} but a parked car covered part of the pit; the open part was filled."
+  },
+  {
+   "title": "Crater on the main road near the bridge",
+   "description": "A crater has opened on the main road near {place}, close to the bridge. Heavy trucks are making it wider every day. It has been {days} days.",
+   "genuine": [
+    {
+     "remark": "Crater near {place} excavated to firm base, filled in layers and surfaced with dense asphalt on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Measurement entry for unit {unit}, {date}."
+    },
+    {
+     "remark": "Emergency repair of the bridge approach crater at {place} completed {date} at {time}; heavy vehicles allowed after rolling.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Assistant engineer's site note dated {date}."
+    }
+   ],
+   "terse": {
+    "remark": "Bridge-side crater at {place} repaired {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Crater has been repaired permanently.",
+   "wrong_issue": "Bridge railing damaged by a truck has been welded back.",
+   "referred_away": "Referred to the highways office for further needful.",
+   "citizen_blamed": "Complaint closed as informant did not follow up with us.",
+   "contradicts": "The crater was filled before it was formed, so no further work is needed.",
+   "ambiguous": "Crater at {place} filled temporarily on {date}. Estimate for full repair is under process."
+  }
+ ]
+}

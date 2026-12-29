@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Pension reduced after annual revision",
+   "description": "My monthly pension at {place} came down after the last revision and nobody told me why. It has been {days} days since I gave a written complaint.",
+   "genuine": [
+    {
+     "remark": "Revision sheet for file {unit} rechecked on {date}; wrong pay stage had been applied. Pension corrected at {place} and difference released.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Corrected revision order for file {unit}"
+    },
+    {
+     "remark": "Clerk at {place} recalculated file {unit} on {date} and explained the deduction error to you in person. Correct rate applies from next credit.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note recorded on file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "File {unit} recalculated, rate fixed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your pension amount has been corrected. The matter is resolved.",
+   "wrong_issue": "Your change of mailing address has been updated in our records at the branch.",
+   "referred_away": "Your complaint is forwarded to the accounts wing for necessary action. Closed at this end.",
+   "citizen_blamed": "Pensioner did not respond to us, so the complaint is closed.",
+   "contradicts": "Pension was never revised and has been paid at the same amount throughout, so there is no reduction.",
+   "ambiguous": "Revision has been rechecked at {place} and the correction is under process; difference should reflect shortly."
+  },
+  {
+   "title": "Dearness relief not added to my pension",
+   "description": "The new dearness relief was announced but my pension from {place} is still the old amount. I have been waiting {days} days and visiting again and again.",
+   "genuine": [
+    {
+     "remark": "Dearness relief was not mapped to file {unit}. Added on {date} at {place}; arrears included in the same bill.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Arrear bill entry for file {unit}"
+    },
+    {
+     "remark": "On {date} we updated the relief rate for file {unit} and verified the new net amount on the payment sheet at {place}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of updated payment sheet"
+    }
+   ],
+   "terse": {
+    "remark": "Relief added to file {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Dearness relief has been added and all dues are cleared.",
+   "wrong_issue": "Your request for a duplicate pension identity card has been accepted for printing.",
+   "referred_away": "Kindly approach the treasury office for this matter. Complaint disposed.",
+   "citizen_blamed": "Applicant was not cooperative during follow-up. Closing the case.",
+   "contradicts": "No dearness relief has been announced for any pensioner, yet your arrears of it were paid long ago.",
+   "ambiguous": "Relief rate updated in system for file {unit}. Arrears will be examined separately."
+  },
+  {
+   "title": "Commutation deduction continuing after period ended",
+   "description": "The commuted portion is still being cut from my pension though the recovery period is over. I informed the {place} office {days} days back.",
+   "genuine": [
+    {
+     "remark": "Recovery end date for file {unit} verified on {date}. Commutation deduction stopped and excess cut scheduled for refund through {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Restoration order on file {unit}"
+    },
+    {
+     "remark": "Checked ledger of file {unit} at {place} on {date}; deduction had not been closed. It is now closed and full pension restored.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Ledger check note for file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Deduction on file {unit} stopped {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The deduction has been stopped and the excess refunded.",
+   "wrong_issue": "Income tax statement for the year has been issued to you as requested.",
+   "referred_away": "Sent to the bank for their action. Nothing pending with this office.",
+   "citizen_blamed": "Pensioner could not be reached on phone. Case closed.",
+   "contradicts": "You never opted for commutation, and the commutation recovery is therefore being continued correctly.",
+   "ambiguous": "Deduction appears to be time-barred; stop instruction prepared on {date}, refund subject to audit."
+  },
+  {
+   "title": "Qualifying service counted short",
+   "description": "My pension is fixed low because some years of my service are not counted. I submitted my service papers at {place} {days} days ago with no reply.",
+   "genuine": [
+    {
+     "remark": "Service book entries matched on {date} at {place}; missed period added to file {unit} and pension refixed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Refixation order, file {unit}"
+    },
+    {
+     "remark": "Verified your papers against file {unit} on {date}. The earlier posting is now counted; arrears bill raised from {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Service verification note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Missing service added, file {unit}, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Noted in service verification register"
+   },
+   "no_evidence": "Your full service has been counted and pension revised accordingly.",
+   "wrong_issue": "Your nomination form for family pension has been taken on record.",
+   "referred_away": "Forwarded to your former department. Please follow up with them.",
+   "citizen_blamed": "Papers not followed up by applicant, hence closed.",
+   "contradicts": "No service papers were ever received from you; after studying those papers we find no change is needed.",
+   "ambiguous": "Papers received at {place} and part of the missed service seems admissible. Final refixation awaits old records."
+  },
+  {
+   "title": "Family pension paid at lower rate",
+   "description": "After my husband passed away, the family pension sanctioned to me is less than what the rules show. {days} days have passed since I asked {place} to check.",
+   "genuine": [
+    {
+     "remark": "Rate for file {unit} checked on {date}; enhanced family pension was omitted. Corrected at {place} with arrears.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Amended sanction order for file {unit}"
+    },
+    {
+     "remark": "Officer at {place} reviewed file {unit} with you on {date}, corrected the last pay figure and issued a revised slip.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of revised pension slip"
+    }
+   ],
+   "terse": {
+    "remark": "Family pension rate fixed {date}, {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Family pension is now being paid at the correct rate.",
+   "wrong_issue": "The death certificate name spelling has been corrected in our register.",
+   "referred_away": "Transferred to the district office for disposal.",
+   "citizen_blamed": "Complainant did not come to the office. Treated as not interested.",
+   "contradicts": "Your husband is drawing his own pension regularly, so family pension does not arise.",
+   "ambiguous": "Rate has been reviewed for file {unit} and found mostly in order; a small difference may be considered."
+  },
+  {
+   "title": "Arrears of pay revision not fully paid",
+   "description": "I received only part of the pension arrears due after revision. The {place} counter could not explain the balance, and it is now {days} days.",
+   "genuine": [
+    {
+     "remark": "Arrear calculation for file {unit} redone on {date}; balance months were left out. Supplementary bill passed at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Supplementary arrear bill, file {unit}"
+    },
+    {
+     "remark": "On {date} we gave you a month-wise arrear statement at {place} and released the unpaid months for file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Month-wise statement for file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Balance arrears released {date}, {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "All balance arrears have been paid to your account.",
+   "wrong_issue": "Your medical reimbursement claim has been processed.",
+   "referred_away": "Matter pertains to the audit section. Forwarded.",
+   "citizen_blamed": "You did not cooperate with the verification, so no further action.",
+   "contradicts": "No arrears were ever due to you, and the full arrears have already been paid.",
+   "ambiguous": "Balance for some months has been worked out on {date}; remaining months need old pay records."
+  },
+  {
+   "title": "Old age additional pension not started",
+   "description": "I have crossed the age for additional quantum of pension, but my amount from {place} has not increased even after {days} days of complaining.",
+   "genuine": [
+    {
+     "remark": "Date of birth verified on {date}; additional quantum enabled for file {unit} at {place} with effect from the due month.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Age proof verified and sanction on file {unit}"
+    },
+    {
+     "remark": "Visited {place} records on {date}; birth year was wrongly keyed in file {unit}. Corrected, and higher amount approved.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Record check note on birth year"
+    }
+   ],
+   "terse": {
+    "remark": "Age quantum added to {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Additional pension has been started as per your age.",
+   "wrong_issue": "Your life certificate for this year has been accepted.",
+   "referred_away": "Please contact the bank branch. Complaint closed.",
+   "citizen_blamed": "Pensioner unavailable, therefore complaint closed.",
+   "contradicts": "As you have not yet retired, the age-based additional pension cannot apply.",
+   "ambiguous": "Age proof seen at {place}; additional amount likely from next cycle after approval."
+  },
+  {
+   "title": "Recovery deducted without any notice",
+   "description": "A large recovery was taken from my pension without any letter or notice. I asked for the reason at {place} and have heard nothing for {days} days.",
+   "genuine": [
+    {
+     "remark": "Recovery on file {unit} checked on {date}; it was entered against the wrong pensioner. Stopped and reversal ordered at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reversal order for file {unit}"
+    },
+    {
+     "remark": "Met you at {place} on {date}, handed over the recovery working, found it unjustified and ordered refund on file {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Meeting note with recovery working"
+    }
+   ],
+   "terse": {
+    "remark": "Wrong recovery reversed, {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The wrong recovery has been refunded.",
+   "wrong_issue": "Your request to change the pension paying bank has been noted.",
+   "referred_away": "Forwarded to the recovery cell for reply.",
+   "citizen_blamed": "Complainant not contactable. No action required.",
+   "contradicts": "No amount was deducted, and the deducted amount was recovered correctly after notice.",
+   "ambiguous": "Recovery has been put on hold from {date} while the basis is checked; earlier amount not yet refunded."
+  },
+  {
+   "title": "Wrong last pay used for pension fixing",
+   "description": "My pension order shows a last drawn pay lower than what I actually got. I gave my pay slips at {place} {days} days back but nothing changed.",
+   "genuine": [
+    {
+     "remark": "Pay slips compared with file {unit} on {date}; last pay was mistyped. Corrected at {place} and revised order issued.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Revised pension order, file {unit}"
+    },
+    {
+     "remark": "On {date} at {time}, checked the pay register at {place}, confirmed your figure and refixed pension on file {unit}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pay register verification note"
+    }
+   ],
+   "terse": {
+    "remark": "Last pay corrected in {unit} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Last pay has been corrected and pension refixed.",
+   "wrong_issue": "Your gratuity nomination details have been updated.",
+   "referred_away": "Sent to head of office where you retired. Closed here.",
+   "citizen_blamed": "Applicant failed to cooperate, file closed.",
+   "contradicts": "Your pay slips were not submitted, and the figure in those slips matches our order exactly.",
+   "ambiguous": "Pay slips show a higher figure; proposal for refixation drafted, approval awaited."
+  },
+  {
+   "title": "Medical allowance missing from pension",
+   "description": "The fixed medical allowance has stopped appearing in my monthly pension. I reported this to {place} and {days} days have gone without any correction.",
+   "genuine": [
+    {
+     "remark": "Allowance flag on file {unit} had dropped during data update. Restored on {date} at {place}; missed months added.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Screen photo showing allowance restored"
+    },
+    {
+     "remark": "Checked file {unit} on {date}; your option form was on record at {place}. Allowance restarted with arrears.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Option form and restart order"
+    }
+   ],
+   "terse": {
+    "remark": "Medical allowance restored {date}, {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Medical allowance is restored.",
+   "wrong_issue": "Your hospital empanelment query has been answered.",
+   "referred_away": "Health cell may look into it. Forwarded accordingly.",
+   "citizen_blamed": "Citizen did not answer, closing.",
+   "contradicts": "Medical allowance has never been part of any pension, so yours has been restored.",
+   "ambiguous": "Allowance restart entered on {date}; whether missed months are payable is being checked."
+  },
+  {
+   "title": "Two different amounts in order and credit",
+   "description": "The pension order says one amount but what gets credited is lower every month. I raised it at {place} {days} days ago and need the difference explained.",
+   "genuine": [
+    {
+     "remark": "Compared order and payment data for file {unit} on {date}; old amount was still loaded. Updated at {place}, difference billed.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Difference bill for file {unit}"
+    },
+    {
+     "remark": "At {place} on {date} we traced the gap to a duplicate deduction on file {unit}, removed it and gave you a written breakup.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Written payment breakup"
+    }
+   ],
+   "terse": {
+    "remark": "Credit matched to order, {unit}, {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Payment data checked against order"
+   },
+   "no_evidence": "The credited amount now matches the pension order.",
+   "wrong_issue": "The delay in issuing your pension passbook has been addressed.",
+   "referred_away": "Bank to clarify. We have written to them and closed the grievance.",
+   "citizen_blamed": "No response from pensioner. Grievance closed.",
+   "contradicts": "Credited amount is higher than the order, so your shortfall has been refunded.",
+   "ambiguous": "Difference is mainly due to tax deduction as per {place} records; remaining small gap under review."
+  },
+  {
+   "title": "Disability element left out of pension",
+   "description": "My disability element was approved at retirement but is not included in the pension I receive. {days} days ago I requested {place} to add it.",
+   "genuine": [
+    {
+     "remark": "Medical board order traced on {date}; disability element added to file {unit} at {place} and arrears bill raised.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Board order and sanction, file {unit}"
+    },
+    {
+     "remark": "Verified approval papers with you at {place} on {date}. Element now entered in file {unit} from your retirement month.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Verification note signed at counter"
+    }
+   ],
+   "terse": {
+    "remark": "Disability element added, {unit}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Disability element has been included in your pension.",
+   "wrong_issue": "Your application for a travel concession pass has been forwarded and approved.",
+   "referred_away": "Referred to the medical board. No further action at this office.",
+   "citizen_blamed": "Pensioner did not cooperate. Closed.",
+   "contradicts": "Since no disability was ever approved, the approved element has been added.",
+   "ambiguous": "Approval copy located on {date}; element will be added once the percentage is confirmed."
+  }
+ ]
+}

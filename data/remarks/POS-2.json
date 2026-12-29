@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Speed post to my address still not delivered",
+   "description": "I was expecting a speed post letter at {place}. It was booked {days} days ago and tracking has shown 'in transit' ever since. Please find it and deliver it.",
+   "genuine": [
+    {
+     "remark": "Article was found lying in a wrongly sorted bag. Our postman delivered it at {place} on {date} at {time} and took the recipient's signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed delivery slip filed under no. {unit}"
+    },
+    {
+     "remark": "Traced the letter to the sorting section, sent it by special beat and handed it over at {place} on {date}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor noted handover at {place} on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Letter delivered at {place} on {date}, signature taken.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your speed post has been delivered. The matter is resolved and the complaint is closed.",
+   "wrong_issue": "Damaged letter box at the post office counter has been repaired and repainted as requested.",
+   "referred_away": "Your complaint has been forwarded to the sorting hub for necessary action. Closed at our end.",
+   "citizen_blamed": "Recipient was not reachable and did not cooperate. Hence complaint is closed.",
+   "contradicts": "As no article was ever booked for delivery to {place}, it was delivered on the very day of booking.",
+   "ambiguous": "Article was located at our office on {date} and given to the beat postman. It should have reached you by now."
+  },
+  {
+   "title": "Exam admit card arrived very late or not at all",
+   "description": "My exam admit card was posted to {place} {days} days ago and has not reached me. The exam is close and I am very worried. Kindly trace it urgently.",
+   "genuine": [
+    {
+     "remark": "Admit card envelope was traced in the delivery office and handed to the applicant at {place} on {date} at {time}. Acknowledgement taken.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Acknowledgement entry no. {unit} dated {date}"
+    },
+    {
+     "remark": "Found the envelope held back due to unclear house number. Confirmed address and delivered it at {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of the delivered envelope with receiver's signature"
+    }
+   ],
+   "terse": {
+    "remark": "Admit card handed over at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Admit card issue has been sorted out and the envelope is delivered. No further action needed.",
+   "wrong_issue": "Your request for change of name in the savings passbook has been processed.",
+   "referred_away": "Kindly take up the matter with the examination body. We are forwarding your complaint to them.",
+   "citizen_blamed": "Applicant did not respond to us. Complaint closed for non-cooperation.",
+   "contradicts": "Admit card was delivered to you {days} days before it was even posted, so there is no delay.",
+   "ambiguous": "Envelope was sent out for delivery on {date}. Postman says it was given to someone at the address."
+  },
+  {
+   "title": "Parcel of medicines stuck for many days",
+   "description": "My relative sent medicines by parcel to {place} and it has been {days} days with no delivery. I need these tablets regularly, please help.",
+   "genuine": [
+    {
+     "remark": "Parcel no. {unit} was found held in the parcel section due to a missed dispatch. Delivered at {place} on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery receipt for parcel {unit}"
+    },
+    {
+     "remark": "We retrieved your medicine parcel and our staff delivered it personally at {place} on {date}. Contents were intact when received.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Staff note: parcel received intact on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Medicine parcel {unit} delivered on {date} at {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Medicine parcel has been delivered successfully. Grievance stands resolved.",
+   "wrong_issue": "The refund of excess postage charged at booking has been approved.",
+   "referred_away": "Matter pertains to the booking office. Sent to them for their action.",
+   "citizen_blamed": "Consignee was not available. Parcel matter closed.",
+   "contradicts": "Parcel was delivered at {place} on {date}; it is also still awaiting dispatch from the booking office.",
+   "ambiguous": "Parcel {unit} reached our delivery office on {date}. Delivery was arranged for the next working day."
+  },
+  {
+   "title": "Registered letter from the bank delayed",
+   "description": "A registered letter from my bank was sent to {place} {days} days back. I have checked daily at home but nothing has come. Please trace it.",
+   "genuine": [
+    {
+     "remark": "Registered article {unit} was traced to the neighbouring beat by mistake. Recovered and delivered at {place} on {date} against signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signature in delivery register, entry {unit}"
+    },
+    {
+     "remark": "Postmaster checked the pending bundle, found your registered letter and got it delivered at {place} on {date} at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Postmaster's check of pending articles on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Registered letter signed for at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Registered letter has already reached you. Complaint closed.",
+   "wrong_issue": "Counter queue at the post office has been reduced by opening a second window.",
+   "referred_away": "Please contact your bank. Your complaint is referred to them and closed here.",
+   "citizen_blamed": "Complainant could not be contacted, so no further action is possible.",
+   "contradicts": "Registered letters are never recorded or tracked, and our tracking record confirms yours was delivered.",
+   "ambiguous": "Our register shows the article marked delivered on {date}. The signature is not very clear."
+  },
+  {
+   "title": "Ordinary letters reaching only once in weeks",
+   "description": "At {place} ordinary letters are coming very late. The last bunch arrived after {days} days together, including old bills. Please arrange regular delivery.",
+   "genuine": [
+    {
+     "remark": "Beat for {place} was uncovered as the postman was on leave. A substitute was posted from {date} and all held letters were delivered that day.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Duty order no. {unit} for substitute postman"
+    },
+    {
+     "remark": "Inspector visited {place} on {date}, cleared the pending letters and fixed daily delivery on this beat.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit on {date}: no letters pending for this beat"
+    }
+   ],
+   "terse": {
+    "remark": "Held letters for {place} delivered on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Delivery in your area is now regular. Problem solved.",
+   "wrong_issue": "The broken gate of the sub post office has been repaired.",
+   "referred_away": "Forwarded to the divisional office for information. Closed.",
+   "citizen_blamed": "Residents do not put proper house numbers. Closing the complaint.",
+   "contradicts": "Letters are delivered daily at {place}, where we have no delivery service at all.",
+   "ambiguous": "Postman has been told on {date} to visit {place} regularly. Improvement is expected."
+  },
+  {
+   "title": "Money order not paid to my mother in time",
+   "description": "I sent a money order to my mother at {place} and even after {days} days she has not received the amount. She depends on it for house expenses.",
+   "genuine": [
+    {
+     "remark": "Money order {unit} was pending for want of cash at the branch. Amount was paid to the payee at {place} on {date} with thumb impression.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Paid voucher for money order {unit}"
+    },
+    {
+     "remark": "Our staff took the amount to the payee at {place} on {date} at {time} and paid in full before a witness.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Payment witnessed and noted on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Money order {unit} paid to payee on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Money order has been paid. Your grievance is disposed of.",
+   "wrong_issue": "Your recurring deposit passbook has been updated with interest.",
+   "referred_away": "Sent to accounts section for further necessary action. Ticket closed.",
+   "citizen_blamed": "Payee did not cooperate with our staff, so the complaint is closed.",
+   "contradicts": "Amount was paid to the payee on {date}, and will be released once the money order reaches us.",
+   "ambiguous": "Money order {unit} was released to the branch on {date} for payment to your mother."
+  },
+  {
+   "title": "Passport booklet delivery delayed",
+   "description": "My passport was dispatched by post to {place} but {days} days have passed and it is not delivered. I have travel coming up.",
+   "genuine": [
+    {
+     "remark": "Envelope {unit} was held due to a sorting error. Delivered to the applicant in person at {place} on {date} after checking identity.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery acknowledgement {unit} signed by applicant"
+    },
+    {
+     "remark": "Located the passport envelope in our strong room and handed it over at {place} on {date} at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Handover noted by postmaster, {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Passport handed to applicant on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Passport is delivered. Kindly treat the matter as closed.",
+   "wrong_issue": "Your complaint about stamps not being available at the counter is resolved.",
+   "referred_away": "Please approach the passport office. Case transferred.",
+   "citizen_blamed": "Applicant's door was locked and phone not answered. Closed.",
+   "contradicts": "Passport was handed to you at {place} on {date} and has been returned undelivered without leaving our hub.",
+   "ambiguous": "Passport envelope went out for delivery on {date}; system status shows delivered, receiver name not captured."
+  },
+  {
+   "title": "Gift parcel missed the festival by a long way",
+   "description": "I sent a gift parcel to my sister at {place} for the festival. It is {days} days now and she has still not got it. Where is it stuck?",
+   "genuine": [
+    {
+     "remark": "Parcel {unit} had a torn address label and was kept aside. Address verified with sender record and delivered at {place} on {date}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of relabelled parcel and signed slip"
+    },
+    {
+     "remark": "Parcel was traced at the transit office, dispatched on priority and received by your sister at {place} on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Proof of delivery for parcel {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Parcel {unit} received at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Parcel delivered to addressee. Sorry for delay.",
+   "wrong_issue": "We have corrected the pin code board displayed outside the office.",
+   "referred_away": "Forwarded to transit office. No action pending with us.",
+   "citizen_blamed": "Sender did not follow up properly, hence closed.",
+   "contradicts": "Parcel was delivered on time for the festival, {days} days after which you complained it had not been booked.",
+   "ambiguous": "Parcel {unit} left the transit office on {date}. Local office expects to deliver it shortly."
+  },
+  {
+   "title": "Delivery marked attempted but nobody came",
+   "description": "Tracking says delivery was attempted at {place}, but we were at home all day. It is {days} days since booking and the article is still not with us.",
+   "genuine": [
+    {
+     "remark": "Enquiry showed the attempt entry was made without a visit. Postman was cautioned and the article delivered at {place} on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Caution memo no. {unit} and delivery slip"
+    },
+    {
+     "remark": "Supervisor took the article to {place} on {date}, delivered it against signature and noted the wrong attempt entry.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Supervisor's note on false attempt, {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Redelivered at {place} on {date}, signed.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Postman has delivered your article. Issue resolved.",
+   "wrong_issue": "Your request to redirect mail to a new address has been registered.",
+   "referred_away": "Referred to the beat in-charge. Closed from grievance cell.",
+   "citizen_blamed": "Nobody was available to receive. Complaint closed.",
+   "contradicts": "Door was found locked, and the article was signed for by you at the same door at that moment.",
+   "ambiguous": "Postman states he visited on {date} at {time} and found no one. Article is kept at the office for collection."
+  },
+  {
+   "title": "Job appointment letter delayed in the post",
+   "description": "An appointment letter for me was posted to {place} {days} days ago. The joining date is near and I have not received it. Please act fast.",
+   "genuine": [
+    {
+     "remark": "Letter {unit} was lying with a relief postman who did not know the lane. Delivered to you at {place} on {date}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed delivery record {unit}"
+    },
+    {
+     "remark": "Traced your appointment letter on {date} and our postman handed it to you at {place} the same day at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Handover confirmed by office in-charge"
+    }
+   ],
+   "terse": {
+    "remark": "Appointment letter given at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your letter was traced and delivered. Closed.",
+   "wrong_issue": "Action taken on your complaint regarding delayed pension credit.",
+   "referred_away": "Kindly contact the employer for a duplicate. Complaint passed on.",
+   "citizen_blamed": "You did not come to the office to enquire, so we are closing this.",
+   "contradicts": "The letter is delivered to you and is presently untraceable in our system.",
+   "ambiguous": "Letter was found on {date} and sent with the beat postman. No acknowledgement has come back yet."
+  },
+  {
+   "title": "Online order by post held at local office",
+   "description": "My ordered item is showing 'arrived at delivery office' for many days. It is {days} days and nobody has brought it to {place}.",
+   "genuine": [
+    {
+     "remark": "Package {unit} was held as the delivery bag was overfull. Sent on an extra round and delivered at {place} on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery sheet for extra round, item {unit}"
+    },
+    {
+     "remark": "Checked the storage rack on {date}, found the package and had it delivered at {place} the same afternoon.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of signed receipt for the package"
+    }
+   ],
+   "terse": {
+    "remark": "Package {unit} delivered {date}, {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The item has been delivered to your address. Thank you.",
+   "wrong_issue": "Complaint about rude behaviour at the booking counter has been taken up with staff.",
+   "referred_away": "Please raise with the online seller. Forwarded and closed.",
+   "citizen_blamed": "Customer did not pick up calls. Item issue closed.",
+   "contradicts": "Item never arrived at this delivery office, which is why it has been waiting here for {days} days.",
+   "ambiguous": "Package {unit} is in our office and was listed for delivery on {date}. Please confirm receipt."
+  },
+  {
+   "title": "Pension life certificate envelope reached late",
+   "description": "I am a pensioner at {place}. Important pension papers posted to me have not arrived even after {days} days, and I cannot walk to the office often.",
+   "genuine": [
+    {
+     "remark": "Envelope was found misrouted to another branch. Recalled and delivered at your home at {place} on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Misroute slip and signed receipt {unit}"
+    },
+    {
+     "remark": "Our staff visited {place} on {date} and handed the pension papers to you directly. You signed for them.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Home delivery noted on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Pension papers delivered home on {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Signed at {place}"
+   },
+   "no_evidence": "Pension papers have been delivered to the pensioner. Matter closed.",
+   "wrong_issue": "Your request for a ramp at the post office entrance has been noted and built.",
+   "referred_away": "Your grievance is sent to the pension office. Closed here.",
+   "citizen_blamed": "Pensioner did not visit the office to collect. Closed.",
+   "contradicts": "You collected the papers by walking to our office on a day when, as recorded, they had not yet been posted.",
+   "ambiguous": "Envelope was traced on {date} and handed to a family member at {place}; name of receiver not noted."
+  }
+ ]
+}

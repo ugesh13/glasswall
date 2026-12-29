@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Main supply pipe burst flooding the lane",
+   "description": "The main water pipe at {place} has burst and water is gushing across the road. It has been like this for {days} days and we cannot walk to our gate without wading.",
+   "genuine": [
+    {
+     "remark": "Burst section of the main at {place} was cut out and a new length fitted with two couplers on {date}. Supply restored and no leak seen on testing.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new pipe length after pressure test"
+    },
+    {
+     "remark": "Our fitter closed the valve and replaced the cracked pipe at {place} by {time} on {date}. Road water has been drained.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Junior engineer checked the joint under full pressure"
+    }
+   ],
+   "terse": {
+    "remark": "Burst pipe at {place} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The burst pipe has been repaired and water is no longer flowing on the road. Complaint closed.",
+   "wrong_issue": "Blocked sewer line was cleared with the jetting machine and the manhole cover was put back in position.",
+   "referred_away": "Matter pertains to road restoration wing. Complaint forwarded to them for necessary action.",
+   "citizen_blamed": "Complainant was not available and did not respond. Hence the complaint is being closed.",
+   "contradicts": "Site visited and the lane was found fully dry. No water pipe has ever been laid at this location.",
+   "ambiguous": "Team attended {place} and clamped the burst portion. Permanent replacement will be considered if leakage comes again."
+  },
+  {
+   "title": "Leaking joint near the hand valve",
+   "description": "There is a steady leak from the pipe joint beside the valve at {place}. We reported it to the lineman verbally also, but for {days} days water is simply going waste.",
+   "genuine": [
+    {
+     "remark": "Worn gasket at the valve joint at {place} was replaced and bolts tightened on {date}. Joint stayed dry after supply was opened.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Joint observed dry for one supply cycle"
+    },
+    {
+     "remark": "Valve joint no. {unit} was opened, rubber packing changed and refitted at {time} on {date}. Leak has stopped.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Work register entry against valve {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Gasket changed at valve {unit}, {date}. Dry.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Checked with supply on"
+   },
+   "no_evidence": "Joint leakage has been attended and set right by our staff.",
+   "wrong_issue": "The faulty water meter at the premises was replaced and the new reading has been noted.",
+   "referred_away": "Your grievance is transferred to the Valve Maintenance Section for further action at their end.",
+   "citizen_blamed": "Resident did not cooperate with our staff, so no further action can be taken. Closed.",
+   "contradicts": "Leak was repaired last year itself and no water has come out of this joint since then.",
+   "ambiguous": "Valve joint tightened on {date}. Slight seepage was still there but it is within normal limits."
+  },
+  {
+   "title": "Underground leak making the ground soggy",
+   "description": "The ground at {place} stays wet and muddy even in dry weather. I think a buried pipe is leaking. It is {days} days now and mosquitoes have started breeding there.",
+   "genuine": [
+    {
+     "remark": "Trench dug at {place} on {date}, pinhole found in buried line and sealed with a repair clamp. Pit backfilled after checking.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of pinhole and fitted clamp"
+    },
+    {
+     "remark": "Leak detection done at {place}; corroded pipe piece replaced on {date}. Ground was rechecked at {time} next visit and seepage had stopped.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Follow-up visit found soil drying"
+    }
+   ],
+   "terse": {
+    "remark": "Buried leak at {place} clamped on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Underground leakage has been rectified and the area is now dry.",
+   "wrong_issue": "Fogging was carried out in the area for mosquito control as requested.",
+   "referred_away": "Mosquito breeding comes under the health section. Complaint is sent to them.",
+   "citizen_blamed": "Citizen could not show the exact leaking point, therefore complaint is closed.",
+   "contradicts": "No wetness is possible as water supply pipes do not carry any water underground.",
+   "ambiguous": "Area inspected on {date} and dry soil was put over the wet patch. Source of seepage is likely rainwater."
+  },
+  {
+   "title": "Service connection pipe cracked at house entry",
+   "description": "The pipe bringing water into our house at {place} has a crack just outside the compound wall. For {days} days we are getting very little water and the rest leaks out.",
+   "genuine": [
+    {
+     "remark": "Cracked service pipe outside the house at {place} was replaced from the ferrule to the wall on {date}. Flow checked at the tap.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Tap flow checked in presence of resident"
+    },
+    {
+     "remark": "Plumber cut the damaged one metre of connection {unit} and joined new pipe at {time} on {date}. No leakage after supply.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Job card for connection {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Connection {unit} crack fixed, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your house connection has been repaired and you are now receiving proper water.",
+   "wrong_issue": "Water bill correction has been done and revised amount will reflect in the next cycle.",
+   "referred_away": "Please approach the Revenue Office regarding your connection. This complaint stands forwarded.",
+   "citizen_blamed": "House owner did not arrange a private plumber in time. Closing the complaint.",
+   "contradicts": "Our records show this house has no water connection, and the existing connection is working normally.",
+   "ambiguous": "Crack was wrapped with rubber and wire on {date} as a temporary measure. Water is coming."
+  },
+  {
+   "title": "Overhead tank delivery pipe leaking",
+   "description": "The delivery pipe of the public overhead tank at {place} is leaking from a height and spraying water on passers-by. This has continued for {days} days without any repair.",
+   "genuine": [
+    {
+     "remark": "Flange on the delivery pipe of tank {unit} was resealed with a new gasket on {date}. Pumping run showed no spray.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of flange during pumping"
+    },
+    {
+     "remark": "Corroded bend on the tank delivery pipe at {place} was replaced on {date}; pump was run at {time} and no leak was found.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Pump operator and engineer witnessed trial run"
+    }
+   ],
+   "terse": {
+    "remark": "Tank {unit} pipe flange resealed on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Tank pipe leakage is stopped. No further action is required.",
+   "wrong_issue": "The overhead tank was cleaned and disinfected as per schedule.",
+   "referred_away": "Tank structures are handled by the civil works division. Forwarded to them.",
+   "citizen_blamed": "Passers-by are advised to use another route. Complainant did not attend the call, hence closed.",
+   "contradicts": "The pipe was checked and found to be underground, so no spraying from a height can happen.",
+   "ambiguous": "Staff reduced pumping pressure at tank {unit} and spray has come down. Fitting is on order."
+  },
+  {
+   "title": "Leak mixing with drain water",
+   "description": "At {place} the drinking water pipe passes through an open drain and is leaking there. Our tap water has been smelling bad for {days} days and children are falling sick.",
+   "genuine": [
+    {
+     "remark": "Leaking pipe inside the drain at {place} was replaced and raised above drain level on {date}. Line flushed and tap sample taken.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Water sample test slip after flushing"
+    },
+    {
+     "remark": "Damaged length through the drain at {place} removed, new sleeved pipe fitted by {time} on {date} and line flushed till water ran clear.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of sleeved pipe above drain"
+    }
+   ],
+   "terse": {
+    "remark": "Drain crossing pipe at {place} replaced {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Line flushed, water clear"
+   },
+   "no_evidence": "Contamination problem has been solved and water quality is now good.",
+   "wrong_issue": "The open drain was desilted and the garbage lifted from the side of the road.",
+   "referred_away": "Sickness complaints are to be taken up with the health centre. Case referred accordingly.",
+   "citizen_blamed": "Residents refused to boil water and did not cooperate. Complaint disposed.",
+   "contradicts": "Water cannot smell because there is no drain anywhere near this pipeline.",
+   "ambiguous": "Chlorine dose increased for the area from {date}. Pipe in drain will be shifted under the next work."
+  },
+  {
+   "title": "Repaired spot has started leaking again",
+   "description": "The leak at {place} was patched earlier but it opened again within a week. For {days} days water has been flowing from the same spot. Please do a proper repair this time.",
+   "genuine": [
+    {
+     "remark": "Old patch at {place} removed and the entire damaged pipe length replaced on {date}, instead of clamping again. Tested under supply.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Before and after photos of replaced length"
+    },
+    {
+     "remark": "Repeat leak at {place} traced to a split socket, which was changed on {date}. Rechecked at {time} after supply, found dry.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Recheck done during full pressure supply"
+    }
+   ],
+   "terse": {
+    "remark": "Full pipe length changed at {place}, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "This time permanent repair is done. There will be no more leakage.",
+   "wrong_issue": "Pothole at the location has been filled and levelled with the road surface.",
+   "referred_away": "Since repeated, the file is sent to the Division Office. Nothing pending at this level.",
+   "citizen_blamed": "You have raised the same complaint again and again. Closing as repeat.",
+   "contradicts": "No earlier repair was ever needed here, and the earlier repair is holding perfectly.",
+   "ambiguous": "Fresh clamp fixed over the old patch on {date}. It should hold for some months."
+  },
+  {
+   "title": "Public standpost pipe broken at the base",
+   "description": "The pipe of the public tap at {place} is broken near the ground and water leaks all through supply hours. Many families depend on it and it is {days} days already.",
+   "genuine": [
+    {
+     "remark": "Broken riser of standpost {unit} replaced and concrete base recast on {date}. Tap now delivers water without leak.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new riser and base"
+    },
+    {
+     "remark": "New GI pipe and tap fitted at the standpost at {place} on {date}; supply checked at {time}, no water escaping at the base.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Checked during morning supply"
+    }
+   ],
+   "terse": {
+    "remark": "Standpost {unit} riser replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Public tap is repaired and families are getting water.",
+   "wrong_issue": "Water tanker has been arranged for the locality due to low pressure.",
+   "referred_away": "Standpost matters are with the local ward office. Kindly pursue there.",
+   "citizen_blamed": "Users have damaged the tap themselves, so the department is closing this complaint.",
+   "contradicts": "The public tap was removed long back, and it was found running properly without any leak.",
+   "ambiguous": "Leaking standpost was plugged on {date} to stop wastage. Families may use the nearby tap."
+  },
+  {
+   "title": "Pipe damaged during road digging work",
+   "description": "After road digging at {place}, the water pipe got damaged and is leaking into the trench. The workers left it open and it has been {days} days now.",
+   "genuine": [
+    {
+     "remark": "Damaged pipe in the trench at {place} was replaced on {date}, pressure tested, and the trench closed the same day.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of repaired pipe and filled trench"
+    },
+    {
+     "remark": "We fitted a new section with couplers at {place} by {time} on {date}. No water collecting in the trench after supply.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Trench inspected after one supply cycle"
+    }
+   ],
+   "terse": {
+    "remark": "Dug-up pipe at {place} rejoined, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Damage caused by digging has been made good.",
+   "wrong_issue": "Streetlight cable damaged during road work has been joined and lights are working.",
+   "referred_away": "Damage was done by the road contractor. Letter sent to the roads office to look into it.",
+   "citizen_blamed": "Complainant did not stop the workers from digging. No action from our side.",
+   "contradicts": "No digging can have damaged the pipe as the trench was never opened.",
+   "ambiguous": "Trench filled on {date} after the fitter looked at the pipe. No water visible on surface now."
+  },
+  {
+   "title": "Air valve chamber overflowing with leaked water",
+   "description": "The valve chamber on the pipeline at {place} is full and overflowing onto the footpath. Water has been coming out for {days} days and the footpath is slippery.",
+   "genuine": [
+    {
+     "remark": "Chamber at {place} dewatered, defective air valve {unit} replaced on {date}. Chamber remained dry during supply.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Stores issue slip for new air valve"
+    },
+    {
+     "remark": "Seal of the air valve in the chamber at {place} renewed at {time} on {date}; water pumped out and footpath cleared.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of dry chamber"
+    }
+   ],
+   "terse": {
+    "remark": "Air valve {unit} replaced on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Overflow from the chamber has been arrested.",
+   "wrong_issue": "Broken footpath tiles were relaid and the area swept.",
+   "referred_away": "Forwarded to Mechanical Wing for valve related issues.",
+   "citizen_blamed": "Phone not picked up by complainant. Closed for want of response.",
+   "contradicts": "The chamber has no valve or pipe inside it, and its leaking valve was found in good order.",
+   "ambiguous": "Water pumped out of the chamber on {date}. Valve appeared all right at the time of visit."
+  },
+  {
+   "title": "Leak weakening the compound wall",
+   "description": "A pipe is leaking right beside our compound wall at {place}. The wall has become damp and a crack is showing. We are worried since {days} days.",
+   "genuine": [
+    {
+     "remark": "Leaking elbow beside the wall at {place} replaced on {date} and the pit filled with compacted soil. No seepage seen.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of new elbow before backfilling"
+    },
+    {
+     "remark": "Pipe near your wall at {place} was repaired on {date}; engineer revisited at {time} and found no fresh water. Wall crack noted separately.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Revisit note records dry soil and wall crack"
+    }
+   ],
+   "terse": {
+    "remark": "Elbow beside wall at {place} changed {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Leak near the wall is repaired and there is no danger now.",
+   "wrong_issue": "Tree branches leaning on the compound wall have been trimmed.",
+   "referred_away": "Wall damage is for the building section. Complaint forwarded to them.",
+   "citizen_blamed": "Wall was built too close to the pipe by the owner. Hence complaint is rejected.",
+   "contradicts": "The dampness is from our repair done before the leak started, so the pipe never leaked.",
+   "ambiguous": "Leak point tightened on {date}. Dampness in the wall may take some weeks to go."
+  },
+  {
+   "title": "Large pipeline leak causing low pressure",
+   "description": "A big leak on the line at {place} is wasting so much water that houses further down get only a trickle. This has been going on for {days} days.",
+   "genuine": [
+    {
+     "remark": "Leak on the distribution line at {place} welded and coated on {date}. Pressure at the tail-end house checked and improved.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Tail-end pressure reading after repair"
+    },
+    {
+     "remark": "Split in pipeline {unit} at {place} closed with a full collar on {date}; supply resumed at {time} and reached the last houses.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Valve operation log for {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Line {unit} collar fitted on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Leak is fixed and pressure is normal in all houses.",
+   "wrong_issue": "Pump motor at the source was serviced and the starter was replaced.",
+   "referred_away": "Low pressure issue is referred to the Planning Section for study.",
+   "citizen_blamed": "Residents are using motors, so low pressure is their own fault. Complaint closed.",
+   "contradicts": "Pressure is low because there is no leak, and the leak has now increased the pressure.",
+   "ambiguous": "Leak reduced by clamping on {date}. Pressure should improve, though tail-end houses were not checked."
+  }
+ ]
+}

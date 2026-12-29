@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Speed parcel with medicines never reached my home",
+   "description": "I booked a parcel of medicines for my mother to {place}. It has been {days} days and nothing has come, and the tracking has not moved since booking.",
+   "genuine": [
+    {
+     "remark": "Parcel traced on {date} lying unscanned in the wrong bag at the sorting section. It was sent out and handed to the addressee at {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery sheet entry {unit} with addressee signature"
+    },
+    {
+     "remark": "Search on {date} did not find the parcel. It is declared lost, and compensation claim file {unit} for the {place} booking has been sent for payment approval.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Claim file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Parcel found and delivered at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your missing medicine parcel has been delivered to you. Grievance is resolved and closed.",
+   "wrong_issue": "The broken letter box near the post office counter has been repaired and repainted as requested.",
+   "referred_away": "Complaint about the missing medicine parcel is forwarded to the sorting office for necessary action. Closed at this end.",
+   "citizen_blamed": "Complainant could not be contacted and did not cooperate in the matter. Hence the case is closed.",
+   "contradicts": "Records show no parcel was ever booked to this address and it was also delivered to the complainant on time.",
+   "ambiguous": "Parcel was located at the sorting section on {date} and put in the outgoing bag. It should reach {place} shortly."
+  },
+  {
+   "title": "Parcel shows delivered but I did not receive it",
+   "description": "Tracking says my parcel was delivered at {place}, but no one in my house got it or signed for it. I have been asking for {days} days and want to know where it went.",
+   "genuine": [
+    {
+     "remark": "Postman's sheet checked on {date}: parcel was wrongly given to a neighbouring house. It was collected back and handed to you at {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed acknowledgement, sheet no. {unit}"
+    },
+    {
+     "remark": "Visited {place} on {date}. Signature on the delivery record does not match yours. Loss admitted and compensation case {unit} opened; postman's explanation called.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Signature comparison recorded during visit on {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Wrong delivery traced; parcel handed over on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Matter checked and the parcel has now been correctly delivered to the right person. Issue fixed.",
+   "wrong_issue": "Delay in crediting interest to your savings account has been corrected and passbook updated.",
+   "referred_away": "Your grievance has been transferred to the delivery post office concerned. No further action here.",
+   "citizen_blamed": "Addressee is never available at home and is not responding. Complaint is closed for non-cooperation.",
+   "contradicts": "Parcel is still lying at our counter and was delivered to you with your signature the same day.",
+   "ambiguous": "As per our system the parcel was delivered at {place} on {date} at {time}. Hence no loss is seen from our side."
+  },
+  {
+   "title": "Courier parcel of school books missing in transit",
+   "description": "My son's school books were sent by courier to {place}. {days} days have passed, the exams are near, and the parcel is still nowhere to be seen.",
+   "genuine": [
+    {
+     "remark": "Books parcel found on {date} held back with a torn address label. Label rewritten from booking record and parcel delivered at {place} at {time}.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of relabelled parcel, file {unit}"
+    },
+    {
+     "remark": "Transit bags checked on {date}; parcel for {place} not traceable. Loss confirmed in writing and refund of postage with compensation put up under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Loss confirmation letter in file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Books parcel delivered at {place}, {time} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The school books parcel was traced and given to your family. No further problem remains.",
+   "wrong_issue": "Money order payment pending at your branch has been released to the payee.",
+   "referred_away": "Sent to the transit mail office for tracing the books parcel. Please follow up with them.",
+   "citizen_blamed": "Sender did not cooperate with the enquiry, so the file is closed.",
+   "contradicts": "The books parcel was delivered to you one week before it was booked by the sender.",
+   "ambiguous": "Parcel last scanned at the transit office on {date}. Tracer issued under {unit} and search is going on."
+  },
+  {
+   "title": "Festival gift parcel lost after reaching local office",
+   "description": "A gift parcel from my sister reached the local post office but never came to {place}. It is {days} days now and the counter staff say they cannot find it.",
+   "genuine": [
+    {
+     "remark": "Store room searched on {date}; your gift parcel was found behind the returned-article rack and delivered at {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Delivery slip {unit}"
+    },
+    {
+     "remark": "Stock check on {date} confirms the parcel for {place} is missing after arrival. Staff explanation recorded and compensation claim {unit} registered for your sister.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Stock verification note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Found in store room, delivered {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Store room search, {date}"
+   },
+   "no_evidence": "Gift parcel has been found and delivered. Staff have sorted out the issue completely.",
+   "wrong_issue": "Counter timings board has been updated and an extra window opened for stamp sales.",
+   "referred_away": "Forwarded to the Postmaster of the head office for disposal.",
+   "citizen_blamed": "Complainant did not come to the office to enquire. Case closed.",
+   "contradicts": "Parcel never arrived at this office, and our staff handed it to you from this office counter.",
+   "ambiguous": "Staff searched the store room on {date} and could not find it. Search will be repeated after the festival rush."
+  },
+  {
+   "title": "Returned parcel never came back to me as sender",
+   "description": "I sent a parcel which was marked for return to me at {place}. It has been {days} days since the return was shown and I have not got my things back.",
+   "genuine": [
+    {
+     "remark": "Return parcel traced on {date} wrongly kept in the undelivered shelf. It was delivered back to you at {place} at {time} against signature.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Sender's receipt entry {unit}"
+    },
+    {
+     "remark": "Return article could not be traced after checking bag records on {date}. Treated as lost; refund and compensation file {unit} opened in your name.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bag record extract, file {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Return parcel handed to sender on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your returned parcel has reached you safely. Complaint stands resolved.",
+   "wrong_issue": "New PIN code area boundary has been informed to all delivery staff.",
+   "referred_away": "The matter pertains to the destination office. Forwarded to them.",
+   "citizen_blamed": "Sender's door was found locked and sender is not cooperative. Closed.",
+   "contradicts": "No return was ever marked, and the returned parcel has already been given back to you.",
+   "ambiguous": "Return parcel was dispatched towards {place} on {date}. Kindly wait for delivery."
+  },
+  {
+   "title": "Parcel with original certificates has gone missing",
+   "description": "My original certificates were posted by registered parcel to {place}. After {days} days they have not arrived and I need them for a job joining.",
+   "genuine": [
+    {
+     "remark": "Parcel traced on {date} mis-sent to another delivery beat. Brought back and handed to you personally at {place} at {time}, seal intact.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photo of intact seal, ref {unit}"
+    },
+    {
+     "remark": "Not traceable after search on {date}. Written non-delivery certificate {unit} issued to you at {place} for applying for duplicate certificates; compensation claim started.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Non-delivery certificate {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Certificates parcel delivered by hand, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Certificates have been recovered and given to you. Kindly treat as closed.",
+   "wrong_issue": "Your request for a change of address on the savings account has been processed.",
+   "referred_away": "Please approach the certificate issuing authority. Your complaint is forwarded to them.",
+   "citizen_blamed": "Applicant did not provide cooperation, therefore no action is possible.",
+   "contradicts": "Certificates were delivered to you on {date}, and the parcel remains untraced in transit.",
+   "ambiguous": "Postman states he delivered the parcel at {place} on {date}, but the signature column is blank. Enquiry is open."
+  },
+  {
+   "title": "Parcel box arrived empty, contents lost on the way",
+   "description": "The parcel delivered at {place} was torn and empty, the clothes inside are gone. I reported it {days} days ago and nobody has told me anything.",
+   "genuine": [
+    {
+     "remark": "Damaged cover examined on {date} at {place}; weight is far below booking weight. Loss of contents admitted and compensation file {unit} sent for sanction.",
+     "evidence_type": "photo_ref",
+     "evidence_note": "Photos of torn cover and weighing slip"
+    },
+    {
+     "remark": "Clothes found loose in the sorting hall on {date}, matched with your list and handed over at {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Handover memo {unit} signed by addressee"
+    }
+   ],
+   "terse": {
+    "remark": "Contents recovered and returned on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The missing clothes have been restored to you. Matter is settled.",
+   "wrong_issue": "Late delivery of your magazine subscription has been taken up with the postman.",
+   "referred_away": "Forwarded to the booking office as packing was done there.",
+   "citizen_blamed": "Customer did not respond properly, so the complaint is treated as closed.",
+   "contradicts": "Parcel was delivered sealed and full, and the missing contents have been sent for compensation.",
+   "ambiguous": "Torn condition noted on {date}. Matter attributed to weak packing, though booking weight is being verified."
+  },
+  {
+   "title": "Cash on delivery parcel paid for but not given",
+   "description": "The delivery man took money for my parcel at {place} saying he would bring it from the van, and never returned. It has been {days} days.",
+   "genuine": [
+    {
+     "remark": "Delivery staff questioned on {date}; parcel recovered from the van stock and delivered to you at {place} at {time}. Disciplinary note put on record.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Staff explanation and receipt, file {unit}"
+    },
+    {
+     "remark": "Parcel not recovered. On {date} the amount you paid was refunded in cash at {place} and a loss report {unit} filed against the delivery run.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Refund receipt {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Amount refunded to you on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your money and parcel issue has been fully taken care of. Closed.",
+   "wrong_issue": "The delivery van parking obstruction near your lane has been cleared.",
+   "referred_away": "Kindly take up with the seller. Forwarded accordingly.",
+   "citizen_blamed": "Customer paid without checking and is not cooperating. Closed.",
+   "contradicts": "No amount was collected from you, and the collected amount has been refunded.",
+   "ambiguous": "Staff admits visiting {place} on {date} but denies taking money. He has been advised to be careful."
+  },
+  {
+   "title": "Parcel from another city stuck with no update",
+   "description": "A parcel coming to me at {place} has shown 'in transit' for {days} days. My relative has the booking slip but nobody can say where it is.",
+   "genuine": [
+    {
+     "remark": "Booking slip verified and bag traced on {date} at the rail mail section. Parcel delivered at {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Bag manifest {unit}"
+    },
+    {
+     "remark": "Joint search closed on {date} without finding the parcel for {place}. Declared lost; claim form filled with your relative and registered as {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Registered claim {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Traced and delivered {date} at {time}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Parcel is no longer stuck. It has been delivered and the problem is solved.",
+   "wrong_issue": "Franking machine fault at the booking counter has been rectified.",
+   "referred_away": "Sent to the originating circle for comments.",
+   "citizen_blamed": "Relative did not cooperate in producing details. File closed.",
+   "contradicts": "Parcel was never in transit as it was never booked, though it was delivered from transit.",
+   "ambiguous": "Tracking was updated on {date} to show arrival at the hub. We expect onward movement to {place} soon."
+  },
+  {
+   "title": "Small business order parcel lost, buyer complaining",
+   "description": "I sell pickles from home and posted an order from {place}. After {days} days my buyer has not received it and is asking me for her money back.",
+   "genuine": [
+    {
+     "remark": "Parcel traced on {date} with a wrong PIN sticker. Corrected and delivered to your buyer; signed slip shown to you at {place} on the same day at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Buyer's signed delivery slip {unit}"
+    },
+    {
+     "remark": "Parcel confirmed lost on {date}. Postage refunded at {place} counter and compensation claim {unit} registered in your name as sender.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Refund voucher {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Buyer received parcel on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your buyer has received the pickle parcel. Please close the complaint.",
+   "wrong_issue": "Your bulk mailing discount application has been approved.",
+   "referred_away": "Case passed to business mail cell for doing the needful.",
+   "citizen_blamed": "Sender failed to cooperate and buyer not reachable. Closed.",
+   "contradicts": "Buyer has acknowledged receipt and also the parcel is confirmed destroyed before reaching her.",
+   "ambiguous": "Refund of postage is under process since {date}; tracing of the parcel has been stopped."
+  },
+  {
+   "title": "Office parcel signed by unknown person and missing",
+   "description": "A parcel addressed to me at {place} was signed for by someone I do not know. For {days} days I have been trying to find out who took it.",
+   "genuine": [
+    {
+     "remark": "Visited {place} on {date}; the signatory was found to be a new security guard. Parcel retrieved from the guard room and handed to you at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Visit note with guard's statement, {date}"
+    },
+    {
+     "remark": "Signatory could not be identified after enquiry at {place} on {date}. Wrong delivery admitted, compensation file {unit} opened and postman directed to check identity.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Enquiry report {unit}"
+    }
+   ],
+   "terse": {
+    "remark": "Retrieved from guard and given to you, {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The person has been identified and your parcel returned to you. Resolved.",
+   "wrong_issue": "Irregular collection from the letter box outside your office is now set right.",
+   "referred_away": "This is a matter for the police. Forwarded to the local station.",
+   "citizen_blamed": "Addressee was not available and did not cooperate. No further action.",
+   "contradicts": "You signed for the parcel yourself, and the unknown signatory has returned it to us undelivered.",
+   "ambiguous": "Postman says the parcel was given to a person at {place} who claimed to know you. He has been asked to trace that person."
+  },
+  {
+   "title": "Parcel lost after redirection to my new address",
+   "description": "I asked for my parcel to be redirected to {place} after shifting. {days} days have gone and it is neither at the old house nor the new one.",
+   "genuine": [
+    {
+     "remark": "Redirection slip found unprocessed on {date}. Parcel was taken from the old beat and delivered at {place} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Redirection register entry {unit}"
+    },
+    {
+     "remark": "Both delivery beats checked on {date}; parcel not found. Lapse in redirection accepted and compensation claim {unit} for {place} forwarded with our recommendation.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Beat check note dated {date}"
+    }
+   ],
+   "terse": {
+    "remark": "Redirected parcel delivered on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Redirection has been done and the parcel is with you now. Closed.",
+   "wrong_issue": "Your new address has been updated for pension correspondence.",
+   "referred_away": "Forwarded to the old area post office. They will see.",
+   "citizen_blamed": "Party has shifted and is not cooperating, so the complaint is closed.",
+   "contradicts": "No redirection request exists, and the parcel was redirected as per your request and remains lost and delivered.",
+   "ambiguous": "Redirection has been noted from {date}. The earlier parcel may have gone back to the sender."
+  }
+ ]
+}

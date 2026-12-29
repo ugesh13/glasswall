@@ -1,0 +1,328 @@
+{
+ "scenarios": [
+  {
+   "title": "Account locked after three wrong PIN attempts",
+   "description": "My savings account at {place} got locked after wrong PIN entries. It has been {days} days and I still cannot withdraw money for household expenses.",
+   "genuine": [
+    {
+     "remark": "Verified your identity at {place} on {date}, removed the PIN lock and reset the PIN at the counter. A test balance enquiry went through at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Counter officer noted unlock and successful balance enquiry."
+    },
+    {
+     "remark": "Lock on the account held at {place} was lifted on {date} after identity check. Unlock request is filed under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Unlock request form, file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "PIN lock removed at {place} on {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your account has been unlocked and is working fine now. The complaint is closed.",
+   "wrong_issue": "A new passbook has been printed with all pending entries updated. Complaint closed.",
+   "referred_away": "Your complaint about the locked account has been forwarded to the regional office for necessary action.",
+   "citizen_blamed": "Complainant could not be reached and did not cooperate. Hence the complaint is closed.",
+   "contradicts": "Account was never locked and you withdrew cash from it daily during these days, so no action is needed.",
+   "ambiguous": "Unlock request for your account was raised on {date}. It should be active by now."
+  },
+  {
+   "title": "Account frozen for pending KYC even after submitting papers",
+   "description": "I gave my KYC papers at {place} but my account is still locked. {days} days have passed and my standing payments are failing one after another.",
+   "genuine": [
+    {
+     "remark": "KYC papers given at {place} were verified on {date} and the freeze was removed at {time}. Verification recorded under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "KYC verification entry in file {unit}."
+    },
+    {
+     "remark": "Traced your KYC form lying unprocessed at {place}, entered it in the system on {date} and unfroze the account. Debit transactions are allowed again.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Branch officer confirmed account status shows active."
+    }
+   ],
+   "terse": {
+    "remark": "KYC updated and freeze lifted on {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "KYC is updated and the account is now active. Matter resolved.",
+   "wrong_issue": "Your request for change of nominee has been accepted and recorded.",
+   "referred_away": "KYC matters are handled by the central processing cell. Your grievance is transferred to them.",
+   "citizen_blamed": "Customer did not turn up with documents. Closing the complaint.",
+   "contradicts": "Freeze removed as of {date}. No KYC papers were ever required or received, so the account stays frozen.",
+   "ambiguous": "Your KYC papers have been received at {place} and are marked verified. Freeze removal is expected shortly."
+  },
+  {
+   "title": "Net banking locked and reset message never arrives",
+   "description": "My net banking is locked and the reset message is not coming to my mobile. I visited {place} also, but {days} days later I still cannot log in.",
+   "genuine": [
+    {
+     "remark": "Found the mobile record for alerts was inactive. Reactivated it at {place} on {date}, unlocked net banking and the reset message was received at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Officer recorded that reset message reached the customer."
+    },
+    {
+     "remark": "Net banking lock cleared on {date} and a temporary password issued in person at {place}. Login was tested successfully in your presence.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed password acknowledgement, file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Net banking unlocked, login tested {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Login test noted by branch officer."
+   },
+   "no_evidence": "Net banking issue has been sorted out from our side.",
+   "wrong_issue": "The faulty cash machine near {place} has been repaired and is dispensing notes.",
+   "referred_away": "Forwarded to the IT department for their attention.",
+   "citizen_blamed": "You did not follow the reset steps properly. Complaint is therefore closed.",
+   "contradicts": "Reset message cannot be sent as you have no net banking facility; your locked net banking is now open.",
+   "ambiguous": "Net banking was unlocked on {date}. Reset message problem may be from your mobile network."
+  },
+  {
+   "title": "Pension account locked for missing life certificate",
+   "description": "My pension account at {place} is locked saying life certificate is not there, though I submitted it. For {days} days I could not take my pension.",
+   "genuine": [
+    {
+     "remark": "Your life certificate was located at {place}, updated in the pension record on {date} and the account unlocked. Pension is available for withdrawal.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Life certificate entry, file {unit}."
+    },
+    {
+     "remark": "Officer matched your life certificate with the pension file on {date}, removed the hold at {time} and informed you across the counter at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Hold removal noted in branch visit register."
+    }
+   ],
+   "terse": {
+    "remark": "Certificate recorded, pension unlocked {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Pension account has been released. You may withdraw.",
+   "wrong_issue": "Pension slip for the last quarter has been sent to your address.",
+   "referred_away": "Your case is sent to the pension sanctioning office. Please follow up with them.",
+   "citizen_blamed": "Pensioner did not respond to us, so this grievance is closed.",
+   "contradicts": "Pension was withdrawn by you from the locked account throughout, hence the lock caused no difficulty and remains removed.",
+   "ambiguous": "Life certificate is now on record at {place}. Account will be reviewed in the next cycle."
+  },
+  {
+   "title": "Dormant account locked and reactivation delayed",
+   "description": "My old account at {place} was made inactive and locked. I gave a reactivation form {days} days ago but nobody has done anything till now.",
+   "genuine": [
+    {
+     "remark": "Reactivation form given at {place} was approved on {date}. Account is now operative and a small test deposit was credited at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Test deposit confirmed by counter officer."
+    },
+    {
+     "remark": "Dormant status removed on {date} after signature check at {place}. Approval is kept in file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reactivation approval, file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Account reactivated {date}, approval file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Reactivation done. Thank you for your patience.",
+   "wrong_issue": "Interest certificate requested by you is ready for collection at {place}.",
+   "referred_away": "Request passed to the zonal office for approval.",
+   "citizen_blamed": "Account holder is not interested in pursuing the matter. Closed.",
+   "contradicts": "Your account was closed permanently last year, and it has now been reactivated with the same form.",
+   "ambiguous": "Reactivation form is approved as per file {unit}. You may try a transaction and see."
+  },
+  {
+   "title": "Account blocked on suspicion of unusual transaction",
+   "description": "Suddenly my account at {place} was blocked after I received money from my son. Nobody explains properly and it is {days} days already.",
+   "genuine": [
+    {
+     "remark": "Checked the credit from your son with your declaration at {place}, found it in order and removed the block on {date} at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Signed declaration and review sheet, file {unit}."
+    },
+    {
+     "remark": "Review of the flagged credit was completed on {date}. Block lifted and the reason explained to you in person at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Meeting and block removal noted by manager."
+    }
+   ],
+   "terse": {
+    "remark": "Credit reviewed, block lifted {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "The block has been removed after due verification.",
+   "wrong_issue": "Your debit card dispute for a failed purchase has been registered.",
+   "referred_away": "This is a matter for the fraud monitoring unit. Complaint forwarded to them.",
+   "citizen_blamed": "You failed to give a satisfactory reply. Complaint closed.",
+   "contradicts": "Block was removed on {date} as no money was ever received in the account from anyone.",
+   "ambiguous": "Flagged credit was reviewed on {date} and partial operation is allowed for now."
+  },
+  {
+   "title": "Locked due to name mismatch in bank records",
+   "description": "The bank has locked my account because my name spelling does not match my ID. I gave the correction at {place} {days} days back.",
+   "genuine": [
+    {
+     "remark": "Corrected the spelling of your name as per the ID copy on {date} and removed the lock at {place}. Change is recorded in file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Name correction form, file {unit}."
+    },
+    {
+     "remark": "Name in our records now matches your ID. Lock removed at {time} on {date}; updated passbook handed to you at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Officer checked corrected name on screen and passbook."
+    }
+   ],
+   "terse": {
+    "remark": "Name corrected and account unlocked {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Correction has been made and your account is open.",
+   "wrong_issue": "Your address has been changed as requested. No further action.",
+   "referred_away": "Sent to the data correction section for doing the needful.",
+   "citizen_blamed": "Citizen did not cooperate in the correction process, so we are closing this.",
+   "contradicts": "Name was already matching and was never changed; we unlocked it by correcting the wrong spelling.",
+   "ambiguous": "Name correction has been entered at {place}. Lock should clear once the system updates."
+  },
+  {
+   "title": "Mobile banking app blocked after changing phone",
+   "description": "After I changed my phone, the banking app is showing account locked. I asked at {place} and waited {days} days, still it is not opening.",
+   "genuine": [
+    {
+     "remark": "Removed the old phone registration on {date}, registered your new phone at {place} and unlocked the app. Login worked at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Successful app login seen by officer."
+    },
+    {
+     "remark": "Device change request approved on {date} under file {unit}; app access restored for the account held at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Device change request, file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "New phone registered, app opened {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "App problem is solved. Kindly use the service.",
+   "wrong_issue": "SMS charges wrongly debited have been reversed to your account.",
+   "referred_away": "Please note your complaint is now with the digital banking team.",
+   "citizen_blamed": "Your phone was not supported and you did not come back. Closing.",
+   "contradicts": "App was unlocked on your old phone, which needed no change since you never had a new one.",
+   "ambiguous": "Old device was delinked on {date}. You can now register the new phone yourself."
+  },
+  {
+   "title": "Joint account locked after one holder passed away",
+   "description": "My joint account at {place} was locked after my husband expired. I submitted the death certificate {days} days ago and I am still not able to use it.",
+   "genuine": [
+    {
+     "remark": "Death certificate verified on {date}, account converted to your single name and unlocked at {place}. You were informed at the counter at {time}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Conversion order with certificate copy, file {unit}."
+    },
+    {
+     "remark": "Completed survivor verification at {place} on {date} and removed the lock. You can now withdraw and deposit as sole holder.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Manager recorded survivor verification and unlock."
+    }
+   ],
+   "terse": {
+    "remark": "Survivor claim cleared, unlocked {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Needful has been done and the account is released to you.",
+   "wrong_issue": "The insurance premium receipt you asked for has been issued.",
+   "referred_away": "Forwarded to the legal section for opinion.",
+   "citizen_blamed": "Applicant was not available, therefore the request stands closed.",
+   "contradicts": "Both account holders visited on {date} and signed together, so the lock was removed.",
+   "ambiguous": "Death certificate is accepted and file {unit} is opened for conversion of the account."
+  },
+  {
+   "title": "Insurance policy online account locked, cannot pay premium",
+   "description": "My insurance policy login is locked and the premium due date is near. I complained at {place} {days} days ago but the account is not unlocked.",
+   "genuine": [
+    {
+     "remark": "Policy login unlocked on {date} at {time} after identity check at {place}. A fresh password was set and the premium page opened correctly.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Premium page access checked with policyholder."
+    },
+    {
+     "remark": "Lock on your policy login removed on {date}; confirmation letter given at {place} under file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Unlock confirmation letter, file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Policy login unlocked and tested {date}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Your policy account is now unlocked. Please pay the premium.",
+   "wrong_issue": "Your claim form for hospital expenses has been accepted for processing.",
+   "referred_away": "Matter referred to the insurer's head office. Kindly await their reply.",
+   "citizen_blamed": "Policyholder did not answer, so no further action will be taken.",
+   "contradicts": "Login was unlocked on {date}; our records show no policy exists in your name.",
+   "ambiguous": "Password reset was initiated on {date}. Premium may also be paid at {place} meanwhile."
+  },
+  {
+   "title": "Account hold put by mistake against wrong customer",
+   "description": "A hold meant for some other person was put on my account at {place}. It is locked for {days} days and I cannot even pay my rent.",
+   "genuine": [
+    {
+     "remark": "Confirmed the hold belonged to another account. Removed it from yours on {date} at {time} and gave you a written note at {place}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Hold reversal order, file {unit}."
+    },
+    {
+     "remark": "Compared the hold order with your account details on {date}, found a wrong entry and reversed it. Full balance is usable at {place}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Officer noted hold flag cleared and balance free."
+    }
+   ],
+   "terse": {
+    "remark": "Wrong hold reversed {date}, file {unit}.",
+    "evidence_type": "none",
+    "evidence_note": null
+   },
+   "no_evidence": "Error has been rectified. Inconvenience is regretted.",
+   "wrong_issue": "Your cheque book request has been processed and dispatched.",
+   "referred_away": "Hold was placed by another office. Please approach them; we are forwarding your letter.",
+   "citizen_blamed": "You did not cooperate to prove the hold is not yours. Closed.",
+   "contradicts": "Hold on your account was correct and valid, and it has been removed as it was put by mistake.",
+   "ambiguous": "Hold appears to be a wrong entry and a reversal request was sent on {date}."
+  },
+  {
+   "title": "Account still locked despite earlier closure of complaint",
+   "description": "My earlier complaint was closed saying unlocked, but the account at {place} is still locked. Altogether {days} days have gone and I am very upset.",
+   "genuine": [
+    {
+     "remark": "Found that only the card was unblocked earlier, not the account. Removed the account lock on {date} and withdrawal was tested at {place} at {time}.",
+     "evidence_type": "inspection_note",
+     "evidence_note": "Test withdrawal witnessed by branch officer."
+    },
+    {
+     "remark": "Reopened the earlier case, cleared the remaining lock flag on {date} and recorded the reason for the wrong closure in file {unit}.",
+     "evidence_type": "document_ref",
+     "evidence_note": "Reopening note with lock status, file {unit}."
+    }
+   ],
+   "terse": {
+    "remark": "Second lock flag cleared, tested {date}.",
+    "evidence_type": "inspection_note",
+    "evidence_note": "Withdrawal test noted at branch."
+   },
+   "no_evidence": "As already informed, the account is unlocked. No issue remains.",
+   "wrong_issue": "Complaint about long queue at {place} is noted and one more counter is opened.",
+   "referred_away": "Repeat complaint is forwarded to the nodal officer.",
+   "citizen_blamed": "Same complaint raised again without cooperating with staff. Closed.",
+   "contradicts": "No earlier complaint or lock exists; the lock reported earlier has been removed once again.",
+   "ambiguous": "Account shows active in our system since {date}. Please check again at {place}."
+  }
+ ]
+}
