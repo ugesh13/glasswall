@@ -66,7 +66,8 @@ async function recordClosure(tx: Tx, user: SessionUser, caseId: string, input: S
      from categories c join departments d on d.id = c.department_id where c.id = $2`, [caseId, row.category_id],
   );
   if (!facts) throw new Error("category not found");
-  const note = input.evidenceNote ? input.evidenceNote : null;
+  // The form hides the note when there is no evidence, so a leftover one must not be stored or audited.
+  const note = input.evidenceType !== "none" && input.evidenceNote ? input.evidenceNote : null;
   const key = remarkKey(input.remark);
   const known = [...new Set(recent.map((r) => r.remark_key))].find((k) => k === key || similarity(k, key) >= NEAR_DUPLICATE);
   const [closure] = await tx.query<{ id: string }>(

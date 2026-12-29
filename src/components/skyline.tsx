@@ -17,12 +17,13 @@ export function Skyline({ rows }: { rows: readonly ScoreboardRow[] }) {
           const floors = parts.map((p) => <i key={p.key} style={{ flex: `${p.n} 1 0`, "--glass": p.fill } as CSSProperties} />);
           return (
             <li key={r.code} style={{ "--turn": i } as CSSProperties}>
-              <Link href={`/scoreboard/${r.code}`} prefetch={false} aria-label={`${r.department}: ${formatPct(r.provenPct)} of ${formatCount(r.filed)} complaints proven resolved`}>
+              <Link href={`/scoreboard/${r.code}`} prefetch={false}>
                 <span className="tower" aria-hidden="true">
                   <span className="face face-back">{floors}</span><span className="face face-far">{floors}</span><span className="face face-side">{floors}</span><span className="face face-front">{floors}</span>
                   <span className="face face-top" style={{ "--glass": parts.at(-1)?.fill } as CSSProperties} />
                 </span>
-                <span className="tower-name" aria-hidden="true"><b className="num">{formatPct(r.provenPct)}</b><span className="tower-long">{r.department.replace(/^Department of /, "")}</span><span className="tower-short num">{r.code}</span></span>
+                {/* What is read aloud starts with what is written on screen, so voice control can use it. */}
+                <span className="tower-name"><b className="num">{formatPct(r.provenPct)}</b>{" "}<span className="tower-short num">{r.code}</span>{" "}<span className="tower-long">{r.department.replace(/^Department of /, "")}</span><span className="sr-only">, proven resolved out of {formatCount(r.filed)} complaints</span></span>
               </Link>
             </li>
           );

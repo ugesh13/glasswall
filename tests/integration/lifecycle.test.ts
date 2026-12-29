@@ -130,6 +130,16 @@ describe("closing", () => {
     expect(calls).toHaveLength(0);
   });
 
+  it("drops a note that was typed before the officer chose \"no evidence\"", async () => {
+    const { id } = await file();
+    await pg.db.asApp((tx) => assign(tx, off014, id, {}));
+    const calls: unknown[] = [];
+    await submitClosure(pg.db, off014, id, { remark: `${SPECIFIC} Without evidence.`, evidenceType: "none", evidenceNote: "Left over photo 77" }, null, auditor("suspect", calls));
+    expect(await pg.ops("select evidence_type, evidence_note from closures where complaint_id = $1", [id])).toEqual([{ evidence_type: "none", evidence_note: null }]);
+    expect(calls).toHaveLength(1);
+    expect(JSON.stringify(calls)).not.toContain("photo 77");
+  });
+
   it("fails closed when the auditor gives no answer, and lets the officer try again", async () => {
     const { id } = await file();
     await pg.db.asApp((tx) => assign(tx, off014, id, {}));

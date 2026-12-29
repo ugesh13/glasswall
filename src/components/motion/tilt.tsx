@@ -16,7 +16,8 @@ export function Tilt({ children, className, max = 7, rest = [0, 0] }: { children
       x += (goalX - x) * k;
       y += (goalY - y) * k;
       const still = Math.abs(goalX - x) + Math.abs(goalY - y) < 0.01;
-      card.style.transform = still && goalX === 0 && goalY === 0 ? "" : `rotateX(${(rx + x).toFixed(2)}deg) rotateY(${(ry + y).toFixed(2)}deg)`;
+      // A card that rests flat gives its layer back, so its text is drawn sharp again.
+      card.style.transform = still && goalX === 0 && goalY === 0 && !rx && !ry ? "" : `rotateX(${(rx + x).toFixed(2)}deg) rotateY(${(ry + y).toFixed(2)}deg)`;
       frame = still ? 0 : requestAnimationFrame(step);
     };
     const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };

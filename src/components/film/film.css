@@ -30,8 +30,9 @@
       .film-row { align-content: center; padding-block: 7rem 3rem; }
       .film-words { max-width: 28rem; gap: 1.25rem; }
       .film-beats > li[data-first] .film-still { display: block; position: absolute; right: 1.5rem; top: 50%; width: 50%; translate: 0 -50%; transition: opacity 700ms var(--ease-glass); }
-      .film-rail { display: block; position: absolute; right: 0.75rem; top: 50%; translate: 0 -50%; }
     }
+    /* Only where there is room for it beside the picture. */
+    @media (min-width: 1200px) { .film-rail { display: block; position: absolute; right: 0.75rem; top: 50%; translate: 0 -50%; } }
     &[data-ready] .film-canvas { opacity: 1; }
     &[data-ready] .film-still { opacity: 0; }
   }

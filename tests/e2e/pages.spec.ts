@@ -96,6 +96,12 @@ test.describe("closed doors", () => {
   });
 });
 
+test("odd words in an address never break a page", async ({ request }) => {
+  for (const path of ["/login?error=constructor", "/login?error=__proto__", "/scoreboard?sort=constructor&from=2026-13-45", "/scoreboard/ROA?page=1e99&status=toString", "/patterns?kind=constructor", "/case/%25", "/case?ref=%25"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+});
+
 test("one very long word never widens a page", async ({ browser }) => {
   for (const [person, list, link] of [["asha", "/citizen", 'a[href^="/citizen/"]:not([href="/citizen/new"])'], ["off014", "/officer", 'a[href^="/officer/"]']] as const) {
     const { page } = await open(browser, SIZES[1]!, list, person);
@@ -128,4 +134,43 @@ test("a button never swallows a click while the page is still loading", async ({
   await example.click();
   await expect(page.getByLabel("Title")).toHaveValue(/pole 4521/);
   await context.close();
+});
+
+test.describe("with motion", () => {
+  for (const size of [SIZES[0]!, { name: "phone", width: 390, height: 844 }]) {
+    test(`the film on the home page plays on a ${size.name}, and only one part can be read at a time`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width: size.width, height: size.height }, reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      const problems: string[] = [];
+      page.on("console", (m) => { if (m.type() === "error") problems.push(m.text().slice(0, 200)); });
+      page.on("pageerror", (e) => problems.push(e.message));
+      await page.goto("/", { waitUntil: "load" });
+      const film = page.locator(".film");
+      await expect(film).toHaveAttribute("data-ready", "true", { timeout: 40_000 });
+      const shown = page.locator(".film-beats > li[data-here] :is(h1, h2)");
+      await expect(shown).toHaveText(/Closed is/);
+      const seen = new Set<string>();
+      for (let part = 0; part <= 28; part++) {
+        await film.evaluate((e, share) => window.scrollTo({ top: share * (e.getBoundingClientRect().bottom + window.scrollY - window.innerHeight), behavior: "instant" }), part / 28);
+        await page.waitForTimeout(350);
+        for (const title of await shown.allTextContents()) seen.add(title);
+        expect(await shown.count()).toBeLessThanOrEqual(1);
+      }
+      expect(seen.size).toBe(7);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+      expect(problems).toEqual([]);
+      await context.close();
+    });
+  }
+
+  test("the skyline turns back to its resting angle when the pointer leaves", async ({ page }) => {
+    await page.goto("/scoreboard", { waitUntil: "networkidle" });
+    const card = page.locator(".skyline .tilt-card");
+    const angle = () => card.evaluate((e) => (e as HTMLElement).style.transform.match(/-?[\d.]+/g)?.map((n) => Math.round(Number(n))).join(" "));
+    const before = await angle();
+    await page.locator(".tower").nth(6).hover();
+    await expect.poll(angle).not.toBe(before);
+    await page.mouse.move(5, 5);
+    await expect.poll(angle).toBe(before);
+  });
 });

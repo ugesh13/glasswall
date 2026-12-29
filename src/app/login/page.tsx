@@ -13,16 +13,17 @@ import { demoLogin } from "../login-actions";
 export const metadata: Metadata = { title: "Log in" };
 export const dynamic = "force-dynamic";
 
-const ERRORS: Record<string, string> = {
-  unknown: "That demo person does not exist. Choose one below.",
-  busy: "Too many logins from your network. Wait a minute and try again.",
-  failed: "The login did not work. Please try again.",
-};
+const FAILED = "The login did not work. Please try again.";
+/** A Map and not an object: the key comes from the address, and an object also answers to words like "constructor". */
+const ERRORS = new Map([
+  ["unknown", "That demo person does not exist. Choose one below."],
+  ["busy", "Too many logins from your network. Wait a minute and try again."],
+]);
 /** Made in Blender: a house key for the people who live there, a stamp, a pile of files, and the clock that the admin can move. */
 const THINGS: Record<string, string> = { asha: "key", ravi: "key-2", off014: "stamp", off021: "stamp", sup02: "files", admin: "clock" };
 const PATH = [
   "As Asha, file a complaint about a streetlight. The time limit starts at once.",
-  "As OFF-014, take the case and close it with an empty remark. The audit sends it back.",
+  "As OFF-014, take the case and close it with a stock phrase. The audit sends it back.",
   "Close it again with facts. Now Asha is asked.",
   "As Asha, say that it is not fixed. The case goes to a supervisor.",
   "As Admin, move the clock 4 days forward. The case escalates by itself.",
@@ -34,7 +35,7 @@ export default async function Login({ searchParams }: { searchParams: Search }) 
   return (
     <div className="wrap">
       <PageHead title="Choose who you want to be"><p>Demo personas. All data is synthetic. No real accounts, and no password needed.</p></PageHead>
-      {error && <div className="pb-6"><Notice tone="breach" role="alert" icon={<Icon name="alert" />}>{ERRORS[error] ?? ERRORS.failed}</Notice></div>}
+      {error && <div className="pb-6"><Notice tone="breach" role="alert" icon={<Icon name="alert" />}>{ERRORS.get(error) ?? FAILED}</Notice></div>}
       <div className="grid items-start gap-x-12 gap-y-14 lg:grid-cols-[1.5fr_1fr]">
         <div className="grid gap-5">
           <form action={demoLogin}>
