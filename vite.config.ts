@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
     process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE ??= `${local.DATABASE_URL}?sslmode=require`;
   }
   return {
+    server: { watch: { ignored: ["**/.scratch/**", "**/data/**", "**/docs/**"] } },
     plugins: [vinext(), cloudflare({ viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] } })],
   };
 });

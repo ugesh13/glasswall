@@ -101,11 +101,15 @@ describe("admin", () => {
   it("reloads the snapshot, shifted to now, with proven cases still proven", async () => {
     await pg.ops("insert into seed.meta (reference_at, dataset_version) values (now() - interval '10 days', 'test')");
     for (const t of ["complaints", "handoffs", "closures", "closure_audits", "audit_overrides", "citizen_verifications", "escalations"]) await pg.ops(`insert into seed.${t} select * from public.${t}`);
-    await pg.ops("insert into seed.complaint_events select complaint_id, event_type, actor_id, actor_role, payload, created_at from public.complaint_events");
+    // Backwards on purpose: rows arrive in any order, and events of one moment must still replay in their real order.
+    await pg.ops("insert into seed.complaint_events select complaint_id, event_type, actor_id, actor_role, payload, created_at, id from public.complaint_events order by id desc");
+    const story = "select complaint_id, array_agg(event_type order by created_at, id) as events from complaint_events group by 1 order by 1";
+    const told = await pg.ops(story);
     const [before] = await pg.ops("select count(*)::int as n, count(*) filter (where status = 'resolved_confirmed')::int as proven from seed.complaints");
     expect(await pg.db.asApp((tx) => resetDemo(tx, admin))).toEqual({ cases: before!.n });
     const [after] = await pg.ops("select count(*)::int as n, count(*) filter (where status = 'resolved_confirmed')::int as proven from complaints");
     expect(after).toEqual(before);
+    expect(await pg.ops(story)).toEqual(told);
     expect(await pg.ops("select clock_offset_seconds::int as o from app_settings")).toEqual([{ o: 0 }]);
     const [shift] = await pg.ops("select round(extract(epoch from c.filed_at - s.filed_at) / 86400)::int as days from complaints c join seed.complaints s using (id) limit 1");
     expect(shift).toEqual({ days: 10 });

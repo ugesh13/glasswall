@@ -44,7 +44,7 @@ export function databaseRows(rows: readonly Row[]): Record<SeedTable, DbRow[]> {
       paused_at: iso(p.pausedAt), paused_total_seconds: Math.round(p.pausedTotalSeconds), sla_stopped_at: iso(p.slaStoppedAt), reopen_count: p.reopenCount, closed_at: iso(p.closedAt), proven_at: iso(p.provenAt),
       is_synthetic: true, source: "generator", updated_at: iso(last),
     });
-    for (const e of [...p.events].sort((a, b) => a.at - b.at)) out.complaint_events.push({ complaint_id, event_type: e.event_type, actor_id: e.actor_id, actor_role: e.actor_role, payload: e.payload, created_at: iso(e.at) });
+    [...p.events].sort((a, b) => a.at - b.at).forEach((e, step) => out.complaint_events.push({ complaint_id, event_type: e.event_type, actor_id: e.actor_id, actor_role: e.actor_role, payload: e.payload, created_at: iso(e.at), step }));
     p.handoffs.forEach((h, i) => out.handoffs.push({ id: idFor(`handoff:${plan.n}:${i}`), complaint_id, from_officer: h.from, to_officer: h.to, kind: h.kind, reason: h.reason, created_at: iso(h.at) }));
     p.escalations.forEach((e, i) => out.escalations.push({ id: idFor(`escalation:${plan.n}:${i}`), complaint_id, level: e.level, reason: e.reason, cycle: e.cycle, from_owner: e.from, to_owner: e.to, triggered_at: iso(e.at), acknowledged_at: iso(e.acknowledgedAt), notice: e.notice }));
     for (const c of p.closures) {

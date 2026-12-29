@@ -15,15 +15,15 @@ vi.mock("next/navigation", () => ({ redirect: () => { throw new Error("redirect"
 
 const as = (user: SessionUser | null) => { state.session = user && ({ user, persona: null, claims: claims(user) } satisfies Session); };
 
-const routes = import.meta.glob("../../src/app/api/**/route.ts") as Record<string, () => Promise<Record<string, (r: Request, c: { params: Promise<Record<string, string>> }) => Promise<Response>>>>;
+const routes = import.meta.glob("../../src/app/api/**/route.ts") as Record<string, () => Promise<Record<string, (r: Request, c: { params: Promise<Record<string, string> | null> }) => Promise<Response>>>>;
 interface Call { method?: string; body?: unknown; params?: Record<string, string>; headers?: Record<string, string>; query?: string }
-async function call(path: string, { method = "POST", body, params = {}, headers = {}, query = "" }: Call = {}): Promise<{ status: number; body: Record<string, never> & { error?: { code: string; fields?: Record<string, string>; requestId?: string } }; headers: Headers }> {
+async function call(path: string, { method = "POST", body, params, headers = {}, query = "" }: Call = {}): Promise<{ status: number; body: Record<string, never> & { error?: { code: string; fields?: Record<string, string>; requestId?: string } }; headers: Headers }> {
   const mod = await routes[`../../src/app/api/${path}/route.ts`]!();
   const mutating = method !== "GET";
   const res = await mod[method]!(new Request(`${SITE}/api/${path}${query}`, {
     method, headers: { "cf-connecting-ip": "203.0.113.7", ...(mutating ? { origin: SITE, "content-type": "application/json" } : {}), ...headers },
     ...(mutating && body !== undefined ? { body: typeof body === "string" ? body : JSON.stringify(body) } : {}),
-  }), { params: Promise.resolve(params) });
+  }), { params: Promise.resolve(params ?? null) });
   const text = await res.text();
   return { status: res.status, body: text ? JSON.parse(text) : {}, headers: res.headers };
 }

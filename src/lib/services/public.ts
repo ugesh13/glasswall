@@ -98,3 +98,10 @@ export async function wall(tx: Tx, count: number): Promise<{ refNo: string; stat
 export interface MetricsRun { run_id: string; run_at: Date; git_sha: string | null; model: string | null; prompt_version: string | null; dataset_version: string | null; results: unknown }
 export const latestMetrics = async (tx: Tx): Promise<MetricsRun | null> =>
   (await tx.query<MetricsRun>("select run_id, run_at, git_sha, model, prompt_version, dataset_version, results from v_public_metrics"))[0] ?? null;
+
+/** A finished case that was closed, rejected and only then really fixed. The landing page tells its story. */
+export const exampleCase = async (tx: Tx): Promise<string | null> =>
+  (await tx.query<{ ref_no: string }>(
+    `select ref_no from v_public_complaints where status = 'resolved_confirmed' and reopen_count = 1 and escalation_level between 1 and 2
+     order by (dept_code = 'ROA') desc, filed_at desc, ref_no limit 1`,
+  ))[0]?.ref_no ?? null;

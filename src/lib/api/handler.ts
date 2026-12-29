@@ -12,7 +12,7 @@ import { type Limit, limitKey, takeToken } from "./limits";
 type Params = Record<string, string>;
 interface Options<B, R extends readonly Role[] | "anyone"> { who: R; body?: z.ZodType<B>; limit?: Limit; status?: number; demoOnly?: boolean }
 interface Context<B, S> { db: Db; session: S; body: B; params: Params; query: URLSearchParams; request: Request }
-type RouteFn = (request: Request, route: { params: Promise<Params> }) => Promise<Response>;
+type RouteFn = (request: Request, route: { params: Promise<Params | null | undefined> }) => Promise<Response>;
 
 /** Every route goes through here, so none can forget a check. The order is fixed: origin, demo mode,
  *  sign-in, role, rate limit, body. Answers always carry a request id and are never cached. */
@@ -46,7 +46,8 @@ export function route<B = undefined, R extends readonly Role[] | "anyone" = "any
 
 export const clientIp = (request: { headers: Headers }): string => request.headers.get("cf-connecting-ip") ?? "local";
 
-const decodeParams = (params: Params): Params => Object.fromEntries(Object.entries(params).map(([k, v]) => { try { return [k, decodeURIComponent(v)]; } catch { return [k, v]; } }));
+/** vinext sends no params at all for a path without a [segment], where Next.js sends an empty object. */
+const decodeParams = (params: Params | null | undefined): Params => Object.fromEntries(Object.entries(params ?? {}).map(([k, v]) => { try { return [k, decodeURIComponent(v)]; } catch { return [k, v]; } }));
 
 /** A page on another site cannot send JSON here with the visitor's cookies: the browser reports where a request came from. */
 function assertSameOrigin(request: Request): void {
