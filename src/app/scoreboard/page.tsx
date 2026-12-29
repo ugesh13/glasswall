@@ -5,6 +5,7 @@ import { Icon } from "@/components/icon";
 import { Notice, PageHead } from "@/components/page-head";
 import { ProofBar, ProofLegend } from "@/components/proof-bar";
 import { RefSearch } from "@/components/ref-search";
+import { TableScroll } from "@/components/table-scroll";
 import { DAY, now } from "@/lib/clock";
 import { formatCount, formatPct, isoDay } from "@/lib/format";
 import { publicRead, type Search, searchOf } from "@/lib/public-read";
@@ -75,7 +76,7 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
         {total.filed === 0 ? (
           <Notice tone="quiet" icon={<Icon name="search" />}><p>No complaints were filed between these dates. <Link href="/scoreboard" className="link">Show all dates</Link></p></Notice>
         ) : (
-          <div className="table-scroll" tabIndex={0} role="region" aria-label="Department table, scrolls sideways on small screens">
+          <TableScroll name="Department table">
             <table className="table min-w-[70rem]">
               <caption className="sr-only">Results per department. Select a column heading to sort.</caption>
               <thead>
@@ -109,7 +110,7 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableScroll>
         )}
       </section>
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import { PageHead } from "@/components/page-head";
+import { TableScroll } from "@/components/table-scroll";
 import { FLAG_NOTE, INTEGRITY, LEVEL, PATTERN, STATUS } from "@/lib/labels";
 import { INTEGRITY_KINDS } from "@/lib/integrity";
 import { BOILERPLATE_SHARE, BURST_CLOSURES, CHRONIC_BREACH_RATE, CHRONIC_MEDIAN_FACTOR, MIN_CASES, OVERRIDE_SHARE, type PatternKind, PATTERN_KINDS, REJECTION_FLOOR, SILENCE_SHARE } from "@/lib/patterns";
@@ -55,11 +56,11 @@ export default function HowItWorks() {
 
       <Part id="time" title="Time limits and escalation" lead="The clock starts when the complaint is filed. It pauses only while the officer waits for an answer from the citizen, and stops when a closure goes to the citizen.">
         <div className="grid items-start gap-6 lg:grid-cols-2">
-          <div className="table-scroll"><table className="table">
+          <TableScroll name="Time limits per priority"><table className="table">
             <caption className="sr-only">Time limits per priority</caption>
             <thead><tr><th scope="col">Priority</th><th scope="col">Time limit</th><th scope="col">After a rejection</th></tr></thead>
             <tbody>{LIMITS_HOURS.map(([a, b, c]) => <tr key={a}><th scope="row" className="!text-base !text-text">{a}</th><td>{b}</td><td>{c}</td></tr>)}</tbody>
-          </table></div>
+          </table></TableScroll>
           <ol className="window">
             {[1, 2, 3].map((l) => <li key={l} className="flex items-start gap-4"><span className="chip tone-breach mt-0.5 min-w-14"><Icon name="up" size={14} />L{l}</span><span><span className="block font-medium">{LEVEL[l]!.name}</span><span className="text-muted">{LEVEL[l]!.rule}</span></span></li>)}
           </ol>
@@ -76,11 +77,11 @@ export default function HowItWorks() {
       </Part>
 
       <Part id="manipulation" title="False reports and manipulation" lead="Both sides can try to cheat. The system makes cheating visible and leaves the decision to a person.">
-        <div className="table-scroll" tabIndex={0} role="region" aria-label="Risks and answers"><table className="table min-w-[40rem]">
+        <TableScroll name="Risks and answers"><table className="table min-w-[40rem]">
           <caption className="sr-only">Ways to cheat and what happens then</caption>
           <thead><tr><th scope="col" className="w-[44%]">What somebody might try</th><th scope="col">What happens</th></tr></thead>
           <tbody>{SAFEGUARDS.map((s) => <tr key={s.risk}><th scope="row" className="!text-base !font-normal !text-text">{s.risk}</th><td className="text-muted">{s.answer}</td></tr>)}</tbody>
-        </table></div>
+        </table></TableScroll>
         <h3 className="pt-4 text-lg">Four detectors, checked by a person</h3>
         <ul className="window sm:grid-cols-2">
           {INTEGRITY_KINDS.map((k) => <li key={k} className="grid content-start gap-1.5"><h4 className="flex items-center gap-2 font-medium"><Icon name={INTEGRITY[k].icon} className="text-unproven" />{INTEGRITY[k].name}</h4><p className="text-muted">{INTEGRITY[k].means}</p></li>)}

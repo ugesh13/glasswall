@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EscalationBadge, SlaChip, StatusChip } from "@/components/chips";
 import { DeleteMyData } from "@/components/forms/citizen-actions";
+import { Ready } from "@/components/forms/ready";
 import { Icon } from "@/components/icon";
 import { PageHead } from "@/components/page-head";
 import { pageSession } from "@/lib/auth/guards";
@@ -45,7 +46,7 @@ export default async function MyComplaints({ searchParams }: { searchParams: Sea
       <section aria-labelledby="data" className="prose-width grid gap-4 pt-20">
         <h2 id="data" className="text-xl">Your data</h2>
         <p className="text-muted">Download everything stored about this demo person, or delete what you typed. <Link href="/privacy" className="link">Privacy notice</Link></p>
-        <DeleteMyData><a href="/api/me/export" download="glass-wall-my-data.json" className="btn">Download my data</a></DeleteMyData>
+        <Ready><DeleteMyData><a href="/api/me/export" download="glass-wall-my-data.json" className="btn">Download my data</a></DeleteMyData></Ready>
       </section>
     </div>
   );

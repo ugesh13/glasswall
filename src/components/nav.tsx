@@ -34,7 +34,9 @@ export function DesktopNav({ extra }: { extra: NavItem | null }) {
 export function MobileNav({ extra }: { extra: NavItem | null }) {
   const path = usePathname();
   const box = useRef<HTMLDetailsElement>(null);
-  useEffect(() => { if (box.current) box.current.open = false; }, [path]);
+  const shown = useRef(path);
+  // Closes after a page change, but not on the first run: the menu may be open before this code has loaded.
+  useEffect(() => { if (shown.current !== path && box.current) box.current.open = false; shown.current = path; }, [path]);
   return (
     <details ref={box} className="group md:hidden" onKeyDown={(e) => { if (e.key === "Escape" && box.current?.open) { box.current.open = false; box.current.querySelector("summary")?.focus(); } }}>
       <summary className="flex size-11 list-none items-center justify-center rounded [&::-webkit-details-marker]:hidden" aria-label="Menu"><Icon name="menu" size={20} /></summary>

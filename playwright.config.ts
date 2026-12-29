@@ -9,6 +9,7 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   reporter: [["list"]],
+  workers: 4,
   use: {
     baseURL: process.env.BASE_URL ?? "http://localhost:5173",
     channel: "chrome",
@@ -18,7 +19,8 @@ export default defineConfig({
   },
   // The golden path moves the shared demo clock, so it runs after the read-only checks and alone.
   projects: [
-    { name: "pages", testMatch: "pages.spec.ts", fullyParallel: true },
+    { name: "people", testMatch: "people.setup.ts" },
+    { name: "pages", testMatch: "pages.spec.ts", fullyParallel: true, dependencies: ["people"] },
     { name: "golden", testMatch: "golden.spec.ts", dependencies: ["pages"], workers: 1 },
   ],
 });

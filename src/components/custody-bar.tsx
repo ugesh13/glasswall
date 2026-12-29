@@ -1,4 +1,5 @@
 import { Who } from "./chips";
+import { TableScroll } from "./table-scroll";
 import { type Holder, holderBars, type Phase } from "@/lib/custody";
 import type { Ms } from "@/lib/clock";
 import { formatDateTime, formatHours } from "@/lib/format";
@@ -36,7 +37,7 @@ export function CustodyBar({ custody, events, filedAt, now }: { custody: readonl
       <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         {used.map((p) => <li key={p} className="flex items-center gap-2"><span className="size-3 rounded-[2px]" style={{ background: PHASE[p].fill }} />{PHASE[p].label}</li>)}
       </ul>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label="Everyone who held this case, scrolls sideways on small screens">
+      <TableScroll name="Everyone who held this case">
         <table className="table min-w-[34rem]">
           <caption className="sr-only">Everyone who held this case</caption>
           <thead><tr><th scope="col">Holder</th><th scope="col">Held for</th><th scope="col">When</th><th scope="col">How it reached them</th></tr></thead>
@@ -51,7 +52,7 @@ export function CustodyBar({ custody, events, filedAt, now }: { custody: readonl
             ))}
           </tbody>
         </table>
-      </div>
+      </TableScroll>
     </div>
   );
 }

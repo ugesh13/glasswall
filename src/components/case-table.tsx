@@ -2,10 +2,11 @@ import Link from "next/link";
 import { formatDate, refSlug } from "@/lib/format";
 import type { PublicCase } from "@/lib/services/public";
 import { EscalationBadge, SlaChip, StatusChip, Who } from "./chips";
+import { TableScroll } from "./table-scroll";
 
 export function PublicCaseTable({ cases, caption }: { cases: readonly PublicCase[]; caption: string }) {
   return (
-    <div className="table-scroll" tabIndex={0} role="region" aria-label={`${caption}, scrolls sideways on small screens`}>
+    <TableScroll name={caption}>
       <table className="table min-w-[58rem]">
         <caption className="sr-only">{caption}</caption>
         <thead><tr><th scope="col">Case</th><th scope="col">Category</th><th scope="col">Filed</th><th scope="col">Status</th><th scope="col">Time limit</th><th scope="col">Held by</th></tr></thead>
@@ -22,6 +23,6 @@ export function PublicCaseTable({ cases, caption }: { cases: readonly PublicCase
           ))}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }

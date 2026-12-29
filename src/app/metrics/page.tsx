@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icon";
 import { Interval, rangeText, rateText } from "@/components/interval";
 import { Notice, PageHead } from "@/components/page-head";
+import { TableScroll } from "@/components/table-scroll";
 import { formatCount, formatDate } from "@/lib/format";
 import { INTEGRITY, TRUTH_CLASS } from "@/lib/labels";
 import type { IntegrityKind } from "@/lib/integrity";
@@ -50,13 +51,13 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
           <div><dt className="text-muted">False escalations</dt><dd className="num text-2xl font-medium">{e.false_escalations.hits}<span className="text-lg text-muted"> of {formatCount(e.false_escalations.n)}</span></dd></div>
         </dl>
         <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <div className="table-scroll">
+          <TableScroll name="Hard escalation cases">
             <table className="table">
               <caption className="sr-only">Escalation results for the hard cases</caption>
               <thead><tr><th scope="col">Hard cases</th><th scope="col" className="right">Correct</th></tr></thead>
               <tbody>{e.groups.map((g) => <tr key={g.name}><th scope="row" className="!text-base !font-normal !text-text">{g.name}</th><td className="num right whitespace-nowrap">{g.correct} of {g.n}</td></tr>)}</tbody>
             </table>
-          </div>
+          </TableScroll>
           <div className="grid gap-3 text-muted">
             <p>We also compared the moment of {formatCount(e.triggers_compared)} escalations. The largest difference was {e.max_timing_error_hours === null ? "not measured" : `${e.max_timing_error_hours} hours`}.</p>
             <p>This shows that the code follows our written policy. It does not show that the policy itself is right.</p>
@@ -69,7 +70,7 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
           <h2 id="validation" className="text-xl">Closure-evidence validation</h2>
           <p className="text-muted">Can the audit tell an unsupported closure from a supported one? Tested on {d.n} held-out cases. {d.n_ambiguous} of them are unclear even to us and are not scored, which leaves {d.n_scored}.</p>
         </div>
-        <div className="table-scroll" tabIndex={0} role="region" aria-label="Comparison with baselines, scrolls sideways on small screens">
+        <TableScroll name="Comparison with baselines">
           <table className="table min-w-[50rem]">
             <caption className="sr-only">Precision, recall and F1 of the audit and two baselines</caption>
             <thead><tr><th scope="col">Method</th><th scope="col">Precision: flagged closures that were unsupported</th><th scope="col">Recall: unsupported closures that were flagged</th><th scope="col" className="right">F1</th></tr></thead>
@@ -80,13 +81,13 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
               </tr>
             ))}</tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="text-sm text-muted">Dots are results, lines are 95% Wilson ranges. For the audit: precision {rangeText(a.precision)}, recall {rangeText(a.recall)}. {beats ? "The audit beats the simple rule on F1." : "The audit does not beat the simple rule on F1."}</p>
 
         <div className="grid items-start gap-x-10 gap-y-8 pt-4 lg:grid-cols-2">
           <div className="grid gap-4">
             <h3 className="text-lg">What the audit said, case by case</h3>
-            <div className="table-scroll">
+            <TableScroll name="What the audit said">
               <table className="table">
                 <caption className="sr-only">Confusion matrix</caption>
                 <thead><tr><th scope="col">The closure was really</th><th scope="col" className="right">Sent back</th><th scope="col" className="right">Let through</th></tr></thead>
@@ -95,7 +96,7 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
                   <tr><th scope="row" className="!text-base !text-text">Supported</th><td className="right"><span className="num text-lg">{fp}</span><span className="block text-sm text-muted">wrongly doubted</span></td><td className="right"><span className="num text-lg">{tn}</span><span className="block text-sm text-muted">right</span></td></tr>
                 </tbody>
               </table>
-            </div>
+            </TableScroll>
             <p>{fp} honest closures were wrongly doubted ({rateText(a.fpr)}, range {rangeText(a.fpr)}). That is the harm to honest officers, and the reason they can override the audit in writing.</p>
           </div>
           <div className="grid gap-4">
@@ -111,13 +112,13 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
         <div className="grid items-start gap-x-10 gap-y-8 pt-4 lg:grid-cols-2">
           <div className="grid gap-4">
             <h3 className="text-lg">Caught, by kind of unsupported closure</h3>
-            <div className="table-scroll">
+            <TableScroll name="Caught by kind">
               <table className="table">
                 <caption className="sr-only">Recall per kind of unsupported closure</caption>
                 <thead><tr><th scope="col">Kind</th><th scope="col" className="right">Caught</th><th scope="col">95% range</th></tr></thead>
                 <tbody>{Object.entries(a.per_class_recall).map(([k, v]) => <tr key={k}><th scope="row" className="!text-base !font-normal !text-text">{TRUTH_CLASS[k] ?? k}</th><td className="num right whitespace-nowrap">{v.hits} of {v.n}</td><td className="num text-muted whitespace-nowrap">{rangeText(v)}</td></tr>)}</tbody>
               </table>
-            </div>
+            </TableScroll>
           </div>
           <div className="grid gap-4">
             <h3 className="text-lg">Why these numbers look so good</h3>
@@ -133,13 +134,13 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
 
       <section aria-labelledby="integrity" className="grid gap-6 pt-20">
         <div className="prose-width grid gap-2"><h2 id="integrity" className="text-xl">Checks against manipulation</h2><p className="text-muted">We planted fake campaigns in the data and looked at which ones the detectors found. With so few groups, only counts make sense, not percentages.</p></div>
-        <div className="table-scroll" tabIndex={0} role="region" aria-label="Integrity detectors, scrolls sideways on small screens">
+        <TableScroll name="Integrity detectors">
           <table className="table min-w-[46rem]">
             <caption className="sr-only">Results of the integrity detectors</caption>
             <thead><tr><th scope="col">Detector</th><th scope="col">Rule</th><th scope="col" className="right">Groups found</th><th scope="col" className="right">Cases found</th><th scope="col" className="right">False alarms</th></tr></thead>
             <tbody>{Object.entries(r.integrity).map(([k, v]) => <tr key={k}><th scope="row" className="!text-base !text-text">{INTEGRITY[k as IntegrityKind]?.name ?? k}</th><td className="text-muted">{v.threshold}</td><td className="num right whitespace-nowrap">{v.found_groups} of {v.planted_groups}</td><td className="num right whitespace-nowrap">{v.tp} of {v.planted_cases}</td><td className="num right">{v.false_groups}</td></tr>)}</tbody>
           </table>
-        </div>
+        </TableScroll>
         <p className="prose-width">{r.decoys.n} harmless cases look like manipulation at first sight. {r.decoys.flagged === 0 ? "None of them was flagged." : `${r.decoys.flagged} of them were flagged.`} <Link href="/how-it-works#manipulation" className="link">How false reports are handled</Link></p>
       </section>
 

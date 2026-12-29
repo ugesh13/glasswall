@@ -1,5 +1,6 @@
 "use client";
 import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import { TableScroll } from "./table-scroll";
 
 export interface Week { label: string; closed: number; proven: number; filed: number; rejected: number }
 const H = 260, L = 32, R = 72, T = 16, B = 30;
@@ -69,12 +70,12 @@ export function WeeklyChart({ weeks }: { weeks: readonly Week[] }) {
       <p className="sr-only" aria-live="polite">{week ? `Week of ${week.label}: closed ${week.closed}, proven ${week.proven}` : ""}</p>
       <details>
         <summary className="link w-fit">Show as a table</summary>
-        <div className="table-scroll mt-3">
+        <TableScroll name="Weekly numbers" className="mt-3">
           <table className="table">
             <thead><tr><th scope="col">Week of</th><th scope="col" className="right">Filed</th><th scope="col" className="right">Closed</th><th scope="col" className="right">Proven</th><th scope="col" className="right">Rejected</th></tr></thead>
             <tbody>{weeks.map((w) => <tr key={w.label}><th scope="row">{w.label}</th><td className="num right">{w.filed}</td><td className="num right">{w.closed}</td><td className="num right">{w.proven}</td><td className="num right">{w.rejected}</td></tr>)}</tbody>
           </table>
-        </div>
+        </TableScroll>
       </details>
     </figure>
   );

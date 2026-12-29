@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FileForm } from "@/components/forms/file-form";
+import { Ready } from "@/components/forms/ready";
 import { PageHead } from "@/components/page-head";
 import { pageSession } from "@/lib/auth/guards";
 import { withDb } from "@/lib/db";
@@ -23,7 +24,7 @@ export default async function NewComplaint() {
     <div className="wrap">
       <PageHead title="File a complaint" />
       <div className="grid items-start gap-x-16 gap-y-14 lg:grid-cols-[1.6fr_1fr]">
-        <FileForm departments={departments} />
+        <Ready><FileForm departments={departments} /></Ready>
         <aside aria-labelledby="next" className="grid gap-5 lg:sticky lg:top-32">
           <h2 id="next" className="text-lg">What happens next</h2>
           <ol className="grid gap-5">{NEXT.map((n) => <li key={n.title}><h3 className="text-base font-medium">{n.title}</h3><p className="text-muted">{n.text}</p></li>)}</ol>

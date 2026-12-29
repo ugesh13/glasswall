@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Policy } from "@/components/policy";
+import { TableScroll } from "@/components/table-scroll";
 
 export const metadata: Metadata = { title: "Data and services" };
 
@@ -17,11 +18,11 @@ export default function Disclosure() {
       </section>
       <section><h2>What this data cannot show</h2><p>It cannot show how real departments behave, or how well the audit would work on real complaints. Time limits per department are our own simulation rules, not official ones.</p></section>
       <section><h2>Services we use</h2>
-        <div className="table-scroll"><table className="table">
+        <TableScroll name="Services that process data"><table className="table">
           <caption className="sr-only">Services that process data for this website</caption>
           <thead><tr><th scope="col">Service</th><th scope="col">What it does</th><th scope="col">Where</th></tr></thead>
           <tbody>{SERVICES.map((s) => <tr key={s.name}><th scope="row" className="!text-base !text-text">{s.name}</th><td>{s.does}</td><td className="text-muted">{s.where}</td></tr>)}</tbody>
-        </table></div>
+        </table></TableScroll>
       </section>
       <p>There are no advertising or analytics providers. Do not enter personal data: text you type may be sent to the services above.</p>
     </Policy>

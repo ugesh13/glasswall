@@ -14,6 +14,7 @@ import { LEVEL, PRIORITY, STATUS } from "@/lib/labels";
 import { type CaseDetail, getCase } from "@/lib/services/reads";
 import { REOPEN_WINDOW, VERIFY_WINDOW } from "@/lib/services/verify";
 import { Uuid } from "@/lib/validation/schemas";
+import { Ready } from "@/components/forms/ready";
 
 export const metadata: Metadata = { title: "My complaint" };
 export const dynamic = "force-dynamic";
@@ -47,7 +48,7 @@ function Panel({ c }: { c: CaseDetail }) {
   if (c.status === "awaiting_citizen_verification" && latest && c.windowStart !== null) {
     return (
       <Box title="Is it fixed?" lead={<>The department says the work is done. Only you can confirm it. You have <strong className="num font-medium text-text">{formatSpan(c.windowStart + VERIFY_WINDOW - c.now)}</strong> left to answer. After that the case is closed as “not proven”.</>}>
-        <VerifyButtons caseId={c.id} />
+        <Ready><VerifyButtons caseId={c.id} /></Ready>
         <ClosureView closure={latest} />
       </Box>
     );
@@ -57,7 +58,7 @@ function Panel({ c }: { c: CaseDetail }) {
     return (
       <Box title="The officer has a question" lead="The clock is paused until you answer.">
         <blockquote className="rounded-md border border-line bg-white/4 p-4 break-words">{typeof question === "string" ? question : "Please give more details."}</blockquote>
-        <AnswerForm caseId={c.id} />
+        <Ready><AnswerForm caseId={c.id} /></Ready>
       </Box>
     );
   }
@@ -67,7 +68,7 @@ function Panel({ c }: { c: CaseDetail }) {
     const open = !reopened && c.now <= until;
     return (
       <Box title="Proven resolved" lead={`You confirmed the fix on ${formatDate(c.provenAt)}. That is the only way a case can get this status.`}>
-        {open ? <><p>Did the problem come back? You can reopen this case once, until {formatDate(until)}.</p><ReopenButton caseId={c.id} /></> : <p className="text-muted">{reopened ? "This case was already reopened once after a confirmation." : "The 14 days to reopen this case have passed."} If the problem is back, file a new complaint.</p>}
+        {open ? <><p>Did the problem come back? You can reopen this case once, until {formatDate(until)}.</p><Ready><ReopenButton caseId={c.id} /></Ready></> : <p className="text-muted">{reopened ? "This case was already reopened once after a confirmation." : "The 14 days to reopen this case have passed."} If the problem is back, file a new complaint.</p>}
       </Box>
     );
   }

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { FlagDecision, ResetDemo, SweepButton, TimeMachine } from "@/components/forms/admin-actions";
+import { Ready } from "@/components/forms/ready";
 import { Icon } from "@/components/icon";
 import { Notice, PageHead } from "@/components/page-head";
+import { TableScroll } from "@/components/table-scroll";
 import { pageSession } from "@/lib/auth/guards";
 import { now } from "@/lib/clock";
 import { withDb } from "@/lib/db";
@@ -33,17 +35,17 @@ export default async function Admin() {
               <p className="num pt-2 text-xl font-medium">{formatDateTime(at)}</p>
               <p className="text-muted">{offset > 0 ? `Simulated. ${formatSpan(offset)} ahead of real time, for every visitor.` : "Real time, Indian time zone."}</p>
             </div>
-            <TimeMachine ahead={offset > 0} />
+            <Ready><TimeMachine ahead={offset > 0} /></Ready>
           </section>
         )}
         <section aria-labelledby="sweep" className="panel grid content-start gap-5">
           <div className="grid gap-2"><h2 id="sweep" className="text-lg">Deadline check</h2><p className="text-muted">Runs by itself every 30 minutes, when the clock moves and when an officer opens the queue. Use this button only for debugging.</p></div>
-          <SweepButton />
+          <Ready><SweepButton /></Ready>
         </section>
         {env().DEMO_MODE && (
           <section aria-labelledby="reset" className="panel grid content-start gap-5">
             <div className="grid gap-2"><h2 id="reset" className="text-lg">Start again</h2><p className="text-muted">Puts all example cases back. Do this before you show the demo.</p></div>
-            <ResetDemo />
+            <Ready><ResetDemo /></Ready>
           </section>
         )}
       </div>
@@ -73,7 +75,7 @@ export default async function Admin() {
 
 function Flags({ flags }: { flags: IntegrityRow[] }) {
   return (
-    <div className="table-scroll" tabIndex={0} role="region" aria-label="Integrity flags, scrolls sideways on small screens">
+    <TableScroll name="Integrity flags">
       <table className="table min-w-[64rem]">
         <caption className="sr-only">Integrity flags</caption>
         <thead><tr><th scope="col">Flag</th><th scope="col">About</th><th scope="col">Evidence</th><th scope="col">When</th><th scope="col">Decision</th></tr></thead>
@@ -86,13 +88,13 @@ function Flags({ flags }: { flags: IntegrityRow[] }) {
                 <td className="num whitespace-nowrap">{f.subject}</td>
                 <td className="min-w-72"><p>{evidence(f)}</p><p className="text-sm text-muted"><span className="num">{f.refs.join(", ")}</span>{f.count > f.refs.length ? ` and ${formatCount(f.count - f.refs.length)} more` : ""}</p></td>
                 <td className="whitespace-nowrap">{formatDate(f.at.getTime())}</td>
-                <td>{f.status === "open" ? <FlagDecision id={f.id} name={`${label?.name ?? f.kind}, ${f.subject}`} /> : <span className="chip tone-quiet"><Icon name={f.status === "confirmed" ? "flag" : "check"} size={14} />{DECISION[f.status]}</span>}</td>
+                <td>{f.status === "open" ? <Ready><FlagDecision id={f.id} name={`${label?.name ?? f.kind}, ${f.subject}`} /></Ready> : <span className="chip tone-quiet"><Icon name={f.status === "confirmed" ? "flag" : "check"} size={14} />{DECISION[f.status]}</span>}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-    </div>
+    </TableScroll>
   );
 }
 

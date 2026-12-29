@@ -5,6 +5,7 @@ import { ClosureView } from "@/components/audit-card";
 import { CaseHead, CaseTimeline } from "@/components/case-detail";
 import { CustodyBar } from "@/components/custody-bar";
 import { Acknowledge, ClosureForm, type Colleague, OverrideAudit, PassOn, RequestInfo, TakeCase } from "@/components/forms/officer-actions";
+import { Ready } from "@/components/forms/ready";
 import { Icon } from "@/components/icon";
 import { Notice } from "@/components/page-head";
 import { pageSession } from "@/lib/auth/guards";
@@ -66,23 +67,25 @@ function Panel({ c, colleagues, examples, user }: { c: CaseDetail; colleagues: C
   return (
     <div className="panel grid gap-5">
       <div className="grid gap-2"><h2 className="text-lg">{title}</h2><p className="text-muted">{lead}</p></div>
-      {alert && <Notice tone="breach" icon={<Icon name="up" />}><p className="font-medium">Escalated to the {LEVEL[alert.level]?.name.toLowerCase()}</p>{alert.notice && <p className="break-words">{alert.notice}</p>}<div className="pt-2"><Acknowledge caseId={c.id} /></div></Notice>}
-      {can("assign_self") && <TakeCase caseId={c.id} />}
-      {latest && <ClosureView closure={latest} />}
-      {can("submit_closure") && (
-        <section aria-labelledby="close" className="grid gap-4 border-t border-line pt-5">
-          <h3 id="close" className="text-base font-medium">{again ? "Write it again, with facts" : "Close this case"}</h3>
-          <ClosureForm key={latest?.attempt ?? 0} caseId={c.id} examples={examples} first={again ? { remark: again.remark, evidenceType: again.evidenceType as Example["sample"]["evidenceType"], evidenceNote: again.evidenceNote ?? "" } : { remark: "", evidenceType: "none", evidenceNote: "" }} />
-        </section>
-      )}
-      {(can("request_info") || can("handoff") || can("reassign") || can("override")) && (
-        <div className="-mb-5">
-          {can("override") && <OverrideAudit caseId={c.id} />}
-          {can("request_info") && <RequestInfo caseId={c.id} />}
-          {can("reassign") && <PassOn key={`r${c.ownerId}`} {...passOn} mode="reassign" />}
-          {can("handoff") && <PassOn key={`h${c.ownerId}`} {...passOn} mode="handoff" />}
-        </div>
-      )}
+      <Ready>
+        {alert && <Notice tone="breach" icon={<Icon name="up" />}><p className="font-medium">Escalated to the {LEVEL[alert.level]?.name.toLowerCase()}</p>{alert.notice && <p className="break-words">{alert.notice}</p>}<div className="pt-2"><Acknowledge caseId={c.id} /></div></Notice>}
+        {can("assign_self") && <TakeCase caseId={c.id} />}
+        {latest && <ClosureView closure={latest} />}
+        {can("submit_closure") && (
+          <section aria-labelledby="close" className="grid gap-4 border-t border-line pt-5">
+            <h3 id="close" className="text-base font-medium">{again ? "Write it again, with facts" : "Close this case"}</h3>
+            <ClosureForm key={latest?.attempt ?? 0} caseId={c.id} examples={examples} first={again ? { remark: again.remark, evidenceType: again.evidenceType as Example["sample"]["evidenceType"], evidenceNote: again.evidenceNote ?? "" } : { remark: "", evidenceType: "none", evidenceNote: "" }} />
+          </section>
+        )}
+        {(can("request_info") || can("handoff") || can("reassign") || can("override")) && (
+          <div className="-mb-5">
+            {can("override") && <OverrideAudit caseId={c.id} />}
+            {can("request_info") && <RequestInfo caseId={c.id} />}
+            {can("reassign") && <PassOn key={`r${c.ownerId}`} {...passOn} mode="reassign" />}
+            {can("handoff") && <PassOn key={`h${c.ownerId}`} {...passOn} mode="handoff" />}
+          </div>
+        )}
+      </Ready>
     </div>
   );
 }

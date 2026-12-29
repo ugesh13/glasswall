@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EscalationBadge, SlaChip, StatusChip, Who } from "@/components/chips";
 import { PageHead } from "@/components/page-head";
+import { TableScroll } from "@/components/table-scroll";
 import { pageSession } from "@/lib/auth/guards";
 import { withDb } from "@/lib/db";
 import { eventLabel } from "@/lib/labels";
@@ -35,7 +36,7 @@ export default async function Queue({ searchParams }: { searchParams: Search }) 
         ))}</ul>
       </nav>
       {items.length === 0 ? <p className="panel">{cursor ? "No more cases on this page." : current.empty}</p> : (
-        <div className="table-scroll" tabIndex={0} role="region" aria-label={`${current.label}, scrolls sideways on small screens`}>
+        <TableScroll name={current.label}>
           <table className="table min-w-[62rem]">
             <caption className="sr-only">{current.label}</caption>
             <thead><tr><th scope="col">Case</th><th scope="col">Time limit</th><th scope="col">Status</th><th scope="col">Held by</th><th scope="col">Last step</th></tr></thead>
@@ -51,7 +52,7 @@ export default async function Queue({ searchParams }: { searchParams: Search }) 
               ))}
             </tbody>
           </table>
-        </div>
+        </TableScroll>
       )}
       {(cursor || nextCursor) && (
         <nav aria-label="More cases" className="flex gap-3 pt-5">
