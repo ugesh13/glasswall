@@ -33,9 +33,15 @@
   ::selection { background: rgb(45 212 191 / 0.3); }
   h1, h2, h3 { font-weight: 640; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
   p { text-wrap: pretty; }
+  /* People paste web addresses and long numbers. `anywhere` also lowers the minimum width, so a box never grows with its longest word. */
+  p, h1, h2, h3, blockquote, dd { overflow-wrap: anywhere; }
+  /* The same for grids: a wide table or form scrolls or wraps in its own cell and never widens the page.
+     Not inside a table, where the content has to set the width of the column. */
+  :where(.grid:not(td .grid, th .grid)) > * { min-width: 0; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
   button, select, input, textarea { font: inherit; color: inherit; }
   button:not(:disabled), summary { cursor: pointer; }
+  a, button, summary, select, input, label { touch-action: manipulation; }
   :target { scroll-margin-top: 6rem; }
 }
 
@@ -95,7 +101,7 @@
   .skip { position: absolute; left: -999px; top: 0.5rem; z-index: 60; background: #fff; color: #0b1220; padding: 0.5rem 1rem; border-radius: 6px; }
   .skip:focus { left: 0.5rem; }
 
-  dialog.sheet { margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; color: inherit; border-radius: 10px; padding: 1.5rem; background: #111a2b; border: 1px solid rgb(255 255 255 / 0.18); box-shadow: 0 24px 64px rgb(0 0 0 / 0.55); }
+  dialog.sheet { margin: auto; width: min(34rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; color: inherit; border-radius: 10px; padding: 1.5rem; background: #111a2b; border: 1px solid rgb(255 255 255 / 0.18); box-shadow: 0 24px 64px rgb(0 0 0 / 0.55); }
   dialog.sheet::backdrop { background: rgb(7 12 23 / 0.72); backdrop-filter: blur(3px); }
 
   .skeleton { border-radius: 6px; background: rgb(255 255 255 / 0.07); }

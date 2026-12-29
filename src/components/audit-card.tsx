@@ -37,14 +37,14 @@ export function ClosureView({ closure }: { closure: ClosureEntry }) {
     <article className="grid gap-3">
       <h3 className="text-base font-medium">Closure {closure.attempt}{closure.officer ? <> by <span className="num">{closure.officer}</span></> : null}, {formatDateTime(closure.at)}</h3>
       <blockquote className="rounded-md border border-line bg-white/4 p-4">
-        <p className="break-words whitespace-pre-line">{closure.remark}</p>
+        <p className="whitespace-pre-line">{closure.remark}</p>
         <p className="mt-2 text-sm text-muted">{EVIDENCE[closure.evidenceType as keyof typeof EVIDENCE] ?? closure.evidenceType}{closure.evidenceNote ? `: ${closure.evidenceNote}` : ""}</p>
       </blockquote>
       {closure.audit && <AuditCard audit={closure.audit} />}
       {closure.overridden && <p className="chip tone-unproven w-fit"><Icon name="gavel" size={14} />Officer overrode the audit</p>}
       {closure.decision === "confirm" && <p className="flex items-center gap-2"><Icon name="check" className="text-proven" />The citizen confirmed it is fixed.</p>}
       {closure.decision === "reject" && (
-        <p className="flex items-start gap-2"><Icon name="cross" className="mt-1 shrink-0 text-[#f87171]" /><span>The citizen said it is not fixed: {REJECT[closure.reasonCode as keyof typeof REJECT]?.toLowerCase() ?? "no reason given"}.{closure.comment ? <span className="block text-sm break-words text-muted">{closure.comment}</span> : null}</span></p>
+        <p className="flex items-start gap-2"><Icon name="cross" className="mt-1 shrink-0 text-[#f87171]" /><span>The citizen said it is not fixed: {REJECT[closure.reasonCode as keyof typeof REJECT]?.toLowerCase() ?? "no reason given"}.{closure.comment ? <span className="block text-sm text-muted">{closure.comment}</span> : null}</span></p>
       )}
     </article>
   );

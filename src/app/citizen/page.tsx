@@ -62,7 +62,7 @@ function CaseList({ title, items, now }: { title: string; items: CaseListItem[];
           return (
             <li key={c.id} className="relative grid gap-3 transition-colors hover:bg-white/5 md:grid-cols-[1fr_auto] md:items-center md:gap-8">
               <div className="grid min-w-0 gap-1">
-                <h3 className="text-base font-medium"><Link href={`/citizen/${c.id}`} prefetch={false} className="break-words after:absolute after:inset-0">{c.title}</Link></h3>
+                <h3 className="text-base font-medium"><Link href={`/citizen/${c.id}`} prefetch={false} className="after:absolute after:inset-0">{c.title}</Link></h3>
                 <p className="text-sm text-muted"><span className="num">{c.refNo}</span>, {c.department}</p>
                 <p className="flex items-start gap-2 text-sm text-muted"><Icon name={last.icon} size={14} className="mt-1 shrink-0" />{last.text}, {formatAgo(c.lastEventAt, now)}</p>
               </div>

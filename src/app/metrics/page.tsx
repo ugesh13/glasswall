@@ -148,7 +148,7 @@ function Results({ r, run }: { r: EvalResults; run: NonNullable<Awaited<ReturnTy
         <h2 id="run" className="text-xl">About this run</h2>
         <dl className="window sm:grid-cols-2 lg:grid-cols-4 [&_dd]:font-medium [&_dt]:text-sm [&_dt]:text-muted">
           <div><dt>Date</dt><dd>{formatDate(run.run_at.getTime())}</dd></div>
-          <div><dt>Model</dt><dd className="num break-words">{run.model}</dd></div>
+          <div><dt>Model</dt><dd className="num">{run.model}</dd></div>
           <div><dt>Prompt version</dt><dd className="num">{run.prompt_version}, locked</dd></div>
           <div><dt>Answers that failed</dt><dd>{a.ops.unavailable.hits} of {a.ops.unavailable.n}</dd></div>
           <div><dt>Typical response time</dt><dd>{a.ops.p50_ms === null ? "not measured" : `${(a.ops.p50_ms / 1000).toFixed(1)} s`}</dd></div>

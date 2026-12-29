@@ -20,7 +20,9 @@
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
-    "check:bundle": "node scripts/check-bundle.mjs"
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "purge:demo": "tsx scripts/purge-demo.ts",
+    "gitleaks": "gitleaks git --log-opts=--all --redact -v ."
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -58,5 +60,10 @@
     "vite": "^8",
     "vitest": "^5.1.2",
     "wrangler": "^4.177.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "fflate@>=0.7.0 <0.7.5": "0.7.5"
+    }
   }
 }

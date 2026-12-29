@@ -3,7 +3,7 @@ import { type Browser, expect, type Page, test } from "@playwright/test";
 import { stateOf } from "./people";
 
 /** Read-only checks of every page, on a laptop and on a small phone. */
-const SIZES = [{ name: "laptop", width: 1440, height: 900 }, { name: "phone", width: 360, height: 740 }];
+const SIZES = [{ name: "laptop", width: 1440, height: 900 }, { name: "phone", width: 320, height: 700 }];
 const PUBLIC = ["/", "/scoreboard", "/scoreboard/ROA", "/patterns", "/metrics", "/how-it-works", "/login", "/privacy", "/terms", "/grievance", "/accessibility", "/data-disclosure"];
 const SIGNED_IN: [person: string, path: string][] = [["asha", "/citizen"], ["asha", "/citizen/new"], ["off014", "/officer"], ["sup02", "/officer"], ["admin", "/admin"]];
 
@@ -94,6 +94,22 @@ test.describe("closed doors", () => {
     expect(a["content-security-policy"]).not.toBe(b["content-security-policy"]);
     expect(a["x-powered-by"]).toBeUndefined();
   });
+});
+
+test("one very long word never widens a page", async ({ browser }) => {
+  for (const [person, list, link] of [["asha", "/citizen", 'a[href^="/citizen/"]:not([href="/citizen/new"])'], ["off014", "/officer", 'a[href^="/officer/"]']] as const) {
+    const { page } = await open(browser, SIZES[1]!, list, person);
+    const address = await page.locator(link).first().getAttribute("href");
+    for (const path of [list, address!]) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      const wide = await page.evaluate(() => {
+        for (const e of document.querySelectorAll("main p, main h1, main h3, main blockquote, main th a")) (e.querySelector("a") ?? e).textContent = `https://maps.example.com/${"KA04SL004521B".repeat(30)}`;
+        return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      });
+      expect(wide, `${path} as ${person}`).toBeLessThanOrEqual(0);
+    }
+    await page.context().close();
+  }
 });
 
 test("a button never swallows a click while the page is still loading", async ({ browser }) => {

@@ -72,7 +72,7 @@ export default async function Department({ params, searchParams }: { params: Pro
       <section aria-labelledby="cases" className="grid gap-5 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 id="cases" className="text-xl">Cases, newest first</h2>
-          <form action={`/scoreboard/${code.data}#cases`} className="flex items-end gap-3">
+          <form action={`/scoreboard/${code.data}#cases`} className="flex flex-wrap items-end gap-3">
             <div className="field"><label htmlFor="status" className="text-sm">Status</label>
               <select id="status" name="status" className="input min-w-56" defaultValue={status ?? ""}><option value="">All</option>{STATUSES.map((s: Status) => <option key={s} value={s}>{STATUS[s].label}</option>)}</select></div>
             <button type="submit" className="btn">Show</button>

@@ -43,7 +43,7 @@ export default async function Queue({ searchParams }: { searchParams: Search }) 
             <tbody>
               {items.map((c) => (
                 <tr key={c.id}>
-                  <th scope="row" className="min-w-64"><Link href={`/officer/${c.id}`} prefetch={false} className="link text-base break-words">{c.title}</Link><span className="num mt-0.5 block text-sm font-normal whitespace-nowrap">{c.refNo}{c.priority === "urgent" ? <span className="font-sans">, urgent</span> : null}</span></th>
+                  <th scope="row" className="min-w-64"><Link href={`/officer/${c.id}`} prefetch={false} className="link text-base wrap-anywhere">{c.title}</Link><span className="num mt-0.5 block text-sm font-normal whitespace-nowrap">{c.refNo}{c.priority === "urgent" ? <span className="font-sans">, urgent</span> : null}</span></th>
                   <td><SlaChip sla={c.sla} /></td>
                   <td><div className="flex flex-wrap gap-1.5"><StatusChip status={c.status} /><EscalationBadge level={c.level} /></div></td>
                   <td><Who name={c.owner} /></td>

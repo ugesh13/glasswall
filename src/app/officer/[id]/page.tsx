@@ -42,7 +42,7 @@ export default async function OfficerCase({ params }: { params: Promise<{ id: st
         <div className="grid min-w-0 gap-14">
           <section aria-labelledby="wrote" className="grid gap-3">
             <h2 id="wrote" className="text-lg">What the citizen wrote</h2>
-            <p className="prose-width break-words whitespace-pre-line">{c.description}</p>
+            <p className="prose-width whitespace-pre-line">{c.description}</p>
             <p className="text-sm text-muted">Priority: {PRIORITY[c.priority]?.toLowerCase()}. <Link href={`/case/${refSlug(c.refNo)}`} className="link">See the public page of this case</Link></p>
           </section>
           <section aria-labelledby="held" className="grid gap-5"><h2 id="held" className="text-lg">Who held it</h2><CustodyBar custody={c.custody} events={c.events} filedAt={c.filedAt} now={c.now} /></section>
@@ -68,7 +68,7 @@ function Panel({ c, colleagues, examples, user }: { c: CaseDetail; colleagues: C
     <div className="panel grid gap-5">
       <div className="grid gap-2"><h2 className="text-lg">{title}</h2><p className="text-muted">{lead}</p></div>
       <Ready>
-        {alert && <Notice tone="breach" icon={<Icon name="up" />}><p className="font-medium">Escalated to the {LEVEL[alert.level]?.name.toLowerCase()}</p>{alert.notice && <p className="break-words">{alert.notice}</p>}<div className="pt-2"><Acknowledge caseId={c.id} /></div></Notice>}
+        {alert && <Notice tone="breach" icon={<Icon name="up" />}><p className="font-medium">Escalated to the {LEVEL[alert.level]?.name.toLowerCase()}</p>{alert.notice && <p>{alert.notice}</p>}<div className="pt-2"><Acknowledge caseId={c.id} /></div></Notice>}
         {can("assign_self") && <TakeCase caseId={c.id} />}
         {latest && <ClosureView closure={latest} />}
         {can("submit_closure") && (

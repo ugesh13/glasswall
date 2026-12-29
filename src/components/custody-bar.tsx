@@ -47,7 +47,7 @@ export function CustodyBar({ custody, events, filedAt, now }: { custody: readonl
                 <th scope="row" className="!text-base !text-text"><Who name={b.holder} /></th>
                 <td className="num whitespace-nowrap">{formatHours(b.hours)}</td>
                 <td><span className="whitespace-nowrap">{formatDateTime(b.from)}</span> to <span className="whitespace-nowrap">{custody.at(-1)?.from === b.from && b.until === now ? "now" : formatDateTime(b.until)}</span></td>
-                <td>{CUSTODY[b.kind] ?? b.kind}{b.reason && <span className="block text-sm break-words text-muted">{b.reason}</span>}</td>
+                <td className="min-w-48">{CUSTODY[b.kind] ?? b.kind}{b.reason && <span className="block text-sm wrap-anywhere text-muted">{b.reason}</span>}</td>
               </tr>
             ))}
           </tbody>

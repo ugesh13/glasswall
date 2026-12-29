@@ -33,7 +33,7 @@ export default async function CitizenCase({ params }: { params: Promise<{ id: st
         <div className="grid min-w-0 gap-14">
           <section aria-labelledby="yours" className="grid gap-3">
             <h2 id="yours" className="text-lg">What you wrote</h2>
-            <p className="prose-width break-words whitespace-pre-line">{c.description}</p>
+            <p className="prose-width whitespace-pre-line">{c.description}</p>
             <p className="text-sm text-muted">Priority: {PRIORITY[c.priority]?.toLowerCase()}. The public never sees this text. <Link href={`/case/${refSlug(c.refNo)}`} className="link">See the public page of this case</Link></p>
           </section>
           <section aria-labelledby="did" className="grid gap-6"><h2 id="did" className="text-lg">What happened</h2><CaseTimeline c={c} /></section>
@@ -57,7 +57,7 @@ function Panel({ c }: { c: CaseDetail }) {
     const question = c.events.findLast((e) => e.type === "info_requested")?.payload.question;
     return (
       <Box title="The officer has a question" lead="The clock is paused until you answer.">
-        <blockquote className="rounded-md border border-line bg-white/4 p-4 break-words">{typeof question === "string" ? question : "Please give more details."}</blockquote>
+        <blockquote className="rounded-md border border-line bg-white/4 p-4">{typeof question === "string" ? question : "Please give more details."}</blockquote>
         <Ready><AnswerForm caseId={c.id} /></Ready>
       </Box>
     );

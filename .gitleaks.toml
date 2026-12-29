@@ -1,0 +1,7 @@
+# Secret scan: `pnpm gitleaks` (needs the gitleaks program, https://github.com/gitleaks/gitleaks).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Supabase publishable key. It is made to be public: every browser gets it, and it can only read the public views."
+regexes = ['''sb_publishable_[A-Za-z0-9_-]+''']
