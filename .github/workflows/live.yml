@@ -1,0 +1,39 @@
+# Runs the page checks and then the whole demo, three times in a row, against the deployed site.
+# Started by hand: GitHub > Actions > "live demo" > Run workflow. It files test complaints on the
+# live site, so reset the demo afterwards (/admin).
+name: live demo
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: The site to test
+        default: https://glasswall.ugesh-official13.workers.dev
+permissions:
+  contents: read
+concurrency: live-demo
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BASE_URL: ${{ inputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Every page, wide and on a small phone
+        run: pnpm exec playwright test --project=pages --output=test-results/pages
+      - name: The whole demo, first run
+        if: always()
+        run: pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-1
+      - name: The whole demo, second run
+        if: always()
+        run: pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-2
+      - name: The whole demo, third run
+        if: always()
+        run: pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-3
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: traces, path: test-results, retention-days: 3 }
