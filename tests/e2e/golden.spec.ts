@@ -6,7 +6,9 @@ async function login(browser: Browser, key: string): Promise<Page> {
   const page = await (await browser.newContext()).newPage();
   await page.goto("/login");
   await page.locator(`button[value="${key}"]`).click();
-  await page.waitForURL((u) => !u.pathname.startsWith("/login"));
+  await page.waitForURL((u) => !u.pathname.startsWith("/login") || u.searchParams.has("error"));
+  // One run signs in 6 times and the site allows 10 a minute per network: wait a minute between two runs.
+  expect(new URL(page.url()).searchParams.get("error"), "sign-in was refused").toBeNull();
   return page;
 }
 const panel = (page: Page, name: string) => page.getByRole("complementary", { name });

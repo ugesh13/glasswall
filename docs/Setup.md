@@ -67,6 +67,8 @@ BASE_URL=https://glasswall.ugesh-official13.workers.dev pnpm exec playwright tes
 
 This opens every page, then plays the whole demo with five persons. It files a real demo case and moves the clock, so do not run it during a presentation. Afterwards press "Reset the demo" as Admin.
 
+On an unsteady connection, let GitHub run it: open the repository, choose **Actions**, **live demo**, **Run workflow**. That job checks every page and plays the whole demo three times.
+
 ## Scripts
 
 | Script | What it does |

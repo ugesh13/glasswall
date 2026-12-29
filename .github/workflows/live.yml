@@ -1,6 +1,7 @@
 # Runs the page checks and then the whole demo, three times in a row, against the deployed site.
 # Started by hand: GitHub > Actions > "live demo" > Run workflow. It files test complaints on the
-# live site, so reset the demo afterwards (/admin).
+# live site, so reset the demo afterwards (/admin). The pauses are there because the site allows
+# 10 sign-ins a minute per network and one run needs 6.
 name: live demo
 on:
   workflow_dispatch:
@@ -27,13 +28,13 @@ jobs:
         run: pnpm exec playwright test --project=pages --output=test-results/pages
       - name: The whole demo, first run
         if: always()
-        run: pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-1
+        run: sleep 61 && pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-1
       - name: The whole demo, second run
         if: always()
-        run: pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-2
+        run: sleep 61 && pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-2
       - name: The whole demo, third run
         if: always()
-        run: pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-3
+        run: sleep 61 && pnpm exec playwright test --project=golden --no-deps --output=test-results/demo-3
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: traces, path: test-results, retention-days: 3 }
