@@ -12,6 +12,7 @@ import { type Lang, scrubSpoken } from "../voice/hear";
 import { readAnswer } from "../voice/read";
 import { CODE, type Line, spellOut } from "../voice/say";
 import type { SessionUser } from "./case-row";
+import { providerDay } from "./audit-budget";
 import { answerInfo, fileComplaint, joinComplaint, type Where } from "./complaints";
 import { listWards, resolveArea, resolveOffice } from "./directory";
 import { VERIFY_WINDOW, verifyClosure } from "./verify";
@@ -37,6 +38,9 @@ export const DAY_LIMITS = {
   file: { name: "file-call", max: 5, seconds: 3600, per: "person" }, code: { name: "call-code", max: 40, seconds: 86_400, per: "person" },
 } as const satisfies Record<string, Limit>;
 
+/** Counted per day of the provider, like the audits, because both use the same free amount. */
+const today = async (tx: Tx, limit: Limit): Promise<string> => `${limit.name}:${await providerDay(tx)}`;
+
 /** Six digits that only this server can work out again from the case. They are stored nowhere. */
 export async function callCode(secret: string, caseId: string): Promise<string> {
   return String(Number.parseInt((await sha256(`${secret}:call-code:${caseId}`)).slice(0, 12), 16) % 1_000_000).padStart(6, "0");
@@ -53,7 +57,7 @@ async function replyOf(row: Pick<Row, "id" | "lang" | "turn" | "complaint_id">, 
 }
 
 export async function startCall(tx: Tx, channel: Channel, lang: Lang): Promise<CallReply> {
-  await takeToken(tx, DAY_LIMITS.calls.name, DAY_LIMITS.calls);
+  await takeToken(tx, await today(tx, DAY_LIMITS.calls), DAY_LIMITS.calls);
   const { state, say } = greet(lang);
   const [row] = await tx.query<{ id: string }>("insert into phone_intakes (channel, lang, state) values ($1, $2, $3::jsonb) returning id", [channel, lang, JSON.stringify({ ...state, said: say })]);
   if (!row) throw new Error("insert returned no row");
@@ -117,7 +121,7 @@ async function repeated(row: Row, turn: number, categories: readonly Category[],
 
 async function mayRead(db: Db, deps: CallDeps): Promise<GenerateJson | null> {
   if (!deps.generate) return null;
-  try { await db.asApp((tx) => takeToken(tx, DAY_LIMITS.reading.name, DAY_LIMITS.reading)); return deps.generate; } catch (err) { if (err instanceof ApiError) return null; throw err; }
+  try { await db.asApp(async (tx) => takeToken(tx, await today(tx, DAY_LIMITS.reading), DAY_LIMITS.reading)); return deps.generate; } catch (err) { if (err instanceof ApiError) return null; throw err; }
 }
 
 interface Done { turn: Turn; result?: Omit<CallResult, "code">; caseId?: string; callerId?: string }

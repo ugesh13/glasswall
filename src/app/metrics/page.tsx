@@ -4,6 +4,7 @@ import { Icon } from "@/components/icon";
 import { Interval, rangeText, rateText } from "@/components/interval";
 import { Notice, PageHead } from "@/components/page-head";
 import { TableScroll } from "@/components/table-scroll";
+import { env } from "@/lib/env";
 import { formatCount, formatDate } from "@/lib/format";
 import { ai } from "@/lib/ai";
 import { INTEGRITY, modelOf, TRUTH_CLASS } from "@/lib/labels";
@@ -68,7 +69,7 @@ function Models({ runs, active }: { runs: Run[]; active: string | null }) {
           ))}</tbody>
         </table>
       </TableScroll>
-      <p className="prose-width text-sm text-muted">The differences are a few cases, so do not read a ranking into them. No free service offers the strongest models without limits.{freePerDay === null ? "" : ` The open model on this site is free for about ${formatCount(freePerDay)} audits a day. After that, an audit says “unavailable” until the next morning.`}</p>
+      <p className="prose-width text-sm text-muted">The differences are a few cases, so do not read a ranking into them. No free service offers the strongest models without limits.{freePerDay === null ? "" : ` The open model on this site is free for about ${formatCount(freePerDay)} audits a day. To be safe, the site stops at ${formatCount(env().AUDIT_DAILY_CAP)}. After that, an audit says “unavailable” until 05:30 IST and approves nothing.`}</p>
     </section>
   );
 }

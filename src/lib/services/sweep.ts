@@ -16,6 +16,9 @@ export interface SweepResult { escalations: number; expired: number; patternFlag
 
 /** Runs on every clock advance, on the cron, and when a staff queue loads. Safe to run twice. */
 export async function runSweep(tx: Tx, scope: "deadlines" | "everything"): Promise<SweepResult> {
+  // This row is also the lock of a full check. Two at the same time would both delete the old flags and both
+  // write the new ones, and every flag would stand there twice. Real time, also when the demo clock was moved.
+  if (scope === "everything") await tx.query("update app_settings set last_sweep_at = now() where id = 1");
   const now = await clockNow(tx);
   const escalations = await escalateBreaches(tx, now);
   const expired = await expireWindows(tx, now);

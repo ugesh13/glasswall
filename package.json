@@ -24,6 +24,7 @@
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
     "check:bundle": "node scripts/check-bundle.mjs",
+    "hindi": "tsx scripts/hindi-review.ts",
     "purge:demo": "tsx scripts/purge-demo.ts",
     "gitleaks": "gitleaks git --log-opts=--all --redact -v ."
   },

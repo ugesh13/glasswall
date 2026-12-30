@@ -13,6 +13,8 @@ import { env } from "@/lib/env";
 import { formatCount, formatDate, formatDateTime, formatSpan } from "@/lib/format";
 import { FLOOD_MIN, INTEGRITY_KINDS, type IntegrityKind } from "@/lib/integrity";
 import { INTEGRITY } from "@/lib/labels";
+import { mailState } from "@/lib/mail";
+import { auditsToday } from "@/lib/services/audit-budget";
 import { listDrafts } from "@/lib/services/drafts";
 import { type IntegrityRow, listIntegrity, nearMiss } from "@/lib/services/admin";
 
@@ -23,13 +25,13 @@ const DECISION = { open: "Open", dismissed: "Dismissed", confirmed: "Confirmed" 
 
 export default async function Admin() {
   const { claims } = await pageSession("/admin", "admin");
-  const { at, offset, flags, near, drafts } = await withDb(async (db) => ({ drafts: await db.asUser(claims, (tx) => listDrafts(tx, env().NEXT_PUBLIC_SITE_URL, { limit: 5 })), ...(await db.asApp(async (tx) => {
+  const { at, offset, flags, near, drafts, audits } = await withDb(async (db) => ({ drafts: await db.asUser(claims, (tx) => listDrafts(tx, env().NEXT_PUBLIC_SITE_URL, { limit: 5 })), ...(await db.asApp(async (tx) => {
     const [row] = await tx.query<{ offset: number }>("select clock_offset_seconds::float8 as offset from app_settings where id = 1");
-    return { at: await now(tx), offset: (row?.offset ?? 0) * 1000, flags: await listIntegrity(tx), near: await nearMiss(tx) };
+    return { at: await now(tx), offset: (row?.offset ?? 0) * 1000, flags: await listIntegrity(tx), near: await nearMiss(tx), audits: await auditsToday(tx) };
   })) }));
   return (
     <div className="wrap">
-      <PageHead title="Admin"><p>Move the demo clock, and look at signs of manipulation.</p></PageHead>
+      <PageHead title="Admin"><p>Move the demo clock, and look at signs of manipulation.</p><p>AI audits left today: <span className="num font-semibold text-navy">{formatCount(Math.max(0, env().AUDIT_DAILY_CAP - audits))}</span>. The count starts again at 05:30 IST.</p></PageHead>
       <div className="grid gap-6 lg:grid-cols-[1.75fr_1fr_1fr]">
         {env().DEMO_MODE && (
           <section aria-labelledby="time" className="panel grid content-start gap-5 border-2 !border-unproven">
@@ -54,8 +56,8 @@ export default async function Admin() {
       </div>
 
       <section aria-labelledby="mails" className="grid gap-6 pt-20">
-        <div className="prose-width grid gap-2"><h2 id="mails" className="text-xl">E-mails to the responsible offices</h2><p className="text-muted">Every escalation writes one e-mail and stops there. A person has to approve it, and in this demo it can only go to the team&apos;s own test address. These are the newest five.</p></div>
-        {drafts.length === 0 ? <p className="panel">No escalation has written an e-mail yet.</p> : <DraftList drafts={drafts} testAddress={env().TEST_MAIL_TO} />}
+        <div className="prose-width grid gap-2"><h2 id="mails" className="text-xl">E-mails to the responsible offices</h2><p className="text-muted">Every escalation writes one e-mail and stops there. A person approves it. {mailState().connected ? "In this demo it can only go to the team’s own test address." : "Nothing is sent, because no mail service is connected."} These are the newest five.</p></div>
+        {drafts.length === 0 ? <p className="panel">No escalation has written an e-mail yet.</p> : <DraftList drafts={drafts} mail={mailState()} />}
       </section>
 
       {env().DEMO_MODE && (

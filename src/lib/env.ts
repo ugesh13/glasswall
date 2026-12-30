@@ -19,11 +19,17 @@ const Env = z
   AI_PROVIDER: z.enum([...PROVIDERS, "none"]).default("workers-ai"),
   AI_MODEL: secret,
   AI_FALLBACK_PROVIDER: z.enum([...PROVIDERS, "none"]).default("none"),
+  /** The model of the fallback. It may be a second model of the same provider. */
+  AI_FALLBACK_MODEL: secret,
   GEMINI_API_KEY: secret,
   ANTHROPIC_API_KEY: secret,
   ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-6"),
-  AUDIT_DAILY_CAP: z.coerce.number().int().positive().default(300),
+  AUDIT_DAILY_CAP: z.coerce.number().int().positive().default(500),
   DEMO_FALLBACK_AUDITS: flag,
+  /** Puts the demo back to its first state every night at 02:00 IST. Off unless somebody decides otherwise. */
+  DEMO_DAILY_RESET: flag,
+  /** True only after a native speaker has read docs/hindi-review.md. Until then the pages say that nobody has. */
+  VOICE_HI_REVIEWED: flag,
   /** Cloudflare Turnstile on /call. It is on only when both are set (lib/api/turnstile.ts). One alone must not
    *  stop the site, because the two are set in different places and one always comes first. */
   TURNSTILE_SITE_KEY: secret,

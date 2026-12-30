@@ -5,8 +5,11 @@ import { Icon } from "@/components/icon";
 import { PageHead } from "@/components/page-head";
 import { TableScroll } from "@/components/table-scroll";
 import { ai } from "@/lib/ai";
+import { env } from "@/lib/env";
+import { formatCount } from "@/lib/format";
 import { FLAG_NOTE, INTEGRITY, LEVEL, modelOf, PATTERN, STATUS } from "@/lib/labels";
 import { INTEGRITY_KINDS } from "@/lib/integrity";
+import { mailState } from "@/lib/mail";
 import { BOILERPLATE_SHARE, BURST_CLOSURES, CHRONIC_BREACH_RATE, CHRONIC_MEDIAN_FACTOR, MIN_CASES, OVERRIDE_SHARE, type PatternKind, PATTERN_KINDS, REJECTION_FLOOR, SILENCE_SHARE } from "@/lib/patterns";
 
 export const metadata: Metadata = { title: "How it works", description: "The rules behind “proven resolved”, the time limits, the escalation ladder and the safeguards." };
@@ -77,7 +80,7 @@ export default function HowItWorks() {
           <div className="grid content-start gap-2"><h3 className="text-lg">It can</h3><ul className="grid list-disc gap-1 pl-5 text-muted"><li>notice empty phrases and missing facts</li><li>notice a wrong place or a different problem</li><li>say which reasons it had, so the officer can improve the closure</li></ul></div>
           <div className="grid content-start gap-2"><h3 className="text-lg">It cannot</h3><ul className="grid list-disc gap-1 pl-5 text-muted"><li>see whether the work was done</li><li>close a case or prove one</li><li>approve anything when it is unavailable: the closure then stays pending</li></ul></div>
         </div>
-        <p className="prose-width">{model ? <>On this site the model is <strong>{modelOf(model.model).name}</strong> ({modelOf(model.model).maker}). </> : "No AI model is connected right now, so only the fixed checks and the prepared demo audits answer. "}The prepared demo texts have saved audits by Claude Sonnet 5.6, marked “served from cache”.</p>
+        <p className="prose-width">{model ? <>On this site the model is <strong>{modelOf(model.model).name}</strong> ({modelOf(model.model).maker}). </> : "No AI model is connected right now, so only the fixed checks and the prepared demo audits answer. "}The prepared demo texts have saved audits by Claude Sonnet 5.6, marked “served from cache”. The site makes at most {formatCount(env().AUDIT_DAILY_CAP)} audits a day, and one visitor cannot use them all. Without an audit a closure stays unproven. It is never approved by default.</p>
         <p className="prose-width">Every audit is AI-generated and judged from text only. <Link href="/metrics" className="link">See how often it was right on our test cases</Link></p>
       </Part>
 
@@ -111,10 +114,10 @@ export default function HowItWorks() {
       <Part id="limits" title="What this prototype does not do" lead="So nobody has to find out by accident.">
         <ul className="prose-width grid list-disc gap-2 pl-5">
           <li>It has no connection to CPGRAMS or any other government system.</li>
-          <li>It does not write to any authority. Escalation notices and e-mails are drafts. A person has to approve an e-mail, and it can only go to the team&apos;s own test address.</li>
+          <li>It does not write to any authority. Escalation notices and e-mails are drafts. A person approves an e-mail, and {mailState().connected ? "in this demo it can only go to the team’s own test address." : "nothing is sent even then, because no mail service is connected."}</li>
           <li>It has no telephone number. A call runs in the browser.</li>
           <li>It does not store photos. An officer can only refer to one.</li>
-          <li>The website is in English only. The helpline also speaks Hindi, but no native speaker has checked those sentences yet.</li>
+          <li>The website is in English only. The helpline also speaks Hindi{env().VOICE_HI_REVIEWED ? "." : ", but no native speaker has checked those sentences yet."}</li>
           <li>The demo&apos;s numbers come from data we made ourselves. They show that the mechanism works, not how it would do in real life. The real BBMP counts stand in their own section and are not part of the demo.</li>
         </ul>
       </Part>

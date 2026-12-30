@@ -21,8 +21,9 @@ export function ai(): Ai | null {
     return null;
   };
   const first = build(e.AI_PROVIDER, e.AI_MODEL);
-  const second = e.AI_FALLBACK_PROVIDER === e.AI_PROVIDER ? null : build(e.AI_FALLBACK_PROVIDER, null);
-  const usable = [first, second].filter((p) => p !== null && p.allowsLive) as Provider[];
+  const second = build(e.AI_FALLBACK_PROVIDER, e.AI_FALLBACK_MODEL);
+  const same = first !== null && second !== null && first.name === second.name && first.model === second.model;
+  const usable = [first, same ? null : second].filter((p) => p !== null && p.allowsLive) as Provider[];
   const [active] = usable;
   return active ? { generate: generateWith(usable), model: active.model, provider: active.name } : null;
 }

@@ -4,13 +4,14 @@ import { DUPLICATE_LOOKBACK, precheck } from "../auditor/prechecks";
 import { PROMPT_VERSION } from "../auditor/prompt";
 import type { ModelAnswer } from "../auditor/run";
 import type { AuditResult } from "../auditor/schema";
-import { DAY, HOUR, type Ms, now as clockNow, toMs } from "../clock";
+import { HOUR, type Ms, now as clockNow, toMs } from "../clock";
 import type { Db, Tx } from "../db/types";
 import { escalationNotice } from "../escalation";
 import { advance, type Status } from "../state-machine";
 import { explainFor } from "../remark-dates";
 import { remarkKey, similarity } from "../text";
 import type { SubmitClosureInput } from "../validation/schemas";
+import { giveBackAudit, REFUSED, takeAudit } from "./audit-budget";
 import { type CaseRow, lockCase, logEvent, ownerForLevel, type SessionUser } from "./case-row";
 import { lockForStaff } from "./complaints";
 import { escalateBreaches } from "./sweep";
@@ -18,12 +19,15 @@ import { escalateBreaches } from "./sweep";
 export const NEAR_DUPLICATE = 0.85;
 
 export interface AuditorDeps {
-  /** Null when no AI provider is available. */
-  ask: ((payload: unknown) => Promise<ModelAnswer | null>) | null;
+  /** Null when no AI provider is available. "spent": the provider says that its free amount for today is used up. */
+  ask: ((payload: unknown) => Promise<ModelAnswer | "spent" | null>) | null;
   /** The active model. Its saved answers are preferred. */
   model: string;
   useCache: boolean;
+  /** Live audits a day for the whole site. How it is shared: services/audit-budget.ts. */
   dailyCap: number;
+  /** Salted hash of the network the request came from. */
+  network: string;
 }
 
 export type AuditSource = "precheck" | "cache" | "model" | "none";
@@ -47,11 +51,20 @@ export async function submitClosure(db: Db, user: SessionUser, caseId: string, i
     const { audit, source, model } = pending.found;
     return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit, source, model, provider: null, answer: null }));
   }
-  const allowed = deps.ask !== null && (await db.asApp((tx) => tx.query<{ wait: number }>("select take_token('audit:daily', $1, $2) as wait", [deps.dailyCap, DAY / 1000])))[0]?.wait === 0;
-  const answer = allowed && deps.ask ? await deps.ask(auditPayload(pending.input)).catch(() => null) : null;
-  // The cap limits answers we pay for. A failed call gave none, so it must not use up the day.
-  if (allowed && !answer) await db.asApp((tx) => tx.query("select return_token('audit:daily', $1)", [DAY / 1000]));
-  return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit: answer?.value ?? null, source: answer ? "model" : "none", model: answer?.model ?? null, provider: answer?.provider ?? null, answer }));
+  const { answer, why } = await askWithinBudget(db, user, pending.input, deviceHash, deps);
+  return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit: answer?.value ?? null, source: answer ? "model" : "none", model: answer?.model ?? null, provider: answer?.provider ?? null, answer, why }));
+}
+
+/** Null is never a yes: without an answer the closure stays as it is, and `why` tells the officer the reason. */
+async function askWithinBudget(db: Db, user: SessionUser, input: AuditInput, deviceHash: string | null, deps: AuditorDeps): Promise<{ answer: ModelAnswer | null; why?: string }> {
+  if (!deps.ask) return { answer: null };
+  const turn = await db.asApp((tx) => takeAudit(tx, { network: deps.network, browser: deviceHash ?? user.id }, deps.dailyCap));
+  if ("refused" in turn) return { answer: null, why: REFUSED[turn.refused] };
+  const answer = await deps.ask(auditPayload(input)).catch(() => null);
+  if (answer && answer !== "spent") return { answer };
+  // The budget limits answers. A failed call gave none, so it must not use up the day.
+  await db.asApp((tx) => giveBackAudit(tx, turn.taken));
+  return { answer: null, ...(answer === "spent" && { why: REFUSED.day }) };
 }
 
 async function recordClosure(tx: Tx, user: SessionUser, caseId: string, input: SubmitClosureInput, deviceHash: string | null, deps: AuditorDeps): Promise<Pending> {
@@ -105,7 +118,7 @@ const UNAVAILABLE = "The audit service gave no usable answer. The closure is kep
 
 async function finishAudit(
   tx: Tx, caseId: string, pending: Pending,
-  result: { audit: AuditResult | null; source: AuditSource; model: string | null; provider: string | null; answer: ModelAnswer | null },
+  result: { audit: AuditResult | null; source: AuditSource; model: string | null; provider: string | null; answer: ModelAnswer | null; why?: string | undefined },
 ): Promise<ClosureOutcome> {
   const row = await lockCase(tx, caseId);
   const [latest] = await tx.query<{ id: string }>("select id from closures where complaint_id = $1 order by attempt desc limit 1", [caseId]);
@@ -113,10 +126,11 @@ async function finishAudit(
   const { audit, source, model, provider, answer } = result;
   const now = await clockNow(tx);
   const verdict = audit?.verdict ?? "unavailable";
+  const rationale = audit?.rationale ?? result.why ?? UNAVAILABLE;
   await tx.query(
     `insert into closure_audits (closure_id, verdict, score, reason_codes, rationale, model, prompt_version, input_hash, from_cache, latency_ms, input_tokens, output_tokens, raw_json, created_at, provider)
      values ($1, $2::audit_verdict, $3, $4::text[], $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14::timestamptz, $15)`,
-    [pending.closureId, verdict, audit?.score ?? null, audit?.reason_codes ?? [], audit?.rationale ?? UNAVAILABLE, model, source === "precheck" ? null : PROMPT_VERSION, pending.hash,
+    [pending.closureId, verdict, audit?.score ?? null, audit?.reason_codes ?? [], rationale, model, source === "precheck" ? null : PROMPT_VERSION, pending.hash,
       source === "cache", answer?.latencyMs ?? null, answer?.inputTokens ?? null, answer?.outputTokens ?? null, audit ? JSON.stringify(audit) : null, new Date(now), provider],
   );
   if (audit && source === "model") {
@@ -135,7 +149,7 @@ async function finishAudit(
     await tx.query("update complaints set status = $2::complaint_status where id = $1", [caseId, status]);
     await logEvent(tx, { caseId, type: "closure_returned", actor: null, at: now });
   }
-  return { status, audit: { verdict, score: audit?.score ?? null, reasonCodes: audit?.reason_codes ?? [], rationale: audit?.rationale ?? UNAVAILABLE, fromCache: source === "cache", source } };
+  return { status, audit: { verdict, score: audit?.score ?? null, reasonCodes: audit?.reason_codes ?? [], rationale, fromCache: source === "cache", source } };
 }
 
 /** The SLA stops and the 7-day window starts. "closed" only means the department says it is done. */

@@ -1,7 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { withDb } from "@/lib/db";
 import { env } from "@/lib/env";
-import { runSweep } from "@/lib/services/sweep";
+import { onTimer } from "@/lib/services/health";
 
 /** Called by the Worker's own timer every 30 minutes (worker/index.ts). */
 async function sweep(request: Request): Promise<Response> {
@@ -11,7 +11,10 @@ async function sweep(request: Request): Promise<Response> {
     return Response.json({ error: { code: "UNAUTHENTICATED", message: "Not allowed." } }, { status: 401 });
   }
   try {
-    return Response.json(await withDb((db) => db.asApp((tx) => runSweep(tx, "everything"))));
+    const { DEMO_MODE, DEMO_DAILY_RESET } = env();
+    const done = await withDb((db) => db.asApp((tx) => onTimer(tx, { dailyReset: DEMO_MODE && DEMO_DAILY_RESET })));
+    if (done.warnings.length > 0) console.warn("demo needs a look", { warnings: done.warnings });
+    return Response.json(done);
   } catch (err) {
     console.error("sweep failed", err instanceof Error ? err.message.slice(0, 300) : "unknown");
     return Response.json({ error: { code: "INTERNAL", message: "The sweep failed." } }, { status: 500 });

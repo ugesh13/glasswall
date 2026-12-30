@@ -66,6 +66,7 @@ test("without speech: a typed call files a case, the department claims it is don
     await page.getByRole("button", { name: "Call the Glass Wall helpline" }).click();
     await expect(helpline(page).getByText("Do you agree?", { exact: false })).toBeVisible();
     await expect(page.getByRole("button", { name: "Speak" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Type instead" })).toHaveCount(0); // there is nothing else
     await clean(page);
     await choose(page, "Yes", /What would you like to do/);
     await choose(page, "Report a problem", /What happened\?/);
@@ -122,7 +123,7 @@ test("without speech: a typed call files a case, the department claims it is don
   await test.step("the e-mail draft is ready, and the public sees the claim and the answer", async () => {
     const admin = await (await browser.newContext({ storageState: stateOf("admin") })).newPage();
     await admin.goto("/admin");
-    await expect(admin.getByRole("button", { name: `Approve and send the e-mail about ${ref}` })).toBeVisible();
+    await expect(admin.getByRole("button", { name: `Approve the e-mail about ${ref}` })).toBeVisible();
     await admin.context().close();
     await page.goto(`/case/${ref.replaceAll("/", "-")}`);
     const body = await page.content();
@@ -140,6 +141,7 @@ test("with speech: the helpline listens after each question, in the chosen langu
   const say = (text: string | { error: string }) => page.evaluate((t) => { (window as unknown as { heard: unknown[] }).heard.push(t); }, text);
   await page.goto("/call");
   await page.getByRole("radio", { name: "हिन्दी" }).check();
+  await expect(page.getByText("Hindi sentences are not yet reviewed by a native speaker.")).toBeVisible();
   await page.getByRole("button", { name: "Call the Glass Wall helpline" }).click();
   await expect(helpline(page).getByText("क्या आप सहमत हैं?", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: /^(Speak|Stop listening)$/ }).click(); // does not wait until the helpline has finished
@@ -157,12 +159,80 @@ test("with speech: the helpline listens after each question, in the chosen langu
   await expect(helpline(page).getByText("क्या हुआ है?", { exact: false })).toBeVisible();
   await expect(page.getByText("Listening. Please speak now.")).toBeVisible(); // by itself now
   await say({ error: "not-allowed" });
-  await expect(page.getByText("The browser does not let this page use the microphone.", { exact: false })).toBeVisible();
-  await expect(page.getByLabel("Or type your answer")).toBeEnabled();
+  await expect(page.getByText("This page may not use the microphone.", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("Or type your answer")).toBeFocused();
   await clean(page);
   await page.getByRole("button", { name: "Hang up" }).click();
   await expect(page.getByRole("heading", { name: "Start a call" })).toBeVisible();
   await context.close();
+});
+
+test("whatever goes wrong with the microphone, the caller reads why and goes on in writing", async ({ browser }) => {
+  const context = await withSpeech(browser);
+  const page = await context.newPage();
+  const say = (text: string | { error: string }) => page.evaluate((t) => { (window as unknown as { heard: unknown[] }).heard.push(t); }, text);
+  const field = page.getByLabel("Or type your answer"), speakNow = page.getByRole("button", { name: "Speak", exact: true }), typeInstead = page.getByRole("button", { name: "Type instead" });
+  await page.goto("/call");
+  await page.getByRole("button", { name: "Type instead" }).click(); // a call that begins in writing
+  await expect(helpline(page).getByText("Do you agree?", { exact: false })).toBeVisible();
+  for (const [error, text] of [
+    ["not-allowed", "This page may not use the microphone."], ["no-speech", "I did not hear anything."], ["audio-capture", "The browser found no microphone"],
+    ["network", "The speech service of the browser did not answer. In Chrome that is a service of Google"], ["language-not-supported", "This browser cannot understand the chosen language."], ["aborted", "The browser could not turn your voice into text."],
+  ] as const) {
+    await speakNow.click();
+    await expect(page.getByText("Listening. Please speak now.")).toBeVisible();
+    await expect(typeInstead).toBeVisible();
+    await say({ error });
+    await expect(page.getByRole("alert").getByText(text, { exact: false }), error).toBeVisible();
+    await expect(field, error).toBeFocused();
+    await expect(page.getByText("Your turn.")).toBeVisible();
+  }
+  await speakNow.click();
+  await expect(page.getByText("I do not hear anything yet.", { exact: false })).toBeVisible({ timeout: 8_000 });
+  await expect(page.getByText("Listening. Please speak now.")).toBeVisible(); // it goes on listening
+  await clean(page);
+  await typeInstead.click();
+  await expect(field).toBeFocused();
+  await expect(page.getByText("I do not hear anything yet.", { exact: false })).toHaveCount(0);
+  await type(page, "Yes", /What would you like to do/);
+  await expect(page.getByText("Your turn.")).toBeVisible(); // and does not listen again by itself
+  await context.close();
+});
+
+test("the self-test says what works, what fails and what to do", async ({ browser }) => {
+  const context = await withSpeech(browser);
+  const page = await context.newPage();
+  const say = (text: string | { error: string }) => page.evaluate((t) => { (window as unknown as { heard: unknown[] }).heard.push(t); }, text);
+  const row = (name: string) => page.getByRole("listitem").filter({ has: page.getByText(name, { exact: true }) });
+  await page.goto("/call");
+  await page.getByRole("link", { name: "Test the microphone first" }).click();
+  await expect(page).toHaveURL(/\/call\/check$/);
+  await expect(row("Browser").getByText(/^(Headless)?Chrome \d+/i)).toBeVisible();
+  for (const name of ["Safe connection", "Speech to text"]) await expect(row(name).getByText("Pass")).toBeVisible();
+  await expect(row("Listening").getByText("Unknown")).toBeVisible();
+  await expect(page.getByText("Not known yet. Test the microphone.")).toBeVisible();
+  for (const [error, text] of [["not-allowed", "The browser refused the microphone."], ["network", "some networks block it"], ["audio-capture", "found no microphone"], ["no-speech", "heard no words"], ["language-not-supported", "cannot understand the chosen language"]] as const) {
+    await page.getByRole("button", { name: "Test the microphone" }).click();
+    await expect(page.getByText("Listening. Please say:", { exact: false })).toBeVisible();
+    await say({ error });
+    await expect(row("Listening").getByText("Fail"), error).toBeVisible();
+    await expect(row("Listening").getByText(text, { exact: false }), error).toBeVisible();
+    await expect(page.getByText("Speaking does not work here right now.", { exact: false })).toBeVisible();
+  }
+  await page.getByRole("button", { name: "Test the microphone" }).click();
+  await say("the street light near the park is off");
+  await expect(row("Listening").getByText("Pass")).toBeVisible();
+  await expect(row("Listening").getByText("“the street light near the park is off”", { exact: false })).toBeVisible();
+  await clean(page);
+  await context.close();
+
+  const without = await withoutSpeech(browser, 320);
+  const other = await without.newPage();
+  await other.goto("/call/check");
+  await expect(other.getByText("This browser does not offer it. Use Chrome, or type your answers.")).toBeVisible();
+  await expect(other.getByRole("button", { name: "Test the microphone" })).toBeDisabled();
+  await clean(other);
+  await without.close();
 });
 
 test("a lost answer is asked for again and counts once, and a refusal ends the call", async ({ browser }) => {
@@ -199,6 +269,7 @@ test("the simulator plays a call from the admin page through the same helpline",
 
 test("only this page may use the microphone, and links load it afresh", async ({ page, request }) => {
   expect((await request.get("/call")).headers()["permissions-policy"]).toContain("microphone=(self)");
+  expect((await request.get("/call/check")).headers()["permissions-policy"]).toContain("microphone=(self)");
   for (const path of ["/", "/scoreboard", "/login"]) expect((await request.get(path)).headers()["permissions-policy"], path).toContain("microphone=()");
   await page.goto("/how-it-works", { waitUntil: "networkidle" });
   const loaded = page.waitForRequest((r) => r.resourceType() === "document" && new URL(r.url()).pathname === "/call");

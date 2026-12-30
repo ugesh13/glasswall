@@ -18,7 +18,7 @@ if (!existsSync(FILE)) {
     `DATABASE_OPS_URL=${dbUrl("glasswall_ops")}`,
     "ANTHROPIC_API_KEY=",
     "ANTHROPIC_MODEL=claude-sonnet-5-6",
-    "AUDIT_DAILY_CAP=300",
+    "AUDIT_DAILY_CAP=500",
     "DEMO_MODE=true",
     "DEMO_FALLBACK_AUDITS=true",
     `DEMO_PASSWORD=${rand(30)}`,

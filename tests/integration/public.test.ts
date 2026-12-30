@@ -61,6 +61,21 @@ describe("public read model", () => {
     expect((await pg.db.asAnon((tx) => weekly(tx, "ROA"))).reduce((n, w) => n + w.filed, 0)).toBe(5);
   });
 
+  it("cuts days and weeks in India, where the dates on the page come from", async () => {
+    const [old] = await pg.ops("select filed_at from complaints where id = $1", [cases.open!.id]);
+    const filed = async (iso: string, day: string) => {
+      await pg.ops("update complaints set filed_at = $2 where id = $1", [cases.open!.id, iso]);
+      return (await pg.db.asAnon((tx) => scoreboard(tx, { from: day, to: day }))).total.filed;
+    };
+    expect(await filed("2026-03-10T20:00:00Z", "2026-03-11"), "01:30 on 11 March in India").toBe(1);
+    expect(await filed("2026-03-10T20:00:00Z", "2026-03-10")).toBe(0);
+    expect(await filed("2026-03-11T18:29:00Z", "2026-03-11"), "23:59 on 11 March in India").toBe(1);
+    expect(await filed("2026-03-11T18:31:00Z", "2026-03-11")).toBe(0);
+    await filed("2026-03-15T20:00:00Z", "2026-03-16"); // 01:30 on a Monday
+    expect((await pg.db.asAnon((tx) => weekly(tx, "ROA")))[0]!.week_start.toISOString()).toBe("2026-03-15T18:30:00.000Z");
+    await pg.ops("update complaints set filed_at = $2 where id = $1", [cases.open!.id, old!.filed_at]);
+  });
+
   it("never lets private text, names or ids out", async () => {
     const dump = JSON.stringify(await pg.db.asAnon(async (tx) => {
       const now = await clockNow(tx);
@@ -109,9 +124,9 @@ describe("admin", () => {
     const story = "select complaint_id, array_agg(event_type order by created_at, id) as events from complaint_events group by 1 order by 1";
     const told = await pg.ops(story);
     const [before] = await pg.ops("select count(*)::int as n, count(*) filter (where status = 'resolved_confirmed')::int as proven from seed.complaints");
-    await pg.ops("insert into rate_limits (bucket, hits) values ('file:asha:net', 5), ('file-try:asha:net', 9), ('audit:daily', 300) on conflict (bucket) do nothing");
+    await pg.ops("insert into rate_limits (bucket, hits) values ('file:asha:net', 5), ('file-call:0123', 5), ('file-try:asha:net', 9), ('audit:2001-01-01', 300) on conflict (bucket) do nothing");
     expect(await pg.db.asApp((tx) => resetDemo(tx, admin))).toEqual({ cases: before!.n });
-    expect(await pg.ops("select bucket from rate_limits where bucket ~ '^(file|audit)' order by 1")).toEqual([{ bucket: "audit:daily" }, { bucket: "file-try:asha:net" }]);
+    expect(await pg.ops("select bucket from rate_limits where bucket ~ '^(file|audit:2001)' order by 1")).toEqual([{ bucket: "audit:2001-01-01" }, { bucket: "file-try:asha:net" }]);
     const [after] = await pg.ops("select count(*)::int as n, count(*) filter (where status = 'resolved_confirmed')::int as proven from complaints");
     expect(after).toEqual(before);
     expect(await pg.ops(story)).toEqual(told);

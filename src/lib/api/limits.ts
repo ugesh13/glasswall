@@ -24,9 +24,22 @@ export async function sha256(text: string): Promise<string> {
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** What counts as one network. An IPv6 connection owns a whole /64 and may use a new address in it for every
+ *  request, so only that first half counts. Otherwise most mobile phones would have no limit at all. */
+export function networkOf(ip: string): string {
+  const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip)?.[1];
+  if (v4 || !ip.includes(":")) return v4 ?? ip;
+  const [head = "", tail] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [], right = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
 /** The address is stored only as a salted hash, and only inside the counter's name. */
+export const networkHash = async (ip: string, salt: string): Promise<string> => (await sha256(`${salt}:${networkOf(ip)}`)).slice(0, 16);
+
 export async function limitKey(limit: Limit, ip: string, personId: string | null, salt: string): Promise<string> {
-  const network = (await sha256(`${salt}:${ip}`)).slice(0, 16);
+  const network = await networkHash(ip, salt);
   // Several judges may use the same demo person at once, so the network is part of that key too.
   return limit.per === "ip" ? `${limit.name}:${network}` : `${limit.name}:${personId}:${network}`;
 }

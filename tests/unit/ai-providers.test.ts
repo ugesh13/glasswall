@@ -48,8 +48,16 @@ describe("Workers AI", () => {
 
   it("does not ask again once the free daily quota is used up", async () => {
     const { ai, sent } = binding(new Error("AiError: 3036: You have used up your daily free allocation of 10,000 neurons."));
-    expect(await audit(workersAi(ai))).toBeNull();
-    expect(sent).toHaveLength(1);
+    const onSpent = vi.fn();
+    expect(await callAuditor(generateWith([workersAi(ai), workersAi(ai, "@cf/second/model")]), {}, "live", onSpent)).toBeNull();
+    expect(sent, "a second model of the same provider shares the same free amount").toHaveLength(1);
+    expect(onSpent).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not call a missing answer \"used up\" when the reason is another one", async () => {
+    const onSpent = vi.fn();
+    expect(await callAuditor(generateWith([workersAi(binding(new Error("5007: No such model")).ai)]), {}, "live", onSpent)).toBeNull();
+    expect(onSpent).not.toHaveBeenCalled();
   });
 
   it("gives up on a provider that never answers", async () => {
@@ -90,6 +98,20 @@ describe("the fallback", () => {
     const backup = vi.fn(async () => reply);
     await audit(workersAi(binding(completion(good)).ai), provider({ ask: backup }));
     expect(backup).not.toHaveBeenCalled();
+  });
+
+  it("gets the second try at once when the first model is too slow, so nobody waits three times", async () => {
+    vi.useFakeTimers();
+    let calls = 0;
+    const slow: AiBinding = { run: () => { calls++; return new Promise(() => {}); } };
+    const waiting = audit(workersAi(slow), workersAi(binding(completion(good)).ai, "@cf/second/model"));
+    await vi.advanceTimersByTimeAsync(11_100);
+    expect(await waiting).toMatchObject({ model: "@cf/second/model", provider: "workers-ai", attempts: 2 });
+    expect(calls).toBe(1);
+  });
+
+  it("must follow the same rules: a careless answer of the second model is no answer", async () => {
+    expect(await audit(workersAi(binding(new Error("down")).ai), provider({ ask: async () => ({ ...reply, value: { ...good, reason_codes: ["VAGUE_ACTION"] } }) }))).toBeNull();
   });
 });
 

@@ -3,6 +3,7 @@ import type { Line } from "@/lib/voice/say";
 
 /** The two halves of a voice call that a browser may bring along: it can turn speech into text, and text
  *  into speech. Both are optional. Without them the same call works with a text box (docs/Phone.md). */
+export const LANGUAGES = [["en", "English"], ["hi", "हिन्दी"]] as const;
 const TONGUE: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
 
 interface Heard { readonly 0: { readonly transcript: string } }
@@ -11,6 +12,7 @@ interface Recognition {
   onresult: ((event: { results: ArrayLike<Heard> }) => void) | null;
   onerror: ((event: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onstart: (() => void) | null;
   start(): void; stop(): void; abort(): void;
 }
 type Recogniser = new () => Recognition;
@@ -28,6 +30,13 @@ function voiceFor(lang: Lang): SpeechSynthesisVoice | null {
   return (voices.find((x) => x.tag === TONGUE[lang].toLowerCase()) ?? voices.find((x) => x.tag.startsWith(lang)))?.v ?? null;
 }
 export const hasVoice = (lang: Lang): boolean => canSpeak() && voiceFor(lang) !== null;
+
+/** Voices arrive a moment after the page. */
+export const onVoices = (tell: () => void) => {
+  if (!canSpeak()) return () => {};
+  speechSynthesis.addEventListener("voiceschanged", tell);
+  return () => speechSynthesis.removeEventListener("voiceschanged", tell);
+};
 
 /** A few browsers stay silent until the first sentence comes straight from a click. */
 export function wakeVoice(): void {
@@ -65,36 +74,57 @@ export function speak(lines: readonly Line[], lang: Lang, done: () => void): () 
   return () => { stopped = true; window.clearTimeout(timer); speechSynthesis.cancel(); };
 }
 
-export type Deaf = "blocked" | "silent" | "failed";
-const REASON: Record<string, Deaf> = { "not-allowed": "blocked", "service-not-allowed": "blocked", "audio-capture": "blocked", "no-speech": "silent" };
+/** Why no words arrived. The names of the browser are in REASON. */
+export type Deaf = "blocked" | "no_mic" | "silent" | "offline" | "language" | "failed";
+const REASON: Record<string, Deaf> = { "not-allowed": "blocked", "audio-capture": "no_mic", "no-speech": "silent", network: "offline", "language-not-supported": "language" };
+/** What the caller reads then. The call goes on in writing each time. */
+export const DEAF: Record<Deaf, string> = {
+  blocked: "This page may not use the microphone. Type your answer. To speak, allow the microphone next to the web address and press Speak.",
+  no_mic: "The browser found no microphone, or another program is using it. Type your answer. To speak, connect a microphone and press Speak.",
+  silent: "I did not hear anything. Type your answer, or press Speak and try again.",
+  offline: "The speech service of the browser did not answer. In Chrome that is a service of Google, and some networks block it. Type your answer, or try another network.",
+  language: "This browser cannot understand the chosen language. Type your answer, or start a new call in the other language.",
+  failed: "The browser could not turn your voice into text. Type your answer, or press Speak and try again.",
+};
 const LONGEST_ANSWER = 45_000;
+/** After this long without a word, the page says that it hears nothing. It goes on listening. */
+export const QUIET_AFTER = 6000;
+/** Some browsers never say that they have stopped. */
+const STOP_WITHIN = 3000;
 
 export interface Listener { finish(): void; drop(): void; /** Milliseconds since it began. */ age(): number }
-/** Listens to one answer. It ends after `pause` milliseconds of silence, or when `finish` is called. */
-export function listen(lang: Lang, pause: number, on: { partial(text: string): void; done(text: string): void; deaf(why: Deaf): void }): Listener {
+/** Listens to one answer. It ends after `pause` milliseconds of silence, or when `finish` is called. Exactly
+ *  one of `done` and `deaf` follows, unless the caller hangs up. */
+export function listen(lang: Lang, pause: number, on: { partial(text: string): void; done(text: string): void; deaf(why: Deaf): void; quiet(): void; started?(): void }): Listener {
   const Recogniser = recogniser();
   if (!Recogniser) { on.deaf("failed"); return { finish() {}, drop() {}, age: () => 0 }; }
   const ear = new Recogniser(), began = performance.now();
-  let text = "", over = false, why: Deaf = "silent", timer = window.setTimeout(() => ear.stop(), LONGEST_ANSWER);
+  let text = "", over = false, why: Deaf = "silent";
+  const rest = () => { window.clearTimeout(timer); window.clearTimeout(quiet); };
+  const end = () => {
+    rest();
+    if (over) return;
+    over = true;
+    if (text) on.done(text); else on.deaf(why);
+  };
+  const stop = () => { rest(); if (over) return; timer = window.setTimeout(end, STOP_WITHIN); ear.stop(); };
+  let timer = window.setTimeout(stop, LONGEST_ANSWER);
+  const quiet = window.setTimeout(() => on.quiet(), QUIET_AFTER);
   ear.lang = TONGUE[lang];
   // Chrome on Android repeats words when it listens on and on.
   ear.continuous = !/android/i.test(navigator.userAgent);
   ear.interimResults = true;
   ear.maxAlternatives = 1;
+  ear.onstart = () => on.started?.();
   ear.onresult = ({ results }) => {
-    text = Array.from(results, (r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
     if (over) return;
+    text = Array.from(results, (r) => r[0].transcript).join(" ").replace(/\s+/g, " ").trim();
     on.partial(text);
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => ear.stop(), pause);
+    rest();
+    timer = window.setTimeout(stop, pause);
   };
   ear.onerror = ({ error }) => { why = REASON[error] ?? "failed"; };
-  ear.onend = () => {
-    window.clearTimeout(timer);
-    if (over) return;
-    over = true;
-    if (text) on.done(text); else on.deaf(why);
-  };
-  try { ear.start(); } catch { over = true; window.clearTimeout(timer); on.deaf("failed"); }
-  return { finish: () => ear.stop(), drop: () => { over = true; window.clearTimeout(timer); ear.abort(); }, age: () => performance.now() - began };
+  ear.onend = end;
+  try { ear.start(); } catch { why = "failed"; end(); }
+  return { finish: stop, drop: () => { over = true; rest(); ear.abort(); }, age: () => performance.now() - began };
 }

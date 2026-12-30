@@ -16,6 +16,7 @@ import { withDb } from "@/lib/db";
 import { env } from "@/lib/env";
 import { formatSpan, refSlug } from "@/lib/format";
 import { LEVEL, PRIORITY } from "@/lib/labels";
+import { mailState } from "@/lib/mail";
 import type { SessionUser } from "@/lib/services/case-row";
 import { listDrafts } from "@/lib/services/drafts";
 import { closureExamples, type Example } from "@/lib/services/examples";
@@ -50,7 +51,7 @@ export default async function OfficerCase({ params }: { params: Promise<{ id: st
             <p className="text-sm text-muted">{c.channel === "phone" && "Reported by voice. "}Priority: {PRIORITY[c.priority]?.toLowerCase()}. <Link href={`/case/${refSlug(c.refNo)}`} className="link">See the public page of this case</Link></p>
           </section>
           <OfficeSection c={c} />
-          {drafts.length > 0 && <section aria-labelledby="mails" className="grid gap-5"><h2 id="mails" className="text-lg">E-mails to the responsible office</h2><DraftList drafts={drafts} testAddress={env().TEST_MAIL_TO} /></section>}
+          {drafts.length > 0 && <section aria-labelledby="mails" className="grid gap-5"><h2 id="mails" className="text-lg">E-mails to the responsible office</h2><DraftList drafts={drafts} mail={mailState()} /></section>}
           <section aria-labelledby="held" className="grid gap-5"><h2 id="held" className="text-lg">Who held it</h2><CustodyBar custody={c.custody} events={c.events} filedAt={c.filedAt} now={c.now} /></section>
           <section aria-labelledby="did" className="grid gap-6"><h2 id="did" className="text-lg">What happened</h2><CaseTimeline c={c} /></section>
           {older.length > 0 && <section aria-labelledby="older" className="grid gap-8"><h2 id="older" className="text-lg">Earlier closures</h2>{older.map((x) => <ClosureView key={x.id} closure={x} />)}</section>}
@@ -108,7 +109,7 @@ function nextStep(c: CaseDetail, can: (a: StaffAction) => boolean, mine: boolean
   }
   if (!mine) return { title: `${c.owner ?? "Nobody"} holds this case`, lead: can("reassign") ? "Only the holder can close it. You can assign it to someone else." : "Only the holder can work on it." };
   if (c.status === "closure_returned") return { title: "The audit returned your closure", lead: "Say exactly what was done and add evidence. If the audit is wrong, you can override it with a reason." };
-  if (c.status === "closure_submitted") return { title: "The audit gave no answer", lead: "Your closure is saved, but it was not approved. Submit it again, or try later." };
+  if (c.status === "closure_submitted") return { title: "The audit gave no answer", lead: "Your closure is saved, but it was not approved. The reason stands below. You can submit it again later." };
   if (c.status === "rejected_reopened") return { title: "The citizen says it is not fixed", lead: "The time limit is half as long now. Find out what is still wrong before you close it again." };
   return { title: "You hold this case", lead: "A closure is a claim. The audit reads it first, then the citizen decides." };
 }

@@ -32,8 +32,9 @@ export const totalOf = (rows: readonly ScoreRow[]): ScoreboardRow => {
   return { ...total, ...ratesOf(total) };
 };
 
+/** `from` and `to` are whole days in India, both included. */
 export async function scoreboard(tx: Tx, range: { from?: string | undefined; to?: string | undefined } = {}): Promise<{ rows: ScoreboardRow[]; total: ScoreboardRow }> {
-  const raw = await tx.query<ScoreRow>("select * from public_scoreboard($1::timestamptz, $2::timestamptz + interval '1 day') order by department", [range.from ?? null, range.to ?? null]);
+  const raw = await tx.query<ScoreRow>("select * from public_scoreboard($1::date::timestamp at time zone 'Asia/Kolkata', ($2::date + 1)::timestamp at time zone 'Asia/Kolkata') order by department", [range.from ?? null, range.to ?? null]);
   const rows = raw.map((r) => ({ ...r, median_hours_to_proven: r.median_hours_to_proven === null ? null : Number(r.median_hours_to_proven), ...ratesOf(r) }));
   return { rows, total: totalOf(rows) };
 }

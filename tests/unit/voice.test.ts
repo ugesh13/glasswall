@@ -6,6 +6,7 @@ import { after, choicesFor, type Ears, greet, hear, type Reading, type State, ty
 import { bestOf, caseNumberOf, CATEGORY_WORDS, codeOf, digitsOf, type Lang, scrubSpoken, verdictOf, wantsRepeat, yesNo } from "@/lib/voice/hear";
 import { readAnswer } from "@/lib/voice/read";
 import { CODE, spellOut, TEXTS } from "@/lib/voice/say";
+import { hindiReview } from "../../scripts/lib/hindi";
 
 const { wards } = JSON.parse(readFileSync("data/directory/wards.json", "utf8")) as { wards: Ward[] };
 const categories = [
@@ -228,5 +229,18 @@ describe("the model", () => {
     expect(generate).toHaveBeenCalledWith(expect.objectContaining({ origin: "live", input: { language: "English", words: "a hole", categories: categories.map((c) => c.name) } }));
     expect((await readAnswer("a hole", "en", categories, answer({ category: "Pothole", confidence: 0.9 })))?.reading.category).toBe("Pothole");
     expect(await readAnswer("a hole", "en", categories, null)).toBeNull();
+  });
+});
+
+describe("the Hindi sentences", () => {
+  it("the list for the native speaker is up to date with the code", () => {
+    // Only the last two columns may differ: that is where the speaker writes.
+    const texts = (file: string) => file.split("\n").filter((l) => /^\| [a-z]/i.test(l)).map((l) => l.split(/(?<!\\)\|/).slice(1, 4).join("|"));
+    expect(texts(readFileSync("docs/hindi-review.md", "utf8"))).toEqual(texts(hindiReview()));
+  });
+
+  it("no blank is lost in the translation", () => {
+    const blanks = (t: string | ((...a: string[]) => string)) => (typeof t === "string" ? 0 : ["<1>", "<2>"].filter((b) => t("<1>", "<2>").includes(b)).length);
+    for (const key of Object.keys(TEXTS.en) as (keyof typeof TEXTS.en)[]) expect(blanks(TEXTS.hi[key]), key).toBe(blanks(TEXTS.en[key]));
   });
 });

@@ -7,6 +7,6 @@ import { SubmitClosure } from "@/lib/validation/schemas";
 
 export const maxDuration = 30;
 
-export const POST = route({ who: ["officer", "supervisor"], body: SubmitClosure, limit: LIMITS.closure }, async ({ db, session, params, body }) =>
-  submitClosure(db, session.user, uuidParam(params), body, await deviceHash(), auditorDeps()),
+export const POST = route({ who: ["officer", "supervisor"], body: SubmitClosure, limit: LIMITS.closure }, async ({ db, session, params, body, request }) =>
+  submitClosure(db, session.user, uuidParam(params), body, await deviceHash(), await auditorDeps(request)),
 );

@@ -1,20 +1,31 @@
+# Runs on every push to a branch, on GitHub's standard runner. The live site is tested by "live demo", by hand.
 name: checks
-on: [push, pull_request]
+on:
+  push:
+    branches: ["**"]
+  pull_request:
 permissions:
   contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   code:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # The build needs no settings and no secrets. "pnpm run deploy" also looks for secret values in the result.
+        run: [pnpm lint, pnpm typecheck, pnpm test, pnpm build]
+    name: ${{ matrix.run }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
-      - run: pnpm lint
-      - run: pnpm typecheck
-      - run: pnpm test
+      - run: ${{ matrix.run }}
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 5

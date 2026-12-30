@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
 /** docs/DemoScript.md, scenes 2 to 9, in the order of the GW-3 "Must-Show Demo". Every person has
  *  their own browser context, like the separate browser profiles used for the recording. */
 async function login(browser: Browser, key: string): Promise<Page> {
-  const page = await (await browser.newContext()).newPage();
+  const page = await (await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] })).newPage();
   await page.goto("/login");
   await page.locator(`button[value="${key}"]`).click();
   await page.waitForURL((u) => !u.pathname.startsWith("/login") || u.searchParams.has("error"));
@@ -87,15 +88,38 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     await expect(sup02.getByText(ref)).toBeVisible();
   });
 
-  await test.step("5b: the e-mail about the escalation is ready, and the demo refuses to send it to an office", async () => {
+  await test.step("5b: the e-mail about the escalation is ready. A person approves it, and can take it along in three ways", async () => {
     await sup02.goto(`/officer/${id}`);
-    const mail = sup02.getByRole("listitem").filter({ has: sup02.getByRole("button", { name: `Approve and send the e-mail about ${ref}` }) });
-    await expect(mail.getByText("Waiting for approval")).toBeVisible();
+    const mail = sup02.getByRole("listitem").filter({ hasText: ref }).filter({ hasText: "Read the e-mail" });
+    await expect(mail.getByText("Draft", { exact: true })).toBeVisible();
+    await expect(mail.getByRole("button", { name: /^Copy/ })).toHaveCount(0);
     await mail.getByText("Read the e-mail").click();
     await expect(mail.getByText(`/case/${ref.replaceAll("/", "-")}`)).toBeVisible();
     for (const secret of ["pole 4521", "Asha", "Canal Colony"]) await expect(mail).not.toContainText(secret);
-    await mail.getByRole("button", { name: /Approve and send/ }).click();
-    await expect(mail.getByText(/^(Approved, not sent|Sent)$/)).toBeVisible();
+    await mail.getByRole("button", { name: `Approve the e-mail about ${ref}` }).click();
+    await expect(mail.getByText("Approved, not sent", { exact: true })).toBeVisible();
+    await expect(mail.getByText("No mail service is connected to this website.", { exact: false })).toBeVisible();
+    await expect(mail.getByRole("button", { name: /^Approve/ })).toHaveCount(0);
+
+    await sup02.bringToFront(); // the clipboard belongs to the window in front
+    await mail.getByRole("button", { name: `Copy the e-mail about ${ref}` }).click();
+    await expect(mail.getByText("Copied.")).toBeVisible();
+    const copied = (await sup02.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n");
+    const link = new URL((await mail.getByRole("link", { name: /^Open in my mail app/ }).getAttribute("href"))!);
+    const saved = sup02.waitForEvent("download");
+    await mail.getByRole("button", { name: /^Download \.eml/ }).click();
+    const file = await saved;
+    expect(file.suggestedFilename()).toBe(`${ref.replaceAll("/", "-")}.eml`);
+    const [head, ...rest] = readFileSync(await file.path(), "utf8").split("\r\n\r\n");
+    const body = Buffer.from(rest.join(""), "base64").toString("utf8").replaceAll("\r\n", "\n");
+    const subject = /^Subject: (.*)$/m.exec(head!)![1]!.trim();
+    expect(head).not.toMatch(/^(To|Cc|Bcc):/m);
+    expect(link.pathname, "no address of an office").toBe("");
+    expect(link.searchParams.get("subject")).toBe(subject);
+    expect(link.searchParams.get("body")!.replaceAll("\r\n", "\n")).toBe(body);
+    expect(copied).toBe(`${subject}\n\n${body}`);
+    expect(body).toContain(`Case ${ref} was escalated to the`);
+    for (const secret of ["pole 4521", "Asha", "Canal Colony", "@"]) expect(body).not.toContain(secret);
   });
 
   await test.step("6: a missed deadline escalates with no other click", async () => {
@@ -105,7 +129,7 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     await expect(admin.getByText(/ahead of real time/)).toBeVisible();
     await asha.reload();
     await expect(asha.getByText(/L[23] (Dept head|Nodal officer)/).first()).toBeVisible();
-    await expect(asha.getByText("Read the notice that was sent").first()).toBeVisible();
+    await expect(asha.getByText("Read the notice").first()).toBeVisible();
   });
 
   await test.step("7: the public page shows every holder and nothing personal", async () => {

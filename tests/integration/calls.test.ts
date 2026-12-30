@@ -120,7 +120,7 @@ describe("a complaint by voice", () => {
     expect((await intake(r.id)).model).toBe("gemma");
     expect(generate).toHaveBeenCalledTimes(1);
     expect(await pg.ops("select 1 from complaints where status = 'resolved_confirmed'")).toHaveLength(0);
-    await pg.ops("update rate_limits set hits = 100000 where bucket = 'call-ai'");
+    await pg.ops("update rate_limits set hits = 100000 where bucket like 'call-ai:%'");
     const without = await talk(await start(), ["yes", "report", "The street light in Hebbal is off since last week"], d);
     expect(without.step).toBe("where");
     expect(generate).toHaveBeenCalledTimes(1);

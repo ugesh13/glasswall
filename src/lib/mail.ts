@@ -10,10 +10,10 @@ export type Transport = (mail: Mail) => Promise<unknown>;
 export interface MailRules { demo: boolean; testAddress: string | null; transport: Transport | null }
 
 export async function deliver(rules: MailRules, mail: { officeAddress: string | null; subject: string; text: string }): Promise<Delivery> {
+  if (!rules.transport) return { sent: false, reason: "No mail service is connected to this website. Take the text along with one of the buttons." };
   if (rules.demo && !rules.testAddress) return { sent: false, reason: "This is a demo, so no real office gets mail, and no test address is set." };
   const to = rules.demo ? rules.testAddress : mail.officeAddress;
   if (!to) return { sent: false, reason: "This office has no public e-mail address." };
-  if (!rules.transport) return { sent: false, reason: "No mail service is connected to this site." };
   try {
     await rules.transport({ to, subject: rules.demo ? `[Demo] ${mail.subject}` : mail.subject, text: mail.text });
     return { sent: true };
@@ -31,3 +31,6 @@ export function mailRules(): MailRules {
   const from = e.MAIL_FROM;
   return { demo: e.DEMO_MODE, testAddress: e.TEST_MAIL_TO, transport: service && from ? (m) => service.send({ from, ...m }) : null };
 }
+
+/** What the pages need to know about it. */
+export const mailState = (): { testAddress: string | null; connected: boolean } => { const r = mailRules(); return { testAddress: r.testAddress, connected: r.transport !== null }; };

@@ -21,7 +21,7 @@ export default function Call() {
     <div className="wrap">
       <PageHead title="Report by voice, and say later if it was fixed"><p>For people who would rather speak than fill in a form. The helpline asks one question at a time. No login needed.</p></PageHead>
       <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-[1.45fr_1fr]">
-        <div><Ready><CallPanel siteKey={turnstileOf(env())?.siteKey ?? null} action={CALL_ACTION} /></Ready></div>
+        <div><Ready><CallPanel siteKey={turnstileOf(env())?.siteKey ?? null} action={CALL_ACTION} hindiReviewed={env().VOICE_HI_REVIEWED} /></Ready></div>
         <div className="grid gap-9">
           <section aria-labelledby="how" className="grid gap-3">
             <h2 id="how" className="text-lg">How a call goes</h2>
@@ -34,7 +34,7 @@ export default function Call() {
           </section>
           <section aria-labelledby="voice" className="grid gap-2">
             <h2 id="voice" className="text-lg">Your voice and your words</h2>
-            <p>We never receive or store sound. Your browser turns speech into text. Chrome sends the sound to Google for that. If you do not want this, choose “Without sound” and type.</p>
+            <p>We never receive or store sound. Your browser turns speech into text. Chrome sends the sound to Google for that. If you do not want this, choose “Type instead”.</p>
             <p>The text of a call is deleted after 7 days. Please do not say real names, phone numbers or addresses. <Link href="/privacy" className="link">Privacy notice</Link></p>
           </section>
           <section aria-labelledby="works" className="grid gap-2">

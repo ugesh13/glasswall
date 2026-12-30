@@ -9,7 +9,7 @@ import { useApi } from "./use-api";
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 /** Says what the sweep changed, so that a click never looks as if nothing had happened. */
 function sweepText(r: SweepResult): string {
-  const done = [r.escalations > 0 && `${plural(r.escalations, "escalation", "escalations")} sent`, r.expired > 0 && `${plural(r.expired, "case", "cases")} closed without an answer`].filter(Boolean);
+  const done = [r.escalations > 0 && plural(r.escalations, "escalation", "escalations"), r.expired > 0 && `${plural(r.expired, "case", "cases")} closed without an answer`].filter(Boolean);
   return done.length ? `${done.join(", ")}.` : "No deadline was missed.";
 }
 

@@ -6,27 +6,15 @@ import { Field, FormError } from "../forms/fields";
 import { Icon } from "../icon";
 import { Notice } from "../page-head";
 import { HumanCheck } from "./human-check";
-import { canHear, canSpeak, type Deaf, hasVoice, listen, type Listener, speak, wakeVoice } from "./speech";
+import { canHear, DEAF, type Deaf, hasVoice, LANGUAGES, listen, type Listener, onVoices, speak, wakeVoice } from "./speech";
 import { Transcript } from "./transcript";
 import { useCall } from "./use-call";
 
 const never = () => () => {};
-/** Voices arrive a moment after the page. */
-const onVoices = (tell: () => void) => {
-  if (!canSpeak()) return () => {};
-  speechSynthesis.addEventListener("voiceschanged", tell);
-  return () => speechSynthesis.removeEventListener("voiceschanged", tell);
-};
-const LANGUAGES = [["en", "English"], ["hi", "हिन्दी"]] as const;
 /** People say digits slowly and think while they describe something. A yes needs no waiting. */
 const PAUSE: Partial<Record<CallReply["step"], number>> = { reference: 2600, code: 2600, what: 2200, info: 2200, where: 1500, when: 1500 };
-const DEAF: Record<Deaf, string> = {
-  blocked: "The browser does not let this page use the microphone. You can type or choose your answers instead. To speak, allow the microphone next to the web address and press Speak.",
-  silent: "I did not hear anything. Press Speak and try again, or type your answer.",
-  failed: "The browser could not turn your voice into text. Press Speak and try again, or type your answer.",
-};
 
-export function CallPanel({ siteKey, action }: { siteKey: string | null; action: string }) {
+export function CallPanel({ siteKey, action, hindiReviewed }: { siteKey: string | null; action: string; hindiReviewed: boolean }) {
   const { call, log, busy, failure, start, answer, hangUp } = useCall("/api/calls");
   const hears = useSyncExternalStore(never, canHear, () => null);
   const [lang, setLang] = useState<Lang>("en");
@@ -36,14 +24,20 @@ export function CallPanel({ siteKey, action }: { siteKey: string | null; action:
   const [partial, setPartial] = useState("");
   const [draft, setDraft] = useState("");
   const [deaf, setDeaf] = useState<Deaf | null>(null);
+  const [unheard, setUnheard] = useState(false);
   const [aloud, setAloud] = useState(true);
+  /** A token of the check for robots counts once, so a new try needs a new one. */
+  const [tries, setTries] = useState(0);
   const byVoice = useRef(false);
   const loud = useRef(true);
   const quiet = useRef<() => void>(() => {});
   const ear = useRef<Listener | null>(null);
   const panel = useRef<HTMLElement>(null);
+  const field = useRef<HTMLInputElement>(null);
 
-  const silence = () => { quiet.current(); quiet.current = () => {}; ear.current?.drop(); ear.current = null; setPartial(""); setMode("quiet"); };
+  const silence = () => { quiet.current(); quiet.current = () => {}; ear.current?.drop(); ear.current = null; setPartial(""); setUnheard(false); setMode("quiet"); };
+  /** From here on the call goes on in writing, until somebody presses "Speak". */
+  const toText = () => { silence(); byVoice.current = false; field.current?.focus(); };
   useEffect(() => () => { quiet.current(); ear.current?.drop(); }, []);
   // The button that was pressed is gone after an answer. The keyboard stays in the call.
   useEffect(() => { if (call && (document.activeElement === document.body || document.activeElement === null)) panel.current?.focus(); }, [call]);
@@ -53,9 +47,10 @@ export function CallPanel({ siteKey, action }: { siteKey: string | null; action:
     setDeaf(null);
     setMode("listening");
     ear.current = listen(tongue, PAUSE[step] ?? 900, {
-      partial: setPartial,
+      partial: (text) => { setUnheard(false); setPartial(text); },
       done: (text) => { ear.current = null; void reply(text, tongue); },
-      deaf: (why) => { ear.current = null; setMode("quiet"); setPartial(""); setDeaf(why); if (why === "blocked") byVoice.current = false; },
+      deaf: (why) => { ear.current = null; toText(); setDeaf(why); },
+      quiet: () => setUnheard(true),
     });
   }
   function present(r: CallReply, tongue: Lang) {
@@ -81,7 +76,7 @@ export function CallPanel({ siteKey, action }: { siteKey: string | null; action:
     setDraft("");
     if (withVoice) wakeVoice();
     const r = await start(lang, token ?? undefined);
-    if (r) present(r, lang);
+    if (r) present(r, lang); else { setToken(null); setTries((n) => n + 1); }
   }
 
   if (!call) {
@@ -97,12 +92,14 @@ export function CallPanel({ siteKey, action }: { siteKey: string | null; action:
         </fieldset>
         {hears === false && <Notice icon={<Icon name="pen" />}>This browser cannot turn speech into text. The call works all the same: read or listen, and type or choose your answers.</Notice>}
         {hears && voice === false && <p className="text-sm text-muted">This device has no voice for {lang === "hi" ? "Hindi" : "English"}, so the helpline answers in writing.</p>}
-        {siteKey && <HumanCheck siteKey={siteKey} action={action} onToken={setToken} />}
+        {lang === "hi" && !hindiReviewed && <p className="text-sm text-muted">Hindi sentences are not yet reviewed by a native speaker.</p>}
+        {siteKey && <HumanCheck key={tries} siteKey={siteKey} action={action} onToken={setToken} />}
         <div className="flex flex-wrap gap-3">
           <button type="button" className="btn btn-main text-lg" disabled={!ready} onClick={() => void dial(hears === true)}><Icon name="phone" />{busy ? "Calling…" : "Call the Glass Wall helpline"}</button>
-          {hears && <button type="button" className="btn" disabled={!ready} onClick={() => void dial(false)}><Icon name="pen" />Without sound</button>}
+          {hears && <button type="button" className="btn" disabled={!ready} onClick={() => void dial(false)}><Icon name="pen" />Type instead</button>}
         </div>
         <FormError failure={failure} />
+        <a href="/call/check" className="link w-fit">Test the microphone first</a>
       </section>
     );
   }
@@ -133,15 +130,17 @@ export function CallPanel({ siteKey, action }: { siteKey: string | null; action:
           {call.choices.length > 0 && <div role="group" aria-label="Quick answers" className="flex flex-wrap gap-2">{call.choices.map((c) => <button key={c.text} type="button" lang={lang} className="btn" disabled={busy} onClick={() => void reply(c.text, lang)}>{c.label}</button>)}</div>}
           <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); void reply(draft, lang); }}>
             <Field label="Or type your answer">
-              {(p) => <input {...p} className="input" lang={lang} autoComplete="off" maxLength={600} inputMode={call.step === "reference" || call.step === "code" ? "numeric" : "text"} value={draft} onChange={(e) => { setDraft(e.target.value); if (mode !== "quiet") silence(); }} />}
+              {(p) => <input {...p} ref={field} className="input" lang={lang} autoComplete="off" maxLength={600} inputMode={call.step === "reference" || call.step === "code" ? "numeric" : "text"} value={draft} onChange={(e) => { setDraft(e.target.value); if (mode !== "quiet") silence(); }} />}
             </Field>
             <div className="flex flex-wrap gap-3">
               <button type="submit" className="btn" disabled={busy || draft.trim() === ""}><Icon name="send" />Send</button>
               {hears && <button type="button" className="btn btn-main" disabled={busy} onClick={talk}><Icon name={mode === "listening" ? "check" : "mic"} />{mode !== "listening" ? "Speak" : partial ? "Done speaking" : "Stop listening"}</button>}
+              {hears && <button type="button" className="btn" onClick={() => { setDeaf(null); toText(); }}><Icon name="pen" />Type instead</button>}
             </div>
           </form>
         </>
       )}
+      {unheard && !over && <Notice role="status" icon={<Icon name="mic" />}>I do not hear anything yet. Speak now, or press “Type instead”.</Notice>}
       {deaf && !over && <Notice role="alert" tone="unproven" icon={<Icon name="alert" />}>{DEAF[deaf]}</Notice>}
       <FormError failure={failure} />
     </section>

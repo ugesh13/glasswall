@@ -28,7 +28,7 @@ function detailOf(e: TimelineEvent, c: CaseDetail): ReactNode {
     case "escalated": {
       const level = LEVEL[Number(p.level)];
       const notice = c.escalations.find((x) => x.level === p.level && Math.abs(x.at - e.at) < 60_000)?.notice;
-      return level ? <><p>To the {level.name.toLowerCase()} (<span className="num">{text(p.to)}</span>), because {ESCALATION_REASON[text(p.reason)] ?? "of the rules"}.</p>{notice && <details className="text-sm"><summary className="link inline-flex min-h-11 items-center">Read the notice that was sent</summary><Quote>{notice}</Quote></details>}</> : null;
+      return level ? <><p>To the {level.name.toLowerCase()} (<span className="num">{text(p.to)}</span>), because {ESCALATION_REASON[text(p.reason)] ?? "of the rules"}.</p>{notice && <details className="text-sm"><summary className="link inline-flex min-h-11 items-center">Read the notice</summary><Quote>{notice}</Quote></details>}</> : null;
     }
     case "me_too": return <p className="text-sm">In all, {c.meToo + 1} people reported this problem.</p>;
     case "flagged": return p.similarTo ? <p className="text-sm">Similar to <span className="num">{text(p.similarTo)}</span></p> : null;

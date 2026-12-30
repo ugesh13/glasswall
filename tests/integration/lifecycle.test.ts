@@ -168,7 +168,7 @@ describe("closing", () => {
     await pg.db.asApp((tx) => assign(tx, off014, id, {}));
     const again = async (model: string, answer: "genuine" | "suspect") => {
       const calls: unknown[] = [];
-      const r = await submitClosure(pg.db, off014, id, { remark, evidenceType: "none" }, null, { ...auditor(answer, calls), model, ask: async (p) => { const a = await auditor(answer, calls).ask!(p); return a && { ...a, model }; } });
+      const r = await submitClosure(pg.db, off014, id, { remark, evidenceType: "none" }, null, { ...auditor(answer, calls), model, ask: async (p) => { const a = await auditor(answer, calls).ask!(p); return a && a !== "spent" ? { ...a, model } : null; } });
       await pg.ops("delete from closures where complaint_id = $1", [id]);
       await pg.ops("update complaints set status = 'in_progress', sla_stopped_at = null, closed_at = null where id = $1", [id]);
       return { verdict: r.audit.verdict, source: r.audit.source, asked: calls.length };
@@ -184,8 +184,8 @@ describe("closing", () => {
   });
 
   it("gives the day's audit token back when the model gave no answer", async () => {
-    const used = async () => (await pg.ops("select hits from rate_limits where bucket = 'audit:daily'"))[0]?.hits;
-    await pg.ops("delete from rate_limits where bucket = 'audit:daily'");
+    const used = async () => (await pg.ops("select hits from rate_limits where bucket like 'audit:%'"))[0]?.hits;
+    await pg.ops("delete from rate_limits where bucket like 'audit%'");
     const [a, b, c] = [await file(), await file(), await file()];
     for (const { id } of [a, b, c]) await pg.db.asApp((tx) => assign(tx, off014, id, {}));
     const capped = (id: string, answer: "genuine" | "none", calls: unknown[] = []) =>

@@ -12,7 +12,7 @@ export const assertAdmin = (user: SessionUser): void => {
 /** Time only moves forward, or back to real time. Each advance runs the sweep in the same transaction. */
 export async function advanceClock(tx: Tx, user: SessionUser, change: { days: number } | { reset: true }): Promise<SweepResult & { offsetSeconds: number }> {
   assertAdmin(user);
-  const [row] = await tx.query<{ offset_seconds: number; demo_mode: boolean }>("select clock_offset_seconds as offset_seconds, demo_mode from app_settings where id = 1");
+  const [row] = await tx.query<{ offset_seconds: number; demo_mode: boolean }>("select clock_offset_seconds as offset_seconds, demo_mode from app_settings where id = 1 for update");
   if (!row?.demo_mode) throw conflict("The time machine only works in demo mode.");
   const offset = "reset" in change ? 0 : Number(row.offset_seconds) + (change.days * DAY) / SECOND;
   await tx.query("update app_settings set clock_offset_seconds = $1 where id = 1", [offset]);
@@ -21,9 +21,14 @@ export async function advanceClock(tx: Tx, user: SessionUser, change: { days: nu
 
 export async function resetDemo(tx: Tx, user: SessionUser): Promise<{ cases: number }> {
   assertAdmin(user);
+  return reloadDemo(tx);
+}
+
+/** The database refuses this unless demo mode is on. */
+export async function reloadDemo(tx: Tx): Promise<{ cases: number }> {
   const [row] = await tx.query<{ n: number }>("select reload_demo_cases() as n");
   // The complaints that used up these limits are gone. Every other limit stays, the daily audit budget above all.
-  await tx.query("delete from rate_limits where bucket like 'file:%'");
+  await tx.query("delete from rate_limits where bucket like 'file:%' or bucket like 'file-call:%'");
   return { cases: row?.n ?? 0 };
 }
 

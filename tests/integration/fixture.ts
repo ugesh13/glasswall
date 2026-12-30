@@ -49,7 +49,7 @@ const verdicts: Record<string, AuditResult> = {
 };
 /** A stand-in for the model at the network edge. "none" means the model gave no usable answer. */
 export const auditor = (answer: "genuine" | "suspect" | "none", calls: unknown[] = []): AuditorDeps => ({
-  model: "stub", useCache: true, dailyCap: 300,
+  model: "stub", useCache: true, dailyCap: 300, network: "test-net",
   ask: async (payload) => {
     calls.push(payload);
     const audit = verdicts[answer];

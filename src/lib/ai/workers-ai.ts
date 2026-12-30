@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PermanentError, type Provider } from "./types";
+import { PermanentError, type Provider, SpentError } from "./types";
 
 /** The part of the Cloudflare `AI` binding we use. */
 export interface AiBinding { run(model: string, input: Record<string, unknown>): Promise<unknown> }
@@ -27,7 +27,8 @@ export const workersAi = (ai: AiBinding, model: string = WORKERS_AI_MODEL): Prov
       });
     } catch (err) {
       const text = err instanceof Error ? err.message : "";
-      if (/daily free allocation|\b(3036|4006|5007|5004)\b/.test(text)) throw new PermanentError("workers-ai refused the request");
+      if (/daily free allocation|\b(3036|4006)\b/.test(text)) throw new SpentError("the free amount of workers-ai is used up");
+      if (/\b(5007|5004)\b/.test(text)) throw new PermanentError("workers-ai refused the request");
       throw err;
     }
     const done = Completion.safeParse(raw);

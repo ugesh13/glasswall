@@ -4,7 +4,7 @@ import { stateOf } from "./people";
 
 /** Read-only checks of every page, on a laptop and on a small phone. */
 const SIZES = [{ name: "laptop", width: 1440, height: 900 }, { name: "phone", width: 320, height: 700 }];
-const PUBLIC = ["/", "/scoreboard", "/scoreboard/ROA", "/patterns", "/metrics", "/how-it-works", "/call", "/login", "/privacy", "/terms", "/grievance", "/accessibility", "/data-disclosure"];
+const PUBLIC = ["/", "/scoreboard", "/scoreboard/ROA", "/patterns", "/metrics", "/how-it-works", "/call", "/call/check", "/login", "/privacy", "/terms", "/grievance", "/accessibility", "/data-disclosure"];
 const SIGNED_IN: [person: string, path: string][] = [["asha", "/citizen"], ["asha", "/citizen/new"], ["off014", "/officer"], ["sup02", "/officer"], ["admin", "/admin"]];
 
 async function open(browser: Browser, size: (typeof SIZES)[number], path: string, person?: string): Promise<{ page: Page; problems: string[] }> {

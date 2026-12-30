@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const SECRET_NAMES = ["DATABASE_URL", "ANTHROPIC_API_KEY", "DEMO_PASSWORD", "CRON_SECRET"];
+const SECRET_NAMES = ["DATABASE_URL", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "DEMO_PASSWORD", "CRON_SECRET", "TURNSTILE_SECRET"];
 const env = Object.fromEntries(
   readFileSync(".env.local", "utf8").split(/\r?\n/).filter((l) => l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim()]),
 );

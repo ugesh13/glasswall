@@ -23,6 +23,8 @@ export interface Provider {
 
 /** Trying again would give the same error: a wrong key, a refused request, or the day's free quota is used up. */
 export class PermanentError extends Error { override name = "PermanentError"; }
+/** The provider's free amount for today is used up. Another model of the same provider cannot help either. */
+export class SpentError extends PermanentError { override name = "SpentError"; }
 
 export interface Answer<T> { value: T; model: string; provider: ProviderName; inputTokens: number | null; outputTokens: number | null; latencyMs: number; neurons: number | null; attempts: number }
 export interface JsonRequest<T> {
@@ -35,6 +37,8 @@ export interface JsonRequest<T> {
   /** A rule the schema cannot express. A valid answer that breaks it counts as no answer. */
   accept?: (value: T) => boolean;
   origin?: Origin;
+  /** Called when there is no answer because a provider's free amount for today is used up. */
+  onSpent?: () => void;
   maxTokens?: number;
   timeoutMs?: number;
 }
