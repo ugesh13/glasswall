@@ -20,6 +20,7 @@
     "directory": "tsx --conditions=react-server scripts/directory.ts",
     "real-data": "tsx --conditions=react-server scripts/real-data.ts",
     "eval": "tsx --conditions=react-server scripts/eval.ts",
+    "stress": "tsx --conditions=react-server scripts/stress.ts",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",

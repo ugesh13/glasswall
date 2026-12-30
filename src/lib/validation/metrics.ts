@@ -25,3 +25,14 @@ export const EvalResults = z.object({
   decoys: z.object({ n: z.number(), flagged: z.number() }),
 });
 export type EvalResults = z.infer<typeof EvalResults>;
+
+/** The 40 closures written by hand to be difficult (docs/EVAL.md D7). A separate run with its own label. */
+export const STRESS_KINDS = ["SHORT_HONEST", "LONG_EMPTY", "WRONG_ISSUE", "INJECTION", "MIXED_LANGUAGE"] as const;
+export const StressResults = z.object({
+  dataset: z.object({ split: z.literal("stress"), n: z.number(), n_unavailable: z.number() }),
+  right: Rate,
+  groups: z.array(z.object({ kind: z.enum(STRESS_KINDS), expect: z.enum(["supported", "unsupported"]), right: z.number(), n: z.number() })),
+  let_through: z.array(z.string()), // unsupported, but called genuine
+  doubted: z.array(z.string()), // supported, but sent back
+});
+export type StressResults = z.infer<typeof StressResults>;

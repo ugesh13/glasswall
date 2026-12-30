@@ -15,7 +15,7 @@ const Saved = z.object({
 });
 export type SavedAudit = z.infer<typeof Saved>;
 const File = z.object({ label: z.string(), prompt_version: z.string(), model: z.string(), transport: z.string(), answers: z.record(z.string(), Saved) });
-export type StoreName = "dev" | "test" | "injection";
+export type StoreName = "dev" | "test" | "injection" | "stress";
 /** Whose answers a store holds. The case histories are built on Claude's answers only; every other model is
  *  asked about the same finished cases afterwards, so its answers can never change the test. */
 export interface Judge { model: string; transport: string; slug: string }
