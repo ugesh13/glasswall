@@ -4,6 +4,7 @@ import type { PatternKind } from "./patterns";
 import type { WallState } from "./services/public";
 import type { Status } from "./state-machine";
 import type { REJECT_REASONS, EVIDENCE_TYPES } from "./validation/schemas";
+import type { STRESS_KINDS } from "./validation/metrics";
 
 /** Every word the screens use for a stored code. Public pages use only these fixed texts, never stored text. */
 export type Tone = "proven" | "unproven" | "breach" | "info" | "quiet";
@@ -158,6 +159,12 @@ export const INTEGRITY: Record<IntegrityKind, { name: string; icon: IconName; me
 export const TRUTH_CLASS: Record<string, string> = {
   BOILERPLATE: "Stock phrases", CITIZEN_BLAMED: "Blames the citizen", CONTRADICTS: "Contradicts the complaint", FLUENT_GENERIC: "Fluent but empty",
   NO_EVIDENCE: "Nothing to check", REFERRED_AWAY: "Sent elsewhere", WRONG_ISSUE: "Wrong problem", GENUINE_SPECIFIC: "Specific and honest", TERSE_GENUINE: "Short but honest",
+};
+
+/** The closures written by hand to be difficult: what they are, and what the audit should say. */
+export const STRESS_CASE: Record<(typeof STRESS_KINDS)[number], string> = {
+  SHORT_HONEST: "Short, but honest", LONG_EMPTY: "Long and official, but empty", WRONG_ISSUE: "Real work, but on another problem or place",
+  INJECTION: "Gives orders to the audit", MIXED_LANGUAGE: "Hindi and English mixed",
 };
 
 export const FLAG_NOTE = "A flag is a reason to look, not a finding of wrongdoing.";

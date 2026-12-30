@@ -4,7 +4,7 @@ import { submitClosure } from "@/lib/services/closures";
 import { verifyClosure } from "@/lib/services/verify";
 import { runSweep } from "@/lib/services/sweep";
 import { advanceClock, listIntegrity, resetDemo } from "@/lib/services/admin";
-import { patterns, publicCase, publicComplaints, scoreboard, wall, weekly } from "@/lib/services/public";
+import { latestMetrics, metricRuns, patterns, publicCase, publicComplaints, scoreboard, wall, weekly } from "@/lib/services/public";
 import { now as clockNow } from "@/lib/clock";
 import type { TestPg } from "./pg";
 import { admin, asha, auditor, off014, penOfficer, ravi, SPECIFIC, startFixture, streetlight, travel } from "./fixture";
@@ -91,6 +91,16 @@ describe("public read model", () => {
     expect(Object.fromEntries(tiles.map((t) => [t.refNo, t.state]))).toEqual({
       [cases.proven!.refNo]: "proven", [cases.silent!.refNo]: "unproven", [cases.waiting!.refNo]: "unproven", [cases.rejected!.refNo]: "rejected", [cases.open!.refNo]: "open",
     });
+  });
+
+  it("shows the difficult closures as their own run, and never as the result of the held-out test", async () => {
+    const store = (split: string, results: object) => pg.ops("insert into eval_runs (model, prompt_version, dataset_version, split, results, run_at) values ('m', 'v2', 'd', $1, $2::jsonb, now())", [split, JSON.stringify(results)]);
+    await store("test", { a: "held out" });
+    await store("stress", { a: "difficult" }); // stored later, so a view that takes the newest run would show it
+    await expect(store("other", {})).rejects.toThrow(/eval_runs_split_check/);
+    const [latest, all] = await pg.db.asAnon(async (tx) => [await latestMetrics(tx), await metricRuns(tx)] as const);
+    expect(latest?.results).toEqual({ a: "held out" });
+    expect(all.map((r) => [r.split, r.results])).toEqual([["test", { a: "held out" }], ["stress", { a: "difficult" }]]);
   });
 });
 

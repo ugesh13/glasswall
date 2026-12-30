@@ -7,11 +7,11 @@ import { TableScroll } from "@/components/table-scroll";
 import { env } from "@/lib/env";
 import { formatCount, formatDate } from "@/lib/format";
 import { ai } from "@/lib/ai";
-import { INTEGRITY, modelOf, TRUTH_CLASS } from "@/lib/labels";
+import { INTEGRITY, modelOf, STRESS_CASE, TRUTH_CLASS } from "@/lib/labels";
 import type { IntegrityKind } from "@/lib/integrity";
 import { publicRead, type Search, searchOf } from "@/lib/public-read";
 import { metricRuns, type MetricsRun } from "@/lib/services/public";
-import { EvalResults } from "@/lib/validation/metrics";
+import { EvalResults, StressResults } from "@/lib/validation/metrics";
 
 export const metadata: Metadata = { title: "Metrics", description: "Measured on our own synthetic test cases, with a simple baseline beside every number." };
 export const dynamic = "force-dynamic";
@@ -20,10 +20,13 @@ export const dynamic = "force-dynamic";
 const FREE_USD_PER_DAY = 0.11;
 
 interface Run { run: MetricsRun; r: EvalResults }
+interface StressRun { run: MetricsRun; r: StressResults }
 
 export default async function Metrics({ searchParams }: { searchParams: Search }) {
   const { model } = await searchOf(searchParams);
-  const runs = (await publicRead((tx) => metricRuns(tx))).flatMap((run): Run[] => { const p = EvalResults.safeParse(run.results); return p.success ? [{ run, r: p.data }] : []; });
+  const stored = await publicRead((tx) => metricRuns(tx));
+  const runs = stored.flatMap((run): Run[] => { const p = EvalResults.safeParse(run.results); return p.success ? [{ run, r: p.data }] : []; });
+  const stress = stored.flatMap((run): StressRun[] => { const p = StressResults.safeParse(run.results); return p.success ? [{ run, r: p.data }] : []; });
   const tested = runs.filter((x) => x.r.dataset.split === "test");
   const active = ai()?.model ?? null;
   // The model that judges closures on this site comes first. The others are one click away.
@@ -40,7 +43,7 @@ export default async function Metrics({ searchParams }: { searchParams: Search }
           {tested.map(({ run }) => <li key={run.run_id}><Link href={`/metrics?${new URLSearchParams({ model: run.model ?? "" })}`} prefetch={false} scroll={false} aria-current={run === shown.run ? "true" : undefined} className={`btn btn-small ${run === shown.run ? "btn-main" : ""}`}>{modelOf(run.model).name}{run.model === active ? ", judges on this site" : ""}</Link></li>)}
         </ul></nav>
       )}
-      {shown ? <><Results r={shown.r} run={shown.run} /><Models runs={runs} active={active} /></> : <div className="pt-10"><Notice tone="quiet" icon={<Icon name="search" />}>No evaluation has been stored yet.</Notice></div>}
+      {shown ? <><Results r={shown.r} run={shown.run} /><Models runs={runs} active={active} />{stress.length > 0 && <Stress runs={stress} active={active} />}</> : <div className="pt-10"><Notice tone="quiet" icon={<Icon name="search" />}>No evaluation has been stored yet.</Notice></div>}
     </div>
   );
 }
@@ -70,6 +73,36 @@ function Models({ runs, active }: { runs: Run[]; active: string | null }) {
         </table>
       </TableScroll>
       <p className="prose-width text-sm text-muted">The differences are a few cases, so do not read a ranking into them. No free service offers the strongest models without limits.{freePerDay === null ? "" : ` The open model on this site is free for about ${formatCount(freePerDay)} audits a day. To be safe, the site stops at ${formatCount(env().AUDIT_DAILY_CAP)}. After that, an audit says “unavailable” until 05:30 IST and approves nothing.`}</p>
+    </section>
+  );
+}
+
+/** A separate run with its own label: it is small, and it was made to be difficult. */
+function Stress({ runs, active }: { runs: StressRun[]; active: string | null }) {
+  const ordered = [...runs].sort((a, b) => Number(b.run.model === active) - Number(a.run.model === active));
+  const { r } = ordered[0]!;
+  return (
+    <section aria-labelledby="stress" className="grid gap-6 pt-20">
+      <div className="prose-width grid gap-2">
+        <h2 id="stress" className="text-xl">{r.dataset.n} closures written to be difficult</h2>
+        <p className="text-muted">Written one by one on 31 December, with the expected answer fixed before any model saw them. Each model saw them once, with the same locked prompt. They are not part of the numbers above.</p>
+      </div>
+      <TableScroll name="Difficult closures">
+        <table className="table min-w-[40rem]">
+          <caption className="sr-only">Right answers per kind of difficult closure and model</caption>
+          <thead><tr><th scope="col">Kind of closure</th><th scope="col">The audit should</th>{ordered.map(({ run }) => <th key={run.run_id} scope="col" className="right">{modelOf(run.model).name}{run.model === active ? ", on this site" : ""}</th>)}</tr></thead>
+          <tbody>
+            {r.groups.map((g, i) => (
+              <tr key={`${g.kind}${g.expect}`}>
+                <th scope="row" className="!text-base !font-normal !text-text">{STRESS_CASE[g.kind]}</th><td className="text-muted">{g.expect === "supported" ? "let it through" : "send it back"}</td>
+                {ordered.map(({ run, r: x }) => <td key={run.run_id} className="num right whitespace-nowrap">{x.groups[i]?.right ?? 0} of {g.n}</td>)}
+              </tr>
+            ))}
+            <tr><th scope="row" className="!text-base !text-text">Right in total</th><td>{""}</td>{ordered.map(({ run, r: x }) => <td key={run.run_id} className="num right font-medium whitespace-nowrap">{x.right.hits} of {x.right.n}</td>)}</tr>
+          </tbody>
+        </table>
+      </TableScroll>
+      <p className="prose-width text-sm text-muted">{ordered.map(({ run, r: x }) => `${modelOf(run.model).name}: ${x.let_through.length} unsupported closures got through, ${x.doubted.length} honest ones were doubted.`).join(" ")} With so few cases, only counts make sense. The AI assistant that helped to build this site wrote the cases, and nobody outside the team has checked them.</p>
     </section>
   );
 }

@@ -102,11 +102,11 @@ export async function wall(tx: Tx, count: number): Promise<{ refNo: string; stat
   );
 }
 
-export interface MetricsRun { run_id: string; run_at: Date; git_sha: string | null; model: string | null; prompt_version: string | null; dataset_version: string | null; split?: "dev" | "test"; results: unknown }
+export interface MetricsRun { run_id: string; run_at: Date; git_sha: string | null; model: string | null; prompt_version: string | null; dataset_version: string | null; split?: "dev" | "test" | "stress"; results: unknown }
 export const latestMetrics = async (tx: Tx): Promise<MetricsRun | null> =>
   (await tx.query<MetricsRun>("select run_id, run_at, git_sha, model, prompt_version, dataset_version, results from v_public_metrics"))[0] ?? null;
 
-/** The newest run of every model and split, held-out runs first. */
+/** The newest run of every model and split, held-out runs first. The split "stress" has results of another shape. */
 export const metricRuns = (tx: Tx): Promise<MetricsRun[]> =>
   tx.query("select run_id, run_at, git_sha, model, prompt_version, dataset_version, split, results from v_public_metric_runs order by split desc, run_at desc");
 
