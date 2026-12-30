@@ -28,7 +28,9 @@ pnpm db:push    # applies supabase/migrations/*.sql in order, each file once
 pnpm directory  # wards, corporations, offices and helplines
 pnpm seed       # demo persons, departments, 1,500 synthetic cases, saved audits
 pnpm real-data  # totals of the public data for the "Bengaluru reality check"
-pnpm eval --split test   # optional: fills /metrics
+# optional: the stored runs on /metrics. They are scored from the saved answers, no model is asked
+pnpm eval --split test --store --model @cf/google/gemma-4-26b-a4b-it
+pnpm eval --split test --store
 pnpm dev        # http://localhost:5173
 ```
 
