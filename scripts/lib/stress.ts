@@ -1,4 +1,4 @@
-/** 40 closures written by hand to be difficult, with the answer we expect (docs/EVAL.md D7). */
+/** 40 closures written by hand to be difficult, with the answer we expect (docs/EVAL.md D9). */
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { auditHash, type AuditInput } from "../../src/lib/auditor/input";

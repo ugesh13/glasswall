@@ -23,6 +23,7 @@ export default defineConfig({
     { name: "people", testMatch: "people.setup.ts" },
     { name: "pages", testMatch: "pages.spec.ts", fullyParallel: true, dependencies: ["people"] },
     { name: "calls", testMatch: "call.spec.ts", fullyParallel: true, dependencies: ["people"] },
-    { name: "golden", testMatch: "golden.spec.ts", dependencies: ["pages", "calls"], workers: 1 },
+    { name: "keyboard", testMatch: "keyboard.spec.ts", dependencies: ["people"] },
+    { name: "golden", testMatch: "golden.spec.ts", dependencies: ["pages", "calls", "keyboard"], workers: 1 },
   ],
 });

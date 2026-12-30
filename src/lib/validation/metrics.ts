@@ -26,7 +26,7 @@ export const EvalResults = z.object({
 });
 export type EvalResults = z.infer<typeof EvalResults>;
 
-/** The 40 closures written by hand to be difficult (docs/EVAL.md D7). A separate run with its own label. */
+/** The 40 closures written by hand to be difficult (docs/EVAL.md D9). A separate run with its own label. */
 export const STRESS_KINDS = ["SHORT_HONEST", "LONG_EMPTY", "WRONG_ISSUE", "INJECTION", "MIXED_LANGUAGE"] as const;
 export const StressResults = z.object({
   dataset: z.object({ split: z.literal("stress"), n: z.number(), n_unavailable: z.number() }),

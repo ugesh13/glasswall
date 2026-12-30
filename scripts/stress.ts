@@ -1,4 +1,4 @@
-/** Scores the saved answers to the 40 closures written by hand (docs/EVAL.md D7). It never asks a model.
+/** Scores the saved answers to the 40 closures written by hand (docs/EVAL.md D9). It never asks a model.
  *    pnpm stress --model @cf/...            print
  *    pnpm stress --model @cf/... --store    also save the run for the /metrics page */
 import { execFileSync } from "node:child_process";
