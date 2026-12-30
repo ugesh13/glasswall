@@ -108,8 +108,24 @@ test.describe("closed doors", () => {
   });
 });
 
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("every public page can still be read", async ({ page }) => {
+    for (const path of [...PUBLIC, "/case/GW-2026-ROA-000001"]) {
+      await page.goto(path);
+      await expect(page.locator("main h1").first(), path).toBeVisible();
+      expect((await page.locator("main").innerText()).length, path).toBeGreaterThan(300);
+      await expect(page.locator("main .skeleton"), path).toHaveCount(0);
+    }
+  });
+});
+
+test("an unknown case or department answers 404", async ({ request }) => {
+  for (const path of ["/case/GW-2026-ROA-999999", "/case/nonsense", "/case/%25", "/scoreboard/XXX"]) expect((await request.get(path)).status(), path).toBe(404);
+});
+
 test("odd words in an address never break a page", async ({ request }) => {
-  for (const path of ["/login?error=constructor", "/login?error=__proto__", "/scoreboard?sort=constructor&from=2026-13-45", "/scoreboard/ROA?page=1e99&status=toString", "/patterns?kind=constructor", "/case/%25", "/case?ref=%25"]) {
+  for (const path of ["/login?error=constructor", "/login?error=__proto__", "/scoreboard?sort=constructor&from=2026-13-45", "/scoreboard/ROA?page=1e99&status=toString", "/patterns?kind=constructor", "/case?ref=%25"]) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
 });

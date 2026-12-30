@@ -20,6 +20,14 @@ export function counting(tx: Tx): Tx {
   };
 }
 
-/** What a browser shows under Network > Timing. A page that streams sends its headers early, so it reports only
- *  the work until then. */
+/** What a browser shows under Network > Timing. */
 export const serverTiming = (meter: Meter, ms: number): string => `app;dur=${Math.round(ms)}, db;dur=${Math.round(meter.ms)};desc="${meter.queries} queries"`;
+
+/** Only answers that are finished carry the numbers. A page is streamed: its headers leave before the first query,
+ *  so the header would always say "0 queries". */
+export function withTiming(response: Response, meter: Meter, ms: number): Response {
+  if (/^text\/(html|x-component)/.test(response.headers.get("content-type") ?? "")) return response;
+  const timed = new Response(response.body, response);
+  timed.headers.set("server-timing", serverTiming(meter, ms));
+  return timed;
+}
