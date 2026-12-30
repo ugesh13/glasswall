@@ -10,7 +10,7 @@ import { Readable, Transform } from "node:stream";
 import { createGunzip } from "node:zlib";
 import type { ReadableStream } from "node:stream/web";
 import { openSql } from "../src/lib/db/postgres";
-import { loadEnv, requireEnv } from "./env";
+import { devDatabase, loadEnv } from "./env";
 import { summarise } from "./lib/real-data";
 
 /** One fixed version of the export, so the numbers can be checked by anybody. */
@@ -45,9 +45,7 @@ console.log(`${rows} rows read, ${dropped} dropped, ${from} to ${to}, ${stats.le
 
 if (!process.argv.includes("--dry")) {
   loadEnv();
-  const url = requireEnv("DATABASE_OPS_URL");
-  if (!url.includes("ycpyejsqsevbmltipdza")) throw new Error("DATABASE_OPS_URL does not point at the glasswall-dev project.");
-  const sql = openSql(`${url}?sslmode=require`);
+  const sql = openSql(devDatabase());
   try {
     // Old counts stay visible until the new ones are complete.
     await sql.begin(async (tx) => {

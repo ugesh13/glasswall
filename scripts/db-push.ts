@@ -2,10 +2,10 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { openSql } from "../src/lib/db/postgres";
-import { loadEnv, requireEnv } from "./env";
+import { devDatabase, loadEnv } from "./env";
 
 loadEnv();
-const sql = openSql(`${requireEnv("DATABASE_OPS_URL")}?sslmode=require`);
+const sql = openSql(devDatabase());
 const DIR = "supabase/migrations";
 try {
   await sql.unsafe(`create table if not exists private.schema_migrations (

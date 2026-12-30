@@ -11,7 +11,7 @@ import { HOUR } from "../src/lib/clock";
 import { openSql } from "../src/lib/db/postgres";
 import { BURST_REJECTIONS, FLOOD_MIN, FLOOD_SIMILARITY, TEMPLATE_CITIZENS, TEMPLATE_MIN, TEMPLATE_SIMILARITY } from "../src/lib/integrity";
 import { EvalResults } from "../src/lib/validation/metrics";
-import { loadEnv, requireEnv } from "./env";
+import { devDatabase, loadEnv } from "./env";
 import { AuditStore, CLAUDE, type SavedAudit, workersAiJudge } from "./lib/audit-store";
 import { buildDataset, type Row } from "./lib/dataset";
 import { injectionJobs } from "./lib/injection";
@@ -119,7 +119,7 @@ console.log(JSON.stringify(results, null, 1).replace(/\n\s+(?=[-\d\]])/g, " "));
 
 if (process.argv.includes("--store")) {
   loadEnv();
-  const sql = openSql(`${requireEnv("DATABASE_OPS_URL")}?sslmode=require`);
+  const sql = openSql(devDatabase());
   const git = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   try {
     // One row per prompt, dataset and split. Running this script again recomputes the same row.

@@ -13,6 +13,7 @@ if (!existsSync(FILE)) {
   if (!ref || !key || !host) throw new Error("usage: node scripts/gen-secrets.mjs <project-ref> <publishable-key> <pooler-host>");
   const lines = [
     `NEXT_PUBLIC_SUPABASE_URL=https://${ref}.supabase.co`,
+    `DEV_PROJECT_REF=${ref}`,
     `NEXT_PUBLIC_SUPABASE_ANON_KEY=${key}`,
     `DATABASE_URL=${dbUrl("glasswall_app")}`,
     `DATABASE_OPS_URL=${dbUrl("glasswall_ops")}`,

@@ -6,7 +6,7 @@ import { PROMPT_VERSION } from "../src/lib/auditor/prompt";
 import { openSql, postgresDb } from "../src/lib/db/postgres";
 import { refreshPatternFlags, runSweep } from "../src/lib/services/sweep";
 import { now } from "../src/lib/clock";
-import { loadEnv, requireEnv } from "./env";
+import { devDatabase, loadEnv, requireEnv } from "./env";
 import { AUDIT_MODEL, AuditStore, TRANSPORT } from "./lib/audit-store";
 import { buildDataset } from "./lib/dataset";
 import { REFERENCE_AT } from "./lib/plan";
@@ -14,10 +14,8 @@ import { ADMIN, categoryId, CITIZENS, DEPARTMENTS, departmentId, idFor, PERSONAS
 import { databaseRows, type DbRow, SEED_TABLES } from "./lib/rows";
 
 loadEnv();
-const url = requireEnv("DATABASE_OPS_URL");
+const url = devDatabase(); // these scripts may only ever touch our own dev project
 const password = requireEnv("DEMO_PASSWORD");
-// These scripts may only ever touch our own dev project.
-if (!url.includes("ycpyejsqsevbmltipdza")) throw new Error("DATABASE_OPS_URL does not point at the glasswall-dev project.");
 
 const stores = { dev: new AuditStore("dev"), test: new AuditStore("test") };
 const { rows, missing } = await buildDataset(stores);
@@ -25,7 +23,7 @@ if (missing.length > 0) throw new Error(`${missing.length} audits are missing. R
 const meta = JSON.parse(readFileSync("data/synth/meta.json", "utf8")) as { dataset_hash: string };
 
 const LANES = 8;
-const sql = openSql(`${url}?sslmode=require`, LANES);
+const sql = openSql(url, LANES);
 const started = performance.now();
 const step = (text: string) => console.log(`${((performance.now() - started) / 1000).toFixed(1)}s ${text}`);
 

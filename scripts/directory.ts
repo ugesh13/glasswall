@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { CORPORATIONS } from "../src/lib/directory/wards";
 import { openSql } from "../src/lib/db/postgres";
-import { loadEnv, requireEnv } from "./env";
+import { devDatabase, loadEnv } from "./env";
 
 const Corporation = z.enum(CORPORATIONS);
 const Wards = z.object({ retrieved_on: z.iso.date(), index_url: z.url(), wards: z.array(z.object({ code: z.string(), number: z.int().positive(), name: z.string().min(2), corporation: Corporation, assembly: z.string(), source_url: z.url() }).strict()) });
@@ -15,11 +15,10 @@ const Offices = z.object({ retrieved_on: z.iso.date(), offices: z.array(z.object
 const read = <T,>(file: string, schema: z.ZodType<T>): T => schema.parse(JSON.parse(readFileSync(`data/directory/${file}.json`, "utf8")));
 
 loadEnv();
-const url = requireEnv("DATABASE_OPS_URL");
-if (!url.includes("ycpyejsqsevbmltipdza")) throw new Error("DATABASE_OPS_URL does not point at the glasswall-dev project.");
+const url = devDatabase();
 const { wards, ...w } = read("wards", Wards);
 const { offices, ...o } = read("offices", Offices);
-const sql = openSql(`${url}?sslmode=require`);
+const sql = openSql(url);
 try {
   await sql.begin(async (tx) => {
     await tx.unsafe(

@@ -34,7 +34,7 @@ describe("retention", () => {
   });
 
   it("leaves the timeline append-only afterwards", async () => {
-    await expect(pg.ops("delete from complaint_events where complaint_id = $1", [recent.id])).rejects.toThrow();
+    await expect(pg.ops("delete from complaint_events where complaint_id = $1", [recent.id])).rejects.toThrow(/append-only/);
   });
 
   it("cannot be run by the website, and refuses a bad number", async () => {
