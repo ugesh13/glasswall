@@ -56,7 +56,7 @@ export default async function Home() {
     ) },
     { name: "The closure", tone: "unproven", content: (
       <Part status="closure_submitted" title="On paper, this streetlight is fixed">
-        <p>The officer closed the case with two words: “Work done.” In most portals the story ends here, and nobody outside can see what is behind the glass.</p>
+        <p>The officer closed the case with two words: “Work done.” Often the story ends here, and nobody outside can see what is behind the glass.</p>
       </Part>
     ) },
     { name: "The audit", tone: "info", content: (

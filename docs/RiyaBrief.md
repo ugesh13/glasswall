@@ -2,7 +2,7 @@
 
 **The idea in one breath.** Government complaint portals report "resolved" when a department closes the case. But "closed" and "fixed" are different. Glass Wall changes who gets to say "resolved": only the citizen, after an AI has checked the closure is not empty.
 
-**A story to tell (use your own details).** Asha reports a dead streetlight. The department replies "Action taken, case closed." The light is still dead. In today's portal, that counts as a success. In Glass Wall, the AI sees that "Action taken" says nothing, sends it back; the officer writes what was actually done; Asha checks and says "not fixed," and the case goes up to a supervisor automatically. The public can see which departments have a big gap between closed and proven.
+**A story to tell (use your own details).** Asha reports a dead streetlight. The department replies "Action taken, case closed." The light is still dead. In the public numbers, that counts as "closed", like a real repair. In Glass Wall, the AI sees that "Action taken" says nothing, sends it back; the officer writes what was actually done; Asha checks and says "not fixed," and the case goes up to a supervisor automatically. The public can see which departments have a big gap between closed and proven.
 
 **Five terms to know cold**
 - **SLA:** the promised time to resolve. If it runs out, the case escalates.

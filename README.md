@@ -8,7 +8,7 @@ Incursion 2027, Track 4 Glass Wall: GovTech, problem GW-3. Team DEV BYTES, Jain 
 
 ## The problem
 
-Grievance portals count a case as resolved when the department marks it closed. A closing remark can be a stock phrase, blame the citizen, or send the case to another office. The citizen cannot force a fake closure open again, and the public cannot see the gap.
+Grievance portals count a case as resolved when the department marks it closed. A closing remark can be a stock phrase, blame the citizen, or send the case to another office. Some portals let citizens rate or reopen afterwards, but few do: in Bengaluru's public data 3.3% of closed complaints have a rating. The public number says "closed" either way.
 
 ## What Glass Wall does
 
