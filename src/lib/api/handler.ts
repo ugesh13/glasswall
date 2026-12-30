@@ -60,10 +60,26 @@ function assertSameOrigin(request: Request): void {
   if (!request.headers.get("content-type")?.startsWith("application/json")) throw new ApiError(400, "MALFORMED", "Send JSON.");
 }
 
-const MAX_BODY = 16_384;
+const MAX_BODY = 32_768;
+/** Reads at most MAX_BODY bytes. The rest of a larger request is never taken into memory. */
+async function readText(request: Request): Promise<string> {
+  const reader = (request.body as ReadableStream<Uint8Array> | null)?.getReader();
+  if (!reader) return "";
+  const decoder = new TextDecoder();
+  let text = "", size = 0;
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    size += part.value.byteLength;
+    if (size > MAX_BODY) {
+      await reader.cancel().catch(() => {});
+      throw new ApiError(400, "MALFORMED", "The request is too large.");
+    }
+    text += decoder.decode(part.value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
 async function readBody<B>(request: Request, schema: z.ZodType<B>): Promise<B> {
-  const text = await request.text();
-  if (text.length > MAX_BODY) throw new ApiError(400, "MALFORMED", "The request is too large.");
+  const text = await readText(request);
   let json: unknown;
   try { json = JSON.parse(text); } catch { throw new ApiError(400, "MALFORMED", "The request is not valid JSON."); }
   return check(schema, json);

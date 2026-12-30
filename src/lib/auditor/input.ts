@@ -1,4 +1,5 @@
 import { withoutDay } from "../remark-dates";
+import { scrubPII } from "../scrub";
 import { PROMPT_VERSION } from "./prompt";
 
 export interface AuditInput {
@@ -17,16 +18,18 @@ export interface AuditInput {
   evidenceNote: string | null;
 }
 
-/** Case numbers are not evidence, and masking them lets the same text be recognised in another case. */
-const maskRefs = (text: string): string => text.replace(/GW\/\d{4}\/[A-Z]{3}\/\d{6}/g, "[case number]");
+/** Case numbers are not evidence, and masking them lets the same text be recognised in another case. Phone
+ *  numbers and IDs that somebody typed are nobody's business, least of all a model's. */
+const clean = (text: string): string => scrubPII(text.replace(/GW\/\d{4}\/[A-Z]{3}\/\d{6}/g, "[case number]"));
 
-/** Exactly what the model sees. No names, emails, citizen ids or officer ids. */
+/** Exactly what the model sees. No citizen ids or officer ids, and no phone numbers, e-mail addresses or IDs. A
+ *  name that somebody wrote into the text stays: we cannot tell it from other words. */
 export const auditPayload = (i: AuditInput) => ({
   case: {
     department: i.department,
     category: i.category,
-    title: i.title.slice(0, 120),
-    description: i.description.slice(0, 1500),
+    title: scrubPII(i.title).slice(0, 120),
+    description: scrubPII(i.description).slice(0, 1500),
     zone: i.zone,
     priority: i.priority,
     complaint_filed_to_closure_hours: Math.round(i.filedToClosureHours),
@@ -34,9 +37,9 @@ export const auditPayload = (i: AuditInput) => ({
     handoff_count: i.handoffCount,
     attempt: i.attempt,
     closure: {
-      remark: maskRefs(i.remark).slice(0, 2000),
+      remark: clean(i.remark).slice(0, 2000),
       evidence_type: i.evidenceType,
-      evidence_note: i.evidenceNote ? maskRefs(i.evidenceNote).slice(0, 500) : null,
+      evidence_note: i.evidenceNote ? clean(i.evidenceNote).slice(0, 500) : null,
     },
   },
 });

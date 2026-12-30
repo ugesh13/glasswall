@@ -116,7 +116,18 @@ describe("what a request must look like", () => {
     expect((await call("complaints", { body: complaint, headers: { origin: "https://evil.test" } })).status).toBe(403);
     expect((await call("complaints", { body: complaint, headers: { "content-type": "text/plain" } })).status).toBe(400);
     expect((await call("complaints", { body: "{not json" })).body.error?.code).toBe("MALFORMED");
-    expect((await call("complaints", { body: `"${"x".repeat(20_000)}"` })).status).toBe(400);
+    expect((await call("complaints", { body: `"${"x".repeat(40_000)}"` })).status).toBe(400);
+  });
+
+  it("stops reading a request that is far too large, instead of taking all of it into memory", async () => {
+    as(asha);
+    let sent = 0;
+    const endless = new ReadableStream<Uint8Array>({ pull(c) { sent += 1; if (sent > 5000) c.close(); else c.enqueue(new Uint8Array(1024).fill(32)); } });
+    const { POST } = (await routes["../../src/app/api/complaints/route.ts"]!()) as { POST: (r: Request, c: { params: Promise<null> }) => Promise<Response> };
+    const res = await POST(new Request(`${SITE}/api/complaints`, { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: endless, duplex: "half" } as RequestInit), { params: Promise.resolve(null) });
+    expect(res.status).toBe(400);
+    expect(((await res.json()) as { error: { message: string } }).error.message).toBe("The request is too large.");
+    expect(sent).toBeLessThan(100);
   });
 
   it("names the field that is wrong, refuses unknown fields and missing consent", async () => {
