@@ -6,9 +6,9 @@ import { formatDateTime, formatHours } from "@/lib/format";
 import { CUSTODY } from "@/lib/labels";
 
 const PHASE: Record<Phase, { fill: string; label: string }> = {
-  in_time: { fill: "#2dd4bf", label: "With the department, in time" },
-  late: { fill: "#ef4444", label: "With the department, late" },
-  with_citizen: { fill: "#64748b", label: "Waiting for the citizen" },
+  in_time: { fill: "#0d9488", label: "With the department, in time" },
+  late: { fill: "#b03a34", label: "With the department, late" },
+  with_citizen: { fill: "#7b8ba1", label: "Waiting for the citizen" },
 };
 const ORDER: Phase[] = ["in_time", "late", "with_citizen"];
 const nameOf = (h: { holder: string | null }) => h.holder ?? "Nobody";
@@ -25,7 +25,7 @@ export function CustodyBar({ custody, events, filedAt, now, draw }: { draw?: boo
             <div key={i} className="grid min-w-3 gap-2" style={{ flex: `${Math.max(b.share, 0.012)} 1 0` }} title={`${nameOf(b)}, ${formatHours(b.hours)}`}>
               <div className={`flex h-12 gap-0.5 overflow-hidden rounded-sm ${draw ? "draw" : ""}`} style={draw ? { animationRange: `entry ${Math.round(i * 12)}% cover ${30 + i * 5}%` } : undefined}>
                 {b.holder === null
-                  ? <span className="flex-1 bg-[repeating-linear-gradient(135deg,#334155_0_6px,#1e293b_6px_12px)]" />
+                  ? <span className="flex-1 bg-[repeating-linear-gradient(135deg,#c9d5e1_0_6px,#e6edf4_6px_12px)]" />
                   : b.pieces.map((p, j) => <span key={j} className="grow-0" style={{ flexGrow: p.share, flexBasis: 0, background: PHASE[p.phase].fill }} />)}
               </div>
               {b.share > 0.14 && (

@@ -19,7 +19,7 @@ function Items({ extra, tall }: { extra: NavItem | null; tall?: boolean }) {
     return (
       <li key={href}>
         <Link href={href} prefetch={false} aria-current={here ? "page" : undefined}
-          className={`inline-flex min-h-11 items-center rounded px-3 ${tall ? "w-full" : ""} ${here ? "text-text underline decoration-proven decoration-2 underline-offset-8" : "text-muted hover:text-text"}`}>
+          className={`inline-flex min-h-11 items-center rounded px-3 ${tall ? "w-full" : ""} ${here ? "font-semibold text-navy underline decoration-teal decoration-2 underline-offset-8" : "text-muted hover:text-navy"}`}>
           {label}
         </Link>
       </li>
@@ -40,7 +40,7 @@ export function MobileNav({ extra }: { extra: NavItem | null }) {
   return (
     <details ref={box} className="group md:hidden" onKeyDown={(e) => { if (e.key === "Escape" && box.current?.open) { box.current.open = false; box.current.querySelector("summary")?.focus(); } }}>
       <summary className="flex size-11 list-none items-center justify-center rounded [&::-webkit-details-marker]:hidden" aria-label="Menu"><Icon name="menu" size={20} /></summary>
-      <nav aria-label="Main" className="glass absolute inset-x-0 top-full border-x-0 px-3 py-2" style={{ background: "#0b1220" }}><ul className="grid"><Items extra={extra} tall /></ul></nav>
+      <nav aria-label="Main" className="glass absolute inset-x-0 top-full border-x-0 px-3 py-2" style={{ background: "#fff" }}><ul className="grid"><Items extra={extra} tall /></ul></nav>
     </details>
   );
 }

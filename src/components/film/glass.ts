@@ -1,11 +1,9 @@
 import { CanvasTexture, LinearFilter } from "three";
 
-/** The pane of the film in metres, as blender/street.py cuts it. */
+/** The pane of the film in metres. It has the shape of the photograph behind it. */
 export const WIDE = 5, HIGH = 3.75, THICK = 0.07;
 /** Where the citizen's "no" hits the glass. */
 export const HIT = [0.55, 0.35] as const;
-/** Middle of the word on the glass, and how far it leans. */
-export const STAMP = ["0.0", "0.375"] as const, LEAN = 0.085;
 
 export const GLASS_VERTEX = /* glsl */ `
   attribute vec3 aMiddle;   // middle of the shard this corner belongs to
@@ -45,8 +43,8 @@ export const GLASS_VERTEX = /* glsl */ `
 export const GLASS_FRAGMENT = /* glsl */ `
   uniform sampler2D uBehind, uInk, uWipeMap, uTouch;
   uniform vec2 uRes;
-  uniform float uInkOn, uScan, uMarks, uWipe, uProven, uLevels, uPress;
-  uniform vec3 uTone;
+  uniform float uInkOn, uScan, uMarks, uProven, uLevels;
+  uniform vec3 uTone, uNavy, uBrick, uTeal;
   varying vec3 vRest, vView;
   varying float vDice, vLoose;
 
@@ -73,49 +71,46 @@ export const GLASS_FRAGMENT = /* glsl */ `
     float edge = min(near.x, near.y);
     float grain = noise(vRest.xy * 95.0) * 0.5 + noise(vRest.xy * 37.0) * 0.5;
 
-    // The hand wipes along a path. Every spot of the map holds the moment at which the hand passes.
-    float when = texture2D(uWipeMap, uv).r + (noise(vRest.xy * 5.0) - 0.5) * 0.05;
-    float wiped = smoothstep(when, when + 0.05, uWipe) * (1.0 - smoothstep(0.88, 0.97, when));
+    // Where the hand has been. The edge wanders a little, as a palm leaves it.
+    vec2 smear = vec2(noise(vRest.xy * 2.2), noise(vRest.xy * 2.2 + 40.0)) - 0.5;
+    float wiped = smoothstep(0.04, 0.80, texture2D(uWipeMap, uv + smear * 0.035).r);
     wiped = max(wiped, smoothstep(0.12, 0.62, texture2D(uTouch, uv).r) * step(0.0, edge));
-    float streak = noise(vec2(vRest.x * 2.0, vRest.y * 46.0)) * 0.12 * wiped;
-    float frost = clamp((1.0 - wiped) + streak, 0.0, 1.0) * (1.0 - uProven);
-    frost = mix(frost, mix(0.16, 0.5, frost) * (1.0 - uProven), vLoose);
+    float film = smoothstep(0.45, 0.85, noise(vec2(vRest.x * 0.9 + vRest.y * 0.5, vRest.y * 4.0))) * 0.045 * wiped;
+    float frost = clamp((1.0 - wiped) + film, 0.0, 1.0) * (1.0 - uProven);
+    frost = mix(frost, mix(0.10, 0.42, frost) * (1.0 - uProven), vLoose);
 
     vec2 screen = gl_FragCoord.xy / uRes;
     vec2 bend = n.xy * (0.03 + 0.10 * vLoose) + (uv - 0.5) * 0.02 * smoothstep(0.3, 0.0, edge);
-    vec3 clear = behind(screen - bend, vLoose * 1.5);
-    vec2 jitter = (vec2(grain, noise(vRest.xy * 71.0 + 9.0)) - 0.5) * 0.026;
-    float level = uLevels - 5.3;
+    vec3 clear = behind(screen - bend, max(vLoose * 1.5, frost * 5.0));
+    vec2 jitter = (vec2(grain, noise(vRest.xy * 71.0 + 9.0)) - 0.5) * 0.022;
+    float level = uLevels - 5.6;
     vec3 milky = (behind(screen - bend + jitter, level) + behind(screen - bend - jitter.yx * 1.6, level) + behind(screen - bend + vec2(0.012, -0.010), level) + behind(screen - bend - vec2(0.011, 0.013), level)) * 0.25;
 
-    vec3 amber = vec3(0.913, 0.342, 0.0033), teal = vec3(0.026, 0.658, 0.521);
-    // Frost scatters what is behind it: soft lights, a pale veil that is thicker at the bottom, a breath of amber.
-    vec3 veil = vec3(0.058, 0.064, 0.074) * (1.25 - 0.55 * uv.y) + amber * (0.020 + 0.075 * smoothstep(0.75, 0.0, edge)) * (1.0 - vLoose);
-    vec3 cold = milky * vec3(2.9, 2.35, 1.85) + veil + (grain - 0.5) * 0.02;
-    vec3 col = clear * mix(1.0, 1.06, uProven) + teal * uProven * (0.010 + 0.05 * smoothstep(0.6, 0.0, edge) + fresnel * 0.4);
+    // Frost is white because the daylight on our side falls on it. What stands behind only shows as soft shapes.
+    vec3 cold = milky * 0.95 + vec3(0.42, 0.485, 0.55) * (1.0 + 0.14 * uv.y) + (grain - 0.5) * 0.035;
+    vec3 col = clear + uTeal * uProven * (0.10 * smoothstep(0.35, 0.0, edge) + fresnel * 0.4);
     col = mix(col, cold, frost * 0.985);
 
-    // The department's stamp, and what the audit marks while its light passes.
-    vec2 ink = texture2D(uInk, uv).rg * frost;   // printed on the frost, so it goes when the frost goes
+    // The lettering of the department, and what the audit marks while its light passes. Both are printed on the frost.
+    vec2 ink = texture2D(uInk, uv).rg * frost * frost;
     float line = mix(1.06, -0.06, uScan);
     float passed = smoothstep(line - 0.004, line + 0.004, uv.y);
-    col = mix(col, vec3(0.010, 0.008, 0.010), ink.r * uInkOn * frost * 0.92);
-    col = mix(col, vec3(0.75, 0.035, 0.03), ink.g * passed * uMarks * frost);
+    float written = smoothstep(0.0, 0.10, uInkOn * 1.1 - uv.x);
+    col = mix(col, uNavy, ink.r * written * 0.94);
+    col = mix(col, uBrick, ink.g * passed * uMarks);
     float lit = step(0.0001, uScan) * step(uScan, 0.9999);
-    col += vec3(0.16, 0.40, 0.95) * lit * (exp(-abs(uv.y - line) * 130.0) * 1.5 + passed * exp(-(uv.y - line) * 11.0) * 0.16);
+    col = mix(col, uTeal * 1.25, lit * min(1.0, exp(-abs(uv.y - line) * 190.0) * 0.95 + passed * exp(-(uv.y - line) * 9.0) * 0.26));
 
-    // The shadow of the stamp, darker the closer it is.
-    vec2 under = (vRest.xy - vec2(${STAMP[0]}, ${STAMP[1]})) / vec2(1.75, 0.95);
-    col *= 1.0 - uPress * 0.62 * smoothstep(1.45 - 0.35 * uPress, 0.55, length(under));
-
-    // A lit rim, the cut faces of the pieces, and two reflections that move with the glass.
-    float rim = smoothstep(0.03, 0.006, edge);
-    col = mix(col, uTone * 0.8 + 0.03, rim * 0.5);
+    // A rim in the colour of the state, the cut faces of the pieces, and two reflections that move with the glass.
+    float rim = smoothstep(0.024, 0.016, edge);
+    col = mix(col, uTone, rim * (1.0 - 0.75 * vLoose));
     float slant = vRest.x * 0.32 + vRest.y * 0.22 - n.x * 1.6 + n.y * 0.8;
     float sheen = smoothstep(0.16, 0.0, abs(slant - 0.42)) + 0.6 * smoothstep(0.05, 0.0, abs(slant - 0.68));
-    col += sheen * (0.035 + 0.02 * uProven);
-    col += (fresnel * (uTone * 0.5 + 0.12) + pow(max(0.0, dot(n, normalize(vec3(-0.45, 0.7, 0.55)))), 22.0) * 0.5) * vLoose;
-    col = mix(col, clear * 0.5 + uTone * 0.42 + 0.05, side * (0.35 + 0.65 * smoothstep(0.0, 0.3, vLoose)));
+    col += sheen * (0.045 - 0.015 * uProven);
+    // A loose piece is seen by its light and its cut edge, also in front of a white wall.
+    col = mix(col, col * vec3(0.80, 0.90, 0.93), vLoose * 0.75);
+    col += pow(max(0.0, dot(n, normalize(vec3(-0.45, 0.7, 0.55)))), 22.0) * 0.6 * vLoose;
+    col = mix(col, mix(vec3(0.05, 0.25, 0.27), vec3(0.45, 0.66, 0.68), clamp(n.y * 0.5 + 0.5, 0.0, 1.0)), side * (0.25 + 0.6 * smoothstep(0.0, 0.3, vLoose)));
 
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
@@ -137,63 +132,60 @@ function plain(c: HTMLCanvasElement): CanvasTexture {
   return t;
 }
 
-/** Red holds the stamp and the remark of the department, green holds the marks of the audit. */
+/** Lettering on frosted glass, as on an office door. Red holds the words of the department, green the mark of the audit. */
 export function paintInk(): CanvasTexture {
-  const W = 1280, H = 960, [c, g] = board(W, H);
+  const W = 1280, H = 960, X = 112, [c, g] = board(W, H);
+  const font = (weight: number, size: number) => { g.font = `${weight} ${size}px "Public Sans", system-ui, sans-serif`; };
   g.fillStyle = "#000";
   g.fillRect(0, 0, W, H);
   g.globalCompositeOperation = "lighter";
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  g.save();
-  g.translate(W * 0.5, H * 0.4);
-  g.rotate(-LEAN);
-  g.fillStyle = g.strokeStyle = "#f00";
-  g.font = "800 188px Inter, system-ui, sans-serif";
-  g.fillText("CLOSED", 0, 8);
-  const half = g.measureText("CLOSED").width / 2 + 54;
-  g.lineWidth = 15;
-  g.beginPath(); g.roundRect(-half, -138, half * 2, 276, 22); g.stroke();
-  g.lineWidth = 5;
-  g.beginPath(); g.roundRect(-half + 22, -116, half * 2 - 44, 232, 12); g.stroke();
-  g.restore();
-  // A rubber stamp never prints evenly.
-  let seed = 9;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  g.globalCompositeOperation = "source-over";
-  for (let i = 0; i < 2600; i++) {
-    g.fillStyle = `rgba(0,0,0,${0.25 + random() * 0.6})`;
-    g.beginPath();
-    g.arc(W * (0.1 + 0.8 * random()), H * (0.18 + 0.44 * random()), 0.6 + random() ** 4 * 7, 0, 7);
-    g.fill();
-  }
-  g.globalCompositeOperation = "lighter";
   g.fillStyle = "#f00";
-  g.font = "700 64px 'JetBrains Mono', ui-monospace, monospace";
-  g.fillText("Remark: “Work done.”", W * 0.5, H * 0.735);
-  const total = g.measureText("Remark: “Work done.”").width, words = g.measureText("“Work done.”").width;
-  const x = W * 0.5 + total / 2 - words / 2;
-  g.strokeStyle = "#0f0";
-  g.lineWidth = 9;
-  g.lineCap = "round";
-  g.beginPath(); g.ellipse(x, H * 0.735, words / 2 + 46, 74, -0.03, -2.2, 4.4); g.stroke();
+  g.textBaseline = "alphabetic";
+  font(560, 46);
+  g.fillText("Streetlight, pole 4521", X + 4, 372);
+  font(720, 184);
+  g.letterSpacing = "-6px";
+  g.fillText("Case closed", X - 6, 548);
+  g.letterSpacing = "0px";
+  g.fillRect(X + 4, 604, W - 2 * X - 8, 4);
+  font(560, 62);
+  g.fillText("Remark: “Work done.”", X + 4, 694);
+  const from = X + 4 + g.measureText("Remark: ").width, wide = g.measureText("“Work done.”").width;
+  g.fillStyle = "#0f0";
+  g.fillRect(from, 714, wide, 10);
   return plain(c);
 }
 
-/** The path of the hand. Grey is the moment of the wipe, white is never. */
-export function paintWipe(): CanvasTexture {
-  const W = 320, H = 240, STEPS = 130, [c, g] = board(W, H);
-  g.fillStyle = "#fff";
-  g.fillRect(0, 0, W, H);
-  g.lineCap = "round";
-  g.lineWidth = 60;
-  const at = (t: number): [number, number] => [W * (0.5 + 0.375 * Math.cos(Math.PI * (0.15 + 4.4 * t))), H * (0.17 + 0.66 * t + 0.03 * Math.sin(t * 40))];
-  // Latest first: where the hand passes twice, the first time counts.
-  for (let i = STEPS; i > 0; i--) {
-    g.strokeStyle = `rgb(${Array(3).fill(Math.round((i / STEPS) * 0.8 * 255)).join(" ")})`;
-    g.beginPath(); g.moveTo(...at((i - 1) / STEPS)); g.lineTo(...at(i / STEPS)); g.stroke();
+/** The hand of the citizen: a soft print, pressed along a path across the pane. */
+export function createWipe() {
+  const W = 320, H = 240, STEPS = 150, SIZE = 104, [c, g] = board(W, H), [print, p] = board(SIZE, SIZE);
+  const soft = p.createRadialGradient(SIZE / 2, SIZE / 2, SIZE * 0.2, SIZE / 2, SIZE / 2, SIZE / 2);
+  for (let i = 0; i <= 8; i++) {
+    const grey = Math.round(255 * (0.5 + 0.5 * Math.cos((Math.PI * i) / 8)));
+    soft.addColorStop(i / 8, `rgb(${grey} ${grey} ${grey})`);
   }
-  return plain(c);
+  p.fillStyle = soft;
+  p.fillRect(0, 0, SIZE, SIZE);
+  const map = plain(c);
+  let done = -1;
+  return {
+    map,
+    /** `amount` runs from 0 to 1. Scrolling back frosts the pane again, so the picture is drawn from the start. */
+    step(amount: number) {
+      const n = Math.round(amount * STEPS);
+      if (n === done) return;
+      done = n;
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = "#000";
+      g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = "lighten";
+      for (let i = 0; i < n; i++) {
+        const t = i / STEPS;
+        g.drawImage(print, W * (0.5 + 0.36 * Math.cos(Math.PI * (0.15 + 4.4 * t))) - SIZE / 2, H * (0.2 + 0.6 * t + 0.03 * Math.sin(t * 40)) - SIZE / 2);
+      }
+      map.needsUpdate = true;
+    },
+  };
 }
 
 /** The visitor can wipe too: a trail that follows the pointer and slowly frosts over again. */

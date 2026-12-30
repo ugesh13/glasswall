@@ -1,5 +1,6 @@
-/** Photographs the film for everyone who reads the story without motion, for link previews and for the page background.
- *  Run it after a change to the film, while `pnpm dev` is running:  pnpm exec tsx scripts/film-stills.ts */
+/** Photographs the film for everyone who reads the story without motion, for "How it works" and for link previews.
+ *  Run it after a change to the film, while `pnpm dev` is running:  pnpm exec tsx scripts/film-stills.ts
+ *  Browsers keep the pictures for a week, so a changed picture needs a new name once it was published (docs/PHOTOS.md). */
 import { chromium } from "@playwright/test";
 import { writeFileSync } from "node:fs";
 import { toProgress } from "../src/components/film/script";
@@ -21,7 +22,7 @@ const save = async (file: string, png: string, width: number, height: number, qu
     g.drawImage(image, 0, 0, ${width}, ${height});
     return canvas.toDataURL("image/${file.endsWith("jpg") ? "jpeg" : "webp"}", ${quality});
   })()`) as string;
-  writeFileSync(`public/film/${file}`, Buffer.from(packed.split(",")[1]!, "base64"));
+  writeFileSync(`public/photo/${file}`, Buffer.from(packed.split(",")[1]!, "base64"));
 };
 await page.goto(`${base}/`, { waitUntil: "load" });
 await page.waitForSelector(".film[data-ready]");
@@ -32,9 +33,7 @@ const shoot = async (beat: number, clip: { x: number; y: number; width: number; 
   await page.waitForTimeout(2200);
   return `data:image/png;base64,${(await page.screenshot({ clip })).toString("base64")}`;
 };
-for (const [name, beat] of Object.entries(SHOTS)) await save(`${name}.webp`, await shoot(beat, { x: 580, y: 145, width: 860, height: 645 }), 1200, 900, 0.8);
+for (const [name, beat] of Object.entries(SHOTS)) await save(`film-${name}.webp`, await shoot(beat, { x: 584, y: 180, width: 852, height: 639 }), 1200, 900, 0.8);
 await page.addStyleTag({ content: ".film-beats, .film-shade { visibility: visible !important } .film-words .btn, .film-words .text-sm { display: none !important }" });
 await save("share.jpg", await shoot(0, { x: 0, y: 72, width: 1440, height: 756 }), 1200, 630, 0.86);
-// The blurred night city behind the wall also lies behind the glass panels of every page.
-await save("city.webp", await page.evaluate(`import("/src/components/wall/city.ts").then((m) => m.paintCity().soft.toDataURL("image/png"))`) as string, 960, 600, 0.72);
 await browser.close();

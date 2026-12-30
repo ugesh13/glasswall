@@ -48,7 +48,7 @@ Unauthenticated access to `/citizen`, `/officer`, `/admin` redirects to `/login?
 ## 3. Screen-by-screen behaviour
 
 ### /login
-- Six buttons: Citizen "Asha", Citizen "Ravi", Officer "OFF-014", Supervisor "SUP-02", Admin, and "Browse as public (no login)".
+- Six buttons: Citizen "Asha", Citizen "Ravi", Officer "OFF-014", Supervisor "SUP-02", Admin, and "Anyone" (no login, opens the scoreboard).
 - Click calls a **server action** `demoLogin(persona)`. On success: redirect by role (`citizen`->`/citizen`, `officer|supervisor`->`/officer`, `admin`->`/admin`). On failure: inline error, no stack trace.
 - A banner: "Demo personas. All data is synthetic. No real accounts."
 

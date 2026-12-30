@@ -72,9 +72,9 @@ export function FileForm({ departments }: { departments: DepartmentOption[] }) {
         </Field>
         <fieldset>
           <legend className="field-label mb-1.5">How urgent is it?</legend>
-          <div className="grid grid-cols-3 overflow-hidden rounded-md border border-[#475569]">
+          <div className="grid grid-cols-3 overflow-hidden rounded-md border border-[#7c8da3]">
             {PRIORITIES.map((p) => (
-              <label key={p} className="relative grid min-h-11 cursor-pointer place-items-center border-[#475569] px-2 text-center not-first:border-l has-checked:bg-text has-checked:font-medium has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-info">
+              <label key={p} className="relative grid min-h-11 cursor-pointer place-items-center border-[#7c8da3] px-2 text-center not-first:border-l has-checked:bg-text has-checked:font-medium has-checked:text-bg has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-current">
                 <input type="radio" name="priority" value={p} checked={v.priority === p} onChange={() => set({ priority: p })} className="sr-only" />{PRIORITY[p]}
               </label>
             ))}
@@ -119,7 +119,7 @@ export function FileForm({ departments }: { departments: DepartmentOption[] }) {
 function Consent({ checked, onChange, children }: { checked: boolean; onChange: (on: boolean) => void; children: React.ReactNode }) {
   return (
     <label className="flex min-h-11 cursor-pointer items-start gap-3 py-2.5">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-proven" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-action" />
       <span>{children}</span>
     </label>
   );

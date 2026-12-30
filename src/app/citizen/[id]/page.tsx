@@ -57,7 +57,7 @@ function Panel({ c }: { c: CaseDetail }) {
     const question = c.events.findLast((e) => e.type === "info_requested")?.payload.question;
     return (
       <Box title="The officer has a question" lead="The clock is paused until you answer.">
-        <blockquote className="rounded-md border border-line bg-white/4 p-4">{typeof question === "string" ? question : "Please give more details."}</blockquote>
+        <blockquote className="rounded-md border border-line bg-alt p-4">{typeof question === "string" ? question : "Please give more details."}</blockquote>
         <Ready><AnswerForm caseId={c.id} /></Ready>
       </Box>
     );

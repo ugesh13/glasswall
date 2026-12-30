@@ -71,7 +71,7 @@ Code was written with Claude Code under human direction and review. The runtime 
 Synthetic remark variants were generated with Claude once and committed in data/remarks/.
 
 ## Third-party licences
-Next.js (MIT), React (MIT), Tailwind (MIT), Supabase client (MIT/Apache-2.0), zod (MIT), Inter and JetBrains Mono (OFL).
+Next.js (MIT), React (MIT), Tailwind (MIT), Supabase client (MIT/Apache-2.0), zod (MIT), Public Sans (OFL).
 [Verify with `pnpm licenses list` before submitting.]
 
 ## Team

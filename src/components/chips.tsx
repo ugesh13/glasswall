@@ -28,7 +28,7 @@ export function SlaChip({ sla }: { sla: SlaState }) {
   );
 }
 
-/** Codes such as OFF-014 are set in the number font, words such as "Nobody" are not. */
+/** Codes such as OFF-014 are set with even figures, words such as "Nobody" are not. */
 export const Who = ({ name }: { name: string | null }) => <span className={`whitespace-nowrap ${name && /^[A-Z]+-\d+$/.test(name) ? "num" : ""}`}>{name ?? "Nobody"}</span>;
 
 export function EscalationBadge({ level }: { level: number }) {

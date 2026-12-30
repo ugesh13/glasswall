@@ -15,7 +15,8 @@ export default defineConfig({
     channel: "chrome",
     viewport: { width: 1440, height: 900 },
     screenshot: "only-on-failure",
-    trace: "retain-on-failure",
+    // A recording makes the film tests take more than twice as long (24 s became 55 s). Ask for it: --trace retain-on-failure
+    trace: "off",
   },
   // The golden path moves the shared demo clock, so it runs after the read-only checks and alone.
   projects: [

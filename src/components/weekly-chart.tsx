@@ -47,17 +47,17 @@ export function WeeklyChart({ weeks }: { weeks: readonly Week[] }) {
         <svg viewBox={`0 0 ${W} ${H}`} height={H} className="block w-full touch-pan-y" role="img" tabIndex={0} aria-label="Closed and proven cases per week. Use the arrow keys to read single weeks, or open the table below."
           onPointerMove={move} onPointerLeave={() => setAt(null)} onKeyDown={key} onBlur={() => setAt(null)}>
           {Array.from({ length: max / step + 1 }, (_, i) => i * step).map((n) => (
-            <g key={n}><line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke="rgb(255 255 255 / 0.09)" /><text x={L - 8} y={y(n) + 4} textAnchor="end" className="num fill-muted text-[13px]">{n}</text></g>
+            <g key={n}><line x1={L} x2={W - R} y1={y(n)} y2={y(n)} stroke="#dce5ed" /><text x={L - 8} y={y(n) + 4} textAnchor="end" className="num fill-muted text-[13px]">{n}</text></g>
           ))}
-          <path d={area} fill="#f59e0b" fillOpacity="0.1" />
-          <path d={line("closed")} fill="none" stroke="#f59e0b" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-          <path d={line("proven")} fill="none" stroke="#2dd4bf" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={area} fill="#bf8014" fillOpacity="0.1" />
+          <path d={line("closed")} fill="none" stroke="#bf8014" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          <path d={line("proven")} fill="none" stroke="#0d9488" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           <text x={x(0)} y={H - 8} className="fill-muted text-[13px]">{weeks[0]!.label}</text>
           <text x={x(weeks.length - 1)} y={H - 8} textAnchor="end" className="fill-muted text-[13px]">{last.label}</text>
           <text x={W - R + 12} y={labelY.closed + 4} className="fill-text text-[14px]">Closed</text>
           <text x={W - R + 12} y={labelY.proven + 4} className="fill-text text-[14px]">Proven</text>
-          {[{ k: "closed" as const, c: "#f59e0b" }, { k: "proven" as const, c: "#2dd4bf" }].map(({ k, c }) => <circle key={k} cx={x(at ?? weeks.length - 1)} cy={y((week ?? last)[k])} r="4.5" fill={c} stroke="#111a2b" strokeWidth="2" />)}
-          {at !== null && <line x1={x(at)} x2={x(at)} y1={T} y2={H - B} stroke="rgb(255 255 255 / 0.35)" />}
+          {[{ k: "closed" as const, c: "#bf8014" }, { k: "proven" as const, c: "#0d9488" }].map(({ k, c }) => <circle key={k} cx={x(at ?? weeks.length - 1)} cy={y((week ?? last)[k])} r="4.5" fill={c} stroke="#fff" strokeWidth="2" />)}
+          {at !== null && <line x1={x(at)} x2={x(at)} y1={T} y2={H - B} stroke="#7c8da3" />}
         </svg>
         {week && at !== null && (
           <div className="pointer-events-none absolute top-0 rounded-md border border-line bg-bg px-3 py-2 text-sm whitespace-nowrap shadow-lg" style={at > weeks.length / 2 ? { right: `${100 - (x(at) / W) * 100 + 2}%` } : { left: `${(x(at) / W) * 100 + 2}%` }}>

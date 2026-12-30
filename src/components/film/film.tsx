@@ -39,6 +39,7 @@ export function Film({ panes, beats, still }: { panes: readonly Pane[]; beats: r
 
   useEffect(() => {
     const plays = matchMedia(PLAYS);
+    const quit = new AbortController();
     let gone = false;
     const words = () => [...(list.current?.children ?? [])] as HTMLElement[];
     const show = (beat: number) => {
@@ -64,10 +65,13 @@ export function Film({ panes, beats, still }: { panes: readonly Pane[]; beats: r
       const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
       if (saving || latest.current.length === 0) return fail();
       try {
-        const [{ createStage }, { default: Smooth }] = await Promise.all([import("./stage"), import("lenis"), document.fonts.load("800 48px Inter"), document.fonts.load("500 48px 'JetBrains Mono'")]);
-        if (gone || stage.current || !plays.matches || !canvas.current) return;
+        const [{ createStage }, { default: Smooth }, pictures] = await Promise.all([
+          import("./stage"), import("lenis"), import("@/components/wall/act").then(({ loadWall }) => loadWall(window.innerWidth < 900, quit.signal)), document.fonts.load("700 48px 'Public Sans'"),
+        ]);
+        if (gone || stage.current || !plays.matches || !canvas.current) return Object.values(pictures).forEach((t) => t.dispose());
         stage.current = createStage(canvas.current, {
           panes: latest.current,
+          pictures,
           measure: () => {
             const top = canvas.current!.getBoundingClientRect().top;
             const text = Math.min(...words().map((li) => li.querySelector<HTMLElement>(".film-words")!.offsetTop));
@@ -81,7 +85,7 @@ export function Film({ panes, beats, still }: { panes: readonly Pane[]; beats: r
         });
         stage.current.seek(toBeat(window.scrollY / Math.max(1, length())), true);
         smooth.current = new Smooth({ autoRaf: true, lerp: 0.11 });
-      } catch { fail(); }
+      } catch { if (!gone) fail(); }
     };
     const change = () => { if (plays.matches) void start(); else stop(); };
     const idle = window.setTimeout(change, 60);
@@ -90,6 +94,7 @@ export function Film({ panes, beats, still }: { panes: readonly Pane[]; beats: r
     plays.addEventListener("change", change);
     return () => {
       gone = true;
+      quit.abort();
       window.clearTimeout(idle);
       window.removeEventListener("scroll", follow);
       window.removeEventListener("resize", follow);
@@ -108,7 +113,7 @@ export function Film({ panes, beats, still }: { panes: readonly Pane[]; beats: r
             <li key={beat.name} data-first={i === 0 || undefined} onFocus={(e) => { if (stage.current && !e.currentTarget.hasAttribute("data-here") && e.target.matches(":focus-visible")) go(i); }}>
               <div className="wrap film-row">
                 <div className="film-words">{beat.content}</div>
-                <div className="film-still" aria-hidden="true">{i === 0 || i === BEATS.length - 1 ? still : <img src={`/film/${BEATS[i]!.id}.webp`} alt="" width={1200} height={900} loading="lazy" decoding="async" />}</div>
+                <div className="film-still" aria-hidden="true">{i === 0 || i === BEATS.length - 1 ? still : <img src={`/photo/film-${BEATS[i]!.id}.webp`} alt="" width={1200} height={900} loading="lazy" decoding="async" />}</div>
               </div>
             </li>
           ))}

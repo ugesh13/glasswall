@@ -5,19 +5,20 @@ const SLOW = 0.045, HOPELESS = 0.25;
 const COARSER = [1, 0.7, 0.5] as const;
 
 export function createPace(finest: number) {
-  let ratio = finest, spent = 0, seen = 0;
+  let ratio = finest, gaps: number[] = [];
   return {
     get ratio() { return ratio; },
     /** Takes the seconds since the last frame. "coarser" means `ratio` has changed. */
     tick(gap: number): "keep" | "coarser" | "give up" {
-      spent += gap;
-      if (++seen < FRAMES) return "keep";
-      const mean = spent / seen;
-      spent = seen = 0;
-      if (mean < SLOW) return "keep";
+      gaps.push(gap);
+      if (gaps.length < FRAMES) return "keep";
+      // The middle one, not the average: a single hitch, for example while a picture loads, says nothing about the computer.
+      const usual = gaps.sort((a, b) => a - b)[FRAMES >> 1]!;
+      gaps = [];
+      if (usual < SLOW) return "keep";
       const next = COARSER.find((r) => r < ratio);
       if (next !== undefined) { ratio = next; return "coarser"; }
-      return mean < HOPELESS ? "keep" : "give up";
+      return usual < HOPELESS ? "keep" : "give up";
     },
   };
 }

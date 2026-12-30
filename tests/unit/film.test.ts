@@ -25,7 +25,7 @@ describe("the film on the home page", () => {
     }
   });
 
-  it("tells the story in the right order: stamp, audit, look, break, light, proof", () => {
+  it("tells the story in the right order: remark, audit, look, break, light, proof", () => {
     const first = (test: (s: ReturnType<typeof shotAt>) => boolean) => beats.find((b) => test(shotAt(b)))!;
     const order = [first((s) => s.ink > 0), first((s) => s.scan > 0), first((s) => s.wipe > 0), first((s) => s.crack > 0), first((s) => s.burst > 0), first((s) => s.lamp > 0), first((s) => s.proven > 0)];
     expect(order).toEqual([...order].sort((a, b) => a - b));

@@ -50,15 +50,15 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
       </PageHead>
 
       {total.filed > 0 && (
-        <section aria-label="Departments as towers" className="grid gap-2">
-          <p className="prose-width text-muted">Each tower holds all complaints of one department, sorted by the share that citizens confirmed as fixed. Choose one to open it.</p>
+        <section aria-label="Departments as columns of glass" className="grid gap-2">
+          <p className="prose-width text-muted">Each column holds all complaints of one department, sorted by the share that citizens confirmed as fixed. Choose one to open it.</p>
           <Skyline rows={rows} />
           <ProofLegend />
         </section>
       )}
 
       <section aria-label="Totals" className="grid gap-5 pt-14">
-        <dl className="window arrive sm:grid-cols-3">
+        <dl className="window sm:grid-cols-3">
           <div><dt className="text-muted">Filed</dt><dd className="num text-2xl font-medium">{formatCount(total.filed)}</dd></div>
           <div><dt className="text-muted">Closed by departments</dt><dd className="num text-2xl font-medium">{formatCount(total.closed)}</dd></div>
           <div>

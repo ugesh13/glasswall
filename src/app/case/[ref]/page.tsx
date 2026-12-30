@@ -32,8 +32,8 @@ export default async function CasePage({ params }: Props) {
   const { at, case: c, custody, timeline } = found;
   return (
     <div className="wrap">
-      <PageHead title={<span className="num text-[min(1.75rem,8vw)] whitespace-nowrap tracking-tight md:text-2xl">{c.refNo}</span>}>
-        <p>{c.category}, {c.zone}. Filed on {formatDate(c.filedAt)} with the <Link href={`/scoreboard/${c.deptCode}`} className="link">{c.department}</Link>.</p>
+      <PageHead title={`${c.category}, ${c.zone}`}>
+        <p>Case <span className="whitespace-nowrap">{c.refNo}</span>, filed on {formatDate(c.filedAt)} with the <Link href={`/scoreboard/${c.deptCode}`} className="link">{c.department}</Link>.</p>
         <div className="flex flex-wrap gap-2 text-text">
           <StatusChip status={c.status} /><SlaChip sla={c.sla} /><EscalationBadge level={c.level} />
         </div>

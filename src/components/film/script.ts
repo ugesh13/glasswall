@@ -44,7 +44,7 @@ export function wordsAt(beat: number, index: number): number {
 }
 
 export interface Shot {
-  act: "wall" | "street";
+  act: "wall" | "lane";
   /** Wall: 0 = the whole wall, 1 = nose against one pane. */
   dive: number;
   /** Wall: which pane the camera is at, the frosted one on the way in or a proven one on the way out. */
@@ -53,19 +53,19 @@ export interface Shot {
   focus: number;
   /** Milky glass over everything while the camera passes through a pane. */
   veil: number;
-  /** Street: 1 = the pane fills the screen, 0 = the full picture. */
+  /** Lane: 1 = the pane fills the screen, 0 = the whole window. */
   near: number;
-  stamp: number;
+  /** What the department wrote on the glass. */
   ink: number;
   scan: number;
   wipe: number;
   crack: number;
   burst: number;
   lamp: number;
-  /** 0 = frosted amber, 1 = clear and proven. */
+  /** 0 = frosted, 1 = clear and proven. */
   proven: number;
-  /** A slow turn of the street through the whole act. */
-  orbit: number;
+  /** A few slow steps into the lane through the whole act. */
+  walk: number;
 }
 
 /** A tube that starts badly: two short flashes, then it holds. */
@@ -79,24 +79,23 @@ export function flicker(x: number): number {
 }
 
 export function shotAt(beat: number): Shot {
-  const street = beat >= 0.98 && beat < 6.04;
+  const lane = beat >= 0.98 && beat < 6.04;
   const back = beat >= 3;
   const heal = smooth(ramp(beat, 5.18, 5.62));
   return {
-    act: street ? "street" : "wall",
+    act: lane ? "lane" : "wall",
     dive: back ? 1 - glide(ramp(beat, 6.04, 6.62)) : glide(ramp(beat, 0.2, 0.98)),
     door: back ? "proven" : "unproven",
     focus: smooth(ramp(beat, 6.45, 6.75)),
     veil: Math.max(smooth(ramp(beat, 0.8, 0.97)) * (1 - smooth(ramp(beat, 1, 1.16))), smooth(ramp(beat, 5.92, 6.03)) * (1 - smooth(ramp(beat, 6.06, 6.22)))),
     near: Math.max(1 - smooth(ramp(beat, 0.98, 1.42)), glide(ramp(beat, 5.78, 6.04))),
-    stamp: ramp(beat, 1.36, 1.82),
-    ink: beat >= 1.56 ? 1 : 0,
+    ink: ramp(beat, 1.3, 1.72),
     scan: ramp(beat, 2.16, 2.78),
     wipe: smooth(ramp(beat, 3.12, 3.7)),
     crack: ramp(beat, 4.08, 4.2),
     burst: smooth(ramp(beat, 4.18, 4.66)) * (1 - heal),
     lamp: flicker(ramp(beat, 5.02, 5.3)),
     proven: smooth(ramp(beat, 5.3, 5.66)),
-    orbit: ramp(beat, 1, 6),
+    walk: ramp(beat, 1, 6),
   };
 }

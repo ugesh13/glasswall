@@ -24,10 +24,7 @@ export default async function MyComplaints({ searchParams }: { searchParams: Sea
   const rest = items.filter((c) => !NEEDS_CITIZEN.includes(c.status));
   return (
     <div className="wrap">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 pb-10">
-        <div className="[&>div]:pb-0"><PageHead title="My complaints"><p>{waiting.length === 0 ? "Nothing is waiting for your answer." : waiting.length === 1 ? "One case is waiting for your answer." : `${waiting.length} cases are waiting for your answer.`}</p></PageHead></div>
-        <Link href="/citizen/new" className="btn btn-main mt-6">File a complaint</Link>
-      </div>
+      <PageHead title="My complaints" action={<Link href="/citizen/new" className="btn btn-main mt-6">File a complaint</Link>}><p>{waiting.length === 0 ? "Nothing is waiting for your answer." : waiting.length === 1 ? "One case is waiting for your answer." : `${waiting.length} cases are waiting for your answer.`}</p></PageHead>
 
       {items.length === 0 && (
         <div className="panel grid justify-items-start gap-4"><p>You have not filed anything yet. The form has ready-made examples, so you can try it in a minute.</p><Link href="/citizen/new" className="btn">File your first complaint</Link></div>
@@ -60,7 +57,7 @@ function CaseList({ title, items, now }: { title: string; items: CaseListItem[];
         {items.map((c) => {
           const last = eventForCitizen(c.lastEvent);
           return (
-            <li key={c.id} className="relative grid gap-3 transition-colors hover:bg-white/5 md:grid-cols-[1fr_auto] md:items-center md:gap-8">
+            <li key={c.id} className="relative grid gap-3 transition-colors hover:bg-alt md:grid-cols-[1fr_auto] md:items-center md:gap-8">
               <div className="grid min-w-0 gap-1">
                 <h3 className="text-base font-medium"><Link href={`/citizen/${c.id}`} prefetch={false} className="after:absolute after:inset-0">{c.title}</Link></h3>
                 <p className="text-sm text-muted"><span className="num">{c.refNo}</span>, {c.department}</p>

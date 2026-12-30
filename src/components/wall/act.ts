@@ -1,17 +1,16 @@
 import {
-  BoxGeometry, CanvasTexture, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, LinearFilter, Mesh, Object3D, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShaderMaterial,
-  SRGBColorSpace, type Texture, Vector2, Vector3, type WebGLRenderer,
+  BoxGeometry, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh, Mesh, Object3D, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShaderMaterial, type Texture, Vector2, Vector3, type WebGLRenderer,
 } from "three";
 import type { Act, Room } from "@/components/film/act";
+import { loadPictures } from "@/components/film/pictures";
 import { type Shot, smooth } from "@/components/film/script";
 import type { WallState } from "@/lib/services/public";
-import { paintCity } from "./city";
 import { COLS, type Pane } from "./static-wall";
 
 /** One pane is one real case. What you see through it is the point:
- *  proven is clear, unproven is frosted, rejected is cracked, open is dark. */
+ *  proven is clear, unproven is frosted, rejected is cracked, open is tinted. */
 const PANE_W = 1.24, PANE_H = 0.86, GAP = 0.075;
-const LOOK: Record<WallState, [frost: number, crack: number, dark: number]> = { proven: [0, 0, 0], unproven: [1, 0, 0], rejected: [0, 1, 0], open: [0, 0, 1] };
+const LOOK: Record<WallState, [frost: number, crack: number, tint: number]> = { proven: [0, 0, 0], unproven: [1, 0, 0], rejected: [0, 1, 0], open: [0, 0, 1] };
 
 const VERTEX = /* glsl */ `
   attribute vec3 aLook;
@@ -48,8 +47,8 @@ const VERTEX = /* glsl */ `
 
 const FRAGMENT = /* glsl */ `
   uniform sampler2D uSharp, uSoft;
-  uniform vec2 uRes, uFit, uDrift;
-  uniform vec3 uProven, uUnproven, uBreach;
+  uniform vec2 uRes, uFit, uHeart, uDrift;
+  uniform vec3 uProven, uUnproven, uBreach, uOpen;
   uniform float uFocus;   // 1 = only the unproven panes stay bright
   varying vec2 vUv;
   varying vec3 vLook;
@@ -63,7 +62,7 @@ const FRAGMENT = /* glsl */ `
     f = f * f * (3.0 - 2.0 * f);
     return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
   }
-  vec2 city(vec2 s) { return (s - 0.5) * uFit + 0.5 + uDrift; }
+  vec2 city(vec2 s) { return (s - uHeart) * uFit + 0.5 + uDrift; }
 
   void main() {
     vec2 screen = gl_FragCoord.xy / uRes;
@@ -73,7 +72,7 @@ const FRAGMENT = /* glsl */ `
     vec2 p = vUv * box;
     vec2 near = min(p, box - p);
     float edge = min(near.x, near.y);
-    float frost = vLook.x, crack = vLook.y, dark = vLook.z;
+    float frost = vLook.x, crack = vLook.y, tint = vLook.z;
 
     // Glass bends what is behind it, most of all near the edge of the pane.
     vec2 bend = vNormal2.xy * 0.05 + (vUv - 0.5) * 0.02 * smoothstep(0.16, 0.0, edge);
@@ -98,22 +97,26 @@ const FRAGMENT = /* glsl */ `
     vec2 scatter = (vec2(grain, noise(p * 83.0 + vSeed * 31.0)) - 0.5) * 0.012;
     vec3 milky = (texture2D(uSoft, city(screen + bend + scatter)).rgb + texture2D(uSoft, city(screen + bend - scatter.yx * 1.7)).rgb) * 0.5;
 
-    vec3 col = clear * 1.45 + uProven * (0.03 + fresnel * 0.45);
-    // Frost scatters light: soft blobs, an amber cast, and a milky veil that thins out toward the top.
-    vec3 veil = uUnproven * (0.10 + 0.07 * (1.0 - vUv.y)) + vec3(0.045, 0.036, 0.026);
-    col = mix(col, milky * vec3(1.55, 1.2, 0.8) + veil + (grain - 0.5) * 0.022, frost);
-    col = mix(col, clear * 0.75 + uBreach * 0.075, crack);
-    col = mix(col, clear * 0.16 + vec3(0.006, 0.010, 0.019), dark);
-    col += (vec3(1.0, 0.72, 0.68) * 0.85 + uBreach * 0.3) * line;
+    // Clear glass has a green edge, like the cut edge of any thick pane.
+    float thick = smoothstep(0.085, 0.0, edge);
+    vec3 col = mix(clear, clear * vec3(0.62, 0.90, 0.86), thick * 0.7) + uProven * fresnel * 0.4;
+    // Frost is white because daylight falls on it. The city only shows as soft patches of colour.
+    vec3 white = milky * 0.92 + vec3(0.29, 0.335, 0.385) * (1.0 + 0.10 * vUv.y) + (grain - 0.5) * 0.05;
+    col = mix(col, white, frost);
+    col = mix(col, mix(clear, vec3(0.80, 0.62, 0.60), 0.22), crack);
+    // Nobody has decided these yet, so their glass is tinted.
+    col = mix(col, clear * vec3(0.11, 0.17, 0.27) + vec3(0.010, 0.026, 0.066), tint);
+    col = mix(col, vec3(1.0), line * 0.92);
+    col = mix(col, uBreach * 0.55, crack * smoothstep(0.022, 0.008, toRay) * (1.0 - line) * 0.5);
 
-    // A lit rim in the colour of the state, and one soft reflection across the pane.
-    vec3 tone = uProven * (1.0 - frost) * (1.0 - crack) * (1.0 - dark) + uUnproven * frost + uBreach * crack + vec3(0.10, 0.15, 0.24) * dark;
-    float rim = smoothstep(0.022, 0.004, edge);
-    col = mix(col, tone * 0.95 + 0.03, rim * (0.55 + 0.4 * vLift));
+    // A rim in the colour of the state, and one soft reflection across the pane.
+    vec3 tone = uProven * (1.0 - frost) * (1.0 - crack) * (1.0 - tint) + uUnproven * frost + uBreach * crack + uOpen * tint;
+    float rim = smoothstep(0.034, 0.021, edge);
+    col = mix(col, tone, rim * (0.8 + 0.2 * vLift));
     float sheen = smoothstep(0.16, 0.0, abs(vUv.x * 0.9 + vUv.y * 0.5 - 0.42 - vNormal2.x * 1.3 - uDrift.x * 9.0));
-    col += sheen * 0.055 * (1.0 - frost * 0.6) * (1.0 - dark * 0.5);
-    col = mix(col, tone * 0.6 + 0.05, vSide);
-    col *= (1.0 + vLift * 0.35) * mix(1.0, mix(0.2, 1.3, frost), uFocus);
+    col += sheen * 0.13 * (1.0 - frost * 0.6) * (1.0 - tint * 0.6);
+    col = mix(col, mix(tone, vec3(0.55, 0.75, 0.75), 0.45), vSide);
+    col = mix(col, vec3(0.89, 0.92, 0.95), uFocus * (1.0 - frost) * 0.84);
 
     gl_FragColor = vec4(col, vShown);
     #include <colorspace_fragment>
@@ -121,11 +124,21 @@ const FRAGMENT = /* glsl */ `
 `;
 
 const BACK_VERTEX = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }`;
-const BACK_FRAGMENT = /* glsl */ `
-  uniform sampler2D uSoft; uniform vec2 uFit, uDrift; varying vec2 vUv;
+/** The page: white, and a little cooler toward the ground. */
+const BACK_FRAGMENT = /* glsl */ `varying vec2 vUv;
   void main() {
-    vec3 col = texture2D(uSoft, (vUv - 0.5) * uFit + 0.5 + uDrift).rgb * 0.34;
-    gl_FragColor = vec4(col, 1.0);
+    float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;   // hides the steps of a pale gradient
+    gl_FragColor = vec4(mix(vec3(0.900, 0.927, 0.953), vec3(1.0), smoothstep(0.0, 0.5, vUv.y)) + grain * 0.006, 1.0);
+    #include <colorspace_fragment>
+  }
+`;
+/** Every pane throws a soft shadow on the page behind it. */
+const SHADE_VERTEX = /* glsl */ `attribute vec2 aSeed; uniform float uTime; varying vec2 vAt; varying float vShown;
+  void main() { vAt = position.xy; vShown = smoothstep(0.25, 1.0, clamp((uTime - aSeed.y) / 1.1, 0.0, 1.0)); gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position.xy + vec2(0.10, -0.20), -0.55, 1.0); }`;
+const SHADE_FRAGMENT = /* glsl */ `varying vec2 vAt; varying float vShown;
+  void main() {
+    float far = length(max(abs(vAt) - vec2(${(PANE_W * 0.42).toFixed(3)}, ${(PANE_H * 0.40).toFixed(3)}), 0.0));
+    gl_FragColor = vec4(0.012, 0.036, 0.09, 0.30 * vShown * pow(1.0 - smoothstep(0.0, 0.42, far), 2.0));
     #include <colorspace_fragment>
   }
 `;
@@ -137,28 +150,26 @@ const OPENING = 3;
 /** How close the camera gets to a pane before it passes through. */
 const TOUCH = 0.5;
 
-export interface WallAct extends Act { city: Texture; update(panes: readonly Pane[]): void; pick(at: Vector2): number; hover(index: number): void; pane(index: number): Pane }
+export type WallPictures = Record<"sharp" | "soft", Texture>;
+/** A phone gets the small version of the photograph. */
+export async function loadWall(small: boolean, signal: AbortSignal): Promise<WallPictures> {
+  const name = small ? "city-small" : "city", all = await loadPictures([name, "city-soft"], signal);
+  return { sharp: all[name], soft: all["city-soft"] };
+}
 
-export function createWallAct(first: readonly Pane[]): WallAct {
+export interface WallAct extends Act { update(panes: readonly Pane[]): void; pick(at: Vector2): number; hover(index: number): void; pane(index: number): Pane }
+
+export function createWallAct(first: readonly Pane[], pictures: WallPictures): WallAct {
   const scene = new Scene();
   const camera = new PerspectiveCamera(34, 1, 0.05, 100);
-  const { sharp, soft } = paintCity();
-  const texture = (image: HTMLCanvasElement) => {
-    const t = new CanvasTexture(image);
-    t.colorSpace = SRGBColorSpace;
-    t.minFilter = LinearFilter;
-    t.generateMipmaps = false;
-    return t;
-  };
-  const maps = [texture(sharp), texture(soft)] as const;
   const uniforms = {
-    uSharp: { value: maps[0] }, uSoft: { value: maps[1] }, uTime: { value: 0 }, uRes: { value: new Vector2(1, 1) }, uFit: { value: new Vector2(1, 1) }, uDrift: { value: new Vector2() }, uFocus: { value: 0 },
-    uProven: { value: new Color("#2dd4bf") }, uUnproven: { value: new Color("#f59e0b") }, uBreach: { value: new Color("#ef4444") },
+    uSharp: { value: pictures.sharp }, uSoft: { value: pictures.soft }, uTime: { value: 0 }, uRes: { value: new Vector2(1, 1) }, uFit: { value: new Vector2(1, 1) }, uHeart: { value: new Vector2(0.5, 0.5) }, uDrift: { value: new Vector2() }, uFocus: { value: 0 },
+    uProven: { value: new Color("#0d9488") }, uUnproven: { value: new Color("#bf8014") }, uBreach: { value: new Color("#b03a34") }, uOpen: { value: new Color("#7b8ba1") },
   };
 
-  const back = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ uniforms, vertexShader: BACK_VERTEX, fragmentShader: BACK_FRAGMENT, depthTest: false, depthWrite: false }));
+  const back = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ vertexShader: BACK_VERTEX, fragmentShader: BACK_FRAGMENT, depthTest: false, depthWrite: false }));
   back.frustumCulled = false;
-  back.renderOrder = -1;
+  back.renderOrder = -2;
   scene.add(back);
 
   let panes = [...first];
@@ -169,6 +180,9 @@ export function createWallAct(first: readonly Pane[]): WallAct {
   const lift = new InstancedBufferAttribute(new Float32Array(count), 1).setUsage(DynamicDrawUsage);
   const seed = new InstancedBufferAttribute(new Float32Array(count * 2), 2);
   const wall = new InstancedMesh(geometry, new ShaderMaterial({ uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true }), count);
+  const shade = new InstancedMesh(new PlaneGeometry(PANE_W * 1.7, PANE_H * 1.9), new ShaderMaterial({ uniforms: { uTime: uniforms.uTime }, vertexShader: SHADE_VERTEX, fragmentShader: SHADE_FRAGMENT, transparent: true, depthWrite: false }), count);
+  shade.renderOrder = -1;
+  shade.frustumCulled = false;
   const spot = new Object3D();
   panes.forEach((pane, i) => {
     // Read from left to right like a calendar: the newest cases stand nearest to you.
@@ -179,6 +193,7 @@ export function createWallAct(first: readonly Pane[]): WallAct {
     spot.rotation.set(0, 0.017 * x, 0);
     spot.updateMatrix();
     wall.setMatrixAt(i, spot.matrix);
+    shade.setMatrixAt(i, spot.matrix);
     look.setXYZ(i, ...LOOK[pane.state]);
     const r = Math.abs(Math.sin((i + 1) * 12.9898) * 43758.5453) % 1;
     seed.setXY(i, r, 0.1 + (COLS - 1 - col) * 0.09 + row * 0.03 + r * 0.12);
@@ -186,10 +201,12 @@ export function createWallAct(first: readonly Pane[]): WallAct {
   geometry.setAttribute("aLook", look);
   geometry.setAttribute("aLift", lift);
   geometry.setAttribute("aSeed", seed);
+  shade.geometry.setAttribute("aSeed", seed);
   wall.rotation.y = -0.5;
   wall.updateMatrixWorld();
   wall.computeBoundingSphere();
   wall.frustumCulled = false;
+  wall.add(shade);
   scene.add(wall);
 
   /** The pane of this state that is nearest to a good place in the picture: the middle rows, right of the centre. */
@@ -241,14 +258,26 @@ export function createWallAct(first: readonly Pane[]): WallAct {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   };
   const still = new Vector2();
+  /** The photograph covers the part of the screen that belongs to the wall. When the camera dives into one pane, it grows to the whole screen. */
+  let place: Room | null = null;
+  const ART = 1.6;
+  const frameCity = (dive: number) => {
+    if (!place) return;
+    const { width, height, left, right, bottom, top } = place, d = smooth(dive), mix = (a: number, b: number) => a + (b - a) * d;
+    const wide = mix((right - left) / 2, 1), high = mix((top - bottom) / 2, 1);
+    const across = Math.max(wide, (high * height * ART) / width) / 0.94;
+    uniforms.uFit.value.set(1 / across, (height * ART) / (across * width));
+    uniforms.uHeart.value.set(mix((left + right + 2) / 4, 0.5), mix((top + bottom + 2) / 4, 0.5));
+  };
 
   return {
-    scene, camera, city: maps[1],
+    scene, camera,
     /** On a wide screen the wall runs from the end of the text to the right edge, on a phone it fills the height above the text. */
     resize(room: Room) {
+      place = { ...room };
+      frameCity(0);
       uniforms.uRes.value.set(room.width * room.ratio, room.height * room.ratio);
-      const wide = room.width / room.height, art = 1.6;
-      uniforms.uFit.value.set(wide > art ? 0.94 : (0.94 * wide) / art, wide > art ? (0.94 * art) / wide : 0.94);
+      const wide = room.width / room.height;
       camera.aspect = wide;
       shift.set(0, 0);
       for (let i = 0; i < 12; i++) {
@@ -262,6 +291,7 @@ export function createWallAct(first: readonly Pane[]): WallAct {
       else shift.set(-(s.left + s.right) / 2, (room.top + room.bottom) / 2 - (s.high + s.low) / 2);
     },
     step({ shot, drift, now, k }) {
+      frameCity(shot.dive);
       // The opening follows the clock on the wall, not the number of frames: a slow computer sees fewer steps, not a longer wait.
       opened ||= now;
       uniforms.uTime.value = Math.min(OPENING, (now - opened) / 1000);
@@ -282,6 +312,10 @@ export function createWallAct(first: readonly Pane[]): WallAct {
       uniforms.uDrift.value.set(drift.x * 0.012, drift.y * 0.008);
       return moving;
     },
+    async warm(renderer) {
+      for (const t of Object.values(pictures)) renderer.initTexture(t);
+      await renderer.compileAsync(scene, camera);
+    },
     render(renderer: WebGLRenderer) { renderer.render(scene, camera); },
     pick(pointer) {
       ray.setFromCamera(pointer, camera);
@@ -296,8 +330,9 @@ export function createWallAct(first: readonly Pane[]): WallAct {
     },
     dispose() {
       wall.dispose();
-      for (const m of [wall, back]) { m.geometry.dispose(); m.material.dispose(); }
-      for (const t of maps) t.dispose();
+      shade.dispose();
+      for (const m of [wall, back, shade]) { m.geometry.dispose(); m.material.dispose(); }
+      for (const t of Object.values(pictures)) t.dispose();
     },
   };
 }

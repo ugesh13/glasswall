@@ -95,9 +95,9 @@ test.describe("closed doors", () => {
     expect(a["x-powered-by"]).toBeUndefined();
   });
 
-  test("the browser keeps the pictures and 3D files between visits", async ({ request }) => {
+  test("the browser keeps the pictures and the typeface between visits", async ({ request }) => {
     test.skip(!process.env.BASE_URL, "only the deployed site sends these headers");
-    for (const path of ["/film/street.glb", "/film/city.webp", "/fonts/inter.woff2"]) {
+    for (const path of ["/photo/lane-dusk.webp", "/photo/city.webp", "/fonts/public-sans.woff2"]) {
       const h = (await request.get(path)).headers();
       expect(Number(/max-age=(\d+)/.exec(h["cache-control"] ?? "")?.[1]), path).toBeGreaterThanOrEqual(86_400);
       expect(h["x-content-type-options"], path).toBe("nosniff");
@@ -214,27 +214,26 @@ test.describe("with motion", () => {
   test("one lost download does not switch the film off", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
     const page = await context.newPage();
-    let model = 0, light = 0;
-    await page.route("**/film/street.glb", (route) => model++ === 0 ? route.abort("connectionreset") : route.continue());
-    await page.route("**/film/street-lamp.webp", (route) => light++ === 0 ? route.abort("connectionreset") : route.continue());
+    let street = 0, light = 0;
+    await page.route("**/photo/lane-dusk.webp", (route) => street++ === 0 ? route.abort("connectionreset") : route.continue());
+    await page.route("**/photo/lane-lamp.webp", (route) => light++ === 0 ? route.abort("connectionreset") : route.continue());
     await page.goto("/", { waitUntil: "load" });
     const film = page.locator(".film");
     await expect(film).toHaveAttribute("data-ready", "true", { timeout: 40_000 });
     await page.mouse.wheel(0, 700);
-    await expect.poll(() => [model, light], { timeout: 20_000 }).toEqual([2, 2]);
+    await expect.poll(() => [street, light], { timeout: 20_000 }).toEqual([2, 2]);
     await page.waitForTimeout(1500);
     if (!(await withoutGraphicsCard(page))) await expect(film).not.toHaveAttribute("data-film", "off");
     await context.close();
   });
 
-  test("the skyline turns back to its resting angle when the pointer leaves", async ({ page }) => {
+  test("the skyline turns with the pointer and back to its resting angle", async ({ page }) => {
     await page.goto("/scoreboard", { waitUntil: "networkidle" });
-    const card = page.locator(".skyline .tilt-card");
-    const angle = () => card.evaluate((e) => (e as HTMLElement).style.transform.match(/-?[\d.]+/g)?.map((n) => Math.round(Number(n))).join(" "));
-    const before = await angle();
+    const angle = () => page.locator(".skyline").evaluate((e) => Math.round(parseFloat(getComputedStyle(e).getPropertyValue("--ry"))));
+    expect(await angle()).toBe(0);
     await page.locator(".tower").nth(6).hover();
-    await expect.poll(angle).not.toBe(before);
+    await expect.poll(angle).toBeGreaterThan(3);
     await page.mouse.move(5, 5);
-    await expect.poll(angle).toBe(before);
+    await expect.poll(angle).toBe(0);
   });
 });

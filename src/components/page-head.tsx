@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
 
-export function PageHead({ title, children }: { title: ReactNode; children?: ReactNode }) {
+/** The top of a page on its own band. `action` is the main thing to do here and stands at the right end. */
+export function PageHead({ title, children, action }: { title: ReactNode; children?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="grid gap-4 pt-14 pb-10">
-      <h1 className="text-2xl">{title}</h1>
-      {children && <div className="prose-width grid gap-3 text-lg text-muted">{children}</div>}
+    <div className="band mb-12 flex flex-wrap items-end justify-between gap-6 pt-14 pb-12">
+      <div className="grid gap-4">
+        <h1 className="max-w-[24ch] text-2xl">{title}</h1>
+        {children && <div className="prose-width grid gap-3 text-lg text-muted">{children}</div>}
+      </div>
+      {action}
     </div>
   );
 }

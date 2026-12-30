@@ -99,11 +99,11 @@ Scripts on a developer computer: db:push, synth, seed, eval, purge:demo (role gl
 | `src/lib/auditor/` | Fixed checks, prompt, schema and the call to Claude |
 | `src/lib/api/handler.ts` | The one wrapper around every API route |
 | `src/components/film/`, `src/components/wall/` | The 3D film on the home page. `script.ts` is its timeline |
-| `blender/` | Python scripts that build every 3D object and its light |
+| `scripts/photos.py`, `docs/PHOTOS.md` | Makes the pictures in `public/photo/` from the original photographs, and names their authors |
 | `supabase/migrations/` | The database: tables, access rules, public views |
 | `tests/` | Unit, database and browser tests |
 
-**Technologies:** Next.js App Router API on vinext and Vite, React, TypeScript, Tailwind CSS, three.js, Lenis, Blender, Supabase (Postgres, Auth, Row Level Security), Anthropic API, zod, Cloudflare Workers and Hyperdrive, Vitest, Playwright.
+**Technologies:** Next.js App Router API on vinext and Vite, React, TypeScript, Tailwind CSS, three.js, Lenis, Supabase (Postgres, Auth, Row Level Security), Anthropic API, zod, Cloudflare Workers and Hyperdrive, Vitest, Playwright.
 
 Why these, and what differs from the first plan: [docs/DECISIONS.md](docs/DECISIONS.md).
 
@@ -127,9 +127,9 @@ What was checked, how, and what remains open: [docs/SECURITY-STATUS.md](docs/SEC
 
 ## Third-party licences
 
-React, Vite, vinext, Tailwind CSS, three.js, Lenis, zod and the Supabase clients (MIT), Anthropic SDK, TypeScript and Playwright (Apache-2.0), postgres.js (Unlicense), axe-core (MPL-2.0, tests only), Inter and JetBrains Mono (SIL Open Font License 1.1). Full list: `pnpm licenses list`.
+React, Vite, vinext, Tailwind CSS, three.js, Lenis, zod and the Supabase clients (MIT), Anthropic SDK, TypeScript and Playwright (Apache-2.0), postgres.js (Unlicense), axe-core (MPL-2.0, tests only), Public Sans (SIL Open Font License 1.1). Full list: `pnpm licenses list`.
 
-The 3D objects are our own, made with Blender (`blender/README.md`). The light under the pointer and the tilting cards were inspired by Vengeance UI, Skiper UI and 21st.dev. No code of theirs is in this project.
+The photographs are from Wikimedia Commons, by Adisingh1792, iMahesh and UnpetitproleX, under CC BY-SA 4.0. We edited them, and the edited versions in `public/photo/` are under the same licence (`docs/PHOTOS.md`). The 3D film is our own code.
 
 ## Team
 

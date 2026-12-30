@@ -16,7 +16,7 @@ export function VerifyButtons({ caseId }: { caseId: string }) {
     <>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
         <button type="button" className="btn min-h-16 text-lg" disabled={busy} onClick={() => setAsking("confirm")}><Icon name="check" size={20} className="text-proven" />Yes, it is fixed</button>
-        <button type="button" className="btn min-h-16 text-lg" disabled={busy} onClick={() => setAsking("reject")}><Icon name="cross" size={20} className="text-[#f87171]" />No, it is not fixed</button>
+        <button type="button" className="btn min-h-16 text-lg" disabled={busy} onClick={() => setAsking("reject")}><Icon name="cross" size={20} className="text-breach" />No, it is not fixed</button>
       </div>
       <Sheet open={asking === "confirm"} onClose={close} title="Is the problem really gone?">
         <p>The case becomes “proven resolved”. You can still reopen it once within 14 days.</p>
@@ -66,7 +66,7 @@ function RejectForm({ path, extra, label, note, api: { send, failure, busy }, on
         <legend className="field-label mb-1">Choose one reason</legend>
         {REJECT_REASONS.map((r) => (
           <label key={r} className="flex min-h-11 cursor-pointer items-center gap-3">
-            <input type="radio" name="reasonCode" value={r} checked={reasonCode === r} onChange={() => { setReason(r); setMissing(false); }} className="size-5 shrink-0 accent-proven" />{REJECT[r]}
+            <input type="radio" name="reasonCode" value={r} checked={reasonCode === r} onChange={() => { setReason(r); setMissing(false); }} className="size-5 shrink-0 accent-action" />{REJECT[r]}
           </label>
         ))}
         {missing && <p id="reason-missing" role="alert" className="field-error"><Icon name="alert" size={14} />Choose a reason first.</p>}

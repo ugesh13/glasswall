@@ -2,53 +2,67 @@
 
 *(UI/UX design brief. Your document #4. Raghvendra owns this file in practice.)*
 
+*Sections 1 to 3 and the "as built" part of section 6 were rewritten on 30 Dec, when the team lead chose a light look with navy and teal. The dark first version is in the git history (tag `verified-2026-12-29` and later).*
+
 ## 1. Feeling
 
-**"Frosted glass over a dark city."** Calm, official, trustworthy, a little cinematic. The metaphor is the product: glass is transparent. Resolved (proven) things are **clear**; unproven closures look **frosted**; rejected or breached things show a **crack/red edge**. Never decorative-only: every visual state maps to a data state.
+**"A white wall with a window in it."** Calm, official, trustworthy. The metaphor is the product: what is proven can be seen through, what is only claimed is behind frosted glass, what the citizen rejected is broken. Never decoration alone: every visual state stands for a state of the data.
 
-Anti-goals: neon cyber-hacker look, purple gradients, emoji as UI, stock-photo hero, a dashboard of 30 equal tiles.
+Behind the glass are real photographs of real places (`docs/PHOTOS.md`). There are no drawn figures, no icons as decoration and no invented scenes.
 
-## 2. Colour tokens (dark theme only, contrast checked against `#0B1220`)
+Anti-goals: neon, purple, glowing or coloured gradients, emoji as UI, figures and mascots, a dashboard of 30 equal tiles, the look of a ministry template.
 
-| Token | Hex | Use | Contrast on bg |
+## 2. Colour tokens (`src/app/globals.css`)
+
+**Navy is structure. Teal is what you can do and what is proven.** Every other colour is a state of a case.
+
+| Token | Hex | Use | Contrast on white |
 |---|---|---|---|
-| `bg` | `#0B1220` | page background | n/a |
-| `surface` | `rgba(255,255,255,0.06)` + `backdrop-blur-md` + 1px `rgba(255,255,255,0.12)` border | glass panels | n/a |
-| `text` | `#E6EDF7` | body | about 15:1 |
-| `muted` | `#94A3B8` | secondary text | about 7:1 |
-| `proven` | `#2DD4BF` (teal) | proven resolved, success | high |
-| `unproven` | `#F59E0B` (amber) | closed but unproven, warning, SLA 70 to 100% | about 8:1 |
-| `breach` | `#EF4444` (red) | rejected, SLA breach, errors | about 5:1 (use for text only at 18px+ bold, otherwise pair with icon + label) |
-| `info` | `#60A5FA` | links, focus accents | high |
-| `focus` | `#FFFFFF` 2px outline + 2px offset | keyboard focus | |
+| `bg` | `#FFFFFF` | page, cards | |
+| `alt` | `#F4F7FA` | second background: page heads, bands, table heads | |
+| `navy`, `text` | `#142B49` | headings, text, top strip, footer, chosen option | 14.3 |
+| `muted` | `#475569` | second text | 7.6 (7.1 on `alt`) |
+| `teal`, `proven` | `#0D9488` | proven resolved, active tab, charts | 3.7, so never for text |
+| `action` | `#0F766E` | main button, links | 5.5 (5.1 on `alt`) |
+| `action-deep` | `#0B5F59` | the same under the pointer | |
+| `line` | `#DCE5ED` | lines between and around cards | decoration only |
+| `edge` | `#7C8DA3` | outline of fields and buttons | 3.4 |
+| `unproven` | `#BF8014` | closed but not proven, time running out | 3.3 |
+| `breach` | `#B03A34` | rejected, time limit missed, errors (text: `#9F312C`, 7.1) | 6.0 |
+| `info` | `#2F5D8C` | neutral steps of a case | 6.9 |
+| `quiet` | `#7B8BA1` | still open | 3.5 |
 
-Rule: **never convey state by colour alone.** Every chip has an icon and a text label.
+- **Two values differ from the brief on purpose.** White on `#0D9488` reaches 3.7:1 and small text needs 4.5:1, so buttons and links use the darker `action`. The outline of a field needs 3:1, and `#DCE5ED` has 1.3:1, so fields use `edge`.
+- The three state colours of the charts were checked for colour-blind readers with a validator (all checks passed).
+- **Never convey state by colour alone.** Every chip has an icon and a label.
+- Gradients only where light falls: the glass, the shadow under it, and the floor of the home page.
 
 ## 3. Typography
 
-- UI and body: **Inter** (via `next/font`, open licence).
-- Numbers, reference numbers, code: **JetBrains Mono** (open licence).
-- Scale: 14 (small), 16 (body), 20, 28, 40 (hero number), 56 (landing headline). Line height 1.5 body, 1.15 headings. Max line length 70 characters.
-- Landing headline: "Closed is not resolved." in 56px, tight tracking.
+- **Public Sans** (SIL Open Font License), one family for everything. It was drawn for public services.
+- Weights: 400 text, 520 to 600 labels and buttons, 680 headings. No capitals for emphasis, no monospaced type.
+- Figures get equal width only where they stand below each other in a table.
+- Scale: 14, 16, 20, 28, 40, 60. Line height 1.55 for text, 1.15 for headings. At most 68 characters in a line.
+- **Never use a case number as the text of a link in a sentence.** It is 18 capitals and figures long. Say what opens: "Open the full record of this case".
 
 ## 4. Components
 
 | Component | Spec |
 |---|---|
 | **StatusChip** | Pill, icon + text. States: Filed, Assigned, In progress, Waiting for citizen (paused), Closure returned, Awaiting your verification, Proven resolved, Reopened, Closed unverified |
-| **SlaChip** | "62% used, 2d 4h left". Colours: under 70% teal, 70 to 100% amber, over 100% red "BREACHED +1d 3h", paused grey with pause icon |
+| **SlaChip** | "62% used, 2d 4h left". Colours: under 70% teal, 70 to 100% ochre, over 100% brick red "BREACHED +1d 3h", paused grey with pause icon |
 | **EscalationBadge** | "L1 Supervisor", "L2 Dept head", "L3 Nodal officer"; tooltip explains rule |
 | **Timeline** | Vertical, icon per event type, relative + absolute simulated time, actor role label, expandable details |
 | **AuditCard** | Verdict badge, score bar 0 to 100, reason-code chips, rationale paragraph, footer "AI-generated. Judged text only." and "served from cache" label when applicable |
-| **ProofGapBar** | Stacked bar per department: proven (teal) / closed-unproven (amber) / rejected (red) / open (grey) with numeric labels |
+| **ProofGapBar** | Stacked bar per department: proven (teal) / closed-unproven (ochre) / rejected (brick red) / open (slate) with numeric labels |
 | **FlagCard** | Icon, flag name, plain-language meaning, the numbers, n, disclaimer |
 | **SyntheticBanner** | Sticky slim bar on every public page: "Synthetic demo data. No real people or cases." Not dismissible |
 | **ConfirmRejectPanel** | Two large equal-weight buttons, "Yes, it is fixed" / "No, it is not fixed". No dark patterns: equal prominence, no pre-selection, no guilt copy |
-| **TimeMachine** | Admin widget; shows simulated now in an amber frame so nobody forgets it is simulated |
+| **TimeMachine** | Admin widget; shows simulated now in an ochre frame so nobody forgets it is simulated |
 
 ## 5. Layouts (wireframe notes)
 
-**Landing `/`:** top bar (logo "Glass Wall", links: Scoreboard, Patterns, Metrics, How it works, Login). Hero left: headline, 2-line thesis, buttons "See the scoreboard" and "Try the demo". Hero right: **the glass wall**, a grid of about 120 translucent tiles (each = a synthetic complaint): clear teal = proven, frosted amber = closed but unproven, cracked red = rejected. Under hero: a live strip "Closed by departments: N | Proven resolved: M | Proof gap: N-M". Then 3 steps: Department submits closure, AI audits it, Citizen decides. Footer: policy links, grievance officer, synthetic data note.
+**Landing `/`:** top bar (logo "Glass Wall", links: Scoreboard, Patterns, Metrics, How it works, Login). Hero left: headline, 2-line thesis, buttons "See the scoreboard" and "Try the demo". Hero right: **the glass wall**, a grid of about 120 translucent tiles (each = a synthetic complaint): clear with a teal rim = proven, frosted with an ochre rim = closed but unproven, cracked with a red rim = rejected. Under hero: a live strip "Closed by departments: N | Proven resolved: M | Proof gap: N-M". Then 3 steps: Department submits closure, AI audits it, Citizen decides. Footer: policy links, grievance officer, synthetic data note.
 
 **Scoreboard:** headline numbers row, then table with ProofGapBar column, sortable. Right rail: "How to read this" card.
 
@@ -67,13 +81,15 @@ Rule: **never convey state by colour alone.** Every chip has an icon and a text 
 - The 3D version of the glass wall (react-three-fiber) is **P2**. It must lazy-load, cap at 60 fps on a mid laptop, stay under about 1.5 MB, and show a static SVG fallback when `prefers-reduced-motion` is set or WebGL fails. If it is not done by Wed 30 Dec, 6 PM, ship the 2D version. A broken 3D hero costs more than it earns.
 - Respect `prefers-reduced-motion`: no parallax, no auto-animations.
 
-**As built on 29 Dec (this replaces the hero and the "3 steps" of section 5):**
+**As built on 30 Dec (this replaces the hero and the "3 steps" of section 5):**
 
 - The home page is a scroll film with seven parts: the wall, the closure, the audit, the citizen looks, the rejection, the proof, the gap. `src/components/film/script.ts` holds the whole timeline as plain numbers.
-- The text is ordinary HTML above the canvas. Only one part can be read at a time, and the keyboard moves the film too.
+- The wall is 120 panes in front of a photograph of a city. The camera goes through one frosted pane to a window with a lane behind it. "Case closed" stands on the glass like lettering on an office door. The citizen wipes the glass and sees that the lamp is dark, the glass breaks, and at the end the lamp is lit and the pane is clear.
+- Visitors can wipe the frost with the pointer. The panes of the wall name their case.
+- The text is ordinary HTML beside the canvas. Only one part can be read at a time, and the keyboard moves the film too.
 - Without motion, WebGL or enough computing power, the same parts stand below each other with still pictures.
-- Other pages: frosted glass panels over a blurred city, a light under the pointer, cards that tilt a little on the sign-in page, a skyline of glass towers on the scoreboard, and bars that draw themselves while they scroll into view. Working pages (citizen, officer, admin) stay calm.
-- Every movement uses only `transform` and `opacity`, and stops for people who prefer reduced motion.
+- Other pages: standing panes of glass per department on the scoreboard, two photographs with a frosted title on the login page, and bars that draw themselves while they scroll into view. Working pages (citizen, officer, admin) stay calm.
+- Every movement on ordinary pages uses only `transform` and `opacity`, and stops for people who prefer reduced motion.
 
 ## 7. Accessibility checklist (build in, do not bolt on)
 

@@ -13,6 +13,8 @@ export interface Act {
   resize(room: Room): void;
   /** Returns true while something still moves by itself. */
   step(s: Step): boolean;
+  /** Sends pictures and shaders to the graphics card ahead of time, so the first frame does not stall. */
+  warm(renderer: WebGLRenderer): Promise<void>;
   render(renderer: WebGLRenderer): void;
   dispose(): void;
 }

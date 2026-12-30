@@ -8,10 +8,13 @@ import { Icon } from "./icon";
 export const patternOf = (kind: string) => PATTERN[kind as PatternKind];
 export const subjectOf = (f: PublicFlag): string => f.officer_pseudonym ?? f.zone ?? f.department ?? "Unknown";
 
+/** The frame is only as wide as its panes, so one flag does not leave two holes. */
+const WIDTH: Record<number, string> = { 1: "lg:w-1/3", 2: "sm:grid-cols-2 lg:w-2/3", 3: "sm:grid-cols-2 lg:grid-cols-3" };
+
 /** One pane per flag: who, the number behind it, and how many cases it rests on. */
 export function FlagWindow({ flags, showKind, inDepartment }: { flags: readonly PublicFlag[]; showKind?: boolean; inDepartment?: boolean }) {
   return (
-    <ul className="window sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={`window ${WIDTH[Math.min(3, flags.length)]}`}>
       {flags.map((f) => {
         const p = patternOf(f.kind);
         if (!p) return null;
@@ -28,8 +31,8 @@ export function FlagWindow({ flags, showKind, inDepartment }: { flags: readonly 
         );
       })}
       {/* Fill the last row, so the frame stays a full rectangle. */}
-      {Array.from({ length: (3 - (flags.length % 3)) % 3 }, (_, i) => <li key={`empty-${i}`} aria-hidden="true" className="hidden lg:block" />)}
-      {flags.length % 2 === 1 && <li aria-hidden="true" className="hidden sm:block lg:hidden" />}
+      {flags.length > 3 && Array.from({ length: (3 - (flags.length % 3)) % 3 }, (_, i) => <li key={`empty-${i}`} aria-hidden="true" className="!bg-alt hidden lg:block" />)}
+      {flags.length > 1 && flags.length % 2 === 1 && <li aria-hidden="true" className="!bg-alt hidden sm:block lg:hidden" />}
     </ul>
   );
 }

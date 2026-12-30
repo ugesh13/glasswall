@@ -22,7 +22,7 @@
 | Refund / subscriptions / pricing | N/A | No payments, no subscriptions |
 | Fake reviews, unsupported claims, SOC 2 | Yes | No testimonials, no "certified" claims, no "real-world accuracy" claims |
 | Customer logos | Yes | None used. No government logos or emblems either, which also avoids implying official endorsement |
-| Image / font / code licences | Yes | Inter and JetBrains Mono are open-licence fonts; list library licences in README |
+| Image / font / code licences | Yes | Public Sans is an open-licence font. Three photographs from Wikimedia Commons under CC BY-SA 4.0, credited on `/data-disclosure` (`docs/PHOTOS.md`). Library licences are in the README |
 | Accessibility | Yes | WCAG 2.1 AA targets; `/accessibility` statement; axe tests |
 | Sub-processor list | Yes (cheap) | `/data-disclosure` lists Supabase, Cloudflare, Anthropic with purpose |
 | Anthropic training on user data | Check | State that complaint text is sent to the Anthropic API for auditing; confirm the account's data-use terms [NEEDS VERIFICATION] |
