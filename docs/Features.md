@@ -1,5 +1,7 @@
 # File 10 of 15: docs/Features.md
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 *(Step-by-step build guide for each feature with acceptance criteria.)*
 
 ## F1. File a complaint (citizen)

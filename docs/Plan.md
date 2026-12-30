@@ -1,5 +1,7 @@
 # File 8 of 15: docs/Plan.md
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 *(Implementation plan: the exact build order. Your document #6.)*
 
 **Rule:** one milestone per branch, each ends with passing checks and a commit. Do not start M(n+1) until M(n)'s acceptance checks pass. Owner tags: **[U]** Ugesh or the coding agent on Ugesh's side, **[R]** Raghvendra, **[Ri]** Riya.

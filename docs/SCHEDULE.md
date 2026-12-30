@@ -1,5 +1,7 @@
 # Extra K: docs/SCHEDULE.md (from Tue 29 Dec evening to submission)
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 **Rewritten on Tue 29 Dec, 5 PM. Deadline Thu 31 Dec 11:59 PM IST, about 55 hours away. Submit by 6 PM Thursday.** This schedule assumes no application code exists yet. If you have already started, skip what is green and read `docs/CHANGES-29-DEC.md` first.
 
 **Be honest with yourselves:** this is tight. It works only if the coding agent runs tonight, and if Raghvendra can also operate it. Every account must be usable by two people **tonight**.

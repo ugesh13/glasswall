@@ -20,6 +20,7 @@ The local site and the live site use the **same database**. A reset or a clock c
 3. `node scripts/gen-secrets.mjs <ref> <publishable-key> <pooler-host>`
    This writes `.env.local` with new random passwords and prints two verifiers. A verifier is a one-way hash, not a password.
 4. Open `supabase/bootstrap.sql`, replace `<APP_VERIFIER>` and `<OPS_VERIFIER>` with the printed values, and run it once in the Supabase SQL editor. Do not commit the filled file.
+   The script also writes `DEV_PROJECT_REF=<ref>`. The scripts below change only that project and refuse every other one.
 5. Load the database and start:
 
 ```bash
@@ -47,6 +48,9 @@ The default is a free one: Gemma 4 on Cloudflare Workers AI. It needs no key. On
 | Claude | `AI_PROVIDER=anthropic`, `ANTHROPIC_MODEL` | `ANTHROPIC_API_KEY`. Set a spend limit in the Claude Console first |
 | Gemini. Never tried with the real service | `AI_PROVIDER=gemini`, `AI_MODEL` | `GEMINI_API_KEY`. The live site does not send Gemini what a visitor typed, so typed closures stay "unavailable" |
 | No model | `AI_PROVIDER=none` | none |
+| A second model when the first does not answer | `AI_FALLBACK_PROVIDER`, `AI_FALLBACK_MODEL` | as above |
+
+`AUDIT_DAILY_CAP` is the number of live audits a day for the whole site (500). One network gets at most 40% of it, one browser 12%, and the last 20% are kept for browsers that have used fewer than 5. `/admin` shows how many are left.
 
 Try it: as OFF-014, close a case with a remark of your own. The card should show a verdict without "served from cache".
 
@@ -64,6 +68,14 @@ It is on as soon as both exist. Until then only the rate limits protect the page
 
 The address alone sends nothing. That also needs a domain of our own in Cloudflare Email Service, a binding with the name `EMAIL` and a sender address in `MAIL_FROM`. We have no domain, so nobody has tried this. Until then an approved e-mail ends as "Approved, not sent" and shows the reason.
 
+### Hindi on the helpline
+
+The page says "Hindi sentences are not yet reviewed by a native speaker". When somebody has read all sentences in `docs/hindi-review.md` and the corrections are in the code, set `"VOICE_HI_REVIEWED": "true"` in `wrangler.jsonc` and run `pnpm run deploy`. Not before.
+
+### A nightly reset
+
+`"DEMO_DAILY_RESET": "true"` puts the demo back to its 1,500 cases every night at 02:00 IST. It is off, because it would also delete what a judge filed the evening before.
+
 ## D. Deploy to Cloudflare
 
 First time only:
@@ -79,7 +91,7 @@ pnpm exec wrangler secret put CRON_SECRET --name glasswall      # the value from
 
 After that, `pnpm run deploy` is enough. It builds, checks that no secret value is in the output, and uploads. It must be `pnpm run deploy`: `pnpm deploy` is a different command of pnpm.
 
-Go back to the last version: `pnpm exec wrangler rollback --name glasswall`.
+Go back to an earlier version: `pnpm exec wrangler rollback <version id> --name glasswall -m "<reason>" -y`. `pnpm exec wrangler deployments list --name glasswall` shows the ids, and `docs/FINAL_CHECK.md` names the ones we checked. Migrations are not undone, so a migration must always fit the version before it.
 
 ## Check a deployment
 
@@ -105,11 +117,29 @@ On an unsteady connection, let GitHub run it: open the repository, choose **Acti
 | `pnpm real-data` | Downloads the public complaint data, counts it and loads the totals. The raw file is not saved (`docs/DATA.md`) |
 | `pnpm audits:model --split dev --n 150` | Asks a Workers AI model about sample closures. Uses the free daily quota. `--split test` works once per model and prompt |
 | `pnpm eval --split dev` or `--split test` | Scores the saved answers. `--store` puts the result on `/metrics`, `--model` picks the model |
+| `pnpm hindi` | Writes all Hindi sentences of the helpline with their English meaning into `docs/hindi-review.md` |
 | `pnpm purge:demo --days 30` | Deletes visitor cases older than 30 days |
 | `pnpm gitleaks` | Secret scan of the repo and its history |
 
 ## Good to know
 
-- Supabase free projects can pause after a week without use. Open the site the day before and in the morning of 31 Dec.
-- Cloudflare's free plan promises 10 ms of CPU time per request, and these pages use more (typically 15 to 80 ms). In our tests no request was cut off, but only the paid plan (5 dollars a month) guarantees it. Consider it for the judging days.
 - The demo clock is shared by everybody. If times look odd, an admin moved it. "Real time" on `/admin` puts it back.
+- `/api/health` says in one line whether the database answers, when the deadline check last ran, and whether somebody should look.
+
+### The limits of the free plans
+
+Read on the official pages on 31 Dec 2026. The last column is our own account on 29 and 30 Dec.
+
+| Limit | Free | What we use | What happens beyond it |
+|---|---|---|---|
+| Requests to the Worker ([limits](https://developers.cloudflare.com/workers/platform/limits/)) | 100,000 a day | 5,381 and 3,249 a day, mostly our own tests | Error 1027 until 05:30 IST |
+| **CPU time per request** ([limits](https://developers.cloudflare.com/workers/platform/limits/)) | **10 ms** | **Half of the requests need under 8.5 ms, a quarter more than 18 to 22 ms, the slowest 1% 110 to 124 ms** | Error 1102. We have seen none in 8,630 requests, so the limit was not enforced on us. Nobody promises that it stays so |
+| Workers AI ([pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/)) | 10,000 neurons a day | 13.8 per audit. The site stops at 500 audits | "Audit unavailable", nothing is approved |
+| Database queries through Hyperdrive ([pricing](https://developers.cloudflare.com/hyperdrive/platform/pricing/)) | 100,000 a day | 16,379 and 12,078 a day | Further queries fail |
+| Supabase database ([pricing](https://supabase.com/pricing)) | 500 MB, 5 GB of traffic a month | 44 MB | Read-only |
+| Supabase pause ([rule](https://supabase.com/docs/guides/platform/free-project-pausing)) | After a week with little use | The timer asks the database every 30 minutes | A person has to start it again in the dashboard |
+| Turnstile ([plans](https://developers.cloudflare.com/turnstile/plans/)) | 20 widgets, no limit on checks | Off | |
+
+**Our advice for the judging days: the Workers paid plan, 5 dollars a month.** It raises the CPU limit to 30 seconds and removes the daily limit on requests. It is the one free limit that we already exceed. Nothing was bought. The team lead decides.
+
+**Would many judges break it?** Our busiest day used 5% of the free requests and 16% of the free database queries. The audits would run out first. We never tested heavy load.

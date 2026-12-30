@@ -1,5 +1,7 @@
 # File 1 of 15: docs/PRD.md
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. The rules for time limits, states and escalation in here are the ones that the code follows.
+
 *(Product Requirements Document. This is your document #1.)*
 
 ## 1. One-line product

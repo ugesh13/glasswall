@@ -1,5 +1,7 @@
 # Extra N: docs/CHANGES-29-DEC.md (what changed from version 1)
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 **Fastest safe way to update:** replace the whole `docs/` folder, `CLAUDE.md`, `AGENTS.md` and `README.template.md` with the ones in the new zip. Keep your own `docs/PROGRESS.md` and `docs/BLOCKERS.md`.
 
 ## If you have not started building

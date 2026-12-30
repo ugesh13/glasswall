@@ -1,5 +1,7 @@
 # File 6 of 15: docs/Agents.md (copy to CLAUDE.md and AGENTS.md)
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 *(Rules and guardrails for the AI agent. Put it at repo root as `CLAUDE.md`; copy to `AGENTS.md` if you use Codex.)*
 
 ```markdown

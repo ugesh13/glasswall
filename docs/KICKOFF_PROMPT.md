@@ -1,5 +1,7 @@
 # 01. Master Kickoff Prompt
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 **Where it goes:** paste as the very first message in Claude Code, in an empty repo that already contains the `docs/` folder and `CLAUDE.md` from this kit. Everything in it is specific to Glass Wall GW-3.
 
 ```text

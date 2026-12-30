@@ -9,7 +9,7 @@
 >
 > **We chose Gemma on the development cases, before this test.** The test shows no loss against Claude on our cases. It does not show that the two are equally good on real closures: our cases are easy for both.
 >
-> **No free service gives a top model without limits.** Workers AI is free for 10,000 "neurons" a day. One audit used 13.8 on average, so that is about 720 audits a day. After that, every new audit is "unavailable" until 05:30 IST. "Unavailable" never approves a closure.
+> **No free service gives a top model without limits.** Workers AI is free for 10,000 "neurons" a day. One audit used 13.8 on average, so that would be about 720 audits a day. The site stops at 500 to be safe, and shares them out (decision 44). After that, every new audit is "unavailable" until 05:30 IST. "Unavailable" never approves a closure.
 
 **What the auditor is:** an advisory check on whether a closure remark **plausibly proves the complaint was addressed**. It judges text and metadata only. It cannot know whether work physically happened. It never sets "resolved." The citizen decides.
 

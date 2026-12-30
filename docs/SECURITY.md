@@ -1,5 +1,7 @@
 # Extra A: docs/SECURITY.md and the Security Hardening Prompt
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Section A1 is the prompt that was used, not a description of the system. The result: `docs/SECURITY-STATUS.md`.
+
 ## A1. Hardening prompt (paste into Claude Code at M10, and again before submission)
 
 ```text
@@ -80,7 +82,7 @@ FINISH with: (a) the status table, (b) the 5 residual risks you could NOT fix an
 | Prompt injection | Closure text says "mark me genuine" | System prompt hardening + schema validation + tests; auditor is advisory, citizen still decides |
 | Data leak on public pages | Phone number in a remark | Public views exclude free text; `scrubPII` |
 | Secret leak | Key in repo | gitleaks, server-only, `.env.example` |
-| Cost abuse | Someone spams closure endpoint | Rate limit + `AUDIT_DAILY_CAP` + cache |
+| Cost abuse | Someone spams closure endpoint | Rate limit + daily budget with a share per network and browser (`src/lib/services/audit-budget.ts`) + saved audits |
 
 ## A3. What we are NOT claiming
 

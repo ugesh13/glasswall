@@ -21,12 +21,41 @@ Read on 31 Dec 2026. The brief also named a limit of 10 minutes per call at Twil
 
 | Way in | Where | State |
 |---|---|---|
-| Browser call | `/call`, for everybody | Works |
-| The same call without sound | `/call`, button "Without sound". Also in browsers that cannot listen, such as Firefox | Works |
-| Simulator | `/admin`, "Simulate a call". Plays a written conversation, for the video or if the microphone fails | Works |
+| Browser call | `/call`, for everybody | Runs. **With a real voice: not verified** |
+| The same call in writing | `/call`, button "Type instead", at any moment of the call. Also in browsers that cannot listen, such as Firefox | Works, checked from start to end |
+| Microphone test | `/call/check`, for everybody. No login, nothing is filed or stored | Runs. With a real microphone: not verified |
+| Simulator | `/admin`, "Simulate a call". Plays a written conversation, for the video or if the microphone fails | Works, checked from start to end |
 | Webhook for a telephone provider | | **Cut.** Without a number nobody could have tried it. See the last section |
 
 All of them use the same two functions, `startCall` and `takeTurn`.
+
+## When the microphone does not work
+
+`/call/check` tests the device before a demo: browser, https, permission, listening, reading aloud. Each line says pass, fail or unknown, and what to do.
+
+| Cause | What the helpline does |
+|---|---|
+| Permission refused | Says so, and how to allow it. Typing goes on |
+| No microphone, or another program uses it | Says so. Typing goes on |
+| Nothing heard | A hint after 6 seconds, then "I did not hear anything". Press "Speak" to try again |
+| Google's speech service does not answer | Says that some networks block it. Try another network |
+| The browser has no speech to text (Firefox) | Says so before the call. The call runs in writing |
+| The browser never says that it has finished listening | We stop it ourselves, so the call cannot hang |
+
+## Test with a real voice, 2 minutes
+
+**Nobody has done this yet.** Use Chrome on a computer first, then Chrome on an Android phone.
+
+| Step | What you do | What should happen |
+|---|---|---|
+| 1 | Open `/call/check`, choose English, press "Test the microphone", allow it, say "The street light near the park is off." | The line "Listening" says "Pass" and shows your sentence |
+| 2 | Press "Play a sentence" and answer the question | "Reading aloud" says "Pass" |
+| 3 | Open `/call`, English, "Call the Glass Wall helpline" | The helpline speaks and then says "Listening" |
+| 4 | Say "yes" for the consent, "report a problem", then "The street light near the park gate in Hebbal has been off for two weeks" | It asks only for what is missing, for example which of the wards called Hebbal |
+| 5 | Answer until it reads everything back, then say "yes" | A case number and a code of six digits |
+| 6 | Write both down | You need them for the second call |
+
+If step 1 or 3 fails: write down which line failed, use "Type instead" in the video, and never say that the voice was tested.
 
 ## How a call goes
 
@@ -72,7 +101,7 @@ Table `phone_intakes`: channel, start, language, time of the consent, a salted h
 | Checked by tests | Every step of the dialog, no consent, orders to the model, unknown ward, two callers with the same problem, an office without a number, wrong codes, a lost answer that is sent twice, the 7-day rule, no trace in public pages. In Chrome: the whole path from the first call to the e-mail draft, without speech; listening with a stand-in for the recognition; a blocked microphone; the simulator |
 | Checked by hand in Chrome on Windows | The helpline speaks English and Hindi and then listens by itself. Turnstile with Cloudflare's test keys: passes, fails, and refuses a call without a token |
 | **Not verified** | **Real speech from a real person.** Our automatic Chrome heard a computer voice but got no text back from Google. Somebody has to talk to it once before the demo |
-| **Not verified** | Safari, Edge, Android and iPhone. The Hindi sentences were not read by a native speaker |
+| **Not verified** | Safari, Edge, Android and iPhone. The Hindi sentences were not read by a native speaker. All of them are in `docs/hindi-review.md`, and the page says so until `VOICE_HI_REVIEWED` is `true` |
 | Not offered | Kannada. We could not check how well browsers understand it |
 
 ## When there is a real number one day

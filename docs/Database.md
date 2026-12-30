@@ -492,7 +492,7 @@ grant select on v_public_scoreboard, v_public_complaints, v_public_custody, v_pu
 
 ## 8. Later tables
 
-The migrations in `supabase/migrations/` are the truth. These came after the first version:
+The migrations in `supabase/migrations/` are the truth. The SQL above is the first version. In particular, the site does not use `service_role`, but the role `glasswall_app` (`supabase/bootstrap.sql`). These came later:
 
 | Migration | Tables | Who may read |
 |---|---|---|
@@ -506,3 +506,4 @@ The migrations in `supabase/migrations/` are the truth. These came after the fir
 | 0017 | `profiles.by_phone`, function `create_phone_caller()` | As before |
 | 0017 | Function `public_channel_counts()`: how many cases per channel were filed, closed and proven | Everybody |
 | 0016 | On `complaints`: `ward_code`, `locality_text` (scrubbed), `channel`, `me_too_count` | Same as the case. In no public view |
+| 0018 | `app_settings.last_sweep_at`: when the deadline check last ran. The demo reset waits for running actions. Weeks of the chart start on Monday 00:00 in India | As before |

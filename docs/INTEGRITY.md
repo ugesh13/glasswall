@@ -1,5 +1,7 @@
 # Extra F: docs/INTEGRITY.md (anti-manipulation panel)
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. The four detectors were built with these rules.
+
 The panel flags **for human review**. It never auto-punishes. Each detector has thresholds as named constants, tuned on dev only.
 
 | Detector | Signal | Default rule | Why |

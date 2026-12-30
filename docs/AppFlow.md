@@ -1,5 +1,7 @@
 # Extra (your document #3): docs/AppFlow.md
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. New since then: `/call`, `/call/check` and the 3D film on the home page.
+
 *(App flow: navigation, journeys, what each button does, which page follows. Your document #3.)*
 
 ## 1. Sitemap and access

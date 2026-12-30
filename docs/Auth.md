@@ -19,9 +19,9 @@ This is a **demo-persona** system, not a production identity system. Real citize
 ## 3. Login flow (server-side)
 
 1. `/login` shows persona buttons. Each button submits a **server action** `demoLogin(personaKey)`.
-2. Server maps `personaKey` to a seeded email (e.g. `asha@glasswall.invalid`) from a fixed allow-list. Unknown keys return 400.
-3. Server calls `supabase.auth.signInWithPassword({ email, password: process.env.DEMO_PASSWORD })` using the SSR client (`@supabase/ssr`) so the session lives in HTTP-only cookies.
-4. Redirect by role. The browser never sees `DEMO_PASSWORD`.
+2. Server maps `personaKey` to a seeded email (e.g. `asha@glasswall.invalid`) from a fixed allow-list (`src/lib/auth/personas.ts`). An unknown key signs nobody in.
+3. Server calls `supabase.auth.signInWithPassword` with that address and `DEMO_PASSWORD`, using the SSR client (`@supabase/ssr`), so the session lives in HTTP-only cookies.
+4. Redirect by role, or back to the page the person came from. The browser never sees `DEMO_PASSWORD`.
 5. Logout: server action `signOut()`; clears cookies.
 6. If `DEMO_MODE !== 'true'`, `demoLogin` must return 404. (Never ship demo login to a production-like environment.)
 
@@ -29,7 +29,7 @@ This is a **demo-persona** system, not a production identity system. Real citize
 
 - Roles and `department_id` live in the user's **`app_metadata`** (set with the admin API at seed time). **Never** read roles from `user_metadata`, which users can edit.
 - `profiles.role` mirrors it for queries and display; the JWT is the authority for RLS.
-- `src/lib/auth/guards.ts` exports `requireUser()`, `requireRole(...roles)`, `requireOwnership(complaintId)`. Every route handler and server action starts with one of these.
+- Every API route names its roles in one place, the wrapper `route({ who: [...] })` in `src/lib/api/handler.ts`. Pages use `src/lib/auth/guards.ts`. Whether a case belongs to a person is checked in the service, inside the transaction that locks the case.
 
 ## 5. Authorization matrix (route layer)
 

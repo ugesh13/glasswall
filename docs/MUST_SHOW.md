@@ -25,7 +25,7 @@ The organisers said on 29 Dec that the demo must follow the "Must-Show Demo" sec
 |---|---|---|---|---|---|
 | A | A complaint by voice, without an account | `/call`, or `/admin`, "Simulate a call" | `tests/e2e/call.spec.ts` | 7b | [x] typed and simulated, not yet with a real voice |
 | B | "Is it really fixed?" in a second call, and a "no" escalates | `/call` with case number and code | `tests/e2e/call.spec.ts` | 7b | [x] |
-| C | A ready e-mail to the responsible office | `/admin`, "E-mails to the responsible offices" | `tests/integration/directory.test.ts` | 6 | [x] written and approved, never sent |
+| C | A draft of an e-mail to the responsible office | `/admin`, "E-mails to the responsible offices" | `tests/integration/directory.test.ts` | 6 | [x] draft written and approved. Nothing is ever sent |
 | D | Real public data of Bengaluru, only counts | `/scoreboard`, "Bengaluru reality check" | `tests/integration/reality.test.ts` | 1 | [x] |
 | E | A closure typed by hand is judged live | Officer's case page | `tests/unit/ai-providers.test.ts` | 4 | [x] |
 

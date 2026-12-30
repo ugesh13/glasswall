@@ -1,5 +1,7 @@
 # File 12 of 15: docs/MCP.md
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`.
+
 *(Which tools to connect to the AI agent, and the safety rules.)*
 
 | MCP server / tool | Use it for | Safety rule |

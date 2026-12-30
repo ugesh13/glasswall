@@ -1,5 +1,7 @@
 # Extra E: docs/SYNTH.md (synthetic data generator spec with ground-truth labels)
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. What the generator really does, with its numbers: `docs/DATA.md`.
+
 ## E1. Principles
 
 - **Organiser rule, 29 Dec:** no datasets are provided; use public data or clearly labelled synthetic data, and document source, generation and limitations. GW-3 names the data itself: complaint text, department, officer, timestamps, status changes, closure remarks, department-wise SLA rules and simulated citizen feedback. **All eight must be in the output.**

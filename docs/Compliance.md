@@ -1,5 +1,7 @@
 # Extra B: docs/Compliance.md and the Legal Prompt
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. The open points for a real service are still open.
+
 **Status of this section:** adapted from the "Your app works. Is it legal?" India edition kit you supplied (checked 1 Nov 2026 by its author), cut down to what applies to a **hackathon prototype with synthetic data and no real users**. **This is not legal advice.** Dates and rules below are from that kit and are [NEEDS VERIFICATION] before you repeat them in public. The honest framing: because no real personal data is collected, most duties are not triggered, but we build the pages and mechanisms **by design** so the prototype shows what a real deployment would need.
 
 ## B1. Applicability table (what applies to this prototype, honestly)

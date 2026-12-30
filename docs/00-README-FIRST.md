@@ -1,5 +1,7 @@
 # Read this first (3 minutes)
 
+> **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. In particular, the argument "the one thing that is genuinely different" below is out of date, see `docs/MARKET_GAP.md`.
+
 **Who this is for:** Ugesh, while travelling, and any coding agent (Claude Code, Codex) that has to build the Glass Wall prototype with little supervision. **Deadline:** Thursday 31 Dec 2026, 11:59 PM IST on Unstop. Plan to submit by **6 PM**, not 11:59 PM.
 
 ## What changed on 29 Dec (version 2)

@@ -81,3 +81,8 @@
 - Held-out test of the free model, run once with the locked prompt: Gemma 4 26B caught 135 of 136 unsupported closures and doubted 0 of 144 honest ones (F1 0.996, stored run `9fe3b6bf`). Claude on 29 Dec: 136 of 136 and 4 of 144.
 - Written: `docs/MARKET_GAP.md` with links, new parts in README, demo script, judge answers, must-show list, setup guide and security status. Finding to know: Sahaaya 3.0 was announced in Sept 2026 with confirmation before closure.
 - Checked: live version `8c8961a2` passed 60 browser tests of every page (axe, two sizes) and of the calls, and the golden path three times in a row. Demo reset afterwards. Supabase's security check shows only the findings explained in `docs/SECURITY-STATUS.md`.
+
+## 31 Dec, final work, parts 1 and 2 (03:45 to 04:40 IST)
+- Built: a daily budget for audits with a share per network and browser, a microphone test on `/call/check`, readable errors for every microphone problem, three buttons for a ready e-mail, health warnings, `Server-Timing`, migration 0018. Read every file and corrected the documents that described the plan instead of the system.
+- Checked: 18 bugs reproduced and fixed, each with a test where a test is possible (`docs/BUGS-31DEC.md`). Limits of all free plans read on the official pages and compared with our real use.
+- Open: a real voice, the Hindi texts, the paid plan (all in `docs/BLOCKERS.md`).
