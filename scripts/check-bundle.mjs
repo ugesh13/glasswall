@@ -2,12 +2,12 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const SECRET_NAMES = ["DATABASE_URL", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "DEMO_PASSWORD", "CRON_SECRET", "TURNSTILE_SECRET"];
+const SECRET_NAMES = ["DATABASE_URL", "DATABASE_OPS_URL", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "DEMO_PASSWORD", "CRON_SECRET", "TURNSTILE_SECRET"];
 const env = Object.fromEntries(
   readFileSync(".env.local", "utf8").split(/\r?\n/).filter((l) => l.includes("=")).map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim()]),
 );
 const secrets = SECRET_NAMES.map((n) => [n, env[n]]).filter(([, v]) => v);
-if (env.DATABASE_URL) secrets.push(["database password", new URL(env.DATABASE_URL).password]);
+for (const name of ["DATABASE_URL", "DATABASE_OPS_URL"]) if (env[name]) secrets.push([`password in ${name}`, new URL(env[name]).password]);
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
 const files = walk("dist").filter((f) => !f.endsWith(".dev.vars")); // local-only file, never uploaded by wrangler
