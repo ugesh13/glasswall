@@ -19,7 +19,7 @@
 
 **The questions you will be asked most:** what is new next to Sahaaya 3.0 (Q1, Q21), who adopts it (Q3), is it real data (Q4), what if the AI is wrong (Q6, Q7), is the free model good enough (Q22), is it a real phone (Q23). Practise those out loud.
 
-**Your deliverables:** final README, the video voice-over, the Unstop project-details text, the 8-slide finale deck update if needed, the Q&A practice. Use `docs/DemoScript.md`.
+**Your deliverables:** final README, the video voice-over, the Unstop project-details text, the 8-slide finale deck update if needed, the Q&A practice. Use `submission/VIDEO_PLAN.md`, `submission/JUDGE_QA.md` and `submission/UNSTOP_FORM.md`.
 
 ---
 

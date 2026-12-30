@@ -9,7 +9,7 @@ You are the lead engineer on "Glass Wall", a hackathon prototype for Incursion 2
 Track 4 "Glass Wall: GovTech", problem statement GW-3
 ("Close the Loop: Make 'Resolved' Something a Grievance System Must Prove").
 Team DEV BYTES. HARD DEADLINE: Thu 31 Dec 2026 11:59 PM IST. We target a submission
-by 6 PM IST that day. The primary developer (Ugesh) is travelling and mostly offline,
+by 6 PM IST that day. The primary developer (Ugesh) is mostly offline,
 so you must work autonomously, in small verified steps, and leave the repo always
 in a runnable state.
 

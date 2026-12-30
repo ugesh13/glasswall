@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { type Browser, expect, type Page, test } from "@playwright/test";
 
-/** docs/DemoScript.md, scenes 2 to 9, in the order of the GW-3 "Must-Show Demo". Every person has
+/** submission/VIDEO_PLAN.md, scenes 2 to 10, in the order of the GW-3 "Must-Show Demo". Every person has
  *  their own browser context, like the separate browser profiles used for the recording. */
 async function login(browser: Browser, key: string): Promise<Page> {
   const page = await (await browser.newContext({ permissions: ["clipboard-read", "clipboard-write"] })).newPage();

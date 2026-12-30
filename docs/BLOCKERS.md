@@ -19,7 +19,7 @@ Nothing blocks the demo. These points need a person from the team.
 | Decide which internal notes stay in the repo before it becomes public (JudgeQA, RiyaBrief, MARKET_GAP, SCHEDULE, KICKOFF_PROMPT) | Ugesh | `docs/` |
 | **Decide about the Cloudflare paid plan, 5 dollars a month.** Our slowest requests need ten times the CPU time that the free plan promises. No request failed so far | Ugesh | `docs/Setup.md`, "Good to know" |
 | Open the live link on the network of the demo day and on two phones with different providers. If it is slow, use another network | Team | see "Slow on some networks" below |
-| Demo video, and the video link in `README.md` | Riya | `docs/DemoScript.md` |
+| Demo video, and the video link in `README.md` | Riya | `submission/VIDEO_PLAN.md` |
 
 ## Problems that took more than one attempt
 

@@ -2,7 +2,7 @@
 
 > **Written before the build (28 and 29 Dec 2026) and kept as a record.** Some of it was built differently. What really runs: `README.md`, `docs/Architecture.md` and `docs/DECISIONS.md`. In particular, the argument "the one thing that is genuinely different" below is out of date, see `docs/MARKET_GAP.md`.
 
-**Who this is for:** Ugesh, while travelling, and any coding agent (Claude Code, Codex) that has to build the Glass Wall prototype with little supervision. **Deadline:** Thursday 31 Dec 2026, 11:59 PM IST on Unstop. Plan to submit by **6 PM**, not 11:59 PM.
+**Who this is for:** Ugesh, and any coding agent (Claude Code, Codex) that has to build the Glass Wall prototype with little supervision. **Deadline:** Thursday 31 Dec 2026, 11:59 PM IST on Unstop. Plan to submit by **6 PM**, not 11:59 PM.
 
 ## What changed on 29 Dec (version 2)
 
@@ -36,7 +36,7 @@ The other 11 of the 15 prompt files (API, Agents, README, Setup, Features, MCP, 
 
 **The 3 most likely reasons this fails, ranked**
 
-1. **Scope against the clock.** The must-have list is 7 features plus an integrity panel, with one backend person who is travelling, and **about two days left**. If the agent builds breadth first, you will submit 8 half-working screens. The kit is ordered so the **closure loop works end to end first** (file, close badly, auditor flags it, citizen rejects, auto-escalation, scoreboard moves). Everything else is cut in a fixed order if you fall behind (see `docs/Plan.md`, "Cut order").
+1. **Scope against the clock.** The must-have list is 7 features plus an integrity panel, with one backend person, and **about two days left**. If the agent builds breadth first, you will submit 8 half-working screens. The kit is ordered so the **closure loop works end to end first** (file, close badly, auditor flags it, citizen rejects, auto-escalation, scoreboard moves). Everything else is cut in a fixed order if you fall behind (see `docs/Plan.md`, "Cut order").
 2. **The metrics are self-graded.** You write the synthetic data, you write the labels, then you report precision and recall on them. A sharp judge will say "of course it scores well, you wrote the answer key." The defence is not a bigger number. It is: a held-out test split frozen before prompt tuning, a dumb baseline to beat, hard and adversarial cases in the data, confidence intervals, and a plain statement that these are not real-world accuracy figures.
 3. **It looks like something that already exists.** CPGRAMS already has a feedback and appeal step. BBMP Sahaaya 2.0 already has rating, reopen, escalation. If your pitch is "we added rating and reopen," you lose. The one thing that is genuinely different is the **rule that "resolved" is a state the system must prove, never a status the department can set**, plus a public view of the gap between "closed" and "proven." Say that in the first 20 seconds.
 
