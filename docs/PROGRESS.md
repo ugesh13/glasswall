@@ -45,7 +45,7 @@
 - Checked: 246 unit and database tests, home page during a live reset (22 of 22 loads complete), whole demo with more than 20 open escalations.
 - Open: on some networks Cloudflare serves the site from Paris, see `docs/BLOCKERS.md`. Try the network of the demo day beforehand.
 
-## 30 Dec: M12, light look with photographs
+## 30 Dec: M12, light look with photographs (`ddcc2f4`, live version `ebde277b`)
 - Built: white, navy and teal design on every page, home film with real photographs instead of modelled objects, new scoreboard columns, one typeface. Case numbers are no longer used as link text (finding of an outside audit).
-- Checked: see the commit; 247 unit and database tests, all pages with axe at two sizes, the film on phone and laptop, the golden path.
+- Checked: 247 unit and database tests. On the live site: 53 page checks (axe at two sizes, film on phone and laptop) and the golden path, then a reset to 1,500 cases.
 - Open: Anthropic key, contact details on `/grievance`, video, review of 30 cases.
