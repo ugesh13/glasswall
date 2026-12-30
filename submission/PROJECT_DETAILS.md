@@ -29,7 +29,8 @@ GW-3 asks for two measurements. Both are on `/metrics`, with ranges and a simple
 | Escalation level correct | 1,500 of 1,500 synthetic cases, checked by a second, separately written program |
 | Unsupported closures caught (Gemma 4 26B, free, judges on the site) | 135 of 136 held-out cases |
 | Honest closures wrongly doubted | 0 of 144 |
-| The same with a simple keyword rule | 56 of 136 caught, 5 of 144 doubted |
+| 40 further closures written to be difficult | 38 judged correctly. The two misses were specific remarks about a slightly different problem |
+| The first test with a simple keyword rule | 56 of 136 caught, 5 of 144 doubted |
 
 We wrote and labelled these cases ourselves, and a score this close to 100% mostly says that they are easy for current models. It is not real-world accuracy. That is why the audit only advises and the citizen decides.
 

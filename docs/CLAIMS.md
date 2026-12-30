@@ -32,7 +32,9 @@ Scored again at 04:49 from the saved answers with `pnpm eval --split test` (and 
 | Simple rule | 56 of 136 (41.2%), precision 56 of 61, doubted 5 of 144, F1 0.569 | in both runs | Same |
 | Instructions hidden in a closure | 0 of 20 accepted because of it, for both models | both runs | Same |
 | Cases | 300, of them 280 scored and 20 marked as ambiguous before scoring | dataset `40ddf65a46a4` | Same |
-| **Less flattering, and said openly** | Of the 20 ambiguous cases, Gemma called 11 "genuine", Claude 1. Gemma is milder with borderline texts | both runs | New in the judge answers |
+| 40 difficult closures (31 Dec) | Gemma **38 of 40**, GLM 4.7 Flash 35 of 40 | `700f6beb` and `380b2d2a`, asked once at 05:23 and 05:24 | New. `docs/EVAL.md`, D9 |
+| **Less flattering, and said openly** | Gemma's two misses: a specific remark that answers a slightly different problem (6 of 8 found) | `700f6beb` | New on `/metrics`, in the README and in the judge answers |
+| The same | Of the 20 ambiguous cases, Gemma called 11 "genuine", Claude 1. Gemma is milder with borderline texts | both runs | New in the judge answers |
 
 **What it does not show:** real-world accuracy. We wrote and labelled the cases, and they are easy for current models.
 

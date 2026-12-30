@@ -59,6 +59,8 @@ Two stored runs over the same 300 cases with the same locked prompt (280 scored,
 - Escalation level correct in 1,500 of 1,500 cases, compared with a second, separate implementation of the rules.
 - Gemma's typical answer took 1.5 seconds and 95% came within 2.8 seconds, measured from our computer. The free amount would be enough for about 720 audits a day. The site stops at 500 and shares them out, so that one visitor cannot use them all.
 
+**40 more closures, written to be difficult** (31 Dec, asked once, not part of the table): Gemma judged 38 correctly. It let two through, both of one kind: a specific, checkable remark about a slightly different problem, for example "pension credited on time" when the amount was wrong. Details: [docs/EVAL.md](docs/EVAL.md), D9.
+
 **Read these numbers with care.** We made and labelled the data ourselves, and a score this close to 100% mostly says that our test cases are easy for current models. The two models differ by five cases, so this is no ranking. It is not real-world accuracy. The auditor reads text only and cannot see whether work was done, which is why the citizen decides.
 
 **No free service gives a top model without limits.** When the audits of a day are used up, the audit says "unavailable" until 05:30 IST, and nothing is approved in the meantime. The ready-made remarks of the demo still work, because their audits are saved.
