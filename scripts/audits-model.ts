@@ -45,10 +45,10 @@ await pool(todo, Number(option("parallel") ?? 6), async ({ store: target, job })
     ? { audit: answer.value, attempts: answer.attempts, batch: 1, ms: answer.latencyMs, tokens_in: answer.inputTokens ?? 0, tokens_out: answer.outputTokens ?? 0, neurons: Math.round((answer.neurons ?? 0) * 100) / 100 }
     : { audit: null, attempts: 2, batch: 1 });
   spent += answer?.neurons ?? 0;
-  if (++done % 25 === 0) { store.save(); attacks.answers.size && attacks.save(); console.log(`${done}/${todo.length}, ${Math.round(spent)} neurons`); }
+  if (++done % 25 === 0) { store.save(); if (attacks.answers.size > 0) attacks.save(); console.log(`${done}/${todo.length}, ${Math.round(spent)} neurons`); }
 });
 store.save();
-if (attacks.answers.size) attacks.save();
+if (attacks.answers.size > 0) attacks.save();
 await dispose();
 console.log(`${done} of ${todo.length} answered, ${Math.round(spent)} neurons${quota ? "" : ". The free daily quota is used up, run this again after 05:30 IST"}`);
 process.exit(0);

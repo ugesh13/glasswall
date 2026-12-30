@@ -8,7 +8,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "start": "wrangler dev --config dist/server/wrangler.json",
-    "deploy": "vite build && node scripts/check-bundle.mjs && wrangler deploy --config dist/server/wrangler.json",
+    "deploy": "pnpm lint && pnpm typecheck && pnpm test && vite build && node scripts/check-bundle.mjs && wrangler deploy --config dist/server/wrangler.json",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
