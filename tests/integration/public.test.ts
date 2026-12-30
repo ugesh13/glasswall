@@ -100,7 +100,10 @@ describe("admin", () => {
 
   it("reloads the snapshot, shifted to now, with proven cases still proven", async () => {
     await pg.ops("insert into seed.meta (reference_at, dataset_version) values (now() - interval '10 days', 'test')");
-    for (const t of ["complaints", "handoffs", "closures", "closure_audits", "audit_overrides", "citizen_verifications", "escalations"]) await pg.ops(`insert into seed.${t} select * from public.${t}`);
+    for (const t of ["complaints", "handoffs", "closures", "closure_audits", "audit_overrides", "citizen_verifications", "escalations"]) {
+      const [c] = await pg.ops("select string_agg(quote_ident(column_name), ', ') as names from information_schema.columns where table_schema = 'seed' and table_name = $1", [t]);
+      await pg.ops(`insert into seed.${t} (${c!.names}) select ${c!.names} from public.${t}`);
+    }
     // Backwards on purpose: rows arrive in any order, and events of one moment must still replay in their real order.
     await pg.ops("insert into seed.complaint_events select complaint_id, event_type, actor_id, actor_role, payload, created_at, id from public.complaint_events order by id desc");
     const story = "select complaint_id, array_agg(event_type order by created_at, id) as events from complaint_events group by 1 order by 1";

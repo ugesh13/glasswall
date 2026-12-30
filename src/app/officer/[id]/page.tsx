@@ -5,15 +5,19 @@ import { ClosureView } from "@/components/audit-card";
 import { CaseHead, CaseTimeline } from "@/components/case-detail";
 import { CustodyBar } from "@/components/custody-bar";
 import { Acknowledge, ClosureForm, type Colleague, OverrideAudit, PassOn, RequestInfo, TakeCase } from "@/components/forms/officer-actions";
+import { DraftList } from "@/components/draft-list";
 import { Ready } from "@/components/forms/ready";
 import { Icon } from "@/components/icon";
+import { OfficeSection } from "@/components/office-card";
 import { Notice } from "@/components/page-head";
 import { pageSession } from "@/lib/auth/guards";
 import { now } from "@/lib/clock";
 import { withDb } from "@/lib/db";
+import { env } from "@/lib/env";
 import { formatSpan, refSlug } from "@/lib/format";
 import { LEVEL, PRIORITY } from "@/lib/labels";
 import type { SessionUser } from "@/lib/services/case-row";
+import { listDrafts } from "@/lib/services/drafts";
 import { closureExamples, type Example } from "@/lib/services/examples";
 import { type CaseDetail, getCase, listColleagues } from "@/lib/services/reads";
 import { VERIFY_WINDOW } from "@/lib/services/verify";
@@ -28,11 +32,11 @@ export default async function OfficerCase({ params }: { params: Promise<{ id: st
   if (!id.success) notFound();
   const { claims, user } = await pageSession(`/officer/${id.data}`, "officer", "supervisor");
   const found = await withDb(async (db) => {
-    const read = await db.asUser(claims, async (tx) => ({ c: await getCase(tx, await now(tx), id.data), colleagues: await listColleagues(tx) }));
-    return read.c && { c: read.c, colleagues: read.colleagues, examples: await db.asApp((tx) => closureExamples(tx, read.c!)) };
+    const read = await db.asUser(claims, async (tx) => ({ c: await getCase(tx, await now(tx), id.data), colleagues: await listColleagues(tx), drafts: await listDrafts(tx, env().NEXT_PUBLIC_SITE_URL, { caseId: id.data }) }));
+    return read.c && { c: read.c, colleagues: read.colleagues, drafts: read.drafts, examples: await db.asApp((tx) => closureExamples(tx, read.c!)) };
   });
   if (!found) notFound();
-  const { c } = found;
+  const { c, drafts } = found;
   const older = c.closures.slice(1);
   return (
     <div className="wrap">
@@ -43,8 +47,10 @@ export default async function OfficerCase({ params }: { params: Promise<{ id: st
           <section aria-labelledby="wrote" className="grid gap-3">
             <h2 id="wrote" className="text-lg">What the citizen wrote</h2>
             <p className="prose-width whitespace-pre-line">{c.description}</p>
-            <p className="text-sm text-muted">Priority: {PRIORITY[c.priority]?.toLowerCase()}. <Link href={`/case/${refSlug(c.refNo)}`} className="link">See the public page of this case</Link></p>
+            <p className="text-sm text-muted">{c.channel === "phone" && "Reported by voice. "}Priority: {PRIORITY[c.priority]?.toLowerCase()}. <Link href={`/case/${refSlug(c.refNo)}`} className="link">See the public page of this case</Link></p>
           </section>
+          <OfficeSection c={c} />
+          {drafts.length > 0 && <section aria-labelledby="mails" className="grid gap-5"><h2 id="mails" className="text-lg">E-mails to the responsible office</h2><DraftList drafts={drafts} testAddress={env().TEST_MAIL_TO} /></section>}
           <section aria-labelledby="held" className="grid gap-5"><h2 id="held" className="text-lg">Who held it</h2><CustodyBar custody={c.custody} events={c.events} filedAt={c.filedAt} now={c.now} /></section>
           <section aria-labelledby="did" className="grid gap-6"><h2 id="did" className="text-lg">What happened</h2><CaseTimeline c={c} /></section>
           {older.length > 0 && <section aria-labelledby="older" className="grid gap-8"><h2 id="older" className="text-lg">Earlier closures</h2>{older.map((x) => <ClosureView key={x.id} closure={x} />)}</section>}

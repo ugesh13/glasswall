@@ -20,7 +20,11 @@ export const FileComplaint = z
     priority: z.enum(PRIORITIES),
     urgentReason: text(10, 200, "The reason for urgency").optional(),
     consent: z.object({ privacy: z.literal(true), terms: z.literal(true) }).strict(),
+    /** Ward or area in the person's own words. It decides which office is shown, and is never public. */
+    locality: z.string().trim().max(120, "The place can be at most 120 characters").optional(),
     fileAnyway: z.boolean().optional(),
+    /** Add me to the case that somebody else has filed, instead of filing a second one. */
+    join: z.boolean().optional(),
   })
   .strict()
   .refine((c) => c.priority !== "urgent" || c.urgentReason !== undefined, { path: ["urgentReason"], message: "Say in one line why this is urgent" });

@@ -24,6 +24,10 @@ const Env = z
   ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-6"),
   AUDIT_DAILY_CAP: z.coerce.number().int().positive().default(300),
   DEMO_FALLBACK_AUDITS: flag,
+  /** The team's own mailbox. While DEMO_MODE is true it is the only address that can ever get mail. */
+  TEST_MAIL_TO: z.union([z.email(), z.literal("")]).optional().transform((v) => v || null),
+  /** Sender address on our own domain, needed for Cloudflare Email Service. */
+  MAIL_FROM: z.union([z.email(), z.literal("")]).optional().transform((v) => v || null),
 })
   .refine((e) => !e.DEMO_MODE || (e.DEMO_PASSWORD?.length ?? 0) >= 24, { path: ["DEMO_PASSWORD"], message: "needed while DEMO_MODE is true" });
 export type Env = z.infer<typeof Env>;

@@ -71,6 +71,7 @@ const TABLE: [string, string, SessionUser["role"][], unknown][] = [
   ["admin/sweep", "POST", ["admin"], undefined],
   ["admin/integrity", "GET", ["admin"], undefined],
   ["admin/integrity/[id]", "POST", ["admin"], { status: "dismissed" }],
+  ["drafts/[id]/send", "POST", ["supervisor", "admin"], undefined],
   ["me/export", "GET", ["citizen"], undefined],
 ];
 

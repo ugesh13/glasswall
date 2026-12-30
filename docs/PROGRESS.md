@@ -66,3 +66,8 @@
 - Built: "Bengaluru reality check" on `/scoreboard` and `/patterns`, the two-part label on every page, a table to download under ODbL. Migration 0015.
 - Checked: 1,316,505 rows counted, the same totals in the database as in the dry run. Tests for the file reader, for empty data and for closed tables.
 - Open: nothing.
+
+## 30 Dec: Phase D, wards, offices and ready e-mails
+- Built: 369 wards and 13 offices from official pages, "Responsible office" on each case, a ready e-mail with every escalation, "me too" for a problem that somebody else reported. Migration 0016.
+- Checked: 329 unit and database tests, axe at two sizes on all changed pages, golden path with ward, office and e-mail against the local server.
+- Open: no mail service is connected, so approved e-mails are not sent (`docs/BLOCKERS.md`).

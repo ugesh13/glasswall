@@ -6,6 +6,9 @@ Nothing blocks the demo. These points need a person from the team.
 |---|---|---|
 | Optional: an Anthropic key, if Claude shall judge live closures instead of the free model | Ugesh | `docs/Setup.md`, part C |
 | **Not verified:** Gemini as a provider. The code and its tests with fake answers exist, but nobody has called the real service, because we have no key | Ugesh | `src/lib/ai/gemini.ts` |
+| **Not verified:** sending e-mail. The account has no domain of its own, so Cloudflare Email Service cannot send. Approved e-mails end as "Approved, not sent" with the reason | Ugesh | `src/lib/mail.ts` |
+| **Not verified:** the number 139 of Rail Madad. The site refused our visits, so the number is stored but not shown | Team | `data/directory/offices.json` |
+| **Not found:** a phone number or e-mail address of the five corporation offices on a page that we could open. The helpline 1533 is shown instead | Team | `docs/DATA.md`, part 3 |
 | Name, email and city for the grievance page and the terms | Team | `src/lib/site.ts`, then `pnpm run deploy` |
 | Read 30 random cases and write date, name and findings into `docs/DATA.md`, step 6 | Riya | `data/synth/review-30.md` |
 | Choose a licence and add a `LICENSE` file | Team | repo root, `README.md` |

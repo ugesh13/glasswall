@@ -13,7 +13,7 @@
 
 | Method + path | Body | Success | Notes |
 |---|---|---|---|
-| `POST /api/complaints` | `{departmentId, categoryId, title, description, zone, priority, urgentReason?, consent:{privacy:true, terms:true}}` | 201 `{id, refNo}` | Writes `consent_log`, snapshots SLA hours, runs the duplicate check, logs `filed`. Urgent requires `urgentReason` |
+| `POST /api/complaints` | `{departmentId, categoryId, title, description, zone, locality?, priority, urgentReason?, fileAnyway?, join?, consent:{privacy:true, terms:true}}` | 201 `{id, refNo}`, or 200 `{joined:true, refNo, people}` | Writes `consent_log`, snapshots SLA hours, runs the duplicate checks, logs `filed`. Urgent requires `urgentReason`. `locality` is matched to a ward; if several fit, 422 with their names. 409 `POSSIBLE_DUPLICATE` names an own similar case, 409 `SAME_PROBLEM` gives only the number of somebody else's. `join:true` adds the person to that case, which the server looks up again |
 | `GET /api/complaints/mine` | query `status?`, `cursor?` | `{items, nextCursor}` | Paginated, 20 per page |
 | `GET /api/complaints/:id` | none | complaint + events + latest closure + audit + SLA state | Owner or staff of dept or admin |
 | `POST /api/complaints/:id/info-response` | `{text}` | 200 | Only while `pending_citizen_info`. Resumes SLA |
@@ -33,6 +33,7 @@
 | `POST /api/complaints/:id/closure` | `{remark, evidenceType, evidenceNote?}` | 200 `{status, audit:{verdict, score, reasonCodes, rationale, fromCache}}` | Runs auditor inline (max 25 s; set `maxDuration = 30`). Verdict genuine -> `awaiting_citizen_verification`; suspect/invalid -> `closure_returned`; unavailable -> stays `closure_submitted`, officer can retry |
 | `POST /api/complaints/:id/closure/override` | `{justification}` | 200 | Only after suspect/invalid; min 30 chars; logs `audit_overrides`; creates L1 notice escalation |
 | `POST /api/complaints/:id/acknowledge` | none | 200 | Supervisor acknowledges an escalation |
+| `POST /api/drafts/:id/send` | none | 200 `{status:"sent"|"blocked", reason}` | Supervisor of that department, or admin. Approves one ready e-mail. In demo mode only `TEST_MAIL_TO` can receive it, otherwise `blocked` with the reason. 409 if it was approved before |
 
 ## Public endpoints (no auth; read from public views only)
 

@@ -79,3 +79,27 @@ The auditor is compared on the same test cases with (B0) "flag everything" and (
 - The place is the ward name only. Ward maps changed several times, last in 2025 with the Greater Bengaluru Authority, so 489 ward names from different maps stand side by side.
 - "Marked closed" is the status that the authority set. The data holds no proof of the work.
 - 2020 and 2026 are not full years.
+
+# Part 3: wards and responsible offices (real public facts)
+
+| | |
+|---|---|
+| What | 369 wards of the five Bengaluru corporations, and 13 offices or helplines |
+| Files | `data/directory/wards.json`, `data/directory/offices.json`. Every row names its official page. Load them with `pnpm directory` |
+| Retrieved | 30 Dec 2026 |
+| How | Copied once from official pages and PDFs. No automatic collection, and the site never opens a government page |
+
+**Rules**
+- A contact is stored only if we saw it on the official page of that office. Otherwise it is empty, and the site says "no public number found" and names the city helpline.
+- Offices and roles only. No names of officers, no personal numbers. A test refuses any ten-digit mobile number.
+- `verified: false` means that we could not open the page ourselves. The site then shows no contact at all. This is the case for one row, Rail Madad (139), because the railway site refused our visits.
+
+**How a place becomes a ward** (`src/lib/directory/wards.ts`)
+1. Fixed rules compare the words with the 369 names. Spelling variants such as "Indira Nagar" and "Indiranagar" count as equal.
+2. If several wards fit, the person is asked. In a call, the model may pick one of these wards if it is at least 80% sure, and the caller hears the result and can correct it.
+3. If nothing fits, the case has no ward and the city helpline is shown. We use no map service.
+
+**What it cannot do**
+- We found no official phone number or e-mail address for the five corporation offices that we could open ourselves. Cases about roads, lights and garbage therefore show the helpline 1533 beside the office.
+- There is no official table from postal codes to the new wards that we know of, so a postal code alone gives no ward.
+- Offices change. The date of the check stands next to every contact.

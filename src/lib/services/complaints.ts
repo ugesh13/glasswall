@@ -2,17 +2,67 @@ import { ApiError, conflict, forbidden, invalid, notFound } from "../api/errors"
 import { type Ms, now as clockNow, toMs, SECOND } from "../clock";
 import type { Tx } from "../db/types";
 import { advance, staffActions, type StaffAction, type Status, verdictOf } from "../state-machine";
-import { similarity } from "../text";
+import { matchWards, wardLabel } from "../directory/wards";
+import { scrubPII } from "../scrub";
+import { sameThing, similarity } from "../text";
 import type { z } from "zod";
 import { CONSENT_VERSION, type FileComplaintInput, type Assign, type Handoff } from "../validation/schemas";
 import { type CaseRow, lockCase, logEvent, logHandoff, type SessionUser, staffMember } from "./case-row";
+import { listWards } from "./directory";
 import { escalateBreaches } from "./sweep";
 
 export const DUPLICATE_SIMILARITY = 0.6;
+/** Low, because the answer is only a question: is this the same problem? The person decides. */
+export const SAME_PROBLEM = 0.3;
 
-export async function fileComplaint(tx: Tx, user: SessionUser, input: FileComplaintInput): Promise<{ id: string; refNo: string }> {
+export interface Where { wardCode: string | null; locality: string | null; channel: "web" | "phone" }
+
+/** The ward behind the words in the form. Several fitting wards are a question back to the person, not a guess. */
+async function whereOf(tx: Tx, locality: string | undefined): Promise<Where> {
+  if (!locality) return { wardCode: null, locality: null, channel: "web" };
+  const area = matchWards(locality, await listWards(tx));
+  if (area.kind === "several") {
+    const names = area.wards.slice(0, 6).map(wardLabel).join(", ");
+    throw invalid({ locality: `More than one ward fits. Write one of these, or leave the field empty: ${names}` });
+  }
+  return { wardCode: area.kind === "one" ? area.ward.code : null, locality: scrubPII(locality).slice(0, 120), channel: "web" };
+}
+
+interface Reported { id: string; ref_no: string; title: string; description: string; me_too_count: number }
+/** An open case of somebody else about the same thing in the same ward. Only its number may leave this file. */
+async function reportedByOthers(tx: Tx, user: SessionUser, input: FileComplaintInput, where: Where): Promise<Reported | undefined> {
+  if (!where.wardCode) return undefined;
+  const open = await tx.query<Reported>(
+    `select id, ref_no, title, description, me_too_count from complaints where ward_code = $1 and category_id = $2 and citizen_id <> $3
+       and status not in ('awaiting_citizen_verification','resolved_confirmed','closed_unverified') order by filed_at limit 100`, [where.wardCode, input.categoryId, user.id],
+  );
+  return open.find((o) => sameThing(`${o.title} ${o.description}`, `${input.title} ${input.description}`) >= SAME_PROBLEM);
+}
+
+/** "Me too": adds a person to a case that somebody else filed. The case is looked up again here, so nobody can
+ *  name a case of their choice. Neither person learns who the other one is or what they wrote. */
+export async function joinComplaint(tx: Tx, user: SessionUser, input: FileComplaintInput, place?: Where): Promise<{ joined: true; refNo: string; people: number }> {
+  if (user.role !== "citizen") throw forbidden("Only citizens can file complaints.");
+  const found = await reportedByOthers(tx, user, input, place ?? (await whereOf(tx, input.locality)));
+  if (!found) throw conflict("That case is not open any more. Please file your own complaint.");
+  const now = await clockNow(tx);
+  const added = await tx.query("insert into me_toos (complaint_id, citizen_id, ref_no, created_at) values ($1, $2, $3, $4::timestamptz) on conflict do nothing returning 1", [found.id, user.id, found.ref_no, new Date(now)]);
+  let count = found.me_too_count;
+  if (added.length > 0) {
+    const [row] = await tx.query<{ n: number }>("update complaints set me_too_count = me_too_count + 1 where id = $1 returning me_too_count as n", [found.id]);
+    count = row?.n ?? count + 1;
+    await logConsent(tx, user);
+    await logEvent(tx, { caseId: found.id, type: "me_too", actor: null, at: now });
+  }
+  return { joined: true, refNo: found.ref_no, people: count + 1 };
+}
+
+const logConsent = (tx: Tx, user: SessionUser) => tx.query("insert into consent_log (profile_id, document, version) values ($1, 'privacy', $2), ($1, 'terms', $2)", [user.id, CONSENT_VERSION]);
+
+export async function fileComplaint(tx: Tx, user: SessionUser, input: FileComplaintInput, place?: Where): Promise<{ id: string; refNo: string }> {
   if (user.role !== "citizen") throw forbidden("Only citizens can file complaints.");
   const now = await clockNow(tx);
+  const where = place ?? (await whereOf(tx, input.locality));
   const [category] = await tx.query<{ department_id: string; sla_hours: number }>(
     "select c.department_id, s.sla_hours from categories c join sla_policies s on s.department_id = c.department_id and s.priority = $2::priority_level where c.id = $1",
     [input.categoryId, input.priority],
@@ -28,13 +78,18 @@ export async function fileComplaint(tx: Tx, user: SessionUser, input: FileCompla
     throw new ApiError(409, "POSSIBLE_DUPLICATE", `This looks similar to ${twin.ref_no}, which is still open.`, { existing: { id: twin.id, refNo: twin.ref_no } });
   }
 
+  const reported = input.fileAnyway ? undefined : await reportedByOthers(tx, user, input, where);
+  if (reported) {
+    throw new ApiError(409, "SAME_PROBLEM", `Somebody in this ward already reported this: ${reported.ref_no}.`, { reported: { refNo: reported.ref_no, people: reported.me_too_count + 1 } });
+  }
+
   const [created] = await tx.query<{ id: string; ref_no: string }>(
-    `insert into complaints (ref_no, citizen_id, department_id, category_id, title, description, zone, priority, filed_at, sla_hours, sla_started_at)
-     values (next_ref_no($2), $1, $2, $3, $4, $5, $6, $7::priority_level, $8::timestamptz, $9, $8::timestamptz) returning id, ref_no`,
-    [user.id, input.departmentId, input.categoryId, input.title, input.description, input.zone, input.priority, new Date(now), category.sla_hours],
+    `insert into complaints (ref_no, citizen_id, department_id, category_id, title, description, zone, priority, filed_at, sla_hours, sla_started_at, ward_code, locality_text, channel)
+     values (next_ref_no($2), $1, $2, $3, $4, $5, $6, $7::priority_level, $8::timestamptz, $9, $8::timestamptz, $10, $11, $12) returning id, ref_no`,
+    [user.id, input.departmentId, input.categoryId, input.title, input.description, input.zone, input.priority, new Date(now), category.sla_hours, where.wardCode, where.locality, where.channel],
   );
   if (!created) throw new Error("insert returned no row");
-  await tx.query("insert into consent_log (profile_id, document, version) values ($1, 'privacy', $2), ($1, 'terms', $2)", [user.id, CONSENT_VERSION]);
+  await logConsent(tx, user);
   await logEvent(tx, { caseId: created.id, type: "filed", actor: user, at: now, payload: input.urgentReason ? { urgentReason: input.urgentReason } : {} });
   if (twin) await logEvent(tx, { caseId: created.id, type: "flagged", actor: null, at: now, payload: { kind: "possible_duplicate", similarTo: twin.ref_no } });
   return { id: created.id, refNo: created.ref_no };

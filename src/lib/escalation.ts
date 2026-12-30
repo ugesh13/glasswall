@@ -52,6 +52,8 @@ const REASON_TEXT: Record<EscalationReason, string> = {
   audit_override: "an officer overrode the closure audit",
 };
 
+export const escalationReasonText = (reason: EscalationReason): string => REASON_TEXT[reason];
+
 /** Fixed template, no AI. Contains no personal data, so it may be shown on the case page. */
 export const escalationNotice = (refNo: string, level: EscalationLevel, reason: EscalationReason): string =>
   reason === "audit_override"

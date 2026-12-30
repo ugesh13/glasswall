@@ -47,7 +47,10 @@ for (const size of SIZES) {
       await check(open1.page, open1.problems);
       await open1.page.context().close();
       const queue = await open(browser, size, "/officer", "off014");
-      const work = await queue.page.locator('a[href^="/officer/"]').first().getAttribute("href");
+      const cases = queue.page.locator('a[href^="/officer/"]');
+      // After many demos without a reset this officer may hold no open case, so any free case will do.
+      if ((await cases.count()) === 0) await queue.page.goto("/officer?tab=unassigned");
+      const work = await cases.first().getAttribute("href");
       await queue.page.context().close();
       const held = await open(browser, size, work!, "off014");
       await check(held.page, held.problems);

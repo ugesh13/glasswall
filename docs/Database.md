@@ -490,3 +490,16 @@ grant select on v_public_scoreboard, v_public_complaints, v_public_custody, v_pu
 9. A citizen client cannot insert into `complaints` directly.
 10. `v_public_custody` hours for a fixture with 3 holders add up to the total time held.
 
+## 8. Later tables
+
+The migrations in `supabase/migrations/` are the truth. These came after the first version:
+
+| Migration | Tables | Who may read |
+|---|---|---|
+| 0013 | Saved audits per model (`audit_cache` key), `closure_audits.provider` | Unchanged |
+| 0014 | View `v_public_metric_runs`: the newest evaluation run of each model | Everybody |
+| 0015 | `real_ward_stats`, `real_data_source`: counts from real public data | Only the site itself. Visitors get totals from the function `public_reality_check()` |
+| 0016 | `wards`, `offices`: the public directory | Signed-in people. The site can read but not change them |
+| 0016 | `me_toos`: who joined whose case | Only the person who joined |
+| 0016 | `email_drafts`: one ready e-mail per case, level and cycle | Supervisors of the department and the admin |
+| 0016 | On `complaints`: `ward_code`, `locality_text` (scrubbed), `channel`, `me_too_count` | Same as the case. In no public view |

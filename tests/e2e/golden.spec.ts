@@ -24,6 +24,7 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     const submit = asha.getByRole("button", { name: "File complaint" });
     await asha.getByRole("button", { name: "Streetlight" }).click();
     await expect(asha.getByLabel("Title")).toHaveValue(/pole 4521/);
+    await asha.getByLabel("Ward or area in Bengaluru (optional)").fill("Indiranagar");
     await expect(submit).toBeDisabled(); // no consent, no filing
     await asha.getByRole("checkbox", { name: /privacy notice/ }).check();
     await asha.getByRole("checkbox", { name: /terms/ }).check();
@@ -35,6 +36,9 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     id = asha.url().split("/").pop()!;
     ref = (await asha.getByText(/GW\/\d{4}\/ROA\/\d{6}/).first().innerText()).match(/GW\/\d{4}\/ROA\/\d{6}/)![0];
     await expect(asha.getByText(/% used, .* left/).first()).toBeVisible();
+    const office = asha.getByRole("region", { name: "Responsible office" });
+    await expect(office.getByText("Ward: Indiranagar (Central)")).toBeVisible();
+    await expect(office.getByRole("link", { name: "1533" })).toHaveAttribute("href", "tel:1533");
   });
 
   await test.step("3: ownership and a hand-off with a reason", async () => {
@@ -83,6 +87,17 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     await expect(sup02.getByText(ref)).toBeVisible();
   });
 
+  await test.step("5b: the e-mail about the escalation is ready, and the demo refuses to send it to an office", async () => {
+    await sup02.goto(`/officer/${id}`);
+    const mail = sup02.getByRole("listitem").filter({ has: sup02.getByRole("button", { name: `Approve and send the e-mail about ${ref}` }) });
+    await expect(mail.getByText("Waiting for approval")).toBeVisible();
+    await mail.getByText("Read the e-mail").click();
+    await expect(mail.getByText(`/case/${ref.replaceAll("/", "-")}`)).toBeVisible();
+    for (const secret of ["pole 4521", "Asha", "Canal Colony"]) await expect(mail).not.toContainText(secret);
+    await mail.getByRole("button", { name: /Approve and send/ }).click();
+    await expect(mail.getByText(/^(Approved, not sent|Sent)$/)).toBeVisible();
+  });
+
   await test.step("6: a missed deadline escalates with no other click", async () => {
     await admin.goto("/admin");
     await admin.getByRole("button", { name: "+4 days" }).click();
@@ -100,7 +115,7 @@ test("a complaint goes from filing to a rejected fake closure, an escalation and
     await expect(table.getByRole("rowheader", { name: "OFF-021" })).toBeVisible();
     await expect(table.getByRole("rowheader", { name: "SUP-02" })).toBeVisible();
     const body = await anyone.content();
-    for (const secret of ["pole 4521", "Asha", "Canal Colony", "works in Zone C", "@glasswall", "two people have already tripped"]) expect(body).not.toContain(secret);
+    for (const secret of ["pole 4521", "Asha", "Canal Colony", "works in Zone C", "@glasswall", "two people have already tripped", "Indiranagar"]) expect(body).not.toContain(secret);
   });
 
   await test.step("9: the admin sees flags of manipulation and one person who was left alone", async () => {

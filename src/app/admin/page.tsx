@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FlagDecision, ResetDemo, SweepButton, TimeMachine } from "@/components/forms/admin-actions";
+import { DraftList } from "@/components/draft-list";
 import { Ready } from "@/components/forms/ready";
 import { Icon } from "@/components/icon";
 import { Notice, PageHead } from "@/components/page-head";
@@ -11,6 +12,7 @@ import { env } from "@/lib/env";
 import { formatCount, formatDate, formatDateTime, formatSpan } from "@/lib/format";
 import { FLOOD_MIN, INTEGRITY_KINDS, type IntegrityKind } from "@/lib/integrity";
 import { INTEGRITY } from "@/lib/labels";
+import { listDrafts } from "@/lib/services/drafts";
 import { type IntegrityRow, listIntegrity, nearMiss } from "@/lib/services/admin";
 
 export const metadata: Metadata = { title: "Admin" };
@@ -19,11 +21,11 @@ export const dynamic = "force-dynamic";
 const DECISION = { open: "Open", dismissed: "Dismissed", confirmed: "Confirmed" } as const;
 
 export default async function Admin() {
-  await pageSession("/admin", "admin");
-  const { at, offset, flags, near } = await withDb((db) => db.asApp(async (tx) => {
+  const { claims } = await pageSession("/admin", "admin");
+  const { at, offset, flags, near, drafts } = await withDb(async (db) => ({ drafts: await db.asUser(claims, (tx) => listDrafts(tx, env().NEXT_PUBLIC_SITE_URL, { limit: 5 })), ...(await db.asApp(async (tx) => {
     const [row] = await tx.query<{ offset: number }>("select clock_offset_seconds::float8 as offset from app_settings where id = 1");
     return { at: await now(tx), offset: (row?.offset ?? 0) * 1000, flags: await listIntegrity(tx), near: await nearMiss(tx) };
-  }));
+  })) }));
   return (
     <div className="wrap">
       <PageHead title="Admin"><p>Move the demo clock, and look at signs of manipulation.</p></PageHead>
@@ -49,6 +51,11 @@ export default async function Admin() {
           </section>
         )}
       </div>
+
+      <section aria-labelledby="mails" className="grid gap-6 pt-20">
+        <div className="prose-width grid gap-2"><h2 id="mails" className="text-xl">E-mails to the responsible offices</h2><p className="text-muted">Every escalation writes one e-mail and stops there. A person has to approve it, and in this demo it can only go to the team&apos;s own test address. These are the newest five.</p></div>
+        {drafts.length === 0 ? <p className="panel">No escalation has written an e-mail yet.</p> : <DraftList drafts={drafts} testAddress={env().TEST_MAIL_TO} />}
+      </section>
 
       <section aria-labelledby="integrity" className="grid gap-6 pt-20">
         <div className="prose-width grid gap-2"><h2 id="integrity" className="text-xl">False reports and manipulation</h2><p className="text-muted">A flag is a reason to look. It is not a finding. Nothing is blocked or punished automatically.</p></div>

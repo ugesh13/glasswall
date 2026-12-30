@@ -2,7 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 
-export interface Failure { code: string; message: string; fields?: Record<string, string>; existing?: { id: string; refNo: string }; requestId?: string }
+export interface Failure { code: string; message: string; fields?: Record<string, string>; existing?: { id: string; refNo: string }; reported?: { refNo: string; people: number }; requestId?: string }
 const OFFLINE: Failure = { code: "NETWORK", message: "No answer from the server. Check your connection. Your text is still here, so you can try again." };
 
 /** Sends JSON to one of our own routes, then reloads the page's data. One request at a time, and a

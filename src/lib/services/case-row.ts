@@ -31,6 +31,10 @@ export interface CaseRow {
   reopen_count: number;
   closed_at: Date | null;
   proven_at: Date | null;
+  ward_code: string | null;
+  locality_text: string | null;
+  channel: "web" | "phone";
+  me_too_count: number;
 }
 
 export type SlaColumns = Pick<CaseRow, "sla_hours" | "reopen_count" | "sla_started_at" | "paused_at" | "paused_total_seconds" | "sla_stopped_at">;
@@ -54,7 +58,7 @@ export async function lockCase(tx: Tx, id: string): Promise<CaseRow | null> {
 
 export type EventType =
   | "filed" | "assigned" | "handoff" | "info_requested" | "info_received" | "closure_submitted" | "audit_completed"
-  | "closure_returned" | "override" | "verified_confirm" | "verified_reject" | "escalated" | "auto_expired" | "flagged";
+  | "closure_returned" | "override" | "verified_confirm" | "verified_reject" | "escalated" | "auto_expired" | "flagged" | "me_too";
 
 export async function logEvent(tx: Tx, e: { caseId: string; type: EventType; actor: SessionUser | null; at: Ms; payload?: Record<string, unknown> }): Promise<void> {
   await tx.query("insert into complaint_events (complaint_id, event_type, actor_id, actor_role, payload, created_at) values ($1, $2, $3, $4, $5::jsonb, $6::timestamptz)", [

@@ -1,5 +1,5 @@
 export type ErrorCode =
-  | "MALFORMED" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "CONFLICT" | "POSSIBLE_DUPLICATE"
+  | "MALFORMED" | "UNAUTHENTICATED" | "FORBIDDEN" | "NOT_FOUND" | "CONFLICT" | "POSSIBLE_DUPLICATE" | "SAME_PROBLEM"
   | "VALIDATION_ERROR" | "RATE_LIMITED" | "INTERNAL";
 
 /** An error that is safe to show. Anything else becomes a generic 500. */
@@ -8,7 +8,7 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: ErrorCode,
     message: string,
-    readonly extra: { fields?: Record<string, string>; retryAfter?: number; existing?: { id: string; refNo: string } } = {},
+    readonly extra: { fields?: Record<string, string>; retryAfter?: number; existing?: { id: string; refNo: string }; reported?: { refNo: string; people: number } } = {},
   ) {
     super(message);
   }

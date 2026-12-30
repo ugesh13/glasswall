@@ -6,6 +6,7 @@ import { advance, type Status } from "../state-machine";
 import type { VerifyInput } from "../validation/schemas";
 import { type CaseRow, logEvent, logHandoff, ownerForLevel, type SessionUser } from "./case-row";
 import { lockOwnCase } from "./complaints";
+import { draftEmails } from "./drafts";
 
 export const VERIFY_WINDOW = 7 * DAY;
 export const REOPEN_WINDOW = 14 * DAY;
@@ -76,5 +77,6 @@ async function reopenAndEscalate(tx: Tx, row: CaseRow, closure: LatestClosure, n
   await logHandoff(tx, { caseId: row.id, from: row.owner_id, to: owner.id, kind: "reopen", reason: "Reopened after the citizen rejected the closure", at: now });
   const to = level === 3 ? LEVEL_NAMES[3] : owner.pseudonym;
   await logEvent(tx, { caseId: row.id, type: "escalated", actor: null, at: now, payload: { level, reason: "citizen_rejection", to } });
+  await draftEmails(tx, [{ caseId: row.id, level, reason: "citizen_rejection", cycle, at: now }]);
   return { status, escalatedTo: LEVEL_NAMES[level], level };
 }

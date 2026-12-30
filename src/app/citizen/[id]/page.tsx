@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ClosureView } from "@/components/audit-card";
 import { CaseHead, CaseTimeline } from "@/components/case-detail";
 import { Who } from "@/components/chips";
+import { OfficeSection } from "@/components/office-card";
 import { AnswerForm, ReopenButton, VerifyButtons } from "@/components/forms/citizen-actions";
 import { pageSession } from "@/lib/auth/guards";
 import { now } from "@/lib/clock";
@@ -36,6 +37,7 @@ export default async function CitizenCase({ params }: { params: Promise<{ id: st
             <p className="prose-width whitespace-pre-line">{c.description}</p>
             <p className="text-sm text-muted">Priority: {PRIORITY[c.priority]?.toLowerCase()}. The public never sees this text. <Link href={`/case/${refSlug(c.refNo)}`} className="link">See the public page of this case</Link></p>
           </section>
+          <OfficeSection c={c} />
           <section aria-labelledby="did" className="grid gap-6"><h2 id="did" className="text-lg">What happened</h2><CaseTimeline c={c} /></section>
         </div>
       </div>

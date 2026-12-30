@@ -104,6 +104,7 @@ export const EVENT: Record<string, { text: string; icon: IconName; tone: Tone }>
   escalated: { text: "Escalated automatically", icon: "up", tone: "breach" },
   auto_expired: { text: "No answer in 7 days. Closed, not proven.", icon: "silence", tone: "unproven" },
   flagged: { text: "Marked as similar to an earlier complaint", icon: "flag", tone: "quiet" },
+  me_too: { text: "Another citizen reported the same problem", icon: "crowd", tone: "info" },
 };
 export const eventLabel = (type: string) => EVENT[type] ?? { text: "Case updated", icon: "file" as const, tone: "quiet" as const };
 

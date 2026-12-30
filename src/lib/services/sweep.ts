@@ -1,6 +1,6 @@
 import { DAY, type Ms, now as clockNow, SECOND, toMs } from "../clock";
 import type { Tx } from "../db/types";
-import { computeEscalations, escalationNotice, LADDER, LEVEL_NAMES } from "../escalation";
+import { computeEscalations, type EscalationLevel, escalationNotice, type EscalationReason, LADDER, LEVEL_NAMES } from "../escalation";
 import {
   BURST_REJECTIONS, BURST_WINDOW, detectBurstRejection, detectDuplicateFlood, detectSelfConfirm, detectTemplateText,
   FLOOD_MIN, FLOOD_WINDOW, type IntegrityFlag, TEMPLATE_CITIZENS, TEMPLATE_MIN, TEMPLATE_WINDOW,
@@ -9,6 +9,7 @@ import { BOILERPLATE_MIN_REPEATS, BURST_CLOSURES, BURST_MAX_MEDIAN_LENGTH, compu
 import { REOPEN_FACTOR } from "../sla";
 import { WITH_DEPARTMENT } from "../state-machine";
 import { type CaseRow, escalationInputOf, type StaffRow } from "./case-row";
+import { draftEmails } from "./drafts";
 import { VERIFY_WINDOW } from "./verify";
 
 export interface SweepResult { escalations: number; expired: number; patternFlags: number | null; integrityFlags: number | null }
@@ -64,7 +65,7 @@ export async function escalateBreaches(tx: Tx, now: Ms, caseId: string | null = 
   const json = JSON.stringify(rows);
   const shape = "jsonb_to_recordset($1::jsonb) as r(complaint_id uuid, level smallint, reason escalation_reason, cycle smallint, from_owner uuid, to_owner uuid, holder uuid, at timestamptz, notice text, to_label text)";
   // `new_rows` is the exactly-once guard: every other write below follows from it.
-  const [result] = await tx.query<{ n: number }>(
+  const fresh = await tx.query<{ caseId: string; level: EscalationLevel; reason: EscalationReason; cycle: number; at: Date }>(
     `with r as (select * from ${shape}),
      new_rows as (
        insert into escalations (complaint_id, level, reason, cycle, from_owner, to_owner, triggered_at, notice)
@@ -84,10 +85,11 @@ export async function escalateBreaches(tx: Tx, now: Ms, caseId: string | null = 
          status = case when c.status = 'filed' then 'assigned'::complaint_status else c.status end
        from top where top.complaint_id = c.id
      )
-     select count(*)::int as n from fresh`,
+     select complaint_id as "caseId", level, reason, cycle, at from fresh`,
     [json],
   );
-  return result?.n ?? 0;
+  await draftEmails(tx, fresh.map((f) => ({ ...f, at: toMs(f.at) })));
+  return fresh.length;
 }
 
 /** No answer in 7 days: closed, but never counted as proven. */

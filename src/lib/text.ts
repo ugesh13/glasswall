@@ -20,4 +20,15 @@ export function jaccard(a: ReadonlySet<string>, b: ReadonlySet<string>): number 
   return shared / (a.size + b.size - shared);
 }
 
+const FILLER = new Set(["this", "that", "there", "their", "they", "have", "been", "from", "with", "near", "since", "when", "very", "please", "some", "does", "still", "days", "weeks", "would", "about", "which", "also"]);
+/** Do two people describe the same thing in their own words? The share of the shorter text's content words that the
+ *  other one has too. Two texts that both name numbers (lane 7, pole 12) and share none are about different places. */
+export function sameThing(a: string, b: string): number {
+  const parts = (text: string) => { const all = normalise(text).split(" "); return { words: new Set(all.filter((w) => w.length >= 4 && !/^\d+$/.test(w) && !FILLER.has(w))), numbers: new Set(all.filter((w) => /^\d+$/.test(w))) }; };
+  const [x, y] = [parts(a), parts(b)];
+  if (x.numbers.size > 0 && y.numbers.size > 0 && x.numbers.isDisjointFrom(y.numbers)) return 0;
+  const smaller = Math.min(x.words.size, y.words.size);
+  return smaller < 3 ? 0 : x.words.intersection(y.words).size / smaller;
+}
+
 export const similarity = (a: string, b: string): number => jaccard(shingles(a), shingles(b));

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { PRIORITY } from "@/lib/labels";
+import { refSlug } from "@/lib/format";
 import { SAMPLES } from "@/lib/samples";
 import type { DepartmentOption } from "@/lib/services/reads";
 import { PRIORITIES, ZONES } from "@/lib/validation/schemas";
@@ -11,20 +12,22 @@ import { Notice } from "../page-head";
 import { Field, FormError } from "./fields";
 import { useApi, useFocusInvalid } from "./use-api";
 
-const EMPTY = { departmentId: "", categoryId: "", title: "", description: "", zone: "", priority: "normal", urgentReason: "" };
+const EMPTY = { departmentId: "", categoryId: "", title: "", description: "", zone: "", locality: "", priority: "normal", urgentReason: "" };
 const LIMIT_TEXT = { low: "10 days", normal: "5 days", urgent: "2 days" } as const;
 
-export function FileForm({ departments }: { departments: DepartmentOption[] }) {
+export function FileForm({ departments, wards }: { departments: DepartmentOption[]; wards: string[] }) {
   const router = useRouter();
   const { send, failure, busy } = useApi();
   const [v, setV] = useState(EMPTY);
   const [privacy, setPrivacy] = useState(false);
   const [terms, setTerms] = useState(false);
   const [filed, setFiled] = useState(false);
+  const [joined, setJoined] = useState<{ refNo: string; people: number } | null>(null);
   const form = useFocusInvalid(failure);
   const twin = useRef<HTMLDivElement>(null);
   const existing = failure?.code === "POSSIBLE_DUPLICATE" ? failure.existing : undefined;
-  useEffect(() => { if (existing) twin.current?.focus(); }, [existing]);
+  const reported = failure?.code === "SAME_PROBLEM" ? failure.reported : undefined;
+  useEffect(() => { if (existing || reported || joined) twin.current?.focus(); }, [existing, reported, joined]);
 
   const set = (patch: Partial<typeof EMPTY>) => setV((old) => ({ ...old, ...patch }));
   const errors = failure?.fields ?? {};
@@ -34,17 +37,18 @@ export function FileForm({ departments }: { departments: DepartmentOption[] }) {
   const fill = (key: string) => {
     const s = SAMPLES.find((x) => x.key === key);
     const d = departments.find((x) => x.code === s?.deptCode);
-    if (s && d) set({ departmentId: d.id, categoryId: d.categories.find((c) => c.name === s.category)?.id ?? "", title: s.title, description: s.description, zone: s.zone, priority: "normal", urgentReason: "" });
+    if (s && d) set({ departmentId: d.id, categoryId: d.categories.find((c) => c.name === s.category)?.id ?? "", title: s.title, description: s.description, zone: s.zone, locality: "", priority: "normal", urgentReason: "" });
   };
 
-  const submit = async (fileAnyway: boolean) => {
-    const { urgentReason, ...rest } = v;
-    const done = await send<{ id: string }>("/api/complaints", { ...rest, ...(v.priority === "urgent" ? { urgentReason } : {}), consent: { privacy, terms }, ...(fileAnyway ? { fileAnyway } : {}) }, { refresh: false });
-    if (done) { setFiled(true); router.push(`/citizen/${done.id}`); }
+  const submit = async (choice: { fileAnyway?: true; join?: true } = {}) => {
+    const { urgentReason, locality, ...rest } = v;
+    const done = await send<{ id: string } | { joined: true; refNo: string; people: number }>("/api/complaints", { ...rest, ...(locality.trim() ? { locality } : {}), ...(v.priority === "urgent" ? { urgentReason } : {}), consent: { privacy, terms }, ...choice }, { refresh: false });
+    if (done && "joined" in done) { setFiled(true); setJoined(done); }
+    else if (done) { setFiled(true); router.push(`/citizen/${done.id}`); }
   };
 
   return (
-    <form ref={form} noValidate onSubmit={(e: FormEvent) => { e.preventDefault(); if (ready) void submit(false); }} className="grid gap-7">
+    <form ref={form} noValidate onSubmit={(e: FormEvent) => { e.preventDefault(); if (ready) void submit(); }} className="grid gap-7">
       <fieldset className="grid gap-2">
         <legend className="field-label mb-2">Fill in an example</legend>
         <div className="flex flex-wrap gap-2">{SAMPLES.map((s) => <button key={s.key} type="button" className="btn btn-small" onClick={() => fill(s.key)}>{s.label}</button>)}</div>
@@ -66,6 +70,9 @@ export function FileForm({ departments }: { departments: DepartmentOption[] }) {
         {(p) => <textarea {...p} className="input min-h-36" value={v.description} maxLength={1500} onChange={(e) => set({ description: e.target.value })} />}
       </Field>
 
+      <Field label="Ward or area in Bengaluru (optional)" error={errors.locality} hint="For example Indiranagar. It tells us which office is responsible. The public never sees it.">
+        {(p) => <><input {...p} className="input" list="wards" value={v.locality} maxLength={120} autoComplete="off" onChange={(e) => set({ locality: e.target.value })} /><datalist id="wards">{wards.map((w) => <option key={w} value={w} />)}</datalist></>}
+      </Field>
       <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Zone" error={errors.zone}>
           {(p) => <select {...p} className="input" value={v.zone} onChange={(e) => set({ zone: e.target.value })}><option value="">Choose a zone</option>{ZONES.map((z) => <option key={z}>{z}</option>)}</select>}
@@ -102,14 +109,33 @@ export function FileForm({ departments }: { departments: DepartmentOption[] }) {
             <p>A second complaint about the same problem starts a second clock. It does not speed up the first.</p>
             <div className="flex flex-wrap gap-2 pt-2">
               <Link href={`/citizen/${existing.id}`} className="btn btn-small">Open that one</Link>
-              <button type="button" className="btn btn-small" disabled={!ready} onClick={() => void submit(true)}>File anyway</button>
+              <button type="button" className="btn btn-small" disabled={!ready} onClick={() => void submit({ fileAnyway: true })}>File anyway</button>
+            </div>
+          </Notice>
+        </div>
+      ) : joined ? (
+        <div ref={twin} tabIndex={-1}>
+          <Notice tone="proven" role="status" icon={<Icon name="check" />}>
+            <p className="font-medium">You are counted. {joined.people} people have reported this problem.</p>
+            <p>Your text was not saved. You can follow the case on its public page. Only the person who filed it can say that it is fixed.</p>
+            <div className="pt-2"><Link href={`/case/${refSlug(joined.refNo)}`} className="btn btn-small">Follow <span className="num">{joined.refNo}</span></Link></div>
+          </Notice>
+        </div>
+      ) : reported ? (
+        <div ref={twin} tabIndex={-1}>
+          <Notice tone="unproven" role="alert" icon={<Icon name="crowd" />}>
+            <p className="font-medium">Somebody in this ward may have reported this already: <span className="num">{reported.refNo}</span></p>
+            <p>Is it the same problem? Then we add you to that case, so the department sees that it affects more people. You do not see their text, and they do not see yours.</p>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <button type="button" className="btn btn-small" disabled={!ready} onClick={() => void submit({ join: true })}>Add me to that case</button>
+              <button type="button" className="btn btn-small" disabled={!ready} onClick={() => void submit({ fileAnyway: true })}>Mine is different, file it</button>
             </div>
           </Notice>
         </div>
       ) : <FormError failure={failure} />}
 
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn-main" disabled={!ready}>{busy || filed ? "Filing…" : "File complaint"}</button>
+        <button type="submit" className="btn btn-main" disabled={!ready}>{joined ? "Added to the case" : busy || filed ? "Filing…" : "File complaint"}</button>
         {!(privacy && terms) && <p className="hint">Tick both boxes to file.</p>}
       </div>
     </form>

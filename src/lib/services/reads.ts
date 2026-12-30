@@ -1,9 +1,12 @@
 import { type Ms, toMs, toMsOrNull } from "../clock";
 import type { Tx } from "../db/types";
+import type { Responsible } from "../directory/offices";
+import { type Corporation, wardLabel } from "../directory/wards";
 import { scrubPII } from "../scrub";
 import { type SlaState, slaState } from "../sla";
 import type { Status } from "../state-machine";
 import { type CaseRow, slaOf } from "./case-row";
+import { resolveOffice } from "./directory";
 import { VERIFY_WINDOW } from "./verify";
 
 const PAGE = 20;
@@ -73,13 +76,14 @@ export interface EscalationEntry { level: number; reason: string; at: Ms; notice
 export interface CaseDetail {
   id: string; refNo: string; title: string; description: string; department: string; departmentId: string; category: string; zone: string; priority: string; status: Status; level: number;
   owner: string | null; ownerId: string | null; filedAt: Ms; closedAt: Ms | null; provenAt: Ms | null; windowStart: Ms | null; reopenCount: number; sla: SlaState; now: Ms;
+  ward: string | null; locality: string | null; channel: "web" | "phone"; meToo: number; office: Responsible;
   events: TimelineEvent[]; custody: CustodyEntry[]; closures: ClosureEntry[]; escalations: EscalationEntry[];
 }
 
 /** Run with asUser. Returns null when the case does not exist or the reader may not see it. */
 export async function getCase(tx: Tx, now: Ms, id: string): Promise<CaseDetail | null> {
-  const [row] = await tx.query<ListRow & { category: string }>(
-    `${LIST_SQL.replace("select c.*,", "select c.*, k.name as category,")} join categories k on k.id = c.category_id where c.id = $1`, [id],
+  const [row] = await tx.query<ListRow & { category: string; ward: string | null; corporation: Corporation | null }>(
+    `${LIST_SQL.replace("select c.*,", "select c.*, k.name as category, w.name as ward, w.corporation,")} join categories k on k.id = c.category_id left join wards w on w.code = c.ward_code where c.id = $1`, [id],
   );
   if (!row) return null;
   const events = await tx.query<{ id: number; event_type: string; actor_role: string; payload: Record<string, unknown>; created_at: Date; actor: string | null }>(
@@ -107,6 +111,8 @@ export async function getCase(tx: Tx, now: Ms, id: string): Promise<CaseDetail |
     id: row.id, refNo: row.ref_no, title: row.title, description: row.description, department: row.department, departmentId: row.department_id, category: row.category, zone: row.zone,
     priority: row.priority, status: row.status, level: row.escalation_level, owner: row.owner, ownerId: row.owner_id, filedAt: toMs(row.filed_at), closedAt: toMsOrNull(row.closed_at),
     provenAt: toMsOrNull(row.proven_at), windowStart: toMsOrNull(row.sla_stopped_at), reopenCount: row.reopen_count, sla: slaState(slaOf(row), now), now,
+    ward: row.ward && row.corporation ? wardLabel({ name: row.ward, corporation: row.corporation }) : null, locality: row.locality_text, channel: row.channel, meToo: row.me_too_count,
+    office: await resolveOffice(tx, { deptCode: row.code, category: row.category, wardCode: row.ward_code, corporation: row.corporation, level: row.escalation_level }),
     events: events.map((e) => ({ id: String(e.id), type: e.event_type, role: e.actor_role, actor: e.actor, at: toMs(e.created_at), payload: e.payload })),
     custody: custody.map((h) => ({ holder: h.holder, kind: h.kind, from: toMs(h.held_from), until: toMsOrNull(h.held_until), hours: Number(h.hours_held), ...(h.reason ? { reason: h.reason } : {}) })),
     closures: closures.map((c) => ({
