@@ -162,3 +162,11 @@ export const TRUTH_CLASS: Record<string, string> = {
 export const FLAG_NOTE = "A flag is a reason to look, not a finding of wrongdoing.";
 export const AI_NOTE = "AI-generated, judged from text only.";
 export const SYNTHETIC_NOTE = "Synthetic demo data. No real people or cases.";
+
+const MODELS: Record<string, { name: string; maker: string }> = {
+  "claude-sonnet-5-6": { name: "Claude Sonnet 5.6", maker: "Anthropic" },
+  "@cf/google/gemma-4-26b-a4b-it": { name: "Gemma 4 26B", maker: "Google, an open model that runs on Cloudflare" },
+  "@cf/zai-org/glm-4.7-flash": { name: "GLM 4.7 Flash", maker: "Z.ai, an open model that runs on Cloudflare" },
+};
+/** An unknown model is shown under its technical name rather than under a guess. */
+export const modelOf = (id: string | null): { name: string; maker: string } => (id && Object.hasOwn(MODELS, id) ? MODELS[id]! : { name: id ?? "unknown model", maker: "" });

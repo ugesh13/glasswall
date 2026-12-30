@@ -1,5 +1,5 @@
 import type { ClosureEntry } from "@/lib/services/reads";
-import { AI_NOTE, EVIDENCE, isPositive, reasonLabel, REJECT } from "@/lib/labels";
+import { AI_NOTE, EVIDENCE, isPositive, modelOf, reasonLabel, REJECT } from "@/lib/labels";
 import { formatDateTime } from "@/lib/format";
 import { VerdictChip } from "./chips";
 import { Icon } from "./icon";
@@ -7,7 +7,7 @@ import { Icon } from "./icon";
 const SCORE_TONE: Record<string, string> = { genuine: "var(--color-proven)", suspect: "var(--color-unproven)", invalid: "var(--color-breach)" };
 
 export function AuditCard({ audit }: { audit: NonNullable<ClosureEntry["audit"]> }) {
-  const saved = audit.fromCache ? "Served from cache: this exact text was audited before." : audit.model ? null : audit.verdict === "unavailable" ? null : "Decided by a fixed rule, no AI needed.";
+  const saved = audit.fromCache ? `Served from cache: this exact text was audited before by ${modelOf(audit.model).name}.` : audit.model ? `Judged by ${modelOf(audit.model).name}.` : audit.verdict === "unavailable" ? null : "Decided by a fixed rule, no AI needed.";
   return (
     <section aria-label="Audit result" className="grid gap-3 rounded-md border border-line bg-alt p-4">
       <div className="flex flex-wrap items-center gap-3">

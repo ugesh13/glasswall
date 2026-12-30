@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/icon";
 import { PageHead } from "@/components/page-head";
 import { TableScroll } from "@/components/table-scroll";
-import { FLAG_NOTE, INTEGRITY, LEVEL, PATTERN, STATUS } from "@/lib/labels";
+import { ai } from "@/lib/ai";
+import { FLAG_NOTE, INTEGRITY, LEVEL, modelOf, PATTERN, STATUS } from "@/lib/labels";
 import { INTEGRITY_KINDS } from "@/lib/integrity";
 import { BOILERPLATE_SHARE, BURST_CLOSURES, CHRONIC_BREACH_RATE, CHRONIC_MEDIAN_FACTOR, MIN_CASES, OVERRIDE_SHARE, type PatternKind, PATTERN_KINDS, REJECTION_FLOOR, SILENCE_SHARE } from "@/lib/patterns";
 
@@ -39,7 +40,10 @@ function Part({ id, title, lead, children }: { id: string; title: string; lead: 
   );
 }
 
+export const dynamic = "force-dynamic";
+
 export default function HowItWorks() {
+  const model = ai();
   return (
     <div className="wrap">
       <PageHead title="The rules behind “proven resolved”"><p>A department can say that a case is done. Only the citizen can prove it.</p></PageHead>
@@ -73,6 +77,7 @@ export default function HowItWorks() {
           <div className="grid content-start gap-2"><h3 className="text-lg">It can</h3><ul className="grid list-disc gap-1 pl-5 text-muted"><li>notice empty phrases and missing facts</li><li>notice a wrong place or a different problem</li><li>say which reasons it had, so the officer can improve the closure</li></ul></div>
           <div className="grid content-start gap-2"><h3 className="text-lg">It cannot</h3><ul className="grid list-disc gap-1 pl-5 text-muted"><li>see whether the work was done</li><li>close a case or prove one</li><li>approve anything when it is unavailable: the closure then stays pending</li></ul></div>
         </div>
+        <p className="prose-width">{model ? <>On this site the model is <strong>{modelOf(model.model).name}</strong> ({modelOf(model.model).maker}). </> : "No AI model is connected right now, so only the fixed checks and the prepared demo audits answer. "}The prepared demo texts have saved audits by Claude Sonnet 5.6, marked “served from cache”.</p>
         <p className="prose-width">Every audit is AI-generated and judged from text only. <Link href="/metrics" className="link">See how often it was right on our test cases</Link></p>
       </Part>
 

@@ -6,16 +6,16 @@ What was checked: every file in `src/lib/services/`, `src/lib/api/` and `src/app
 
 | # | Where | What was wrong | Test |
 |---|---|---|---|
-| 1 | `supabase/migrations/0001_core.sql` (table `audit_cache`), `src/lib/services/closures.ts:104,139`, `scripts/seed.ts` | A saved audit was found by the text alone. After a change of model the old model's answer was still served as if the new one had given it | `lifecycle.test.ts`: "keeps one saved answer per model" |
+| 1 | `supabase/migrations/0001_core.sql` (table `audit_cache`), `src/lib/services/closures.ts:91,118`, `scripts/seed.ts` | A saved audit was found by the text alone. After a change of model the old model's answer was still served as if the new one had given it | `lifecycle.test.ts`: "keeps one saved answer per model" |
 | 2 | `src/lib/auditor/deps.ts` | Without an Anthropic key every new remark was "unavailable" | Phase B: `ai-providers.test.ts` |
-| 3 | `src/lib/services/closures.ts:53` | A failed model call used up one of the day's audits. A refused request raised the counter as well | `lifecycle.test.ts`: "gives the day's audit token back" |
-| 4 | `src/lib/api/limits.ts:28`, `docs/API.md` | The comment said that a token is given back when the request fails. That is true for `take()` inside the work, not for a route's own `limit`, which has its own transaction on purpose (it also has to stop floods of broken requests). The behaviour stays, the text is now right | `routes.test.ts`: "counts every request against the route's own limit" |
+| 3 | `src/lib/services/closures.ts:49` | A failed model call used up one of the day's audits. A refused request raised the counter as well | `lifecycle.test.ts`: "gives the day's audit token back" |
+| 4 | `src/lib/api/limits.ts:30`, `docs/API.md` | The comment said that a token is given back when the request fails. That is true for `take()` inside the work, not for a route's own `limit`, which has its own transaction on purpose (it also has to stop floods of broken requests). The behaviour stays, the text is now right | `routes.test.ts`: "counts every request against the route's own limit" |
 | 5 | `src/lib/env.ts:10` | `DEMO_PASSWORD` was needed even with demo mode off | `env.test.ts` |
 | 12 | `docs/API.md` | Said "in-memory token bucket". The counters are in the database and shared by all servers | (text) |
-| 13 | `src/lib/services/complaints.ts` (`lockForStaff`), `src/lib/state-machine.ts` | **New find.** If the server stopped between saving a closure and writing its audit, nobody could ever act on that case again: the retry was offered only after an audit row that says "unavailable". Such a closure now counts as unavailable after 2 minutes | `lifecycle.test.ts`: "lets the officer try again when the server stopped" |
-| 14 | `src/lib/services/closures.ts:54` | **New find.** An exception from the model call left the case in the state of number 13 | `lifecycle.test.ts`: "stores unavailable when the model call throws" |
-| 15 | `src/lib/services/sweep.ts:19` | **New find.** Rate-limit counters were never deleted. Each one holds a salted hash of a network address, so they grew for ever | `routes.test.ts`: "clears old rate-limit counters" |
-| 16 | `src/lib/services/person.ts:14` | **New find.** The data export said "everything stored" but left out the person's own answers to closures | `routes.test.ts`: "includes the answers a citizen gave" |
+| 13 | `src/lib/services/complaints.ts` (`lockForStaff`, line 51), `src/lib/state-machine.ts` | **New find.** If the server stopped between saving a closure and writing its audit, nobody could ever act on that case again: the retry was offered only after an audit row that says "unavailable". Such a closure now counts as unavailable after 2 minutes | `lifecycle.test.ts`: "lets the officer try again when the server stopped" |
+| 14 | `src/lib/services/closures.ts:50` | **New find.** An exception from the model call left the case in the state of number 13 | `lifecycle.test.ts`: "stores unavailable when the model call throws" |
+| 15 | `src/lib/services/sweep.ts:22` | **New find.** Rate-limit counters were never deleted. Each one holds a salted hash of a network address, so they grew for ever | `routes.test.ts`: "clears old rate-limit counters" |
+| 16 | `src/lib/services/person.ts:13` | **New find.** The data export said "everything stored" but left out the person's own answers to closures | `routes.test.ts`: "includes the answers a citizen gave" |
 
 ## Looked at, not a bug
 
