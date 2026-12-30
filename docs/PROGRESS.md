@@ -80,4 +80,4 @@
 ## 31 Dec: Phase B finished and Phase F, documents
 - Held-out test of the free model, run once with the locked prompt: Gemma 4 26B caught 135 of 136 unsupported closures and doubted 0 of 144 honest ones (F1 0.996, stored run `9fe3b6bf`). Claude on 29 Dec: 136 of 136 and 4 of 144.
 - Written: `docs/MARKET_GAP.md` with links, new parts in README, demo script, judge answers, must-show list, setup guide and security status. Finding to know: Sahaaya 3.0 was announced in Sept 2026 with confirmation before closure.
-- Checked: live version `adbd39fb` passed all 61 browser tests (every page at two sizes with axe, calls, golden path). Supabase's security check shows only the findings explained in `docs/SECURITY-STATUS.md`.
+- Checked: live version `8c8961a2` passed 60 browser tests of every page (axe, two sizes) and of the calls, and the golden path three times in a row. Demo reset afterwards. Supabase's security check shows only the findings explained in `docs/SECURITY-STATUS.md`.
