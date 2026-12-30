@@ -1,4 +1,5 @@
 import postgres, { type Sql } from "postgres";
+import { counting } from "./meter";
 import { makeDb, type Db, type Tx } from "./types";
 
 /** int8 and numeric arrive as strings by default. Every such value here fits in a JS number. */
@@ -36,7 +37,7 @@ export function postgresDb(sql: Sql): Db {
         query: async <T,>(text: string, params: readonly unknown[] = []) =>
           (await tx.unsafe(text, params as never[])) as unknown as T[],
       };
-      return { value: await fn(wrapped) };
+      return { value: await fn(counting(wrapped)) };
     });
     return (out as { value: unknown }).value as never;
   });
