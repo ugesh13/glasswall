@@ -76,3 +76,8 @@
 - Built: the helpline on `/call` (speech or text, English and Hindi), the answer "is it really fixed?" with case number and code, a simulator on `/admin`, phone counts on the scoreboard. Migration 0017.
 - Checked: 405 unit and database tests, the whole path from the first call to the e-mail draft in Chrome, axe at two sizes, Turnstile with test keys, the real model with English and Hindi sentences.
 - Open: nobody has spoken to it with a real voice yet, and no native speaker has read the Hindi texts. There is no telephone number, and the webhook for one is cut (`docs/Phone.md`).
+
+## 31 Dec: Phase B finished and Phase F, documents
+- Held-out test of the free model, run once with the locked prompt: Gemma 4 26B caught 135 of 136 unsupported closures and doubted 0 of 144 honest ones (F1 0.996, stored run `9fe3b6bf`). Claude on 29 Dec: 136 of 136 and 4 of 144.
+- Written: `docs/MARKET_GAP.md` with links, new parts in README, demo script, judge answers, must-show list, setup guide and security status. Finding to know: Sahaaya 3.0 was announced in Sept 2026 with confirmation before closure.
+- Checked: live version `adbd39fb` passed all 61 browser tests (every page at two sizes with axe, calls, golden path). Supabase's security check shows only the findings explained in `docs/SECURITY-STATUS.md`.

@@ -12,7 +12,7 @@
 | 401 on everything after deploy | Wrong Supabase URL/key in Vercel, or cookies not set (domain/secure) | Compare env names; check the `Set-Cookie` header |
 | Citizen sees 0 complaints | RLS `jwt_role()` returns `none`; `app_metadata` missing from seeded user | Decode the JWT; re-run persona seed |
 | Everything is "permission denied" for officers | `department_id` missing in `app_metadata` | Fix seed, sign out and in again (JWT cached) |
-| Auditor always `unavailable` | Key missing/invalid, model ID wrong, timeout, daily cap hit | Server logs; one direct test call; check `AUDIT_DAILY_CAP`; enable fallback |
+| Auditor always `unavailable` | The free daily amount of Workers AI is used up, or `AUDIT_DAILY_CAP` is reached | Wait until 05:30 IST, or use the ready-made remarks, whose audits are saved. `pnpm exec wrangler tail glasswall` shows the reason |
 | Auditor call returns 400 | `temperature`, a forced `tool_choice` or a thinking budget was sent | Remove them; use the code in AUDITOR.md C3 |
 | Audit JSON is cut off | `max_tokens` too low; thinking used it up | Use 4000 and `effort: "low"` |
 | Demo reset fails with "append-only" | Code used DELETE | Call `reset_demo_cases()` |
@@ -27,8 +27,8 @@
 ## Demo-day emergency plan
 
 1. **Live link down:** run locally and screen-record; say so in the submission details if the live link is unreliable.
-2. **Anthropic API down or out of budget:** `DEMO_FALLBACK_AUDITS=true`; the UI says "served from cache"; this is honest and still shows the mechanism.
+2. **The AI model is down or its free amount is used up:** use the ready-made remarks. Their audits are saved, and the page says "served from cache". The helpline works without a model.
 3. **Supabase paused:** restore from the dashboard (takes minutes); do this the day before.
-4. **Bad deploy:** roll back to the last good deployment in Vercel (promote the previous deployment).
+4. **Bad deploy:** `pnpm exec wrangler rollback --name glasswall`.
 5. **Video fails to render:** record in two takes and keep both; upload the video unlisted to a platform whose link you have tested in an incognito window.
 

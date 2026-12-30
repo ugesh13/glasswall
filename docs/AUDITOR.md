@@ -1,4 +1,15 @@
-# Extra C: docs/AUDITOR.md (the Claude closure-auditor prompt, strict JSON)
+# Extra C: docs/AUDITOR.md (the closure-auditor prompt, strict JSON)
+
+> **As built (31 Dec).** On the live site **Gemma 4 26B** on Cloudflare Workers AI judges closures (`@cf/google/gemma-4-26b-a4b-it`, no thinking, temperature 0). It gets the same prompt v2 and the same schema as Claude did. The call goes through `src/lib/ai/`, so a setting can change the provider. Section C3 shows the first version with Claude, which is still in `src/lib/ai/anthropic.ts`.
+>
+> | Held-out test, 280 scored cases | Unsupported closures caught | Honest closures doubted | F1 |
+> |---|---|---|---|
+> | Gemma 4 26B, 31 Dec | 135 of 136 | 0 of 144 | 0.996 |
+> | Claude Sonnet 5.6, 29 Dec | 136 of 136 | 4 of 144 | 0.986 |
+>
+> **We chose Gemma on the development cases, before this test.** The test shows no loss against Claude on our cases. It does not show that the two are equally good on real closures: our cases are easy for both.
+>
+> **No free service gives a top model without limits.** Workers AI is free for 10,000 "neurons" a day. One audit used 13.8 on average, so that is about 720 audits a day. After that, every new audit is "unavailable" until 05:30 IST. "Unavailable" never approves a closure.
 
 **What the auditor is:** an advisory check on whether a closure remark **plausibly proves the complaint was addressed**. It judges text and metadata only. It cannot know whether work physically happened. It never sets "resolved." The citizen decides.
 

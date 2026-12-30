@@ -8,6 +8,15 @@ Produce honest numbers for the three claims: (1) the auditor separates unsupport
 
 From `docs/SYNTH.md`: 1,500 cases, **dev 1,200 and test 300**, fixed seed, split stratified by closure quality and department. The test split is **frozen**: nobody reads its closure texts while tuning the prompt; while tuning, use `pnpm eval --split dev --limit 200` (a fixed, stratified sample) to save time and money. `pnpm eval --split test` runs only after the prompt version is locked, and each prompt version may be run on test **at most once** (the script refuses a second run and says so). Record `git_sha`, `prompt_version`, `model`, `dataset_version` (hash of the JSON files).
 
+**Runs on the test split so far**
+
+| Date | Model | Prompt | Stored run | How |
+|---|---|---|---|---|
+| 29 Dec 2026 | Claude Sonnet 5.6 | v2 | on `/metrics` | Offline, through Claude Code |
+| 31 Dec 2026 | Gemma 4 26B on Workers AI | v2, unchanged | `9fe3b6bf-ccc2-4bbd-ac23-d39a43cdd5f4` | `pnpm audits:model --split test`, then `pnpm eval --split test --store --model @cf/google/gemma-4-26b-a4b-it` |
+
+Gemma was picked on the development cases before it saw the test split, and nothing was changed afterwards. All 320 requests (300 cases and 20 instruction attempts) got a valid answer at the first try. The one missed closure is a remark that contradicts the complaint.
+
 ## D3. Auditor evaluation
 
 - **Positive class = unsupported closure** (`closure_is_fake = true`, i.e. model verdict `suspect` or `invalid`). Negative = supported (`genuine`).

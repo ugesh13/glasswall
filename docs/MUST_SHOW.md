@@ -17,7 +17,17 @@ The organisers said on 29 Dec that the demo must follow the "Must-Show Demo" sec
 | 9 | Measure closure-evidence validation | `/metrics`, second card | EVAL.md D3 | 10 | [x] |
 | 10 | Explain false reports and manipulation | `/admin` integrity panel and `/how-it-works` | INTEGRITY.md | 9 | [x] |
 
-**Bonus items in GW-3 (optional):** a public page with each department's closure-verification rate (in: a scoreboard column); auto-generated escalation notices (in: a fixed template); multilingual intake (cut).
+**Bonus items in GW-3 (optional):** a public page with each department's closure-verification rate (in: a scoreboard column); auto-generated escalation notices (in: a notice and a ready e-mail); multilingual intake (in: the helpline speaks English and Hindi. Nobody has checked the Hindi yet).
+
+**Added on 30 and 31 Dec, beyond the statement.** Rows 1 to 10 come first. If the video gets too long, cut from here.
+
+| # | What | Where it is shown | Test | Video scene | Live? |
+|---|---|---|---|---|---|
+| A | A complaint by voice, without an account | `/call`, or `/admin`, "Simulate a call" | `tests/e2e/call.spec.ts` | 7b | [x] typed and simulated, not yet with a real voice |
+| B | "Is it really fixed?" in a second call, and a "no" escalates | `/call` with case number and code | `tests/e2e/call.spec.ts` | 7b | [x] |
+| C | A ready e-mail to the responsible office | `/admin`, "E-mails to the responsible offices" | `tests/integration/directory.test.ts` | 6 | [x] written and approved, never sent |
+| D | Real public data of Bengaluru, only counts | `/scoreboard`, "Bengaluru reality check" | `tests/integration/reality.test.ts` | 1 | [x] |
+| E | A closure typed by hand is judged live | Officer's case page | `tests/unit/ai-providers.test.ts` | 4 | [x] |
 
 **Agent instruction:** at the end of M6, M8, M9 and M11, open every row on the deployed link, tick it only if you saw it work, and list what fails in `docs/PROGRESS.md`.
 

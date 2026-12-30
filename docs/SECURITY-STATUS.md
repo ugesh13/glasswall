@@ -1,6 +1,6 @@
 # Security status
 
-Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 against the code and the live site. "Pass" means the control exists and was tried as described. It does not mean that nothing can go wrong.
+Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 against the code and the live site, and again for the new parts on 31 Dec. "Pass" means the control exists and was tried as described. It does not mean that nothing can go wrong.
 
 ## A. Checklist
 
@@ -16,22 +16,24 @@ Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 again
 | 8 | Script injection | Pass | No `dangerouslySetInnerHTML`. A complaint with HTML tags was filed and shown as plain text. Public pages use fixed texts and never print what people typed |
 | 9 | Other websites | Pass | Changes need a matching `Origin` and JSON. No CORS header is ever sent, so other sites cannot read answers |
 | 10 | Rate limits | Pass | Stored in the database, so they hold across all servers. Answer 429 with `Retry-After`. Every route that changes something has one, and a test checks that no route is forgotten |
-| 11 | AI safety | Pass, with limits | Case text is sent as data. Every answer is checked twice (schema and consistency) and anything else counts as "unavailable", never as approval (`tests/unit/auditor-run.test.ts`). 0 of 20 instruction attempts were accepted. A daily cap is in place |
-| 12 | Headers | Pass | Read from the live site: CSP with a new nonce per request, HSTS, nosniff, DENY, Referrer-Policy, Permissions-Policy. Styles still allow `unsafe-inline`, because React writes style attributes |
+| 11 | AI safety | Pass, with limits | Case text is sent as data. Every answer is checked twice (schema and consistency) and anything else counts as "unavailable", never as approval (`tests/unit/auditor-run.test.ts`). 0 of 20 instruction attempts were accepted, with Claude and with Gemma. In a call the model has no tools and only fills five fields (`tests/unit/voice.test.ts`). A daily cap is in place |
+| 12 | Headers | Pass | Read from the live site: CSP with a new nonce per request, HSTS, nosniff, DENY, Referrer-Policy, Permissions-Policy. The microphone is allowed on `/call` only. Styles still allow `unsafe-inline`, because React writes style attributes |
 | 13 | Errors | Pass | Visitors get a code, a plain sentence and a request id |
 | 14 | Dependencies | Pass | `pnpm audit`: no known vulnerabilities. One moderate advisory (fflate, inside an image library we never call) was fixed with a version override |
 | 15 | Hidden files | Pass | `/.env`, `/.git/config`, `/package.json` and `/wrangler.jsonc` give 404 on the live site |
 | 16 | Passwords | Pass | Supabase stores the hashes. Demo persons share one random 30-byte password that only the server knows. **Change it after the hackathon** |
 | 17 | Logs | Pass | Request id, path and error name. No request bodies, no case text, no tokens. A test checks this for the auditor |
 | 18 | Uploads | Not applicable | There are none. Evidence is a text reference |
-| 19 | Rebuild | Pass | `pnpm db:push && pnpm seed`. Admin "Reset the demo" restores the cases in seconds |
+| 19 | Callers without a login | Pass, with limits | A six-digit code per case, calculated on the server and stored nowhere. Wrong number and wrong code give the same answer. 30 tries an hour per network and 40 a day per case (`tests/integration/calls.test.ts`). Turnstile is built but not switched on |
+| 20 | E-mail | Pass | In demo mode only the team's own address can receive one, whatever the draft says (`tests/unit/directory.test.ts`). No mail service is connected |
+| 21 | Rebuild | Pass | `pnpm db:push && pnpm seed`. Admin "Reset the demo" restores the cases in seconds |
 
 ## B. Findings of the Supabase advisor that we keep on purpose
 
 | Finding | Why it stays |
 |---|---|
-| Six views run with their owner's rights ("security definer view") | This is the design: the public has no right on any table and can read only these six views, which contain no names and no free text |
-| `app_now`, `public_scoreboard` and `public_department_weekly` can be called by anyone | They return the demo time and public totals |
+| Seven views run with their owner's rights ("security definer view") | This is the design: the public has no right on any table and can read only these seven views, which contain no names and no free text |
+| `app_now`, `public_scoreboard`, `public_department_weekly`, `public_channel_counts` and `public_reality_check` can be called by anyone | They return the demo time and public totals |
 | `synthetic_truth` has Row Level Security and no rule | No rule means nobody can read it. It is the answer key of the evaluation |
 | Leaked-password check is off | Nobody chooses a password here |
 | Several read rules on one table | One per role, easier to review. The website uses its own role with one rule |
@@ -46,7 +48,8 @@ Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 again
 
 ## D. Not verified
 
-- Live answers of the Anthropic API from the deployed site, because no key is set.
+- Answers of the Anthropic API and of Gemini from the deployed site, because no key is set.
+- Turnstile with real keys, and the sending of e-mails.
 - Behaviour under heavy load. The highest tested load was six requests at once.
 - Backups and recovery on the side of Supabase and Cloudflare.
 - An outside penetration test.

@@ -10,12 +10,13 @@ Nothing blocks the demo. These points need a person from the team.
 | **Not verified:** the number 139 of Rail Madad. The site refused our visits, so the number is stored but not shown | Team | `data/directory/offices.json` |
 | **Not verified: the helpline with a real voice.** Tests used typed answers and a stand-in for the speech recognition. Open `/call` in Chrome, press the button, allow the microphone and file one case. Do the same on an Android phone | Ugesh | `docs/Phone.md` |
 | **Not verified:** the Hindi sentences of the helpline. They were written by the AI assistant and need a native speaker | Team | `src/lib/voice/say.ts` |
+| **Not verified:** when Sahaaya 3.0 starts and how it will show closures without an answer. Several press articles could only be seen as search results | Riya | `docs/MARKET_GAP.md` |
 | Optional: Cloudflare Turnstile for `/call`. Until both settings exist, only rate limits protect the page | Ugesh | `docs/Setup.md`, part C |
 | **Not found:** a phone number or e-mail address of the five corporation offices on a page that we could open. The helpline 1533 is shown instead | Team | `docs/DATA.md`, part 3 |
 | Name, email and city for the grievance page and the terms | Team | `src/lib/site.ts`, then `pnpm run deploy` |
 | Read 30 random cases and write date, name and findings into `docs/DATA.md`, step 6 | Riya | `data/synth/review-30.md` |
 | Choose a licence and add a `LICENSE` file | Team | repo root, `README.md` |
-| Decide which internal notes stay in the repo before it becomes public (JudgeQA, RiyaBrief, SCHEDULE, KICKOFF_PROMPT) | Ugesh | `docs/` |
+| Decide which internal notes stay in the repo before it becomes public (JudgeQA, RiyaBrief, MARKET_GAP, SCHEDULE, KICKOFF_PROMPT) | Ugesh | `docs/` |
 | Decide about the Cloudflare paid plan for the judging days | Ugesh | `docs/Setup.md`, "Good to know" |
 | Open the live link on the network of the demo day and on two phones with different providers. If it is slow, use another network | Team | see "Slow on some networks" below |
 | Demo video, and the video link in `README.md` | Riya | `docs/DemoScript.md` |

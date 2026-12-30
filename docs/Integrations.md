@@ -1,17 +1,27 @@
 # File 13 of 15: docs/Integrations.md
 
-## Anthropic API (closure auditor)
+## Cloudflare Workers AI (closure auditor, sorting of call answers)
 
-- SDK: `@anthropic-ai/sdk`, server only, in `src/lib/auditor/run.ts`.
-- Use **structured outputs**: `client.messages.parse()` with `output_config: { format: zodOutputFormat(AuditSchema), effort: "low" }`. Full code in `docs/AUDITOR.md` C3.
-- Model `claude-sonnet-5-6`. **Do not send** `temperature`, `top_p`, a `thinking` budget, or a forced `tool_choice`. This model rejects them with a 400.
-- `max_tokens: 4000`. Thinking counts towards the cap, so a small cap cuts the JSON off.
-- Check `stop_reason` before using the result. Only `end_turn` is usable. `schema_enforcement_failed`, `refusal` and `max_tokens` are failures: retry once, then return `unavailable`.
-- Timeout 12 s per attempt with `maxRetries: 0`, one retry of our own, so the request never passes 25 s. Cap concurrency at 3 for evals.
-- Results are not perfectly repeatable, because temperature cannot be set. The cache is what makes the demo and the eval repeatable.
-- Log: latency, input and output tokens (from `usage`), model, prompt version. Never log full complaint text outside the DB.
-- Budget: `AUDIT_DAILY_CAP` live calls per real day, then cache or fallback.
-- Price (Anthropic reference dated 10 Dec 2026): $2 per million input tokens and $10 per million output tokens. **Estimate, not measured:** 300 test audits at roughly 2,000 tokens in and 700 out cost about $3 to $4. Set the key's spend limit at about $15.
+- Binding `AI` in `wrangler.jsonc`, code in `src/lib/ai/workers-ai.ts`. No key. Locally it needs `pnpm exec wrangler login`.
+- Model `@cf/google/gemma-4-26b-a4b-it`, no thinking, temperature 0, answer as JSON that has to pass our zod schema.
+- Timeout 11 s, one second try, then "unavailable". No other provider steps in (decision 29).
+- Free: 10,000 neurons a day, new at 05:30 IST. Measured: 13.8 per audit. `AUDIT_DAILY_CAP` and the reading limit for calls keep some room.
+- Logs: time, size, provider and model. Never the text.
+
+## Other providers behind the same code
+
+| Provider | Setting | State |
+|---|---|---|
+| Anthropic | `AI_PROVIDER=anthropic`, `ANTHROPIC_API_KEY` | Never called from the live site, because there is no key. This model refuses `temperature` and a forced `tool_choice` with a 400 |
+| Gemini | `AI_PROVIDER=gemini`, `GEMINI_API_KEY` | Never called for real. It gets only our synthetic texts, because Google may use texts from its free service |
+
+## The speech functions of the browser
+
+`speechSynthesis` reads the questions aloud, `SpeechRecognition` turns speech into text. Chrome sends the sound to Google. We receive only the text (`docs/Phone.md`).
+
+## Cloudflare Turnstile and Email Service
+
+Both are built and switched off. They need the settings in `docs/Setup.md`, part C. Turnstile was tried with Cloudflare's test keys. E-mail was never sent, because we have no domain.
 
 ## Supabase
 
@@ -19,15 +29,9 @@
 - Admin API (`auth.admin.createUser`) used once in `seed.ts` to create personas with `app_metadata`.
 - Types generated with the Supabase CLI into `src/lib/supabase/types.ts`.
 
-## Vercel
-
-- Env vars set per environment. Preview deployments use the same Supabase dev project; label the banner "Preview".
-- `vercel.json` cron (optional): `{ "crons": [{ "path": "/api/cron/sweep", "schedule": "0 3 * * *" }] }`. [NEEDS VERIFICATION of plan limits.]
-- Security headers in `next.config.ts` (see SECURITY.md).
-
 ## Not integrated (on purpose)
 
-CPGRAMS (no public write API; we imitate its data shape), SMS/WhatsApp gateways, email sender, maps, payment, analytics trackers. **No third-party analytics or tracking scripts at all**, which also removes the need for a cookie consent banner beyond a notice (see Compliance.md).
+CPGRAMS (no public write API; we imitate its data shape), telephone providers, SMS/WhatsApp gateways, maps, payment, analytics trackers. **No third-party analytics or tracking scripts at all**, which also removes the need for a cookie consent banner beyond a notice (see Compliance.md).
 
 ---
 

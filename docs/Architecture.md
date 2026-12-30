@@ -1,6 +1,6 @@
 # File 2 of 15: docs/Architecture.md (this is your TRD)
 
-> **As built (29 Dec).** This plan was followed with these changes, explained in `docs/DECISIONS.md`: hosting is **Cloudflare Workers** with **vinext** instead of Vercel, the database is reached through **Hyperdrive** with the roles `glasswall_app` and `glasswall_ops` instead of the service-role key, the 3D wall uses plain **three.js**, and icons and components are our own. The current diagram and folder list are in `README.md`, the current settings in `.env.example`.
+> **As built (29 to 31 Dec).** This plan was followed with these changes, explained in `docs/DECISIONS.md`: hosting is **Cloudflare Workers** with **vinext** instead of Vercel, the database is reached through **Hyperdrive** with the roles `glasswall_app` and `glasswall_ops` instead of the service-role key, the 3D wall uses plain **three.js**, and icons and components are our own. Since 30 Dec closures are judged by an open model on **Cloudflare Workers AI** instead of the Anthropic API (`src/lib/ai/`), and new parts were added: the helpline (`src/lib/voice/`, `docs/Phone.md`), wards and offices (`src/lib/directory/`), e-mail drafts, and counts from real public data. The current diagram and folder list are in `README.md`, the current settings in `.env.example`.
 
 *(Technical Requirements Document: stack, tools, APIs, folder structure, and the reasoning. Your document #2.)*
 

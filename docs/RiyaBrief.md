@@ -11,9 +11,13 @@
 - **Proven resolved:** the citizen confirmed it. The only state we count as success.
 - **Proof gap:** closed minus proven. The number that the scoreboard puts in public.
 
-**What to be careful about (Riya, read this part twice).** Never say "real data", "tested on real complaints", "integrated with CPGRAMS", "95% accurate", or "AI detects fake closures." Say: "synthetic data", "our held-out test set", "imitates CPGRAMS-style records", "advisory auditor." If you do not know a number, say you will check the metrics page.
+**What to be careful about (Riya, read this part twice).** Never say "tested on real complaints", "integrated with CPGRAMS", "95% accurate", "AI detects fake closures", "a live phone line", "we send e-mails to the city", or "nobody asks the citizen today". Say: "synthetic data", "our held-out test set", "imitates CPGRAMS-style records", "advisory auditor." If you do not know a number, say you will check the metrics page.
 
-**The three questions you will be asked most:** who adopts it (Q3), is it real data (Q4), what if the AI is wrong (Q6, Q7). Practise those out loud.
+**The one real part.** "Bengaluru reality check" on the scoreboard shows real public counts: 1.3 million complaints, 93% marked closed, 3 in 100 of those rated. Everything else is invented. Say it in this order, so nobody mixes them up.
+
+**The news you must know.** In September 2026 the city announced Sahaaya 3.0, which will ask citizens before closing. Judges may know it. It helps us: the city confirms the problem. Read the first half page of `docs/MARKET_GAP.md` and use the five lines at its end.
+
+**The questions you will be asked most:** what is new next to Sahaaya 3.0 (Q1, Q21), who adopts it (Q3), is it real data (Q4), what if the AI is wrong (Q6, Q7), is the free model good enough (Q22), is it a real phone (Q23). Practise those out loud.
 
 **Your deliverables:** final README, the video voice-over, the Unstop project-details text, the 8-slide finale deck update if needed, the Q&A practice. Use `docs/DemoScript.md`.
 
