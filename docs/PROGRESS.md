@@ -86,3 +86,8 @@
 - Built: a daily budget for audits with a share per network and browser, a microphone test on `/call/check`, readable errors for every microphone problem, three buttons for a ready e-mail, health warnings, `Server-Timing`, migration 0018. Read every file and corrected the documents that described the plan instead of the system.
 - Checked: 18 bugs reproduced and fixed, each with a test where a test is possible (`docs/BUGS-31DEC.md`). Limits of all free plans read on the official pages and compared with our real use.
 - Open: a real voice, the Hindi texts, the paid plan (all in `docs/BLOCKERS.md`).
+
+## 31 Dec, final work, part 3 (04:40 to 05:30 IST)
+- Built: the folder `submission/` with every text for the form, the video plan, judge answers, links and the list for people. 40 difficult closures as their own run on `/metrics`: Gemma 38 of 40, GLM 35 of 40.
+- Checked: every number again (`docs/CLAIMS.md`), a fresh clone in an empty folder, the golden path with the keyboard only, every public page without JavaScript. 22 bugs fixed in total (`docs/BUGS-31DEC.md`).
+- Open: what only a person can do (`submission/HUMAN_CHECKLIST.md`).
