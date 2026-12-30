@@ -36,6 +36,7 @@ Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 again
 | `app_now`, `public_scoreboard`, `public_department_weekly`, `public_channel_counts` and `public_reality_check` can be called by anyone | They return the demo time and public totals |
 | `synthetic_truth` has Row Level Security and no rule | No rule means nobody can read it. It is the answer key of the evaluation |
 | Leaked-password check is off | Nobody chooses a password here |
+| Sign-up is open in Supabase's own login service (not a finding of the advisor, found on 31 Dec) | Our site has no sign-up. An account made there sees no case and no person, only the lists of departments, wards and categories (tried on 31 Dec), and our site treats it as signed out. **It should still be closed.** That is one switch in the Supabase dashboard, see `submission/HUMAN_CHECKLIST.md` |
 | Several read rules on one table | One per role, easier to review. The website uses its own role with one rule |
 
 ## C. Five risks that remain
@@ -49,7 +50,7 @@ Result of the checklist in `docs/SECURITY.md` (A1), checked on 29 Dec 2026 again
 ## D. Not verified
 
 - Answers of the Anthropic API and of Gemini from the deployed site, because no key is set.
-- Turnstile with real keys, and the sending of e-mails.
+- Turnstile with real keys (with Cloudflare's test keys it works, also after a failed start), and the sending of e-mails.
 - `/call` with a robot that owns many networks. The limits are per network, and only 500 calls a day are allowed for the whole site, so such a robot could use them up.
 - Behaviour under heavy load. The highest tested load was six requests at once.
 - Backups and recovery on the side of Supabase and Cloudflare.
