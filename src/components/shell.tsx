@@ -2,7 +2,7 @@ import Link from "next/link";
 import { signOut } from "@/app/login-actions";
 import { HOME } from "@/lib/auth/personas";
 import type { Session } from "@/lib/auth/claims";
-import { ROLE, SYNTHETIC_NOTE } from "@/lib/labels";
+import { REAL_NOTE, ROLE, SYNTHETIC_NOTE } from "@/lib/labels";
 import { Icon } from "./icon";
 import { DesktopNav, MobileNav } from "./nav";
 
@@ -24,7 +24,7 @@ export function Logo({ light }: { light?: boolean }) {
 export function SyntheticBanner() {
   return (
     <div className="bg-navy text-sm text-white">
-      <p className="wrap flex min-h-8 items-center gap-2 py-1"><Icon name="alert" size={14} className="shrink-0 text-[#f0c374]" />{SYNTHETIC_NOTE}</p>
+      <p className="wrap flex min-h-8 items-center gap-2 py-1"><Icon name="alert" size={14} className="shrink-0 text-[#f0c374]" /><span>{SYNTHETIC_NOTE} <span className="max-lg:hidden">{REAL_NOTE}</span></span></p>
     </div>
   );
 }
@@ -67,7 +67,7 @@ export function Footer() {
         <div className="grid gap-3">
           <Logo light />
           <p className="prose-width text-sm text-[#c3d0df]">
-            Synthetic demo data. This is not legal advice and not a real grievance service. It has no connection to CPGRAMS or any government system. Only essential cookies, no tracking.
+            {SYNTHETIC_NOTE} {REAL_NOTE} This is not legal advice and not a real grievance service. It has no connection to CPGRAMS or any government system. Only essential cookies, no tracking.
           </p>
           <p className="text-sm text-[#c3d0df]">Built by Team DEV BYTES for Incursion 2027.</p>
         </div>

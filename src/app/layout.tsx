@@ -4,7 +4,7 @@ import { Footer, Header } from "@/components/shell";
 import { getSession } from "@/lib/auth/session";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://glasswall.ugesh-official13.workers.dev";
-const DESCRIPTION = "A grievance prototype where only the citizen can say a complaint is resolved. An AI audit reads every closure and the public sees the gap. All data is synthetic.";
+const DESCRIPTION = "A grievance prototype where only the citizen can say a complaint is resolved. An AI audit reads every closure and the public sees the gap. All cases are synthetic.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

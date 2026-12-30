@@ -21,7 +21,7 @@ async function open(browser: Browser, size: (typeof SIZES)[number], path: string
 async function check(page: Page, problems: string[]): Promise<void> {
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page).toHaveTitle(/Glass Wall/);
-  await expect(page.getByText("Synthetic demo data", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Workflow demo: synthetic cases and people.", { exact: false }).first()).toBeVisible();
   await page.waitForLoadState("networkidle");
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(wide, "sideways scrolling").toBeLessThanOrEqual(0);

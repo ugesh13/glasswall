@@ -1,5 +1,5 @@
 /** Turns the public BBMP Sahaaya 2.0 export into counts per ward, category and year. Rows are read one at a
- *  time from the compressed stream. Staff names and staff remarks are never kept, not even in memory. */
+ *  time from the compressed stream. Staff names and remarks are thrown away with each row. */
 import type { Readable } from "node:stream";
 
 export interface WardStat { ward: string; category: string; year: number; filed: number; closed: number; rated: number; one_star: number; reopened: number }

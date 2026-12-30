@@ -7,6 +7,7 @@ import type { Db, Tx } from "../db/types";
 import { env } from "../env";
 import { type Role, TransitionError } from "../state-machine";
 import { ApiError, notFound } from "./errors";
+import { finishAnyway } from "./keep-alive";
 import { type Limit, limitKey, takeToken } from "./limits";
 
 type Params = Record<string, string>;
@@ -30,11 +31,13 @@ export function route<B = undefined, R extends readonly Role[] | "anyone" = "any
       const session = options.who === "anyone" ? null : await requireRole(...(options.who as readonly Role[]));
       const url = new URL(request.url);
       const take = async (tx: Tx, limit: Limit) => takeToken(tx, await limitKey(limit, clientIp(request), session?.user.id ?? null, env().CRON_SECRET), limit);
-      const result = await withDb(async (db) => {
+      const working = withDb(async (db) => {
         if (options.limit) await db.asApp((tx) => take(tx, options.limit!));
         const body = options.body ? await readBody(request, options.body) : (undefined as B);
         return work({ db, session: session as never, body, params: decodeParams(await params), query: url.searchParams, request, take });
       });
+      if (request.method !== "GET") finishAnyway(working);
+      const result = await working;
       return reply(options.status ?? 200, { ...(result as object), requestId });
     } catch (err) {
       const e = toApiError(err);

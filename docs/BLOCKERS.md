@@ -4,7 +4,8 @@ Nothing blocks the demo. These points need a person from the team.
 
 | Open point | Who | Where |
 |---|---|---|
-| Anthropic API key for live audits, with a spend limit | Ugesh | `docs/Setup.md`, part C |
+| Optional: an Anthropic key, if Claude shall judge live closures instead of the free model | Ugesh | `docs/Setup.md`, part C |
+| **Not verified:** Gemini as a provider. The code and its tests with fake answers exist, but nobody has called the real service, because we have no key | Ugesh | `src/lib/ai/gemini.ts` |
 | Name, email and city for the grievance page and the terms | Team | `src/lib/site.ts`, then `pnpm run deploy` |
 | Read 30 random cases and write date, name and findings into `docs/DATA.md`, step 6 | Riya | `data/synth/review-30.md` |
 | Choose a licence and add a `LICENSE` file | Team | repo root, `README.md` |

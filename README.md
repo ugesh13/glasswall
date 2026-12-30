@@ -4,7 +4,7 @@ Incursion 2027, Track 4 Glass Wall: GovTech, problem GW-3. Team DEV BYTES, Jain 
 
 **Live demo:** https://glasswall.ugesh-official13.workers.dev (choose a demo person on `/login`, no password needed)
 
-> All data is synthetic. No real people, cases or government data. Glass Wall has no connection to CPGRAMS or any government system.
+> **Workflow demo: synthetic cases and people. Bengaluru reality check: real public BBMP Sahaaya 2.0 data (ODbL), aggregated, no personal data.** The two are never mixed. Glass Wall has no connection to BBMP, CPGRAMS or any government system.
 
 ## The problem
 
@@ -55,9 +55,10 @@ Stored run, 300 cases (280 scored, 20 marked ambiguous before scoring). The live
 
 ## Data: source, generation, limitations
 
-- **Source:** 100% synthetic, from our own generator (`scripts/synth.ts`, seed 42). The organisers provided no dataset, and GW-3 names "Synthetic CPGRAMS-style complaint records" as its data.
+- **Workflow demo:** 100% synthetic, from our own generator (`scripts/synth.ts`, seed 42). The organisers provided no dataset, and GW-3 names "Synthetic CPGRAMS-style complaint records" as its data.
+- **Bengaluru reality check:** a separate section on `/scoreboard` and `/patterns` with counts from 1,315,533 real complaints of Sahaaya 2.0, the portal of BBMP, filed from February 2020 to December 2026. 93.4% are marked closed, 3.3% of those have a rating from the citizen, and 37.0% of these ratings gave one star. Source: [BBMP Citizen Grievances](https://github.com/Vonter/bbmp-citizen-grievances) by Vivek Matthew, ODbL 1.0. No single complaint, name or remark is in this repository or in the database.
 - **Method, assumptions, limitations and baseline:** [docs/DATA.md](docs/DATA.md).
-- **Make it again:** `pnpm synth && pnpm seed`.
+- **Make it again:** `pnpm synth && pnpm seed`, and `pnpm real-data` for the real counts.
 
 ## Run it
 
@@ -111,7 +112,7 @@ Why these, and what differs from the first plan: [docs/DECISIONS.md](docs/DECISI
 
 **Implemented:** filing with consent and duplicate check, pausable time limits, hand-offs with reasons, closure audit with return and written override, citizen confirm or reject, reopening, three escalation levels with notices, public case pages, scoreboard by department and week, pattern flags, four manipulation detectors, metrics page, demo clock and reset, data export and deletion, policy pages.
 
-**Not implemented, by choice:** ward map, SMS, photo checking, mobile app, real identity check, other languages, real data, CPGRAMS connection.
+**Not implemented, by choice:** ward map, SMS, photo checking, mobile app, real identity check, other languages, real complaints in the workflow, CPGRAMS connection.
 
 **Known limits:** login uses demo persons, so there is no real identity check. The live site has no Anthropic key yet: fixed checks and saved audits work, and a closing remark that was never audited before shows "Audit unavailable" and is not approved. Cost and speed of a live audit are therefore not measured.
 
@@ -128,6 +129,8 @@ What was checked, how, and what remains open: [docs/SECURITY-STATUS.md](docs/SEC
 ## Third-party licences
 
 React, Vite, vinext, Tailwind CSS, three.js, Lenis, zod and the Supabase clients (MIT), Anthropic SDK, TypeScript and Playwright (Apache-2.0), postgres.js (Unlicense), axe-core (MPL-2.0, tests only), Public Sans (SIL Open Font License 1.1). Full list: `pnpm licenses list`.
+
+The table `public/data/bbmp-ward-stats.csv` is made from [BBMP Citizen Grievances](https://github.com/Vonter/bbmp-citizen-grievances) (Vivek Matthew, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), some contents under the copyright of BBMP) and is offered under the same licence.
 
 The photographs are from Wikimedia Commons, by Adisingh1792, iMahesh and UnpetitproleX, under CC BY-SA 4.0. We edited them, and the edited versions in `public/photo/` are under the same licence (`docs/PHOTOS.md`). The 3D film is our own code.
 

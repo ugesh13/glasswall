@@ -18,7 +18,7 @@ beforeAll(async () => {
 afterAll(() => pg.close());
 
 const TABLES = ["departments", "categories", "sla_policies", "profiles", "complaints", "complaint_events", "handoffs", "closures", "closure_audits", "audit_overrides",
-  "citizen_verifications", "escalations", "integrity_flags", "pattern_flags", "eval_runs", "consent_log", "app_settings", "synthetic_truth", "audit_cache", "rate_limits", "demo_samples"];
+  "citizen_verifications", "escalations", "integrity_flags", "pattern_flags", "eval_runs", "consent_log", "app_settings", "synthetic_truth", "audit_cache", "rate_limits", "demo_samples", "real_ward_stats", "real_data_source"];
 
 describe("row level security (docs/Database.md section 7)", () => {
   it("0. is switched on for every table", async () => {

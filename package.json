@@ -17,6 +17,7 @@
     "audits": "tsx scripts/audits.ts",
     "audits:model": "tsx --conditions=react-server scripts/audits-model.ts",
     "seed": "tsx --conditions=react-server scripts/seed.ts",
+    "real-data": "tsx --conditions=react-server scripts/real-data.ts",
     "eval": "tsx --conditions=react-server scripts/eval.ts",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",

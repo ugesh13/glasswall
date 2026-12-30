@@ -56,3 +56,13 @@
 - Fixed: 10 bugs, 4 of them new finds, each with a test that failed first. List: `docs/BUGS-30DEC.md`. Migration 0013 is applied.
 - Checked: 274 unit and database tests, 53 browser checks with axe (1 skipped by design), golden path against the local server, secret scan over 22 commits.
 - Open: contact details for `/grievance`.
+
+## 30 Dec: Phase B, free model for the audit (live version `21c3e26a`)
+- Built: one layer for all AI providers, Workers AI with Gemma 4 26B as the live auditor, results per model on `/metrics`. Migrations 0013 and 0014.
+- Checked: 300 development cases with two models, both stored in `eval_runs`. A closure typed by hand on the live site was judged by Gemma in 3.4 seconds.
+- Open: the one run on the held-out test cases waits for the new free daily amount on 31 Dec, 05:30 IST. Gemini is written but not verified, because we have no key.
+
+## 30 Dec: Phase C, real public data
+- Built: "Bengaluru reality check" on `/scoreboard` and `/patterns`, the two-part label on every page, a table to download under ODbL. Migration 0015.
+- Checked: 1,316,505 rows counted, the same totals in the database as in the dry run. Tests for the file reader, for empty data and for closed tables.
+- Open: nothing.

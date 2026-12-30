@@ -31,3 +31,9 @@ What was checked: every file in `src/lib/services/`, `src/lib/api/` and `src/app
 | 6 | Name, email and city in `src/lib/site.ts` have to come from the team |
 | 7, 8 | Wards, offices and "me too": Phase D |
 | 9 | Microphone for `/call` only: Phase E |
+
+## Found on the live site, 30 December, 23:30
+
+| # | Where | What was wrong | Test |
+|---|---|---|---|
+| 17 | `src/lib/api/handler.ts` | Cloudflare stops a request when the visitor closes or reloads the page. An officer who did that during an audit left a closure without an audit (seen on a real run, attempt 2 of a test case). Every request that changes something now finishes even when the visitor is gone (`src/lib/api/keep-alive.ts`) | `routes.test.ts`: "lets a change finish even when the visitor closes the page" |

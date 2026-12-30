@@ -37,7 +37,7 @@ export default async function Login({ searchParams }: { searchParams: Search }) 
   const { next, error } = await searchOf(searchParams);
   return (
     <div className="wrap">
-      <PageHead title="Choose who you want to be"><p>Demo personas. All data is synthetic. No real accounts, and no password needed.</p></PageHead>
+      <PageHead title="Choose who you want to be"><p>Demo personas. All cases and people are synthetic. No real accounts, and no password needed.</p></PageHead>
       {error && <div className="pb-6"><Notice tone="breach" role="alert" icon={<Icon name="alert" />}>{ERRORS.get(error) ?? FAILED}</Notice></div>}
       <div className="grid gap-16">
         <div className="grid gap-6">

@@ -5,6 +5,7 @@ import type { Session } from "@/lib/auth/claims";
 import { admin, asha, claims, off014, off021, penOfficer, ravi, startFixture, streetlight, sup02 } from "./fixture";
 import type { SessionUser } from "@/lib/services/case-row";
 import type { TestPg } from "./pg";
+import { kept } from "../stubs/workers";
 
 const SITE = "https://glasswall.test";
 const state = vi.hoisted(() => ({ session: null as unknown, pg: null as unknown, cookies: new Map<string, string>() }));
@@ -174,6 +175,15 @@ describe("what a request must look like", () => {
     const source = import.meta.glob("../../src/app/api/**/route.ts", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
     const open = Object.entries(source).filter(([, code]) => /export const (POST|PUT|PATCH|DELETE)/.test(code) && !code.includes("limit: LIMITS.")).map(([path]) => path);
     expect(open).toEqual(["../../src/app/api/cron/sweep/route.ts"]);
+  });
+
+  it("lets a change finish even when the visitor closes the page, and reads do not need that", async () => {
+    kept.length = 0;
+    await file();
+    expect(kept).toHaveLength(1);
+    await expect(kept[0]).resolves.toMatchObject({ refNo: expect.stringMatching(/^GW/) });
+    await call("complaints/mine", { method: "GET" });
+    expect(kept).toHaveLength(1);
   });
 
   it("limits public reads per network, not per person", async () => {

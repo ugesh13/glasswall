@@ -106,7 +106,7 @@ export default function HowItWorks() {
           <li>It does not send letters, emails or text messages. Escalation notices are written, but stay inside the demo.</li>
           <li>It does not store photos. An officer can only refer to one.</li>
           <li>It works in English only.</li>
-          <li>Its numbers come from data we made ourselves. They show that the mechanism works, not how it would do in real life.</li>
+          <li>The demo&apos;s numbers come from data we made ourselves. They show that the mechanism works, not how it would do in real life. The real BBMP counts stand in their own section and are not part of the demo.</li>
         </ul>
       </Part>
     </div>

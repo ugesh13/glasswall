@@ -4,6 +4,7 @@ import { patternOf } from "@/components/flag-list";
 import { Icon } from "@/components/icon";
 import { Notice, PageHead } from "@/components/page-head";
 import { ProofBar, ProofLegend } from "@/components/proof-bar";
+import { RealityCheckSection } from "@/components/reality-check";
 import { RefSearch } from "@/components/ref-search";
 import { Skyline } from "@/components/skyline";
 import { TableScroll } from "@/components/table-scroll";
@@ -11,9 +12,10 @@ import { DAY, now } from "@/lib/clock";
 import { formatCount, formatPct, isoDay } from "@/lib/format";
 import { publicRead, type Search, searchOf } from "@/lib/public-read";
 import { patterns, scoreboard, type ScoreboardRow } from "@/lib/services/public";
+import { realityCheck } from "@/lib/services/reality";
 import { DateRange } from "@/lib/validation/schemas";
 
-export const metadata: Metadata = { title: "Scoreboard", description: "How many closed complaints each department can prove. Synthetic data." };
+export const metadata: Metadata = { title: "Scoreboard", description: "How many closed complaints each department can prove in our synthetic demo, and what real BBMP data says about closed complaints." };
 export const dynamic = "force-dynamic";
 
 /** `best` says which end of the scale is good, so the first click on a column shows the worst first. */
@@ -31,7 +33,7 @@ type Key = (typeof COLUMNS)[number]["key"];
 export default async function Scoreboard({ searchParams }: { searchParams: Search }) {
   const { from, to, sort, dir } = await searchOf(searchParams);
   const range = DateRange.safeParse({ from, to });
-  const { board, flags, at } = await publicRead(async (tx) => ({ board: await scoreboard(tx, range.success ? range.data : {}), flags: await patterns(tx), at: await now(tx) }));
+  const { board, flags, at, real } = await publicRead(async (tx) => ({ board: await scoreboard(tx, range.success ? range.data : {}), flags: await patterns(tx), at: await now(tx), real: await realityCheck(tx) }));
   const { rows, total } = board;
   const column = COLUMNS.find((c) => c.key === sort);
   const up = dir === "asc";
@@ -134,6 +136,8 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
         </section>
         <RefSearch />
       </div>
+
+      <RealityCheckSection data={real} view="years" />
     </div>
   );
 }

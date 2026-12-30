@@ -161,7 +161,9 @@ export const TRUTH_CLASS: Record<string, string> = {
 
 export const FLAG_NOTE = "A flag is a reason to look, not a finding of wrongdoing.";
 export const AI_NOTE = "AI-generated, judged from text only.";
-export const SYNTHETIC_NOTE = "Synthetic demo data. No real people or cases.";
+/** The honest label in two parts. The workflow and the real counts never mix. */
+export const SYNTHETIC_NOTE = "Workflow demo: synthetic cases and people.";
+export const REAL_NOTE = "Bengaluru reality check: real public BBMP Sahaaya 2.0 data (ODbL), aggregated, no personal data.";
 
 const MODELS: Record<string, { name: string; maker: string }> = {
   "claude-sonnet-5-6": { name: "Claude Sonnet 5.6", maker: "Anthropic" },
