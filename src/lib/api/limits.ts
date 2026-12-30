@@ -13,6 +13,10 @@ export const LIMITS = {
   act: { name: "act", max: 60, seconds: 3600, per: "person" },
   publicRead: { name: "public", max: 60, seconds: 60, per: "ip" },
   login: { name: "login", max: 10, seconds: 60, per: "ip" },
+  /** Calls to the helpline: how many a network may start, how fast it may talk, and how often it may try a code. */
+  call: { name: "call", max: 60, seconds: 3600, per: "ip" },
+  callTurn: { name: "call-turn", max: 120, seconds: 60, per: "ip" },
+  callCode: { name: "call-try", max: 30, seconds: 3600, per: "ip" },
 } as const satisfies Record<string, Limit>;
 
 export async function sha256(text: string): Promise<string> {

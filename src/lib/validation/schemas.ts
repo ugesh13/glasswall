@@ -5,7 +5,7 @@ export const ZONES = ["Zone A", "Zone B", "Zone C", "Zone D", "Zone E", "Zone F"
 export const PRIORITIES = ["low", "normal", "urgent"] as const;
 export const EVIDENCE_TYPES = ["none", "inspection_note", "document_ref", "photo_ref"] as const;
 export const REJECT_REASONS = ["NOT_FIXED", "WRONG_ISSUE", "PARTIAL", "NO_CONTACT", "OTHER"] as const;
-export const CONSENT_VERSION = "2026-12-30";
+export const CONSENT_VERSION = "2026-12-31";
 
 const text = (min: number, max: number, what: string) =>
   z.string().trim().min(min, `${what} needs at least ${min} characters`).max(max, `${what} can be at most ${max} characters`);
@@ -51,6 +51,8 @@ export const AdvanceClock = z.union([
 ]);
 export const Reset = z.object({ confirm: z.literal("RESET") }).strict();
 export const DeleteMe = z.object({ confirm: z.literal("DELETE") }).strict();
+export const StartCall = z.object({ lang: z.enum(["en", "hi"]), token: z.string().max(4096).optional() }).strict();
+export const CallTurn = z.object({ turn: z.number().int().min(0).max(200), text: z.string().trim().min(1, "Say or type an answer").max(600, "An answer can be at most 600 characters") }).strict();
 export const FlagDecision = z.object({ status: z.enum(["dismissed", "confirmed"]) }).strict();
 
 export const Uuid = z.uuid();

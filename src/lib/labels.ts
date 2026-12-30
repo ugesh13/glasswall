@@ -9,7 +9,7 @@ import type { REJECT_REASONS, EVIDENCE_TYPES } from "./validation/schemas";
 export type Tone = "proven" | "unproven" | "breach" | "info" | "quiet";
 export type IconName =
   | "file" | "person" | "work" | "pause" | "send" | "return" | "eye" | "check" | "cross" | "clock" | "swap" | "ask" | "answer" | "scan"
-  | "pen" | "up" | "flag" | "alert" | "copy" | "bolt" | "device" | "crowd" | "silence" | "gavel" | "search" | "menu" | "out" | "in" | "chevron" | "external" | "refresh";
+  | "pen" | "up" | "flag" | "alert" | "copy" | "bolt" | "device" | "crowd" | "silence" | "gavel" | "search" | "menu" | "out" | "in" | "chevron" | "external" | "refresh" | "phone" | "mic" | "sound";
 
 interface Label { label: string; tone: Tone; icon: IconName }
 

@@ -9,21 +9,18 @@ const LINKS = [
   { href: "/patterns", label: "Patterns" },
   { href: "/metrics", label: "Metrics" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/call", label: "Call" },
 ];
 type NavItem = { href: string; label: string };
+/** The microphone is allowed on this one page only, and a browser reads that rule when it loads a page from the server. */
+const FULL_LOAD = "/call";
 
 function Items({ extra, tall }: { extra: NavItem | null; tall?: boolean }) {
   const path = usePathname();
   return [...LINKS, ...(extra ? [extra] : [])].map(({ href, label }) => {
     const here = path === href || path.startsWith(`${href}/`);
-    return (
-      <li key={href}>
-        <Link href={href} prefetch={false} aria-current={here ? "page" : undefined}
-          className={`inline-flex min-h-11 items-center rounded px-3 ${tall ? "w-full" : ""} ${here ? "font-semibold text-navy underline decoration-teal decoration-2 underline-offset-8" : "text-muted hover:text-navy"}`}>
-          {label}
-        </Link>
-      </li>
-    );
+    const props = { href, "aria-current": here ? "page" as const : undefined, className: `inline-flex min-h-11 items-center rounded px-3 ${tall ? "w-full" : ""} ${here ? "font-semibold text-navy underline decoration-teal decoration-2 underline-offset-8" : "text-muted hover:text-navy"}` };
+    return <li key={href} className={href === FULL_LOAD && !tall ? "max-lg:hidden" : undefined}>{href === FULL_LOAD ? <a {...props}>{label}</a> : <Link {...props} prefetch={false}>{label}</Link>}</li>;
   });
 }
 

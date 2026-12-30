@@ -502,4 +502,7 @@ The migrations in `supabase/migrations/` are the truth. These came after the fir
 | 0016 | `wards`, `offices`: the public directory | Signed-in people. The site can read but not change them |
 | 0016 | `me_toos`: who joined whose case | Only the person who joined |
 | 0016 | `email_drafts`: one ready e-mail per case, level and cycle | Supervisors of the department and the admin |
+| 0017 | `phone_intakes`: one row per call to the helpline, deleted after 7 days (`docs/Phone.md`) | Only the site itself |
+| 0017 | `profiles.by_phone`, function `create_phone_caller()` | As before |
+| 0017 | Function `public_channel_counts()`: how many cases per channel were filed, closed and proven | Everybody |
 | 0016 | On `complaints`: `ward_code`, `locality_text` (scrubbed), `channel`, `me_too_count` | Same as the case. In no public view |

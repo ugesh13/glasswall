@@ -24,6 +24,10 @@ const Env = z
   ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-6"),
   AUDIT_DAILY_CAP: z.coerce.number().int().positive().default(300),
   DEMO_FALLBACK_AUDITS: flag,
+  /** Cloudflare Turnstile on /call. It is on only when both are set (lib/api/turnstile.ts). One alone must not
+   *  stop the site, because the two are set in different places and one always comes first. */
+  TURNSTILE_SITE_KEY: secret,
+  TURNSTILE_SECRET: secret,
   /** The team's own mailbox. While DEMO_MODE is true it is the only address that can ever get mail. */
   TEST_MAIL_TO: z.union([z.email(), z.literal("")]).optional().transform((v) => v || null),
   /** Sender address on our own domain, needed for Cloudflare Email Service. */

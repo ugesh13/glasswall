@@ -22,6 +22,8 @@ export async function runSweep(tx: Tx, scope: "deadlines" | "everything"): Promi
   if (scope === "deadlines") return { escalations, expired, patternFlags: null, integrityFlags: null };
   // Every counter's name holds a salted hash of a network address. The longest window is one day.
   await tx.query("delete from rate_limits where window_start < now() - interval '2 days'");
+  // What callers said is kept for 7 real days (docs/Phone.md).
+  await tx.query("delete from phone_intakes where started_at < now() - interval '7 days'");
   return { escalations, expired, patternFlags: await refreshPatternFlags(tx, now), integrityFlags: await refreshIntegrityFlags(tx, now) };
 }
 

@@ -12,7 +12,9 @@
 | Consent checkbox with proof | Yes | Unticked box on complaint form; `consent_log` stores user, document, version, time |
 | Separate marketing consent | N/A (no marketing) | State "no marketing emails, no newsletters" |
 | Unsubscribe | N/A | Same statement |
-| Trackers / cookies | Minimal | Only essential session cookies. **No analytics, ads or tracking scripts.** A short cookie notice states this. No consent banner needed for essential cookies, but the notice is shown |
+| Voice calls (`/call`) | Yes | Consent is asked before the first question and stored with its time. No sound reaches our server. The text is deleted after 7 days. Chrome sends the sound to Google to get text, and the page says so before the call |
+| E-mails to offices | Yes | Drafts only. A person approves each one, and in demo mode only the team's own address can receive it |
+| Trackers / cookies | Minimal | Only essential cookies: the session, and a random number per browser. It ties a caller's answers to the call and shows when a closure was confirmed from the officer's own browser. **No analytics, ads or tracking scripts.** A short cookie notice states this. No consent banner needed for essential cookies, but the notice is shown |
 | Minors | Yes by exclusion | Site states 18+ only; complaint form says "Do not enter personal data of anyone, especially under-18s" |
 | Data retention | Yes | Demo data is synthetic and reset on demand; real-user persona data (if any) deleted within 30 days |
 | Data access and deletion | Mechanism | `/api/me/export` and `DELETE /api/me` (P2) |
@@ -24,8 +26,8 @@
 | Customer logos | Yes | None used. No government logos or emblems either, which also avoids implying official endorsement |
 | Image / font / code licences | Yes | Public Sans is an open-licence font. Three photographs from Wikimedia Commons under CC BY-SA 4.0, credited on `/data-disclosure` (`docs/PHOTOS.md`). Library licences are in the README |
 | Accessibility | Yes | WCAG 2.1 AA targets; `/accessibility` statement; axe tests |
-| Sub-processor list | Yes (cheap) | `/data-disclosure` lists Supabase, Cloudflare, Anthropic with purpose |
-| Anthropic training on user data | Check | State that complaint text is sent to the Anthropic API for auditing; confirm the account's data-use terms [NEEDS VERIFICATION] |
+| Sub-processor list | Yes (cheap) | `/data-disclosure` lists Supabase, Cloudflare (hosting and the AI model) and the speech service of the browser, each with its purpose |
+| AI provider and user data | Yes | Complaint and closure text goes to Cloudflare Workers AI. Gemini's free service may use texts for training, so the program never sends it what a visitor typed |
 
 ## B2. Legal and compliance prompt (paste into Claude Code at M10)
 

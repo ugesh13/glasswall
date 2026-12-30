@@ -71,3 +71,8 @@
 - Built: 369 wards and 13 offices from official pages, "Responsible office" on each case, a ready e-mail with every escalation, "me too" for a problem that somebody else reported. Migration 0016.
 - Checked: 329 unit and database tests, axe at two sizes on all changed pages, golden path with ward, office and e-mail against the local server.
 - Open: no mail service is connected, so approved e-mails are not sent (`docs/BLOCKERS.md`).
+
+## 31 Dec: Phase E, complaints by voice and the second call
+- Built: the helpline on `/call` (speech or text, English and Hindi), the answer "is it really fixed?" with case number and code, a simulator on `/admin`, phone counts on the scoreboard. Migration 0017.
+- Checked: 405 unit and database tests, the whole path from the first call to the e-mail draft in Chrome, axe at two sizes, Turnstile with test keys, the real model with English and Hindi sentences.
+- Open: nobody has spoken to it with a real voice yet, and no native speaker has read the Hindi texts. There is no telephone number, and the webhook for one is cut (`docs/Phone.md`).

@@ -127,6 +127,14 @@ describe("a ready e-mail for every escalation", () => {
     expect(accept).toHaveBeenCalledTimes(1);
     expect((await drafts(admin)).find((d) => d.id === draft!.id)?.status).toBe("sent");
   });
+
+  it("lists drafts last that come from a time the demo clock has left again", async () => {
+    const [newest, second] = await drafts(admin);
+    await pg.ops(`update email_drafts set created_at = app_now() + interval '4 days' where id = '${newest!.id}'`);
+    const after = await drafts(admin);
+    expect(after[0]!.id).toBe(second!.id);
+    expect(after.at(-1)!.id).toBe(newest!.id);
+  });
 });
 
 describe("what the public can see", () => {

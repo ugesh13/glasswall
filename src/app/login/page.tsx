@@ -49,6 +49,7 @@ export default async function Login({ searchParams }: { searchParams: Search }) 
                 <ul className="divide-y divide-line">
                   {PERSONAS.filter((p) => (side.roles as readonly string[]).includes(p.role)).map((p) => <li key={p.key}><PersonaButton value={p.key} name={p.name} role={ROLE[p.role]!} does={p.does} /></li>)}
                   {side.photo === "lane-lit" && <li><Link href="/scoreboard" className="person"><Person name="Anyone" role="No login" does="Sees every case and every department, without names" /><Icon name="eye" size={18} /></Link></li>}
+                  {side.photo === "lane-lit" && <li><a href="/call" className="person"><Person name="Caller" role="No login" does="Reports by voice, and says later if it was fixed" /><Icon name="phone" size={18} /></a></li>}
                 </ul>
               </section>
             ))}

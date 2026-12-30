@@ -5,6 +5,7 @@ import { Ready } from "@/components/forms/ready";
 import { Icon } from "@/components/icon";
 import { Notice, PageHead } from "@/components/page-head";
 import { TableScroll } from "@/components/table-scroll";
+import { CallSimulator } from "@/components/voice/call-simulator";
 import { pageSession } from "@/lib/auth/guards";
 import { now } from "@/lib/clock";
 import { withDb } from "@/lib/db";
@@ -56,6 +57,13 @@ export default async function Admin() {
         <div className="prose-width grid gap-2"><h2 id="mails" className="text-xl">E-mails to the responsible offices</h2><p className="text-muted">Every escalation writes one e-mail and stops there. A person has to approve it, and in this demo it can only go to the team&apos;s own test address. These are the newest five.</p></div>
         {drafts.length === 0 ? <p className="panel">No escalation has written an e-mail yet.</p> : <DraftList drafts={drafts} testAddress={env().TEST_MAIL_TO} />}
       </section>
+
+      {env().DEMO_MODE && (
+        <section aria-labelledby="calls" className="grid gap-6 pt-20">
+          <div className="prose-width grid gap-2"><h2 id="calls" className="text-xl">Simulate a call</h2><p className="text-muted">Plays a written conversation through the same helpline as the page <a href="/call" className="link">Call</a>. Nobody is phoned, and no microphone is used.</p></div>
+          <Ready><CallSimulator /></Ready>
+        </section>
+      )}
 
       <section aria-labelledby="integrity" className="grid gap-6 pt-20">
         <div className="prose-width grid gap-2"><h2 id="integrity" className="text-xl">False reports and manipulation</h2><p className="text-muted">A flag is a reason to look. It is not a finding. Nothing is blocked or punished automatically.</p></div>

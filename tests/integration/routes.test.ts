@@ -71,6 +71,7 @@ const TABLE: [string, string, SessionUser["role"][], unknown][] = [
   ["admin/sweep", "POST", ["admin"], undefined],
   ["admin/integrity", "GET", ["admin"], undefined],
   ["admin/integrity/[id]", "POST", ["admin"], { status: "dismissed" }],
+  ["admin/calls", "POST", ["admin"], { lang: "en" }],
   ["drafts/[id]/send", "POST", ["supervisor", "admin"], undefined],
   ["me/export", "GET", ["citizen"], undefined],
 ];
@@ -92,7 +93,7 @@ describe("who may call what", () => {
   it("covers every protected route file", () => {
     const listed = new Set(TABLE.map(([p]) => `../../src/app/api/${p}/route.ts`));
     const rest = Object.keys(routes).filter((r) => !listed.has(r) && !r.includes("/public/"));
-    expect(rest.sort()).toEqual(["admin/reset", "cron/sweep", "health", "me"].map((p) => `../../src/app/api/${p}/route.ts`));
+    expect(rest.sort()).toEqual(["admin/reset", "calls/[id]/turns", "calls", "cron/sweep", "health", "me"].map((p) => `../../src/app/api/${p}/route.ts`));
   });
 
   it("answers 404, not 403, for somebody else's case", async () => {

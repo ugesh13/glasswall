@@ -3,6 +3,7 @@ import { formatDate } from "@/lib/format";
 import { ESCALATION_REASON, LEVEL, REJECT, VERDICT } from "@/lib/labels";
 import type { CaseDetail, TimelineEvent } from "@/lib/services/reads";
 import { EscalationBadge, SlaChip, StatusChip } from "./chips";
+import { Icon } from "./icon";
 import { Timeline } from "./timeline";
 
 const text = (value: unknown): string => (typeof value === "string" ? value : "");
@@ -45,7 +46,7 @@ export function CaseHead({ c, back }: { c: CaseDetail; back: ReactNode }) {
         <h1 className="max-w-[30ch] text-xl md:text-2xl">{c.title}</h1>
         <p className="text-muted"><span className="num">{c.refNo}</span>, {c.category}, {c.zone}, filed on {formatDate(c.filedAt)} with the {c.department}</p>
       </div>
-      <div className="flex flex-wrap gap-2"><StatusChip status={c.status} /><SlaChip sla={c.sla} /><EscalationBadge level={c.level} /></div>
+      <div className="flex flex-wrap gap-2"><StatusChip status={c.status} /><SlaChip sla={c.sla} /><EscalationBadge level={c.level} />{c.channel === "phone" && <span className="chip tone-quiet"><Icon name="phone" size={14} />Reported by phone</span>}</div>
     </div>
   );
 }

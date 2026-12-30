@@ -24,6 +24,15 @@
 
 Citizen files -> officer assigns -> hand-off with reason -> closure with weak remark shows Suspect -> resubmit with specifics shows Genuine -> citizen rejects -> case reopens with L1 badge -> admin advances 4 days -> L2 shows without another click -> logged-out `/case/[ref]` shows every holder -> scoreboard numbers changed -> `/metrics` renders a stored run. Run it with `DEMO_FALLBACK_AUDITS=true` so it is deterministic.
 
+## The other browser tests
+
+| File | What |
+|---|---|
+| `tests/e2e/pages.spec.ts` | Every public page and every role at 1440 and 320 px: loads, no sideways scrolling, axe without critical or serious findings |
+| `tests/e2e/call.spec.ts` | A complaint by voice until the e-mail draft after a "no", with typed answers and with a stand-in for the speech recognition, a lost answer, the simulator, a blocked microphone |
+
+They run in this order: sign-in, pages and calls, golden path. The site allows 10 sign-ins a minute per network, so wait a minute between two runs.
+
 ## What not to test
 
 Do not write tests that mock the auditor and then assert on the mock. Mock only the network edge, and assert on how **our code** reacts to bad model output.

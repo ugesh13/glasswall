@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
 
+/** The microphone is allowed on the page /call and nowhere else. */
+const permissions = (microphone: "()" | "(self)") => ({ key: "Permissions-Policy", value: `camera=(), microphone=${microphone}, geolocation=(), payment=(), usb=()` });
+
 const config: NextConfig = {
   poweredByHeader: false,
   headers: async () => [
@@ -10,10 +13,11 @@ const config: NextConfig = {
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        permissions("()"),
         { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
       ],
     },
+    { source: "/call", headers: [permissions("(self)")] },
   ],
 };
 export default config;

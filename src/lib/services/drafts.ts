@@ -52,12 +52,13 @@ export async function draftEmails(tx: Tx, escalations: readonly NewEscalation[])
 
 export interface DraftRow { id: string; refNo: string; level: number; office: string; hasAddress: boolean; subject: string; body: string; status: "draft" | "approved" | "sent" | "blocked"; reason: string | null; at: Ms }
 
-/** Run with asUser: only a supervisor of the department and the admin get any rows. Newest first. */
+/** Run with asUser: only a supervisor of the department and the admin get any rows. Newest first. Drafts from a
+ *  time that the demo clock has left again would hide them, so those come last. */
 export async function listDrafts(tx: Tx, site: string, only: { caseId?: string; limit?: number } = {}): Promise<DraftRow[]> {
   const rows = await tx.query<{ id: string; ref_no: string; level: number; office: string | null; to_email: string | null; subject: string; body: string; status: DraftRow["status"]; block_reason: string | null; created_at: Date }>(
     `select e.id, c.ref_no, e.level, o.name as office, e.to_email, e.subject, e.body, e.status, e.block_reason, e.created_at
      from email_drafts e join complaints c on c.id = e.complaint_id left join offices o on o.id = e.office_id
-     where ($1::uuid is null or e.complaint_id = $1::uuid) order by e.created_at desc, e.level desc, e.id limit $2`, [only.caseId ?? null, only.limit ?? 10],
+     where ($1::uuid is null or e.complaint_id = $1::uuid) order by e.created_at > app_now(), e.created_at desc, e.level desc, e.id limit $2`, [only.caseId ?? null, only.limit ?? 10],
   );
   return rows.map((r) => ({ id: r.id, refNo: r.ref_no, level: r.level, office: r.office ?? "No office on record", hasAddress: r.to_email !== null, subject: r.subject, body: withAddress(r.body, site), status: r.status, reason: r.block_reason, at: toMs(r.created_at) }));
 }

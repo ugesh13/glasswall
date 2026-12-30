@@ -7,7 +7,8 @@ export const metadata: Metadata = { title: "Data and services" };
 const SERVICES = [
   { name: "Supabase", does: "Database and login", where: "Mumbai, India (ap-south-1)" },
   { name: "Cloudflare", does: "Hosting and delivery of this website", where: "Worldwide network, server code placed near Mumbai" },
-  { name: "Cloudflare Workers AI", does: "AI audit of the complaint and closure text", where: "Runs on Cloudflare's network. By Cloudflare's terms the text is not kept after the answer and is not used to train models" },
+  { name: "Cloudflare Workers AI", does: "AI audit of the complaint and closure text, and sorting the answers of a call into problem, place and time", where: "Runs on Cloudflare's network. By Cloudflare's terms the text is not kept after the answer and is not used to train models" },
+  { name: "Your browser's speech service", does: "Turns speech into text on the page Call, only if you choose to speak", where: "Chosen by your browser. Chrome sends the sound to Google" },
   { name: "Anthropic", does: "Wrote the demo sentences and the prepared demo audits, once and offline", where: "Not used by this website, unless the team switches it on instead of Workers AI" },
 ];
 

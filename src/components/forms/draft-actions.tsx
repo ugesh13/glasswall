@@ -16,7 +16,7 @@ export function DraftActions({ id, subject, body, refNo, open, testAddress }: { 
       <div className="flex flex-wrap gap-2">
         {open && <button type="button" className="btn btn-small" disabled={busy} aria-label={`Approve and send the e-mail about ${refNo}`} onClick={async () => { setText(""); const r = await send<{ status: string }>(`/api/drafts/${id}/send`); if (r) setText(r.status === "sent" ? "Approved and sent to the test address." : "Approved, but not sent. The reason is shown above."); }}>{busy ? "Sending…" : "Approve and send"}</button>}
         <button type="button" className="btn btn-small" aria-label={`Copy the e-mail about ${refNo}`} onClick={() => void copy()}><Icon name="copy" />Copy</button>
-        <a className="btn btn-small" aria-label={`Open the e-mail about ${refNo} in your mail program`} href={`mailto:${testAddress ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>Open in mail program</a>
+        <a className="btn btn-small" aria-label={`Open in mail program: the e-mail about ${refNo}`} href={`mailto:${testAddress ?? ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>Open in mail program</a>
       </div>
       <FormError failure={failure} />
       <LiveText>{text}</LiveText>

@@ -22,6 +22,7 @@ export default defineConfig({
   projects: [
     { name: "people", testMatch: "people.setup.ts" },
     { name: "pages", testMatch: "pages.spec.ts", fullyParallel: true, dependencies: ["people"] },
-    { name: "golden", testMatch: "golden.spec.ts", dependencies: ["pages"], workers: 1 },
+    { name: "calls", testMatch: "call.spec.ts", fullyParallel: true, dependencies: ["people"] },
+    { name: "golden", testMatch: "golden.spec.ts", dependencies: ["pages", "calls"], workers: 1 },
   ],
 });

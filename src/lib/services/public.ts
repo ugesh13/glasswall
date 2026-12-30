@@ -38,6 +38,12 @@ export async function scoreboard(tx: Tx, range: { from?: string | undefined; to?
   return { rows, total: totalOf(rows) };
 }
 
+/** Cases that came in by voice: what the departments claim, and what the callers confirmed. Null when nobody has called. */
+export async function phoneCounts(tx: Tx): Promise<{ filed: number; closed: number; proven: number } | null> {
+  const rows = await tx.query<{ channel: string; filed: number; closed: number; proven: number }>("select * from public_channel_counts()");
+  return rows.find((r) => r.channel === "phone") ?? null;
+}
+
 export const weekly = (tx: Tx, code: string): Promise<{ week_start: Date; filed: number; closed: number; proven: number; rejected: number }[]> =>
   tx.query("select * from public_department_weekly($1)", [code]);
 

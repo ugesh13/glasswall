@@ -33,6 +33,9 @@ const PATHS: Record<IconName, string> = {
   chevron: "m4 6 4 4 4-4",
   external: "M6.5 3H3v10h10V9.5M9.5 2.5h4v4M13.5 2.5 7.5 8.5",
   refresh: "M13.5 3v3.5H10M13.25 6.5A5.75 5.75 0 1 0 13.75 9",
+  phone: "M5.75 2.25H3.5A1.25 1.25 0 0 0 2.25 3.5c0 5.66 4.59 10.25 10.25 10.25a1.25 1.25 0 0 0 1.25-1.25v-2.25L10.5 9l-1.4 1.65A8.4 8.4 0 0 1 5.35 6.9L7 5.5z",
+  mic: "M8 9.75A2.25 2.25 0 0 0 10.25 7.5V4a2.25 2.25 0 0 0-4.5 0v3.5A2.25 2.25 0 0 0 8 9.75ZM3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.25",
+  sound: "M2.25 6.25h2.5L8 3.25v9.5l-3.25-3h-2.5zM10.5 6a2.75 2.75 0 0 1 0 4M12.25 4a5.5 5.5 0 0 1 0 8",
 };
 
 export function Icon({ name, size = 16, className }: { name: IconName; size?: number; className?: string }) {

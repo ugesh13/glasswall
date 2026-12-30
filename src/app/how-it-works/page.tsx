@@ -12,7 +12,7 @@ import { BOILERPLATE_SHARE, BURST_CLOSURES, CHRONIC_BREACH_RATE, CHRONIC_MEDIAN_
 export const metadata: Metadata = { title: "How it works", description: "The rules behind “proven resolved”, the time limits, the escalation ladder and the safeguards." };
 
 const p = (x: number) => `${Math.round(x * 100)}%`;
-const PARTS = [["contract", "What counts as resolved"], ["time", "Time limits and escalation"], ["audit", "What the audit can and cannot do"], ["manipulation", "False reports and manipulation"], ["patterns", "When a flag appears"], ["limits", "What this prototype does not do"]] as const;
+const PARTS = [["contract", "What counts as resolved"], ["time", "Time limits and escalation"], ["audit", "What the audit can and cannot do"], ["voice", "Complaints by voice"], ["manipulation", "False reports and manipulation"], ["patterns", "When a flag appears"], ["limits", "What this prototype does not do"]] as const;
 const LIMITS_HOURS = [["Urgent", "48 hours", "24 hours"], ["Normal", "120 hours (5 days)", "60 hours"], ["Low", "240 hours (10 days)", "120 hours"]] as const;
 const SAFEGUARDS: { risk: string; answer: string }[] = [
   { risk: "An officer writes a nice-sounding closure for work that was not done", answer: "The audit may believe it, but the case stays “not proven” until the citizen confirms." },
@@ -81,6 +81,14 @@ export default function HowItWorks() {
         <p className="prose-width">Every audit is AI-generated and judged from text only. <Link href="/metrics" className="link">See how often it was right on our test cases</Link></p>
       </Part>
 
+      <Part id="voice" title="Complaints by voice" lead={<>Not everybody fills in forms. The <a href="/call" className="link">helpline page</a> asks one question at a time and files the same kind of case.</>}>
+        <div className="window md:grid-cols-3">
+          <div className="grid content-start gap-2"><h3 className="text-lg">Fixed questions</h3><p className="text-muted">Every sentence of the helpline is written in advance. The AI model only sorts an answer into problem, place and time. It cannot file, change or close a case, whatever a caller says to it.</p></div>
+          <div className="grid content-start gap-2"><h3 className="text-lg">A code instead of a login</h3><p className="text-muted">The caller gets a case number and a six-digit code. The code is worked out again when it is needed and stored nowhere.</p></div>
+          <div className="grid content-start gap-2"><h3 className="text-lg">A second call decides</h3><p className="text-muted">The department&apos;s closure is read out, and the caller says yes, no or partly. A no opens the case again, moves it one level up and prepares an e-mail to the office.</p></div>
+        </div>
+      </Part>
+
       <Part id="manipulation" title="False reports and manipulation" lead="Both sides can try to cheat. The system makes cheating visible and leaves the decision to a person.">
         <TableScroll name="Risks and answers"><table className="table min-w-[40rem]">
           <caption className="sr-only">Ways to cheat and what happens then</caption>
@@ -103,9 +111,10 @@ export default function HowItWorks() {
       <Part id="limits" title="What this prototype does not do" lead="So nobody has to find out by accident.">
         <ul className="prose-width grid list-disc gap-2 pl-5">
           <li>It has no connection to CPGRAMS or any other government system.</li>
-          <li>It does not send letters, emails or text messages. Escalation notices are written, but stay inside the demo.</li>
+          <li>It does not write to any authority. Escalation notices and e-mails are drafts. A person has to approve an e-mail, and it can only go to the team&apos;s own test address.</li>
+          <li>It has no telephone number. A call runs in the browser.</li>
           <li>It does not store photos. An officer can only refer to one.</li>
-          <li>It works in English only.</li>
+          <li>The website is in English only. The helpline also speaks Hindi, but no native speaker has checked those sentences yet.</li>
           <li>The demo&apos;s numbers come from data we made ourselves. They show that the mechanism works, not how it would do in real life. The real BBMP counts stand in their own section and are not part of the demo.</li>
         </ul>
       </Part>

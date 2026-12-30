@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-Node.js 22 or newer, pnpm 9, Git, and a free Supabase account. For deploying: a Cloudflare account. Optional: an Anthropic API key, and [gitleaks](https://github.com/gitleaks/gitleaks) for the secret scan.
+Node.js 22 or newer, pnpm 9, Git, and a free Supabase account. For deploying: a Cloudflare account. Optional: [gitleaks](https://github.com/gitleaks/gitleaks) for the secret scan.
 
 ## A. Join the existing project (team members, 3 minutes)
 
@@ -24,23 +24,45 @@ The local site and the live site use the **same database**. A reset or a clock c
 
 ```bash
 pnpm db:push    # applies supabase/migrations/*.sql in order, each file once
+pnpm directory  # wards, corporations, offices and helplines
 pnpm seed       # demo persons, departments, 1,500 synthetic cases, saved audits
+pnpm real-data  # totals of the public data for the "Bengaluru reality check"
 pnpm eval --split test   # optional: fills /metrics
 pnpm dev        # http://localhost:5173
 ```
 
 `.env.example` explains every setting. If one is missing, the server stops and names it.
 
-## C. Turn on live audits (2 minutes)
+## C. Optional settings of the live site
 
-Without a key, the fixed checks and the saved audits work. Any other remark shows "Audit unavailable" and is not approved.
+The site runs without any of these. Plain settings go into `wrangler.jsonc` under `vars` and need a deployment (`pnpm run deploy`). Secrets are set with `wrangler secret put` and work at once. On your computer both go into `.env.local`. Never put a secret into a chat, a document or the repo.
 
-1. Create a key in the Claude Console and set a spend limit there.
-2. Local: put it in `.env.local` as `ANTHROPIC_API_KEY`.
-3. Live: `pnpm exec wrangler secret put ANTHROPIC_API_KEY --name glasswall` and paste it when asked. It works at once, without a new deployment.
-4. Test it: as OFF-014, close a case with a remark of your own. The card should show a verdict without "served from cache".
+### The model that judges closures
 
-Never put the key in a chat, a document or the repo.
+The default is a free one: Gemma 4 on Cloudflare Workers AI. It needs no key. On your computer it needs `pnpm exec wrangler login` once. All local and live audits and calls together share 10,000 neurons a day, and the count starts again at 05:30 IST. When they are used up, the fixed checks and the saved audits still work. Any other remark shows "Audit unavailable" and is not approved.
+
+| To use | Settings | Secret |
+|---|---|---|
+| Workers AI (now) | `AI_PROVIDER=workers-ai`, `AI_MODEL=@cf/google/gemma-4-26b-a4b-it` | none |
+| Claude | `AI_PROVIDER=anthropic`, `ANTHROPIC_MODEL` | `ANTHROPIC_API_KEY`. Set a spend limit in the Claude Console first |
+| Gemini. Never tried with the real service | `AI_PROVIDER=gemini`, `AI_MODEL` | `GEMINI_API_KEY`. The live site does not send Gemini what a visitor typed, so typed closures stay "unavailable" |
+| No model | `AI_PROVIDER=none` | none |
+
+Try it: as OFF-014, close a case with a remark of your own. The card should show a verdict without "served from cache".
+
+### The robot check on `/call`
+
+1. In the Cloudflare dashboard open **Turnstile**, **Add widget**, host name `glasswall.ugesh-official13.workers.dev`, mode "Managed".
+2. Put the site key (public) into `wrangler.jsonc` as `"TURNSTILE_SITE_KEY": "..."` and run `pnpm run deploy`.
+3. `pnpm exec wrangler secret put TURNSTILE_SECRET --name glasswall` and paste the secret key.
+
+It is on as soon as both exist. Until then only the rate limits protect the page.
+
+### E-mail to the team
+
+`TEST_MAIL_TO` is the team's own mailbox. While `DEMO_MODE` is `true`, no other address can get mail. The repo will be public, so set the address with `pnpm exec wrangler secret put TEST_MAIL_TO --name glasswall` instead of writing it into `wrangler.jsonc`.
+
+The address alone sends nothing. That also needs a domain of our own in Cloudflare Email Service, a binding with the name `EMAIL` and a sender address in `MAIL_FROM`. We have no domain, so nobody has tried this. Until then an approved e-mail ends as "Approved, not sent" and shows the reason.
 
 ## D. Deploy to Cloudflare
 
@@ -79,7 +101,10 @@ On an unsteady connection, let GitHub run it: open the repository, choose **Acti
 | `pnpm db:push` | Applies new migrations |
 | `pnpm synth` | Makes `data/synth/*.json` again from seed 42 |
 | `pnpm seed` | Loads persons, cases and saved audits, and sets the clock to real time |
-| `pnpm eval --split dev` or `--split test` | Runs the evaluation and stores it for `/metrics` |
+| `pnpm directory` | Loads wards, offices and helplines from `data/directory/` |
+| `pnpm real-data` | Downloads the public complaint data, counts it and loads the totals. The raw file is not saved (`docs/DATA.md`) |
+| `pnpm audits:model --split dev --n 150` | Asks a Workers AI model about sample closures. Uses the free daily quota. `--split test` works once per model and prompt |
+| `pnpm eval --split dev` or `--split test` | Scores the saved answers. `--store` puts the result on `/metrics`, `--model` picks the model |
 | `pnpm purge:demo --days 30` | Deletes visitor cases older than 30 days |
 | `pnpm gitleaks` | Secret scan of the repo and its history |
 

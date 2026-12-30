@@ -11,7 +11,7 @@ import { TableScroll } from "@/components/table-scroll";
 import { DAY, now } from "@/lib/clock";
 import { formatCount, formatPct, isoDay } from "@/lib/format";
 import { publicRead, type Search, searchOf } from "@/lib/public-read";
-import { patterns, scoreboard, type ScoreboardRow } from "@/lib/services/public";
+import { patterns, phoneCounts, scoreboard, type ScoreboardRow } from "@/lib/services/public";
 import { realityCheck } from "@/lib/services/reality";
 import { DateRange } from "@/lib/validation/schemas";
 
@@ -33,7 +33,7 @@ type Key = (typeof COLUMNS)[number]["key"];
 export default async function Scoreboard({ searchParams }: { searchParams: Search }) {
   const { from, to, sort, dir } = await searchOf(searchParams);
   const range = DateRange.safeParse({ from, to });
-  const { board, flags, at, real } = await publicRead(async (tx) => ({ board: await scoreboard(tx, range.success ? range.data : {}), flags: await patterns(tx), at: await now(tx), real: await realityCheck(tx) }));
+  const { board, flags, at, real, phone } = await publicRead(async (tx) => ({ board: await scoreboard(tx, range.success ? range.data : {}), flags: await patterns(tx), at: await now(tx), real: await realityCheck(tx), phone: await phoneCounts(tx) }));
   const { rows, total } = board;
   const column = COLUMNS.find((c) => c.key === sort);
   const up = dir === "asc";
@@ -70,6 +70,17 @@ export default async function Scoreboard({ searchParams }: { searchParams: Searc
         </dl>
         <div className="draw"><ProofBar row={total} tall /></div>
       </section>
+
+      {phone && !from && !to && (
+        <section aria-labelledby="by-phone" className="grid gap-4 pt-14">
+          <div className="prose-width grid gap-1.5"><h2 id="by-phone" className="text-lg">Reported by phone</h2><p className="text-muted">These cases are part of the totals above. The caller proves a fix with a second <a href="/call" className="link">call</a>.</p></div>
+          <dl className="window sm:grid-cols-3">
+            <div><dt className="text-muted">Filed by voice</dt><dd className="num text-xl font-medium">{formatCount(phone.filed)}</dd></div>
+            <div><dt className="text-muted">Claimed closed</dt><dd className="num text-xl font-medium">{formatCount(phone.closed)}</dd></div>
+            <div><dt className="text-muted">Proven by the caller</dt><dd className="num text-xl font-medium">{formatCount(phone.proven)}</dd></div>
+          </dl>
+        </section>
+      )}
 
       <section aria-labelledby="departments" className="grid gap-5 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">

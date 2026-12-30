@@ -46,6 +46,15 @@
 | `GET /api/public/complaints?dept&status&cursor` | scrubbed rows from `v_public_complaints` |
 | `GET /api/public/metrics` | the latest stored test-split eval run |
 
+## Calls to the helpline (no login, `docs/Phone.md`)
+
+| Method + path | Body | Notes |
+|---|---|---|
+| `POST /api/calls` | `{lang: "en"\|"hi", token?}` | 201. Starts a call. `token` is the answer of Turnstile, needed when that check is on (403 without) |
+| `POST /api/calls/:id/turns` | `{turn, text}` | One answer of the caller. Returns `{id, turn, step, status, say[], choices[], result}`. The same `turn` twice gives the same answer and does nothing twice. 409 if the call has moved on, 404 after 30 minutes |
+
+`result` holds the case number and the public path. The secret code is in it once, right after filing.
+
 ## Admin endpoints (`DEMO_MODE` required for clock and reset)
 
 | Method + path | Body | Notes |
@@ -54,6 +63,7 @@
 | `POST /api/admin/sweep` | none | Runs escalation engine + verification-window expiry + pattern flag recompute + integrity detectors. Returns counts |
 | `GET /api/admin/integrity` | `status?` | Open flags |
 | `POST /api/admin/integrity/:id` | `{status:"dismissed"|"confirmed"}` | |
+| `POST /api/admin/calls` | `{lang}` | Starts a simulated call. The answers go to `/api/calls/:id/turns` like any others |
 | `POST /api/admin/reset` | `{confirm:"RESET"}` | Calls the SQL function `reload_demo_cases()`, which empties the cases with `reset_demo_cases()` and reloads the seed. Pages stay readable meanwhile (migration 0012). A plain DELETE outside that function fails because the timeline is append-only. Refuses if `DEMO_MODE` is false |
 
 ## System
