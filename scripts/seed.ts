@@ -68,7 +68,7 @@ try {
     const tx = raw as unknown as Sql;
     await tx.unsafe("insert into seed.meta (id, reference_at, dataset_version) values (1, $1::timestamptz, $2) on conflict (id) do update set reference_at = excluded.reference_at, dataset_version = excluded.dataset_version", [new Date(REFERENCE_AT).toISOString(), meta.dataset_hash]);
     await tx.unsafe("delete from audit_cache where transport = $1", [TRANSPORT]);
-    await load(tx, "audit_cache", cache, "on conflict (input_hash) do nothing");
+    await load(tx, "audit_cache", cache, "on conflict (input_hash, prompt_version, model) do nothing");
     await tx.unsafe("delete from demo_samples");
     await load(tx, "demo_samples", rows.flatMap((r) => r.samples.map((s) => ({ id: idFor(`sample:${s.complaintId}:${s.kind}`), complaint_id: s.complaintId, sample_key: s.complaintId, kind: s.kind, remark: s.text.remark, evidence_type: s.text.evidenceType, evidence_note: s.text.evidenceNote || null }))));
   });

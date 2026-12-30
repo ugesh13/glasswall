@@ -1,7 +1,7 @@
 import { ApiError, conflict, forbidden, invalid, notFound } from "../api/errors";
 import { type Ms, now as clockNow, toMs, SECOND } from "../clock";
 import type { Tx } from "../db/types";
-import { advance, staffActions, type StaffAction, type Status } from "../state-machine";
+import { advance, staffActions, type StaffAction, type Status, verdictOf } from "../state-machine";
 import { similarity } from "../text";
 import type { z } from "zod";
 import { CONSENT_VERSION, type FileComplaintInput, type Assign, type Handoff } from "../validation/schemas";
@@ -40,7 +40,7 @@ export async function fileComplaint(tx: Tx, user: SessionUser, input: FileCompla
   return { id: created.id, refNo: created.ref_no };
 }
 
-interface ActionFacts { last_verdict: string | null; unacknowledged: boolean }
+interface ActionFacts { last_verdict: string | null; submitted_at: Date | null; unacknowledged: boolean }
 
 /** Loads and locks the case, then checks the one shared rule set (state-machine.ts). */
 export async function lockForStaff(tx: Tx, user: SessionUser, caseId: string, action: StaffAction): Promise<CaseRow> {
@@ -48,17 +48,19 @@ export async function lockForStaff(tx: Tx, user: SessionUser, caseId: string, ac
   const row = await lockCase(tx, caseId);
   if (!row || row.department_id !== user.departmentId) throw notFound();
   const [facts] = await tx.query<ActionFacts>(
-    `select (select a.verdict from closures c join closure_audits a on a.closure_id = c.id where c.complaint_id = $1 order by c.attempt desc limit 1) as last_verdict,
-            exists (select 1 from escalations e where e.complaint_id = $1 and e.acknowledged_at is null and (e.to_owner = $2 or $3)) as unacknowledged`,
+    `select l.verdict as last_verdict, l.submitted_at, exists (select 1 from escalations e where e.complaint_id = $1 and e.acknowledged_at is null and (e.to_owner = $2 or $3)) as unacknowledged
+     from (select 1) one left join (
+       select a.verdict, c.submitted_at from closures c left join closure_audits a on a.closure_id = c.id where c.complaint_id = $1 order by c.attempt desc limit 1) l on true`,
     [caseId, user.id, user.role === "supervisor"],
   );
+  const lastVerdict = facts?.submitted_at ? verdictOf(facts.last_verdict, toMs(facts.submitted_at), await clockNow(tx)) : null;
   const allowed = staffActions({
     status: row.status, ownerId: row.owner_id, viewerId: user.id, viewerRole: user.role,
-    lastVerdict: facts?.last_verdict ?? null, unacknowledgedEscalation: facts?.unacknowledged ?? false,
+    lastVerdict, unacknowledgedEscalation: facts?.unacknowledged ?? false,
   });
   if (allowed.includes(action)) return row;
   // Tell "not your case" (403) apart from "not possible right now" (409).
-  const asOwner = staffActions({ status: row.status, ownerId: user.id, viewerId: user.id, viewerRole: user.role, lastVerdict: facts?.last_verdict ?? null, unacknowledgedEscalation: true });
+  const asOwner = staffActions({ status: row.status, ownerId: user.id, viewerId: user.id, viewerRole: user.role, lastVerdict, unacknowledgedEscalation: true });
   if (row.owner_id !== user.id && asOwner.includes(action)) throw forbidden("Only the officer who holds this case can do that.");
   throw conflict(`This is not possible while the case is "${row.status.replace(/_/g, " ")}".`);
 }

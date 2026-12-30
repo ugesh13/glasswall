@@ -11,11 +11,16 @@
   "observability": { "enabled": true },
   "triggers": { "crons": ["*/30 * * * *"] },
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "b3274d8fbce54b858fc8f342d3fc0581" }],
+  // Cloudflare's own AI models, free up to 10,000 neurons a day (docs/AUDITOR.md). Local `pnpm dev` uses them too.
+  "ai": { "binding": "AI", "remote": true },
   // Plain settings only. Secrets are set with `wrangler secret put` (see docs/Setup.md).
   "vars": {
     "NEXT_PUBLIC_SITE_URL": "https://glasswall.ugesh-official13.workers.dev",
     "NEXT_PUBLIC_SUPABASE_URL": "https://ycpyejsqsevbmltipdza.supabase.co",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_DsMPLoTJEeXD9C0JGBKz5g_oemaVcMx",
+    "AI_PROVIDER": "workers-ai",
+    "AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "AI_FALLBACK_PROVIDER": "none",
     "ANTHROPIC_MODEL": "claude-sonnet-5-6",
     "AUDIT_DAILY_CAP": "300",
     "DEMO_MODE": "true",

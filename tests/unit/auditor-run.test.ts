@@ -1,6 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { callAuditor, type MessagesClient } from "@/lib/auditor/run";
+import { anthropic, type MessagesClient } from "@/lib/ai/anthropic";
+import { generateWith } from "@/lib/ai/generate";
+import { callAuditor } from "@/lib/auditor/run";
 
 type Reply = Awaited<ReturnType<MessagesClient["parse"]>> | Error;
 type Body = Parameters<MessagesClient["parse"]>[0];
@@ -13,15 +15,15 @@ function fake(...replies: Reply[]) {
   const client: MessagesClient = { parse: async (body) => { sent.push(body); const r = replies[Math.min(sent.length, replies.length) - 1]!; if (r instanceof Error) throw r; return r; } };
   return { client, sent };
 }
-const ask = (client: MessagesClient, payload: unknown = { complaint: "x" }) => callAuditor(client, "claude-sonnet-5-6", payload);
+const ask = (client: MessagesClient, payload: unknown = { complaint: "x" }) => callAuditor(generateWith([anthropic(client, "claude-sonnet-5-6")]), payload);
 
 beforeEach(() => { vi.spyOn(console, "warn").mockImplementation(() => {}); vi.spyOn(console, "error").mockImplementation(() => {}); });
 afterEach(() => vi.restoreAllMocks());
 
-describe("asking the model for an audit", () => {
+describe("asking Claude for an audit", () => {
   it("returns a complete, consistent answer with its token counts", async () => {
     const { client, sent } = fake(reply(good));
-    expect(await ask(client)).toMatchObject({ audit: good, inputTokens: 900, outputTokens: 80 });
+    expect(await ask(client)).toMatchObject({ value: good, model: "claude-sonnet-5-6", provider: "anthropic", inputTokens: 900, outputTokens: 80 });
     expect(sent).toHaveLength(1);
   });
 
@@ -54,7 +56,7 @@ describe("asking the model for an audit", () => {
 
   it("uses the second answer when the first one is unusable", async () => {
     const { client } = fake(new Error("socket closed"), reply(good));
-    expect((await ask(client))?.audit.verdict).toBe("genuine");
+    expect((await ask(client))?.value.verdict).toBe("genuine");
   });
 
   it("does not try again with a wrong key", async () => {

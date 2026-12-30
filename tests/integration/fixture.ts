@@ -53,6 +53,6 @@ export const auditor = (answer: "genuine" | "suspect" | "none", calls: unknown[]
   ask: async (payload) => {
     calls.push(payload);
     const audit = verdicts[answer];
-    return audit ? { audit, latencyMs: 5, inputTokens: 1, outputTokens: 1 } : null;
+    return audit ? { value: audit, model: "stub", provider: "workers-ai", latencyMs: 5, inputTokens: 1, outputTokens: 1, neurons: 1, attempts: 1 } : null;
   },
 });

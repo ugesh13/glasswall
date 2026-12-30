@@ -2,6 +2,8 @@
 
 (The agent appends 3 lines after every milestone.)
 
+**Baseline before the backend work, 30 Dec 2026 23:01 IST, commit `8403d45`:** `pnpm lint` exit 0, `pnpm typecheck` exit 0, `pnpm test` 247 passed (247) in 19 files, 12.57 s. Live version `ebde277b`.
+
 ## 29 Dec: M0 to M4, foundation, database, sign-in, rules, complaint flow (`b030a39`)
 - Built: schema with access rules, two database roles, pure functions for time limits, states and escalation, services for the whole flow.
 - Checked: unit tests for every rule, database tests on an in-memory Postgres.
@@ -49,3 +51,8 @@
 - Built: white, navy and teal design on every page, home film with real photographs instead of modelled objects, new scoreboard columns, one typeface. Case numbers are no longer used as link text (finding of an outside audit).
 - Checked: 247 unit and database tests. On the live site: 53 page checks (axe at two sizes, film on phone and laptop) and the golden path, then a reset to 1,500 cases.
 - Open: Anthropic key, contact details on `/grievance`, video, review of 30 cases.
+
+## 30 Dec: Phase A, bug sweep (branch `feat/backend-30dec`)
+- Fixed: 10 bugs, 4 of them new finds, each with a test that failed first. List: `docs/BUGS-30DEC.md`. Migration 0013 is applied.
+- Checked: 274 unit and database tests, 53 browser checks with axe (1 skipped by design), golden path against the local server, secret scan over 22 commits.
+- Open: contact details for `/grievance`.

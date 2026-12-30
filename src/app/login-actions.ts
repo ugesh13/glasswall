@@ -25,7 +25,7 @@ async function signIn(email: string): Promise<"busy" | "failed" | null> {
     const ip = (await headers()).get("cf-connecting-ip") ?? "local";
     const key = await limitKey(LIMITS.login, ip, null, env().CRON_SECRET);
     await withDb((db) => db.asApp((tx) => takeToken(tx, key, LIMITS.login)));
-    const { error } = await authClient(await cookies()).auth.signInWithPassword({ email, password: env().DEMO_PASSWORD });
+    const { error } = await authClient(await cookies()).auth.signInWithPassword({ email, password: env().DEMO_PASSWORD ?? "" });
     if (error) console.error("demo sign-in failed", { code: error.code, status: error.status });
     return error ? "failed" : null;
   } catch (err) {

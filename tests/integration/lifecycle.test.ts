@@ -114,6 +114,7 @@ describe("closing", () => {
     const { id } = await file();
     await pg.db.asApp((tx) => assign(tx, off014, id, {}));
     expect(await toClosure(id)).toMatchObject({ status: "awaiting_citizen_verification", audit: { verdict: "genuine", source: "model", fromCache: false } });
+    expect(await pg.ops("select model, provider, latency_ms, input_tokens from closure_audits a join closures c on c.id = a.closure_id where c.complaint_id = $1", [id])).toEqual([{ model: "stub", provider: "workers-ai", latency_ms: 5, input_tokens: 1 }]);
     await expect(pg.db.asApp((tx) => verifyClosure(tx, ravi, id, { decision: "confirm" }, null))).rejects.toMatchObject({ status: 404 });
     await expect(pg.db.asApp((tx) => verifyClosure(tx, off014, id, { decision: "confirm" }, null))).rejects.toMatchObject({ status: 403 });
     expect(await pg.db.asApp((tx) => verifyClosure(tx, asha, id, { decision: "confirm" }, "dev"))).toEqual({ status: "resolved_confirmed" });
@@ -159,6 +160,63 @@ describe("closing", () => {
     const again = await submitClosure(pg.db, off014, id, { remark, evidenceType: "photo_ref", evidenceNote: "Photo of the lamp" }, null, auditor("genuine", calls));
     expect(again.audit).toMatchObject({ verdict: "suspect", fromCache: true, source: "cache" });
     expect(calls).toHaveLength(0);
+  });
+
+  it("keeps one saved answer per model, and asks again when the model changed", async () => {
+    const remark = "Fitted a new lamp head at the market canal on 4 April, work order 7782.";
+    const { id } = await file();
+    await pg.db.asApp((tx) => assign(tx, off014, id, {}));
+    const again = async (model: string, answer: "genuine" | "suspect") => {
+      const calls: unknown[] = [];
+      const r = await submitClosure(pg.db, off014, id, { remark, evidenceType: "none" }, null, { ...auditor(answer, calls), model, ask: async (p) => { const a = await auditor(answer, calls).ask!(p); return a && { ...a, model }; } });
+      await pg.ops("delete from closures where complaint_id = $1", [id]);
+      await pg.ops("update complaints set status = 'in_progress', sla_stopped_at = null, closed_at = null where id = $1", [id]);
+      return { verdict: r.audit.verdict, source: r.audit.source, asked: calls.length };
+    };
+    expect(await again("model-a", "suspect")).toEqual({ verdict: "suspect", source: "model", asked: 1 });
+    expect(await again("model-b", "genuine")).toEqual({ verdict: "genuine", source: "model", asked: 1 });
+    expect(await pg.ops("select model, verdict from audit_cache where model like 'model-%' order by model")).toEqual([{ model: "model-a", verdict: "suspect" }, { model: "model-b", verdict: "genuine" }]);
+    expect(await again("model-a", "genuine")).toEqual({ verdict: "suspect", source: "cache", asked: 0 });
+    // The prepared demo answers come from another model. They are used only where no answer of the active model exists.
+    await pg.ops("update audit_cache set transport = 'claude-code-cli', model = 'prepared' where model = 'model-a'");
+    expect(await again("model-b", "suspect")).toEqual({ verdict: "genuine", source: "cache", asked: 0 });
+    expect(await again("model-c", "genuine")).toEqual({ verdict: "suspect", source: "cache", asked: 0 });
+  });
+
+  it("gives the day's audit token back when the model gave no answer", async () => {
+    const used = async () => (await pg.ops("select hits from rate_limits where bucket = 'audit:daily'"))[0]?.hits;
+    await pg.ops("delete from rate_limits where bucket = 'audit:daily'");
+    const [a, b, c] = [await file(), await file(), await file()];
+    for (const { id } of [a, b, c]) await pg.db.asApp((tx) => assign(tx, off014, id, {}));
+    const capped = (id: string, answer: "genuine" | "none", calls: unknown[] = []) =>
+      submitClosure(pg.db, off014, id, { remark: `${SPECIFIC} Token note ${id}.`, evidenceType: "none" }, null, { ...auditor(answer, calls), dailyCap: 1 });
+    expect((await capped(a.id, "none")).audit.verdict).toBe("unavailable");
+    expect(await used()).toBe(0);
+    expect((await capped(b.id, "genuine")).audit.verdict).toBe("genuine");
+    expect(await used()).toBe(1);
+    const calls: unknown[] = [];
+    expect((await capped(c.id, "genuine", calls)).audit.verdict).toBe("unavailable");
+    expect(calls).toHaveLength(0);
+    expect(await used(), "a refused request does not count either").toBe(1);
+  });
+
+  it("stores \"unavailable\" when the model call throws, so the case is never stuck", async () => {
+    const { id } = await file();
+    await pg.db.asApp((tx) => assign(tx, off014, id, {}));
+    const r = await submitClosure(pg.db, off014, id, { remark: `${SPECIFIC} Thrown.`, evidenceType: "none" }, null, { ...auditor("none"), ask: async () => { throw new Error("network"); } });
+    expect(r).toMatchObject({ status: "closure_submitted", audit: { verdict: "unavailable" } });
+  });
+
+  it("lets the officer try again when the server stopped before the audit was written", async () => {
+    const { id } = await file();
+    await pg.db.asApp((tx) => assign(tx, off014, id, {}));
+    await toClosure(id, off014, "suspect");
+    await toClosure(id, off014, "none");
+    await pg.ops("delete from closure_audits where closure_id in (select id from closures where complaint_id = $1 and attempt = 2)", [id]);
+    // Right after sending, the audit may still be running.
+    await expect(toClosure(id)).rejects.toMatchObject({ status: 409 });
+    await travel(pg, 0.1);
+    expect(await toClosure(id)).toMatchObject({ status: "awaiting_citizen_verification" });
   });
 
   it("lets an officer override with a public trace: the supervisor is told, the level stays", async () => {

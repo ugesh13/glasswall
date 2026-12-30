@@ -1,3 +1,4 @@
+import { MINUTE, type Ms } from "./clock";
 export const STATUSES = [
   "filed", "assigned", "in_progress", "pending_citizen_info", "closure_submitted", "closure_returned",
   "awaiting_citizen_verification", "resolved_confirmed", "rejected_reopened", "closed_unverified",
@@ -52,6 +53,11 @@ export interface ActionContext {
   lastVerdict: string | null;
   unacknowledgedEscalation: boolean;
 }
+
+/** How long an audit may run. A closure that is older and still has no audit row was cut off half-way
+ *  (the server stopped), which counts as "unavailable": otherwise nobody could ever act on the case again. */
+export const AUDIT_PATIENCE = 2 * MINUTE;
+export const verdictOf = (verdict: string | null, submittedAt: Ms, now: Ms): string | null => verdict ?? (now - submittedAt > AUDIT_PATIENCE ? "unavailable" : null);
 
 const WORKABLE: readonly Status[] = ["assigned", "in_progress", "closure_returned", "rejected_reopened"];
 

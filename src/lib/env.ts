@@ -1,20 +1,31 @@
 import "server-only";
 import { z } from "zod";
+import { PROVIDERS } from "./ai/types";
 
 const flag = z.enum(["true", "false"]).default("false").transform((v) => v === "true");
-const Env = z.object({
+/** An empty setting counts as a missing one. */
+const secret = z.string().optional().transform((v) => v || null);
+const Env = z
+  .object({
   NEXT_PUBLIC_SUPABASE_URL: z.url(),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(20),
   NEXT_PUBLIC_SITE_URL: z.url(),
   DEMO_MODE: flag,
-  DEMO_PASSWORD: z.string().min(24),
+  /** The shared password of the demo accounts. Only demo mode has any use for it. */
+  DEMO_PASSWORD: secret,
   CRON_SECRET: z.string().min(24),
-  // Without a key the auditor still runs its fixed checks and saved answers. It never approves by default.
-  ANTHROPIC_API_KEY: z.string().optional().transform((v) => v || null),
+  // Who judges the closures. Without a working provider the fixed checks and saved answers still run, and
+  // everything else is "unavailable". It never approves by default.
+  AI_PROVIDER: z.enum([...PROVIDERS, "none"]).default("workers-ai"),
+  AI_MODEL: secret,
+  AI_FALLBACK_PROVIDER: z.enum([...PROVIDERS, "none"]).default("none"),
+  GEMINI_API_KEY: secret,
+  ANTHROPIC_API_KEY: secret,
   ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-6"),
   AUDIT_DAILY_CAP: z.coerce.number().int().positive().default(300),
   DEMO_FALLBACK_AUDITS: flag,
-});
+})
+  .refine((e) => !e.DEMO_MODE || (e.DEMO_PASSWORD?.length ?? 0) >= 24, { path: ["DEMO_PASSWORD"], message: "needed while DEMO_MODE is true" });
 export type Env = z.infer<typeof Env>;
 
 let cached: Env | null = null;

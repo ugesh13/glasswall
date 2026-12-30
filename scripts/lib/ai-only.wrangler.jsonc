@@ -1,0 +1,2 @@
+// Gives a script on this computer Cloudflare's AI models and nothing else: no database, no secrets.
+{ "name": "glasswall-eval", "compatibility_date": "2026-12-15", "ai": { "binding": "AI", "remote": true } }

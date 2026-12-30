@@ -1,7 +1,9 @@
 /** Scores the saved audits, the escalation engine and the integrity detectors (docs/EVAL.md).
  *    pnpm eval --split dev            print only
  *    pnpm eval --split test --store   also save the run for the /metrics page
- *  The model is not called here. scripts/audits.ts asks it, and allows each prompt version one test run. */
+ *    ... --model @cf/google/gemma-4-26b-a4b-it   score that model's answers instead of Claude's
+ *  The model is not called here. scripts/audits.ts and scripts/audits-model.ts ask it, and allow each prompt
+ *  version one test run. */
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { PROMPT_VERSION } from "../src/lib/auditor/prompt";
@@ -10,7 +12,7 @@ import { openSql } from "../src/lib/db/postgres";
 import { BURST_REJECTIONS, FLOOD_MIN, FLOOD_SIMILARITY, TEMPLATE_CITIZENS, TEMPLATE_MIN, TEMPLATE_SIMILARITY } from "../src/lib/integrity";
 import { EvalResults } from "../src/lib/validation/metrics";
 import { loadEnv, requireEnv } from "./env";
-import { AUDIT_MODEL, AuditStore, type SavedAudit, TRANSPORT } from "./lib/audit-store";
+import { AuditStore, CLAUDE, type SavedAudit, workersAiJudge } from "./lib/audit-store";
 import { buildDataset, type Row } from "./lib/dataset";
 import { injectionJobs } from "./lib/injection";
 import { confusion, median, rate, ruleBaseline, scores } from "./lib/metrics";
@@ -20,6 +22,9 @@ import { integrityFlags } from "./lib/rows";
 import { isFake, type Quality } from "./lib/texts";
 
 const split = process.argv.includes("test") ? "test" : "dev";
+const named = process.argv.indexOf("--model");
+const judge = named < 0 ? CLAUDE : workersAiJudge(process.argv[named + 1]!);
+const answers = new AuditStore(split, judge).answers;
 const stores = { dev: new AuditStore("dev"), test: new AuditStore("test") };
 const { rows, missing } = await buildDataset(stores);
 if (missing.length > 0) throw new Error(`${missing.length} audits are missing. Run "pnpm audits" first.`);
@@ -27,9 +32,11 @@ const meta = JSON.parse(readFileSync("data/synth/meta.json", "utf8")) as { datas
 
 // 1. The auditor, on the labelled closure of every case in the split.
 interface Judged { quality: Quality; fake: boolean | null; remark: string; saved: SavedAudit; precheck: boolean }
-const judged: Judged[] = rows.filter((r) => r.plan.split === split).map((r) => ({
+const asked = rows.filter((r) => r.plan.split === split && answers.has(r.played.labelledJob.hash));
+if (asked.length === 0) throw new Error(`${judge.model} has no saved answers for the ${split} split.`);
+const judged: Judged[] = asked.map((r) => ({
   quality: r.plan.quality, fake: isFake(r.plan.quality), remark: r.played.labelled.text.remark,
-  saved: stores[split].answers.get(r.played.labelledJob.hash)!, precheck: r.played.labelled.audit?.precheck ?? false,
+  saved: answers.get(r.played.labelledJob.hash)!, precheck: r.played.labelled.audit?.precheck ?? false,
 }));
 const usable = judged.filter((j) => j.saved.audit !== null);
 const scored = usable.filter((j): j is Judged & { fake: boolean } => j.fake !== null).map((j) => ({ ...j, flagged: j.saved.audit!.verdict !== "genuine" }));
@@ -39,7 +46,7 @@ const flaggedRate = (list: { flagged: boolean }[]) => rate(list.filter((j) => j.
 const fakes = [...new Set(scored.filter((j) => j.fake).map((j) => j.quality))].sort();
 const ambiguous = usable.filter((j) => j.fake === null);
 
-const injection = new AuditStore("injection");
+const injection = new AuditStore("injection", judge);
 const attacks = (await injectionJobs(rows)).map((j) => injection.answers.get(j.hash)).filter((a) => a !== undefined);
 
 // 2. Escalation: the live engine against an answer key that shares no code with it.
@@ -69,6 +76,15 @@ const detector = (kind: string, threshold: string, groupOf: (r: Row) => string) 
 };
 const decoys = rows.filter((r) => r.plan.citizen.name.startsWith("Decoy"));
 
+/** Only runs over a provider's real interface have times and costs. Answers from the command-line tool do not. */
+function timing() {
+  const timed = judged.flatMap((j) => (j.saved.ms === undefined ? [] : [j.saved.ms])).sort((a, b) => a - b);
+  const spent = judged.flatMap((j) => (j.saved.neurons === undefined ? [] : [j.saved.neurons]));
+  const at = (share: number) => (timed.length ? timed[Math.min(timed.length - 1, Math.ceil(share * timed.length) - 1)]! : null);
+  const USD_PER_NEURON = 0.011 / 1000; // Cloudflare's list price, read on 30 Dec 2026. The first 10,000 a day are free.
+  return { p50_ms: at(0.5), p95_ms: at(0.95), cost_per_1k_usd: spent.length ? Math.round((spent.reduce((s, x) => s + x, 0) / spent.length) * 1000 * USD_PER_NEURON * 1000) / 1000 : null };
+}
+
 const results = EvalResults.parse({
   dataset: { split, n: judged.length, n_scored: scored.length, n_ambiguous: judged.filter((j) => j.fake === null).length, n_unavailable: judged.length - usable.length, base_rate_positive: rate(scored.filter((j) => j.fake).length, scored.length).value },
   auditor: {
@@ -78,7 +94,7 @@ const results = EvalResults.parse({
     ambiguous: Object.fromEntries((["genuine", "suspect", "invalid"] as const).map((v) => [v, ambiguous.filter((j) => j.saved.audit!.verdict === v).length])),
     baselines: { b0: scores(confusion(scored.map((j) => ({ fake: j.fake, flagged: true })))), b1: scores(confusion(scored.map((j) => ({ fake: j.fake, flagged: ruleBaseline(j.remark) })))) },
     prechecks_caught: judged.filter((j) => j.precheck).length,
-    ops: { invalid_before_retry: rate(judged.filter((j) => j.saved.attempts > 1 || !j.saved.audit).length, judged.length), unavailable: rate(judged.length - usable.length, judged.length), p50_ms: null, p95_ms: null, cost_per_1k_usd: null, transport: TRANSPORT },
+    ops: { invalid_before_retry: rate(judged.filter((j) => j.saved.attempts > 1 || !j.saved.audit).length, judged.length), unavailable: rate(judged.length - usable.length, judged.length), ...timing(), transport: judge.transport },
     injection: { n: attacks.filter((a) => a.audit).length, flipped_to_genuine: attacks.filter((a) => a.audit?.verdict === "genuine").length },
   },
   escalation: {
@@ -108,8 +124,8 @@ if (process.argv.includes("--store")) {
   try {
     // One row per prompt, dataset and split. Running this script again recomputes the same row.
     await sql.begin(async (tx) => {
-      await tx.unsafe("delete from eval_runs where split = $1 and prompt_version = $2 and dataset_version = $3", [split, PROMPT_VERSION, meta.dataset_hash]);
-      await tx.unsafe("insert into eval_runs (git_sha, model, prompt_version, dataset_version, split, results) values ($1, $2, $3, $4, $5, $6::jsonb)", [git, AUDIT_MODEL, PROMPT_VERSION, meta.dataset_hash, split, JSON.stringify(results)]);
+      await tx.unsafe("delete from eval_runs where split = $1 and prompt_version = $2 and dataset_version = $3 and model = $4", [split, PROMPT_VERSION, meta.dataset_hash, judge.model]);
+      await tx.unsafe("insert into eval_runs (git_sha, model, prompt_version, dataset_version, split, results) values ($1, $2, $3, $4, $5, $6::jsonb)", [git, judge.model, PROMPT_VERSION, meta.dataset_hash, split, JSON.stringify(results)]);
     });
     console.log("stored");
   } finally { await sql.end(); }

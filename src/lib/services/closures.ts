@@ -18,8 +18,9 @@ import { escalateBreaches } from "./sweep";
 export const NEAR_DUPLICATE = 0.85;
 
 export interface AuditorDeps {
-  /** Null when no API key is configured. */
+  /** Null when no AI provider is available. */
   ask: ((payload: unknown) => Promise<ModelAnswer | null>) | null;
+  /** The active model. Its saved answers are preferred. */
   model: string;
   useCache: boolean;
   dailyCap: number;
@@ -44,11 +45,13 @@ export async function submitClosure(db: Db, user: SessionUser, caseId: string, i
   const pending = await db.asApp((tx) => recordClosure(tx, user, caseId, input, deviceHash, deps));
   if (pending.found) {
     const { audit, source, model } = pending.found;
-    return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit, source, model, answer: null }));
+    return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit, source, model, provider: null, answer: null }));
   }
   const allowed = deps.ask !== null && (await db.asApp((tx) => tx.query<{ wait: number }>("select take_token('audit:daily', $1, $2) as wait", [deps.dailyCap, DAY / 1000])))[0]?.wait === 0;
-  const answer = allowed && deps.ask ? await deps.ask(auditPayload(pending.input)) : null;
-  return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit: answer?.audit ?? null, source: answer ? "model" : "none", model: answer ? deps.model : null, answer }));
+  const answer = allowed && deps.ask ? await deps.ask(auditPayload(pending.input)).catch(() => null) : null;
+  // The cap limits answers we pay for. A failed call gave none, so it must not use up the day.
+  if (allowed && !answer) await db.asApp((tx) => tx.query("select return_token('audit:daily', $1)", [DAY / 1000]));
+  return db.asApp((tx) => finishAudit(tx, caseId, pending, { audit: answer?.value ?? null, source: answer ? "model" : "none", model: answer?.model ?? null, provider: answer?.provider ?? null, answer }));
 }
 
 async function recordClosure(tx: Tx, user: SessionUser, caseId: string, input: SubmitClosureInput, deviceHash: string | null, deps: AuditorDeps): Promise<Pending> {
@@ -88,7 +91,11 @@ async function recordClosure(tx: Tx, user: SessionUser, caseId: string, input: S
   const early = precheck(input.remark, recent.map((r) => r.remark));
   if (early) return { closureId: closure.id, input: audit, hash, found: { audit: early, source: "precheck", model: null } };
   if (deps.useCache) {
-    const [hit] = await tx.query<AuditResult & { model: string }>("select verdict, score, reason_codes, rationale, model from audit_cache where input_hash = $1 and prompt_version = $2", [hash, PROMPT_VERSION]);
+    // The active model's own answer first. The answers prepared for the demo (docs/DECISIONS.md) only fill a gap.
+    const [hit] = await tx.query<AuditResult & { model: string }>(
+      `select verdict, score, reason_codes, rationale, model from audit_cache where input_hash = $1 and prompt_version = $2 and (model = $3 or transport = 'claude-code-cli')
+       order by (model = $3) desc limit 1`, [hash, PROMPT_VERSION, deps.model],
+    );
     if (hit) return { closureId: closure.id, input: audit, hash, found: { audit: { ...hit, rationale: explainFor(hit.rationale, { remark: input.remark, evidenceNote: note }) }, source: "cache", model: hit.model } };
   }
   return { closureId: closure.id, input: audit, hash, found: null };
@@ -98,25 +105,25 @@ const UNAVAILABLE = "The audit service gave no usable answer. The closure is kep
 
 async function finishAudit(
   tx: Tx, caseId: string, pending: Pending,
-  result: { audit: AuditResult | null; source: AuditSource; model: string | null; answer: ModelAnswer | null },
+  result: { audit: AuditResult | null; source: AuditSource; model: string | null; provider: string | null; answer: ModelAnswer | null },
 ): Promise<ClosureOutcome> {
   const row = await lockCase(tx, caseId);
   const [latest] = await tx.query<{ id: string }>("select id from closures where complaint_id = $1 order by attempt desc limit 1", [caseId]);
   if (!row || row.status !== "closure_submitted" || latest?.id !== pending.closureId) throw conflict("The case changed while the closure was being audited.");
-  const { audit, source, model, answer } = result;
+  const { audit, source, model, provider, answer } = result;
   const now = await clockNow(tx);
   const verdict = audit?.verdict ?? "unavailable";
   await tx.query(
-    `insert into closure_audits (closure_id, verdict, score, reason_codes, rationale, model, prompt_version, input_hash, from_cache, latency_ms, input_tokens, output_tokens, raw_json, created_at)
-     values ($1, $2::audit_verdict, $3, $4::text[], $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14::timestamptz)`,
+    `insert into closure_audits (closure_id, verdict, score, reason_codes, rationale, model, prompt_version, input_hash, from_cache, latency_ms, input_tokens, output_tokens, raw_json, created_at, provider)
+     values ($1, $2::audit_verdict, $3, $4::text[], $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14::timestamptz, $15)`,
     [pending.closureId, verdict, audit?.score ?? null, audit?.reason_codes ?? [], audit?.rationale ?? UNAVAILABLE, model, source === "precheck" ? null : PROMPT_VERSION, pending.hash,
-      source === "cache", answer?.latencyMs ?? null, answer?.inputTokens ?? null, answer?.outputTokens ?? null, audit ? JSON.stringify(audit) : null, new Date(now)],
+      source === "cache", answer?.latencyMs ?? null, answer?.inputTokens ?? null, answer?.outputTokens ?? null, audit ? JSON.stringify(audit) : null, new Date(now), provider],
   );
   if (audit && source === "model") {
     await tx.query(
       `insert into audit_cache (input_hash, prompt_version, model, transport, verdict, score, reason_codes, rationale)
-       values ($1, $2, $3, 'messages-api', $4::audit_verdict, $5, $6::text[], $7) on conflict (input_hash) do nothing`,
-      [pending.hash, PROMPT_VERSION, model, audit.verdict, audit.score, audit.reason_codes, audit.rationale],
+       values ($1, $2, $3, $8, $4::audit_verdict, $5, $6::text[], $7) on conflict (input_hash, prompt_version, model) do nothing`,
+      [pending.hash, PROMPT_VERSION, model, audit.verdict, audit.score, audit.reason_codes, audit.rationale, provider === "anthropic" ? "messages-api" : provider],
     );
   }
   await logEvent(tx, { caseId, type: "audit_completed", actor: null, at: now, payload: { verdict, score: audit?.score ?? null, reasonCodes: audit?.reason_codes ?? [], source } });

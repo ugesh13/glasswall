@@ -17,7 +17,7 @@ import type { SessionUser } from "@/lib/services/case-row";
 import { closureExamples, type Example } from "@/lib/services/examples";
 import { type CaseDetail, getCase, listColleagues } from "@/lib/services/reads";
 import { VERIFY_WINDOW } from "@/lib/services/verify";
-import { type StaffAction, staffActions } from "@/lib/state-machine";
+import { type StaffAction, staffActions, verdictOf } from "@/lib/state-machine";
 import { Uuid } from "@/lib/validation/schemas";
 
 export const metadata: Metadata = { title: "Case" };
@@ -58,7 +58,7 @@ const PREFILL = ["closure_returned", "closure_submitted"];
 
 function Panel({ c, colleagues, examples, user }: { c: CaseDetail; colleagues: Colleague[]; examples: Example[]; user: SessionUser }) {
   const latest = c.closures[0];
-  const actions = staffActions({ status: c.status, ownerId: c.ownerId, viewerId: user.id, viewerRole: user.role, lastVerdict: latest?.audit?.verdict ?? null, unacknowledgedEscalation: c.escalations.some((e) => !e.acknowledged) });
+  const actions = staffActions({ status: c.status, ownerId: c.ownerId, viewerId: user.id, viewerRole: user.role, lastVerdict: latest ? verdictOf(latest.audit?.verdict ?? null, latest.at, c.now) : null, unacknowledgedEscalation: c.escalations.some((e) => !e.acknowledged) });
   const can = (a: StaffAction) => actions.includes(a);
   const alert = can("acknowledge") ? c.escalations.findLast((e) => !e.acknowledged) : undefined;
   const again = latest && PREFILL.includes(c.status) ? latest : null;

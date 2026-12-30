@@ -27,7 +27,9 @@ export async function limitKey(limit: Limit, ip: string, personId: string | null
   return limit.per === "ip" ? `${limit.name}:${network}` : `${limit.name}:${personId}:${network}`;
 }
 
-/** Runs in the caller's transaction: if that one fails, the token is given back. */
+/** The token is part of the transaction it is taken in. A route's own `limit` (handler.ts) has a transaction of
+ *  its own, before the body is read, so every request counts, whatever its answer. A limit taken with `take(tx, ...)`
+ *  inside the work counts only when that work is saved: if it fails, the token is given back. */
 export async function takeToken(tx: Tx, key: string, limit: Limit): Promise<void> {
   const [row] = await tx.query<{ wait: number }>("select take_token($1, $2, $3) as wait", [key, limit.max, limit.seconds]);
   const wait = row?.wait ?? 0;

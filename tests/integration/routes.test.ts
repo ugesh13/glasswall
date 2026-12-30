@@ -161,6 +161,15 @@ describe("what a request must look like", () => {
     expect(codes.at(-1)).toBe(429);
   });
 
+  it("counts every request against the route's own limit, but gives the filing token back when nothing was filed", async () => {
+    const id = await file();
+    const twin = await pg.ops("select title, description from complaints where id = $1", [id]);
+    const hits = async (name: string) => (await pg.ops("select hits from rate_limits where bucket like $1 || ':%'", [name]))[0]?.hits;
+    expect([await hits("file-try"), await hits("file")]).toEqual([1, 1]);
+    expect((await call("complaints", { body: { ...complaint, ...twin[0] } })).status).toBe(409);
+    expect([await hits("file-try"), await hits("file")]).toEqual([2, 1]);
+  });
+
   it("puts a limit on every route that changes something, except the timer with its own secret", () => {
     const source = import.meta.glob("../../src/app/api/**/route.ts", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
     const open = Object.entries(source).filter(([, code]) => /export const (POST|PUT|PATCH|DELETE)/.test(code) && !code.includes("limit: LIMITS.")).map(([path]) => path);
@@ -216,6 +225,20 @@ describe("demo controls and personal data", () => {
     expect((await call("cron/sweep", { headers: {} })).status).toBe(401);
     expect((await call("cron/sweep", { headers: { authorization: `Bearer ${"d".repeat(32)}` } })).status).toBe(401);
     expect((await call("cron/sweep", { headers: { authorization: `Bearer ${"c".repeat(32)}` } })).status).toBe(200);
+  });
+
+  it("clears old rate-limit counters, because each one holds a hashed network address", async () => {
+    await pg.ops("insert into rate_limits (bucket, window_start, hits) values ('login:old', now() - interval '3 days', 1), ('login:new', now(), 1)");
+    expect((await call("cron/sweep", { headers: { authorization: `Bearer ${"c".repeat(32)}` } })).status).toBe(200);
+    expect((await pg.ops("select bucket from rate_limits where bucket like 'login:%'")).map((r) => r.bucket)).toEqual(["login:new"]);
+  });
+
+  it("includes the answers a citizen gave to closures in their export", async () => {
+    const id = await file();
+    await pg.ops("insert into closures (id, complaint_id, officer_id, remark, attempt, remark_key) values ('00000000-0000-4000-a000-0000000c1051', $1, $2, 'Lamp replaced at pole 9.', 1, 'k')", [id, off014.id]);
+    await pg.ops("insert into citizen_verifications (complaint_id, closure_id, citizen_id, decision, reason_code, comment) values ($1, '00000000-0000-4000-a000-0000000c1051', $2, 'reject', 'NOT_FIXED', 'Still dark at my gate')", [id, asha.id]);
+    as(asha);
+    expect(JSON.stringify((await call("me/export", { method: "GET" })).body)).toContain("Still dark at my gate");
   });
 
   it("exports a person's own data and removes their words, but keeps the case", async () => {

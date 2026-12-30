@@ -7,7 +7,7 @@
 - Base path `/api`. JSON in and out. All bodies validated with zod; unknown fields rejected (`.strict()`).
 - Error shape (always): `{ "error": { "code": "VALIDATION_ERROR", "message": "...", "fields": { "title": "Too short" }, "requestId": "..." } }`
 - Status codes: 200/201 success, 400 malformed, 401 not signed in, 403 role not allowed, 404 not found or not yours, 409 invalid state transition, 422 validation, 429 rate limited, 500 never leaks internals.
-- Rate limits (per IP + per user, in-memory token bucket is acceptable for a prototype; note the limit in the README): `POST /api/complaints` 5 filed complaints per hour per citizen (a duplicate warning or a form error does not count) and 30 requests per hour; admin actions 60 per hour; `POST .../closure` 20 per hour per officer; `POST .../verify` 10 per hour; public GETs 60 per minute per IP; `demoLogin` 10 per minute per IP.
+- Rate limits (per network and per person; the counters are rows in the database, `take_token()` in migration 0013, so all servers share them). A route's own limit counts every request before its body is read. "Filed complaints" counts inside the filing itself, so a refused filing gives its token back: `POST /api/complaints` 5 filed complaints per hour per citizen (a duplicate warning or a form error does not count) and 30 requests per hour; admin actions 60 per hour; `POST .../closure` 20 per hour per officer; `POST .../verify` 10 per hour; public GETs 60 per minute per IP; `demoLogin` 10 per minute per IP.
 
 ## Citizen endpoints
 
