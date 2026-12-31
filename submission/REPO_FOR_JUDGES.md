@@ -44,7 +44,7 @@ Making it public exposes **no secret**. It shows two things you should know abou
 
 ## The licence (proposal)
 
-There is an open pull request with `LICENSE` and `NOTICE.md`. It is **not merged**, because the choice is yours.
+There is an open pull request (number 1) with `LICENSE` and `NOTICE.md`. It is **not merged**, because the choice is yours.
 
 | Part | Proposal | Why |
 |---|---|---|
@@ -61,7 +61,7 @@ Run them in the project folder, after you have decided about the files above. Th
 
 ```bash
 gitleaks git --log-opts="--all" --redact -v .          # must say "no leaks found"
-gh pr merge PULL_REQUEST_NUMBER --merge                # only if you agree with the licence
+gh pr merge 1 --merge                # only if you agree with the licence
 gh repo edit ugesh13/glasswall --visibility public --accept-visibility-change-consequences
 gh repo view ugesh13/glasswall --json visibility,url   # must say PUBLIC. Then open the link in an incognito window
 ```
