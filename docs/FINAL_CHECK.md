@@ -122,3 +122,21 @@ These are the slowest eight. `/login` asks the database nothing and still needs 
 
 `Server-Timing` on the live API: `/api/health` 53 ms in total with 1 query, `/api/public/scoreboard` 330 ms with 3 queries.
 
+A click inside the site, from the click to the finished page (05:54, 3 tries each): `/scoreboard` 0.6 s, `/metrics` 0.3 to 0.4 s, a department 0.5 to 0.9 s, `/patterns` 0.4 to 0.5 s.
+
+## 6. The last live actions
+
+| Time | What | Result |
+|---|---|---|
+| 06:00:46 | The timer ran by itself on the submitted version | `lastSweepAt` 00:30:46 UTC on `/api/health`, no warnings |
+| 06:01:18 | **One reset of the demo**, as the last action | 1,500 cases, clock on real time |
+| 06:01 | `/scoreboard` after the reset | Filed 1,500, closed by departments 1,433, proven resolved 935, not proven 498 |
+| 06:01 | `/metrics` after the reset | unchanged, all numbers of section 4 |
+
+## 7. Not verified
+
+- A real voice and a real phone. Speech was tested with a simulated microphone only.
+- The Hindi sentences: no native speaker has read them.
+- How the site behaves with many visitors at once, and from other networks than ours.
+- The free plan of Cloudflare on a busy day: about 1% of our requests need more computing time than it promises. We saw no failed request.
+- The labels of the test cases by an independent person.

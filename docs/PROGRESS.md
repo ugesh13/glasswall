@@ -91,3 +91,8 @@
 - Built: the folder `submission/` with every text for the form, the video plan, judge answers, links and the list for people. 40 difficult closures as their own run on `/metrics`: Gemma 38 of 40, GLM 35 of 40.
 - Checked: every number again (`docs/CLAIMS.md`), a fresh clone in an empty folder, the golden path with the keyboard only, every public page without JavaScript. 23 bugs fixed in total (`docs/BUGS-31DEC.md`).
 - Open: what only a person can do (`submission/HUMAN_CHECKLIST.md`).
+
+## 31 Dec, final work, part 4 (05:30 to 06:02 IST)
+- Deployed: commit `6658968`, tag `submission-2026-12-31`, version `7c261128`. The version before it had a small fault in dialogs, found by the new keyboard test.
+- Checked on the live site: 68 browser tests, the golden path three times in a row, a reset during three other sessions, two closures typed by hand, the timer. One reset at the end (`docs/FINAL_CHECK.md`).
+- Open: `submission/HUMAN_CHECKLIST.md`. First: a real voice, contact details, the video, the repository.

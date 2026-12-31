@@ -2,7 +2,10 @@
 
 **For:** Ugesh, Raghvendra and Riya. In the order of the day. Everything here is **not verified** until somebody has done it and ticked it. Times are Indian time on 31 December 2026.
 
-**The last deployment is planned before 3 PM.** Points 3, 4 and 5 change the website, so do them before that or leave them out. The website already says honestly what is missing.
+**The last deployment is planned before 3 PM.** Points 3 and 5 change the website, so do them before that or leave them out. The website already says honestly what is missing.
+
+**After every new deployment**, check that the main story still works (3 minutes), then log in as Admin and press "Reset the demo":
+`BASE_URL=https://glasswall.ugesh-official13.workers.dev pnpm exec playwright test --project=golden --no-deps` (in Git Bash). It must say "1 passed". If not, go back to the submitted version: `pnpm exec wrangler rollback 7c261128-79bb-433d-af93-1ce37f6c86bb --name glasswall -m "back to the submitted version" -y`
 
 ---
 
