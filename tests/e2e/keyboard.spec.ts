@@ -63,6 +63,14 @@ test("the golden path works with the keyboard only", async ({ browser }) => {
     await press(asha, asha.getByRole("button", { name: "No, it is not fixed" }));
     const dialog = asha.getByRole("dialog");
     await expect(dialog).toBeVisible();
+    // Escape and the button again before the browser has reported that the dialog is closed: the second press counts.
+    await asha.evaluate(async () => {
+      document.querySelector<HTMLDialogElement>("dialog[open]")!.requestClose();
+      for (let i = 0; i < 10; i++) await Promise.resolve(); // what a browser finishes between two key presses. "close" comes later
+      [...document.querySelectorAll("button")].find((b) => b.textContent === "No, it is not fixed")!.click();
+    });
+    await asha.waitForTimeout(300);
+    await expect(dialog).toBeVisible();
     await asha.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(asha.getByRole("button", { name: "No, it is not fixed" })).toBeFocused(); // back where it was opened

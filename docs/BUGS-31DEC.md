@@ -2,7 +2,7 @@
 
 **What was checked:** every file of the project was read once in full (source, migrations, scripts, tests, settings, documents). Then came a review of all changes since the tag `pre-final`, a security review of the same changes, the advisors of Supabase, and the browser tests. Line numbers are those of `pre-final` (`42d7d3c`), before the fixes.
 
-**How we know that the tests are real:** we ran the new tests for the bugs 1 to 19 against the old code in a separate copy. 45 of them failed there, and all of them pass now. The tests for 20 to 22 were written and seen failing before the fix. Where a bug has no such test, the last column says how it was checked.
+**How we know that the tests are real:** we ran the new tests for the bugs 1 to 19 against the old code in a separate copy. 45 of them failed there, and all of them pass now. The tests for 20 to 23 were written and seen failing before the fix. Where a bug has no such test, the last column says how it was checked.
 
 ## Fixed
 
@@ -30,6 +30,7 @@
 | 20 | `src/app/*/loading.tsx` of the public pages | Without JavaScript the scoreboard, a department, the patterns, the metrics and a public case showed only grey boxes. The text was in the page, but hidden until a script moved it | Every public page in Chrome with JavaScript switched off | `pages.spec.ts`: "every public page can still be read" |
 | 21 | the same files | An address of a case or department that does not exist answered 200 instead of 404 | `curl` | `pages.spec.ts`: "an unknown case or department answers 404" |
 | 22 | `src/lib/db/meter.ts` (new on this branch) | `Server-Timing` on pages always said "0 queries", because a page sends its headers before it reads the database | Reading the header on the live site | `meter.test.ts`: "stands on finished answers only…" |
+| 23 | `src/components/forms/sheet.tsx:17` | After Escape in a dialog, a very quick second press on its button was lost: the page still believed that the dialog was open | The new keyboard test, once on the live site | `keyboard.spec.ts`: Escape and the button again |
 
 The largest group is documents: 34 of them described the plan of 29 December in places where the system had changed. They were corrected or marked as a record of their day (commit `83aeca4`).
 

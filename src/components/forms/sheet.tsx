@@ -10,8 +10,9 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     if (open && d && !d.open) d.showModal();
     if (!open && d?.open) d.close();
   }, [open]);
+  // Escape: "cancel" comes before the dialog closes, "close" a moment later. By then a quick second press may have opened it again.
   return (
-    <dialog ref={box} className="sheet" aria-labelledby={id} onClose={onClose} onClick={(e) => { if (e.target === box.current) onClose(); }}>
+    <dialog ref={box} className="sheet" aria-labelledby={id} onCancel={onClose} onClose={() => { if (!box.current?.open) onClose(); }} onClick={(e) => { if (e.target === box.current) onClose(); }}>
       {open && <div className="grid gap-5"><h2 id={id} className="text-lg">{title}</h2>{children}</div>}
     </dialog>
   );
